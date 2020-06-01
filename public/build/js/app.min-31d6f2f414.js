@@ -10991,7 +10991,6 @@ app || (app = {});
         getProcess: function(){
 
             // Reference to view proccess
-
             this.mentoringProccessView = new app.ProcessMentoringList({
                 collection: this.mentoringSessionList,
                 parameters: {
@@ -12906,7 +12905,7 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-            
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') ){
@@ -18160,6 +18159,8 @@ app || (app = {});
         render: function() {
             var attributes = {};
             attributes['tab'] = 'process';
+
+            console.log(attributes);
 
             this.$wrapperRenderSession = this.$('#mentoring-session');
 

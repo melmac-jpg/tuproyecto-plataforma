@@ -351,7 +351,6 @@ app || (app = {});
         getProcess: function(){
 
             // Reference to view proccess
-
             this.mentoringProccessView = new app.ProcessMentoringList({
                 collection: this.mentoringSessionList,
                 parameters: {

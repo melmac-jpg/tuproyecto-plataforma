@@ -2,8 +2,6 @@
 	
 
 	<script type="text/template" id="mentoring-sessions-tpl">
-
-
 		<!-- proceso de mentoria formulario-->
 
 		<div>
@@ -16,7 +14,7 @@
 			  <% if (estado === window._tp.getState['active']) { %>
 				 <div class="rows panel rounded z-depth-1 columns">
 					<div class="large-1 columns">
-					   <img src="<% emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					   <img src="<% imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</div>
 					<div class="large-7 columns">
 						<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
@@ -64,7 +62,7 @@
 				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) {%>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 						<div class="large-1 columns">
-							<img src="<%- imagen_usuario_mentor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 						</div>
 						<div class="large-6 columns">
 							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
@@ -104,25 +102,22 @@
 					<div class="panel-body" style="padding: 15px;">
 					   <div class="row">
 					   <% if(estado === window._tp.getState['pending']) { %>
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-						  	<p class="text-md gray-light-text" style="margin:0;">Esperando que se acepte la solicitud de mentoria</p>
-						  </div>
-						  <% } else if (estado === window._tp.getState['active'])  { %>
- 							<div class="large-1 columns">
-								<span>
-									<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
-								</span>
-						  	</div>
+							<div class="large-1 columns">
+								<% if(emprendedor) { %>
+									<span>
+										<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+									</span>
+								<% } else { %>
+									<span>
+										<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+									</span>
+								<% } %>
+							</div>
 							<div class="large-11 columns">
 								<h4 class="text-md gray-base-text"><%- description %></h4>
-								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %> - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_emprendedor %>  - &nbsp; <small class="text-sm gray-base-text">No hay actividad</small></p>
 							</div>
-						  <% } else if(estado === window._tp.getState['confirmed']) { %>
+						<% } else if (estado === window._tp.getState['active'])  { %>
 							<div class="large-1 columns">
 							 <span>
 								<i class="mdi mdi-check sky-blue mdi-24px"></i>
@@ -132,16 +127,16 @@
 								<h4 class="text-md gray-base-text"><%- description %></h4>
 								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %>  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
 							</div>
-						  <% } else if(estado === window._tp.getState['confirm']) { %>
-								<div class="large-1 columns">
-									<span>
-										<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
-									</span>
-								</div>
-								<div class="large-11 columns">
-									<h4 class="text-md gray-base-text"><%- description %></h4>
-									<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %>  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-								</div>
+						<% } else if(estado === window._tp.getState['closed']) { %>
+							<div class="large-1 columns">
+								<span>
+									<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+								</span>
+						  	</div>
+							<div class="large-11 columns">
+								<h4 class="text-md gray-base-text"><%- description %></h4>
+								<p class="text-sm dark-text" style="margin:0;"><%- nombre_usuario_mentor %> - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+							</div>
 						  <% } %>
 					   </div>
 					   <br>
@@ -176,277 +171,29 @@
 
 					<div class="panel-body">
 					   <div class="row" style="padding:30px;">
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-							 <p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
-						  </div>
-					   </div>
-					</div>
-
-					<!-- footer chat -->
-
-					<div class="panel-footer">
-					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
-						  <div class="large-11 columns">
-							 <input type="text" style="background: lightgray;
-											   border-radius: 5px;
-											   border: none;
-											   margin: 0;
-											   text-indent:8px;">
-						  </div>
-						  <div class="large-1 columns">
-							 <a>
-								<i class="mdi mdi-send gray-light mdi-24px center"></i>
-							 </a>
-						  </div>
-
-					   </div>
-					</div>
-				 </div>
-			  </div>
-
-			  <!-- componente de chat -->
-
-			  <div class="large-6 columns">
-				 <div class="panel z-depth-1 no-padding">
-
-					<!-- header chat -->
-
-					<div class="panel-header gray-light-alt-bg" style="padding:15px;
-														   margin:0;
-														   border-bottom: 1px solid gray;
-														   padding: 11px 20px 6px 20px;
-														   margin: 0;">
-					   <div class="row">
-						  <div class="large-6 columns">
-							 <h4 class="dark-text thin-text">chat</h4>
-						  </div>
-						  <div class="large-6 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
-					   </div>
-					</div>
-
-					<!-- body chat -->
-
-					<div class="panel-body">
-					   <div class="row" style="padding:30px;">
-						  <div class="large-1 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
-						  <div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-						  </div>
-						  <div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-						  </div>
-						  <div class="large-1 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
-					   </div>
-					</div>
-
-					<!-- footer chat -->
-
-					<div class="panel-footer">
-					   <div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
-						  <div class="large-11 columns">
-							 <input type="text" style="background: lightgray;
-											   border-radius: 5px;
-											   border: none;
-											   margin: 0;
-											   text-indent:8px;">
-						  </div>
-						  <div class="large-1 columns">
-							 <a>
-								<i class="mdi mdi-send gray-light mdi-24px center"></i>
-							 </a>
-						  </div>
-
-					   </div>
-					</div>
-				 </div>
-			  </div>
-
-			  <!-- componente adjuntos -->
-
-			  <div class="large-6 columns">
-				 <div class="panel z-depth-1 no-padding">
-					<div class="panel-header gray-light-alt-bg" style="padding:15px;
-														   margin:0;
-														   border-bottom: 1px solid gray;
-														   padding: 11px 20px 6px 20px;
-														   margin: 0;">
-					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
-					</div>
-					<div class="panel-body" style="padding: 15px;">
-					   <div class="rows">
-						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
-						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
-						  <ul class="" style="list-style: none;">
-							 <li>
-								<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
-								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-							 </li>
-							 <hr class="gray-dark">
-							 <li>
-								<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
-								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-							 </li>
-						  </ul>
-					   </div>
-					</div>
-				 </div>
-			  </div>
-		   </div>
-		</div>
-
-		<!-- proceso de mentoria componente de sesiones -->
-
-		<div>
-
-		   <div class="row">
-
-			  <!-- banner de vista de procesos -->
-
-			  <div class="large-12 columns">
-				 <div class="rows panel rounded z-depth-1 columns">
-					<div class="large-1 columns">
-					   <img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-					</div>
-					<div class="large-7 columns">
-					   <small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-					   <strong class="text-lg dark-text">Raul A. Rodriguéz</strong><br>
-					   <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small>
-					</div>
-					<div class="large-4 columns">
-					   <button class="full-width conclude__Mentoring"
-							 style="background: white;
-							 border: 1.5px solid gray;
-							 color: gray;
-							 border-radius: 4px;
-							 font-size: 13px;
-							 text-transform: none;
-							 padding: 8px 0px;
-							 bottom: -40px;">
-						  <i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
-					   </button>
-					</div>
-				 </div>
-			  </div>
-
-			  <!-- componente formulario de sesion -->
-
-			  <div class="large-6 columns">
-				 <div class="panel z-depth-1 no-padding">
-					<div class="panel-header gray-light-alt-bg" style="padding:15px;
-														   margin:0;
-														   border-bottom: 1px solid gray;
-														   padding: 11px 20px 6px 20px;
-														   margin: 0;">
-					   <h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
-					</div>
-					<div class="panel-body" style="padding: 15px;">
-					   <div class="row">
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-						  </div>
-					   </div>
-					   <br>
-					   <div class="row">
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-check sky-blue mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-						  </div>
-					   </div>
-					   <br>
-						<div class="row">
-							 <div class="large-1 columns">
-								 <span>
+					   	<% if(estado === window._tp.getState['pending']) { %>
+							<div class="large-1 columns">
+								<span>
 									<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-								 </span>
-							 </div>
-						  <div class="large-11 columns">
-							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-						  </div>
-					   </div>
-					   <br>
-					   <div class="row">
-						  <div class="large-1 columns">
-							 <span>
-								<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
-							 </span>
-						  </div>
-						  <div class="large-11 columns">
-							 <h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-						  </div>
-					   </div>
-
-					</div>
-				 </div>
-			  </div>
-
-			  <!-- componente de chat -->
-
-			  <div class="large-6 columns">
-				 <div class="panel z-depth-1 no-padding">
-
-					<!-- header chat -->
-
-					<div class="panel-header gray-light-alt-bg" style="padding:15px;
-														   margin:0;
-														   border-bottom: 1px solid gray;
-														   padding: 11px 20px 6px 20px;
-														   margin: 0;">
-					   <div class="row">
-						  <div class="large-6 columns">
-							 <h4 class="dark-text thin-text">chat</h4>
-						  </div>
-						  <div class="large-6 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
-					   </div>
-					</div>
-
-					<!-- body chat -->
-
-					<div class="panel-body">
-					   <div class="row" style="padding:30px;">
-						  <div class="large-1 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
-						  <div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-						  </div>
-						  <div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
-							 <p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-							 <p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-						  </div>
-						  <div class="large-1 columns">
-							 <img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-						  </div>
+								</span>
+							</div>
+							<div class="large-11 columns">
+								<% if (mentor) { %>
+									<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
+								<% } else { %>
+									<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
+								<% } %>
+							</div>
+						<% } else if(estado === window._tp.getState['active']) { %>
+							<div class="large-1 columns">
+								<span>
+									<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+								</span>
+							</div>
+							<div class="large-11 columns">
+								<p class="text-md gray-light-text" style="margin:0;">Modulo de discuciones</p>
+							</div>
+						<% } %>
 					   </div>
 					</div>
 
@@ -471,7 +218,7 @@
 					</div>
 				 </div>
 			  </div>
-
+			  
 			  <!-- componente adjuntos -->
 
 			  <div class="large-6 columns">
@@ -484,21 +231,46 @@
 					   <h4 class="dark-text thin-text">Documentos adjuntos</h4>
 					</div>
 					<div class="panel-body" style="padding: 15px;">
-					   <div class="rows">
-						  <button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
-						  <input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
-						  <ul class="" style="list-style: none;">
-							 <li>
-								<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
-								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-							 </li>
-							 <hr class="gray-dark">
-							 <li>
-								<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
-								<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-							 </li>
-						  </ul>
-					   </div>
+						<% if(estado === window._tp.getState['pending']) { %>
+							<div class="row">
+								<div class="large-1 columns">
+									<span>
+									<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+									</span>
+								</div>
+								<div class="large-11 columns">
+									<% if(mentor){ %>
+										<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para subir adjuntos</p>
+									<% } else { %>
+											<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a subir adjuntos</p>
+									<% } %>
+								</div>
+							</div>
+						<% } else { %>
+							<% if(attached.length) { %>
+								<div class="rows">
+									<button class="btn btn-sm radius" style="padding: 4px 9px;text-transform: none;width: 14%;">Archivo</button>&nbsp;
+									<input type="text"  placeholder="Agrega un acuerdo aqui" style="width: 84%;"><br>
+									<ul class="" style="list-style: none;">
+										<li>
+											<p class="gray-dark-text text-md">1. Adjunto1.pdf</p>
+											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+										</li>
+										<hr class="gray-dark">
+										<li>
+											<p class="gray-dark-text text-md">2. Adjunto2.txt</p>
+											<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+										</li>
+									</ul>
+								</div>
+							<% } else { %>
+								<div class="row">
+									<div class="large-11 columns">
+										<p class="text-md gray-light-text" style="margin:0;">No hay adjuntos disponibles</p>
+									</div>
+								</div>
+							<% } %>
+						<% } %>
 					</div>
 				 </div>
 			  </div>
@@ -1595,11 +1367,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
 		<div class="rows panel rounded z-depth-1 columns">
 			<div class="large-1 columns">
-				<img src="<%- emprendedor ? imagen_usuario_emprendedor : imagen_usuario_mentor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 			</div>
 			<div class="large-4 columns">
 				<a href="#" class="goSession" data-session="<%- codigo_mentoria %>"><h4 class="text-md gray-base-text"><%- description %></h4></a>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_mentor %></a></p>
+				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
 				<% if(mentor) { %>
@@ -1618,28 +1390,22 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</h5>
 				<% } %>
 			</div>
-			
-				<% if (emprendedor) { %>
-					<div class="large-3 columns">
-						<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-						<h4 class="text-md gray-base-text"> No hay actividad registrada </h4>
-						
-					</div>
-					<div class="large-1 columns">
-						<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-							<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
-						</span>
-					</div>
-				<% } else { %>
+				<div class="large-3 columns">
 					<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-					<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-					<div class="large-1 columns">
-						<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
-							<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
-						</span>
-					</div>
+					<h4 class="text-md gray-base-text"> No hay actividad registrada </h4>
+					
+				</div>
+				<div class="large-1 columns">
+				<% if(emprendedor) { %>
+					<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+						<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
+					</span>
+				<% } else { %>
+					<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+						<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
+					</span>
 				<% } %>
-
+				</div>
 		</div>
 	</script>
 
@@ -1648,11 +1414,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			<h4 class="text-lg gray-base-text">Mentorías</h4>
 			<div class="rows panel rounded z-depth-1 columns">
 				<div class="large-1 columns">
-					<img src="<%- emprendedor ? imagen_usuario_emprendedor : imagen_usuario_mentor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 				</div>
 				<div class="large-4 columns">
 					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
-					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_mentor %></a></p>
+					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
 					<% if(mentor) { %>

@@ -62,6 +62,8 @@ app || (app = {});
             var attributes = {};
             attributes['tab'] = 'process';
 
+            console.log(attributes);
+
             this.$wrapperRenderSession = this.$('#mentoring-session');
 
             this.referenceView();            
