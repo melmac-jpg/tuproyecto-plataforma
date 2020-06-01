@@ -118,22 +118,6 @@ app || (app = {});
                 }
             });
 
-            // Reference to view proccess
-
-            if ( this.mentoringProccessView instanceof Backbone.View ){
-                this.mentoringProccessView.stopListening();
-                this.mentoringProccessView.undelegateEvents();
-                this.mentoringProccessView.remove();
-            }
-
-            this.mentoringProccessView = new app.ProcessMentoringList({
-                collection: this.mentoringSessionList,
-                parameters: {
-                    dataFilter: _.extend({
-                    }, this.parameters['dataFilter'])
-                }
-            });
-
             // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
@@ -365,6 +349,17 @@ app || (app = {});
         },
 
         getProcess: function(){
+
+            // Reference to view proccess
+
+            this.mentoringProccessView = new app.ProcessMentoringList({
+                collection: this.mentoringSessionList,
+                parameters: {
+                    dataFilter: _.extend({
+                    }, this.parameters['dataFilter'])
+                }
+            });
+
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
             this.mentoringProccessView.trigger('getDataMentoringPending');

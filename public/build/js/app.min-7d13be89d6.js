@@ -10758,22 +10758,6 @@ app || (app = {});
                 }
             });
 
-            // Reference to view proccess
-
-            if ( this.mentoringProccessView instanceof Backbone.View ){
-                this.mentoringProccessView.stopListening();
-                this.mentoringProccessView.undelegateEvents();
-                this.mentoringProccessView.remove();
-            }
-
-            this.mentoringProccessView = new app.ProcessMentoringList({
-                collection: this.mentoringSessionList,
-                parameters: {
-                    dataFilter: _.extend({
-                    }, this.parameters['dataFilter'])
-                }
-            });
-
             // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
@@ -11005,6 +10989,17 @@ app || (app = {});
         },
 
         getProcess: function(){
+
+            // Reference to view proccess
+
+            this.mentoringProccessView = new app.ProcessMentoringList({
+                collection: this.mentoringSessionList,
+                parameters: {
+                    dataFilter: _.extend({
+                    }, this.parameters['dataFilter'])
+                }
+            });
+
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
             this.mentoringProccessView.trigger('getDataMentoringPending');
@@ -11063,7 +11058,7 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-
+            // console.log(attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
            
             if( _.has($.fn, 'foundation') ){
@@ -17908,26 +17903,13 @@ app || (app = {});
         */
         initialize : function(opts) {
         	// extends attributtes
-        	// _.extend( this.parameters, opts.parameters );
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+        	_.extend( this.parameters, opts.parameters );
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
 				_.extend(this.parameters, opts.parameters);
 			}
 
-            var _this = this;
-			this.render = _.wrap(this.render, function(render) {
-
-				_this.trigger('beforeRender');
-
-				render();
-
-				_this.trigger('afterRender');
-
-				return _this;
-            });
             
             // Initialize
 
@@ -17951,6 +17933,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+            console.log('Entra');
             this.$el.html(this.template()); 
 
             this.$wrapperData = this.$('#mentoring-process-main');

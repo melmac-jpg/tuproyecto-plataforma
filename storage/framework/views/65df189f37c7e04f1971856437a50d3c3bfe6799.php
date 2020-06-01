@@ -1330,12 +1330,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 
 			<!-- conviertete en mentor -->
-			<?php if(!$mentor): ?>
-				<div class="large-12 columns" id="notification-add">
-					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-					<hr>
-				</div>
-			<?php endif; ?>
+			<div class="large-12 columns" id="notification-add">
+				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+				<hr>
+			</div>
+			
 			
 
 			<!-- soluciones de sesion -->
@@ -1556,11 +1555,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			<h4 class="text-lg gray-base-text">Mentorías activas</h4>
 			<div class="rows panel rounded z-depth-1 columns">
 				<div class="large-1 columns">
-					<img src="<% emprendedor ? imagen_usuario_emprendedor : imagen_usuario_mentor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 				</div>
 				<div class="large-4 columns">
 					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
-					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_mentor %></a></p>
+					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
 					<% if(emprendedor) { %> 
@@ -1580,8 +1579,13 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					<% } %>
 				</div>
 				<div class="large-4 columns">
-					<p class="text-sm gray-base-text">Ultima actividad</p>
-					<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+					<% if(emprendedor) { %>
+						<p class="text-sm gray-base-text">Ultima actividad</p>
+						<h4 class="text-md gray-base-text"><%- short_name_mentor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+					<% } else { %>
+						<p class="text-sm gray-base-text">Ultima actividad</p>
+						<h4 class="text-md gray-base-text"><%- short_name_emprendedor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+					<% } %>
 				</div>
 			</div>
 		</div>
@@ -1685,11 +1689,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
 		<div class="rows panel rounded z-depth-1 columns">
 			<div class="large-1 columns">
-				<img src="<%- emprendedor ? imagen_usuario_emprendedor : imagen_usuario_mentor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 			</div>
 			<div class="large-4 columns">
 				<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_mentor %></a></p>
+				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
 				<% if(mentor) { %>
@@ -1708,28 +1712,22 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</h5>
 				<% } %>
 			</div>
-			
-				<% if (emprendedor) { %>
-					<div class="large-3 columns">
-						<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-						<h4 class="text-md gray-base-text"> No hay actividad registrada </h4>
-						
-					</div>
-					<div class="large-1 columns">
+				<div class="large-3 columns">
+					<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
+					<h4 class="text-md gray-base-text"> No hay actividad registrada </h4>
+					
+				</div>
+				<div class="large-1 columns">
+					<% if(emprendedor) { %>
 						<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-24px mdi-clock gray-base-text"></i>
 						</span>
-					</div>
-				<% } else { %>
-					<p class="text-sm gray-base-text">Nueva solicitud de sesión</p>
-					<h4 class="text-md sky-blue-text"><a>Aceptar solicitud</a></h4>
-					<div class="large-1 columns">
+					<% } else { %>
 						<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-24px mdi-human-greeting sky-blue-text"></i>
 						</span>
-					</div>
-				<% } %>
-
+					<% } %>
+				</div>
 		</div>
 	</script>
 
@@ -1737,12 +1735,10 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="">
 			<div class="row" style="margin-top: 30px;">
-				<?php if(!$mentor): ?>
-					<div class="large-12 columns" id="notification-add">
-						<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-						<hr>
-					</div>
-				<?php endif; ?>
+				<div class="large-12 columns" id="notification-add">
+					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+					<hr>
+				</div>
 
 				<div class="large-12 columns">
 					<div id="container-active-mentoring">

@@ -21,26 +21,13 @@ app || (app = {});
         */
         initialize : function(opts) {
         	// extends attributtes
-        	// _.extend( this.parameters, opts.parameters );
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+        	_.extend( this.parameters, opts.parameters );
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
 				_.extend(this.parameters, opts.parameters);
 			}
 
-            var _this = this;
-			this.render = _.wrap(this.render, function(render) {
-
-				_this.trigger('beforeRender');
-
-				render();
-
-				_this.trigger('afterRender');
-
-				return _this;
-            });
             
             // Initialize
 
@@ -64,6 +51,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+            console.log('Entra');
             this.$el.html(this.template()); 
 
             this.$wrapperData = this.$('#mentoring-process-main');
