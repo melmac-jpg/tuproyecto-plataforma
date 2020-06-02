@@ -5373,9 +5373,9 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
         },
-        idAttribute: 'codigo_mentoria',
+        idAttribute: '',
         defaults: {
-            // 
+            owner: false
         },    
 
         /**
@@ -10758,22 +10758,6 @@ app || (app = {});
                 }
             });
 
-            // Reference to view proccess
-
-            if ( this.mentoringProccessView instanceof Backbone.View ){
-                this.mentoringProccessView.stopListening();
-                this.mentoringProccessView.undelegateEvents();
-                this.mentoringProccessView.remove();
-            }
-
-            this.mentoringProccessView = new app.ProcessMentoringList({
-                collection: this.mentoringSessionList,
-                parameters: {
-                    dataFilter: _.extend({
-                    }, this.parameters['dataFilter'])
-                }
-            });
-
             // // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
@@ -10915,18 +10899,7 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-
-            var code_mentoring = this.parameters.code_mentoring;
-            this.mentorSessionModel.set({'codigo_mentoria': code_mentoring}, {'silent':true});
-
-            this.proccesMentor = new app.ProcessMentor({
-                model: this.mentorSessionModel,
-                parameters: {
-                    tab: this.parameters.tab
-                }
-            });
-            
-            this.mentorSessionModel.fetch({data: { code_mentoring: code_mentoring }});
+            //
         },
 
         /**
@@ -11005,6 +10978,22 @@ app || (app = {});
         },
 
         getProcess: function(){
+
+             if ( this.mentoringProccessView instanceof Backbone.View ){
+                this.mentoringProccessView.stopListening();
+                this.mentoringProccessView.undelegateEvents();
+                this.mentoringProccessView.remove();
+            }
+
+            // Reference to view proccess
+            this.mentoringProccessView = new app.ProcessMentoringList({
+                collection: this.mentoringSessionList,
+                parameters: {
+                    dataFilter: _.extend({
+                    }, this.parameters['dataFilter'])
+                }
+            });
+
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
             this.mentoringProccessView.trigger('getDataMentoringPending');
@@ -11063,9 +11052,9 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-
+            // console.log(attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
-           
+            
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -11076,23 +11065,25 @@ app || (app = {});
         onValidateTitle: function (e) {
             e.preventDefault();
 
-            if(this.model.get('codigo_estado') == window._tp.getState['pending']){
-                var conf = {
-                    text: 'La solicitud de asesoría no se ha aprobado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
-                var conf = {
-                    text: 'El proceso de asesoría se encuentra cerrado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else{
-                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
-            }
+            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true} );
+
+            // if(this.model.get('codigo_estado') == window._tp.getState['pending']){
+            //     var conf = {
+            //         text: 'La solicitud de asesoría no se ha aprobado.',
+            //         type: 'alert'
+            //     };
+            //     confAlert = $.extend({}, this.configAlert, conf);
+            //     window.Misc.showAlertBox( confAlert );
+            // }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
+            //     var conf = {
+            //         text: 'El proceso de asesoría se encuentra cerrado.',
+            //         type: 'alert'
+            //     };
+            //     confAlert = $.extend({}, this.configAlert, conf);
+            //     window.Misc.showAlertBox( confAlert );
+            // }else{
+            //     app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
+            // }
         },
 
         onCloseMentoringQuestion: function (e) {
@@ -11344,7 +11335,7 @@ app || (app = {});
             var _this = this,
                 attributes = {};
 
-            attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.dataFilter = this.parameters['dataFilter'];            
 
             this.$el.html( this.template(attributes) );
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');
@@ -12911,7 +12902,7 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-            
+            console.log(attributes);
             this.$el.html( this.template(attributes) );
 
             if( _.has($.fn, 'foundation') ){
@@ -17907,26 +17898,13 @@ app || (app = {});
         */
         initialize : function(opts) {
         	// extends attributtes
-        	// _.extend( this.parameters, opts.parameters );
-
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+        	_.extend( this.parameters, opts.parameters );
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
 				_.extend(this.parameters, opts.parameters);
 			}
 
-            var _this = this;
-			this.render = _.wrap(this.render, function(render) {
-
-				_this.trigger('beforeRender');
-
-				render();
-
-				_this.trigger('afterRender');
-
-				return _this;
-            });
             
             // Initialize
 
@@ -17950,6 +17928,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+            console.log('Entra');
             this.$el.html(this.template()); 
 
             this.$wrapperData = this.$('#mentoring-process-main');
@@ -18127,7 +18106,7 @@ app || (app = {});
     app.ProcessMentor = Backbone.View.extend({
 
         el: '#mentoring-content',
-        template: _.template( ($('#mentoring-sessions-tpl').html() || '') ),
+        template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         events: {
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
@@ -18164,6 +18143,8 @@ app || (app = {});
 
                 return _this;
             });
+
+            this.discussionList = new app.DiscussionList();
             
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
@@ -18175,7 +18156,7 @@ app || (app = {});
         */
         render: function() {
             var attributes = {};
-            attributes['tab'] = 'process';
+            // attributes['tab'] = 'process';
 
             this.$wrapperRenderSession = this.$('#mentoring-session');
 
@@ -18199,44 +18180,62 @@ app || (app = {});
 
         referenceView: function() {
             var attributes = this.model.toJSON();
-            console.log(attributes);
+            
             this.$wrapperRenderSession.html( this.template(attributes) );
+           
+            this.discussionListView = new app.DiscussionListView({
+                collection: this.discussionList,
+                parameters: {
+                    'formDiscussion': '#form-discussion-advice',
+                    dataFilter: {
+                        'codigo_recurso_modulo': this.model.get('codigo_mentoria'),
+                        'codigo_modulo': window._tp.getModule('mentoring')
+                    }
+                }
+            });
         },
 
         onConclude: function(e) {
             e.preventDefault();
+            
+                // var conf = {
+                //     text: 'La solicitud de asesoría no se ha aprobado.',
+                //     type: 'alert'
+                // };
+                // confAlert = $.extend({}, this.configAlert, conf);
+                // window.Misc.showAlertBox( confAlert );
 
-            var attributes = {
-                action: 'conclude'
-            }
+            // var attributes = {
+            //     action: 'conclude'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Conclude success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Conclude success');
+            // } });
         },
 
         onAccept: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'accept'
-            }
+            // var attributes = {
+            //     action: 'accept'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Accept success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Accept success');
+            // } });
         },
 
         onRefuse: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'refuse'
-            }
+            // var attributes = {
+            //     action: 'refuse'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Refuse success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Refuse success');
+            // } });
         },
 
         loadSpinner: function(target, xhr, opts) {
@@ -56931,7 +56930,7 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
+            
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
@@ -61317,8 +61316,20 @@ app || (app = {});
         getMentorProcess: function(mentor) {
             
             var code_mentor = mentor;
-            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', code_mentoring: code_mentor};
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
+
+            this.mentorSessionModel = new app.MentoringSessionModel();
+            this.mentorSessionModel.idAttribute = 'codigo_mentoria';
+            this.mentorSessionModel.set({'codigo_mentoria': code_mentor}, {'silent':true});
+
+            if ( this.proccesMentor instanceof Backbone.View ){
+                this.proccesMentor.stopListening();
+                this.proccesMentor.undelegateEvents();
+            }
+
+            this.proccesMentor = new app.ProcessMentor({ model: this.mentorSessionModel });
+            this.mentorSessionModel.fetch();
         },
 
         /**
