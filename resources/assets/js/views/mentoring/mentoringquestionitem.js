@@ -49,7 +49,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             // console.log(attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
-           
+            
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -60,23 +60,25 @@ app || (app = {});
         onValidateTitle: function (e) {
             e.preventDefault();
 
-            if(this.model.get('codigo_estado') == window._tp.getState['pending']){
-                var conf = {
-                    text: 'La solicitud de asesoría no se ha aprobado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
-                var conf = {
-                    text: 'El proceso de asesoría se encuentra cerrado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else{
-                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
-            }
+            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true} );
+
+            // if(this.model.get('codigo_estado') == window._tp.getState['pending']){
+            //     var conf = {
+            //         text: 'La solicitud de asesoría no se ha aprobado.',
+            //         type: 'alert'
+            //     };
+            //     confAlert = $.extend({}, this.configAlert, conf);
+            //     window.Misc.showAlertBox( confAlert );
+            // }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
+            //     var conf = {
+            //         text: 'El proceso de asesoría se encuentra cerrado.',
+            //         type: 'alert'
+            //     };
+            //     confAlert = $.extend({}, this.configAlert, conf);
+            //     window.Misc.showAlertBox( confAlert );
+            // }else{
+            //     app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
+            // }
         },
 
         onCloseMentoringQuestion: function (e) {

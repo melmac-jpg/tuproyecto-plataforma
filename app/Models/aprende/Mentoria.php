@@ -447,14 +447,18 @@ class Mentoria extends Model {
    		return $mentorings;
 	  }
 
+	  public static function getAttachedMentor($mentor) {
+
+	  }
+
 	  public static function buildMentorngSession($mentoring) {
 		$object = new \stdClass();
-
 		// Dates of session
 		$object->description = $mentoring->descripcion;
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
+		$object->attached = [];
 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Requests;
 use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-use App\Mentoria, App\MentoriaInstitucion, App\RegistroSesion, App\Estado;
+use App\Mentoria, App\MentoriaInstitucion, App\RegistroSesion, App\Estado, App\Asesoria;
 
 class MentoriaSessionesController extends Controller
 {
@@ -56,10 +56,20 @@ class MentoriaSessionesController extends Controller
     public function show($id)
     {
         if (Request::ajax()) {
-            $mentoria = Request::get('code_mentoring');
-            list($codigo_mentoria) = TuProyecto::decryptSrcParams($mentoria);
+            list($codigo_mentoria) = TuProyecto::decryptSrcParams($id);
 
-            return Response::json(Mentoria::getMentor($codigo_mentoria));
+            $advice = Asesoria::getMentoring($codigo_mentoria);
+            if(!$advice instanceof Asesoria) {
+                abort(404);
+            }
+
+            if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
+                abort(403);
+            }
+
+            $asesoria = Asesoria::getMentoring($codigo_mentoria);
+            // dd(Asesoria::buildAdvice($asesoria));
+            return Response::json(Asesoria::buildAdvice($asesoria));
         }
     }
 
