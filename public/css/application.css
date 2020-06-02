@@ -66448,69 +66448,69 @@ ul.format-countdown > li {
             height: 0;
             border: none; }
 
-/* line 4, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 5, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .panel-content {
   height: 100%; }
-/* line 8, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .top-nav-mentoring {
   margin-top: 0.625rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
-    /* line 8, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    /* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper .top-nav-mentoring {
       margin-top: 0; } }
   @media only screen and (min-width: 75.0625em) {
-    /* line 8, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    /* line 9, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper .top-nav-mentoring {
       margin-top: 1.25rem; } }
-/* line 13, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 14, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper ul.buttons-create-mentoring {
   margin: 0.3125rem 0 0; }
-  /* line 16, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 17, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper ul.buttons-create-mentoring > li {
     list-style: outside none none;
     display: inline-block;
     vertical-align: middle; }
-/* line 24, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 25, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper #container-sections-mentoring {
   height: 100%;
   background-color: #FFFFFF;
   padding: 0.3125rem 1.5625rem 1.5625rem; }
-/* line 31, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 32, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .section-content-mentoring .content {
   padding-top: 1.5625rem; }
-/* line 40, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 41, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper #notification-add p button {
   text-transform: none;
   padding: 5px 15px; }
-/* line 49, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 50, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .block-filters-choice .row .columns {
   margin-top: 0; }
-/* line 53, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 54, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .block-filters-choice #mentoring-name-search-icon {
   position: absolute;
   right: 20px;
   top: 10px; }
-/* line 58, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 59, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .block-filters-choice > label {
   margin-bottom: 0.625rem; }
-/* line 64, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 65, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .block-filters-choice .list-filters-container {
   margin-top: 1.25rem; }
-  /* line 69, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 70, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .block-filters-choice .list-filters-container ul.v-list-filters {
     list-style: outside none none; }
-/* line 74, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 75, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .content-data-list {
   padding: 0; }
-/* line 78, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 79, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .list-ordering {
   margin-top: 0.625rem;
   margin-bottom: 2.5rem; }
-/* line 85, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 86, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .wrap-avatar-circle-mentoring {
   position: relative;
   display: inline-block; }
-  /* line 89, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 90, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .wrap-avatar-circle-mentoring .circle-entrepreneurship {
     position: absolute;
     left: auto;
@@ -67301,20 +67301,20 @@ ul.format-countdown > li {
     /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
     #main-wrap #mentoring-wrapper ul#list-mentoring-mentor.large-block-grid-12 > li:nth-of-type(12n+1) {
       padding-left: 0.9375rem; } }
-/* line 104, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 105, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-carduser-list, #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-wrap-list {
   background-color: #FBFBFB; }
-  /* line 107, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 108, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-carduser-list:hover, #main-wrap #mentoring-wrapper ul#list-mentoring-mentor > li .item-wrap-list:hover {
     background-color: #FFFFFF; }
-/* line 115, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 116, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper .content-header-panel {
   padding-top: 1.5625rem;
   padding-bottom: 1.5625rem; }
-  /* line 121, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 122, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .content-header-panel .hpanel-title {
     padding-left: 0.9375rem; }
-  /* line 125, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+  /* line 126, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
   #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle {
     position: relative;
     left: 0px;
@@ -67322,16 +67322,16 @@ ul.format-countdown > li {
     width: 5.625rem;
     height: 5.625rem;
     border: none; }
-    /* line 133, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    /* line 134, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
     #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor {
       width: auto;
       height: auto;
       position: static;
       display: inline-table; }
-      /* line 139, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+      /* line 140, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
       #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor .circle-entrepreneurship {
         bottom: -34px; }
-/* line 147, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+/* line 148, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper #container-form-expertise {
   width: 21.875rem; }
 
@@ -68252,6 +68252,29 @@ ul.format-countdown > li {
       padding-left: 0;
       padding-right: 0;
       border-bottom: 1px solid gray; }
+
+/* line 3, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+#main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 {
+  padding-top: 2rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 3, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+    #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 {
+      padding-top: 0rem; } }
+  /* line 12, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+  #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 .form-create-mentor .panel .panel-body .row .description-container {
+    margin-top: 30px; }
+    /* line 15, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+    #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 .form-create-mentor .panel .panel-body .row .description-container .input-field label {
+      left: 0px; }
+    /* line 18, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+    #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 .form-create-mentor .panel .panel-body .row .description-container .input-field label.active {
+      margin-top: 1rem; }
+  /* line 23, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+  #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 .form-create-mentor .panel .panel-body .row ul.list-specialities-mentor {
+    list-style: none; }
+  /* line 26, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-create-mentor.scss */
+  #main-wrap #mentoring-wrapper #mentoring-content #create-mentor .mt-2 .form-create-mentor .panel .panel-body .row ul.list-economic-sector-mentor {
+    list-style: none; }
 
 /* line 6, ../../resources/assets/sass/material/layout/sections/login/_login-main.scss */
 .wrapper-signin .inner-signin {
@@ -76958,28 +76981,28 @@ body {
         /* line 130, ../../resources/assets/sass/material/layout/_main.scss */
         #main-wrap #course-wrapper #course-content .wrapper-content-course {
           margin-top: 2.8125rem; } }
-  /* line 166, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 167, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #blog-wrapper #blog-content {
     width: 100%; }
-  /* line 179, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 180, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #marketplace-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 179, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 180, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #marketplace-wrapper {
         margin-top: 2.8125rem; } }
-  /* line 263, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 264, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #project-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 263, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 264, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #project-wrapper {
         margin-top: 2.8125rem; } }
-  /* line 305, ../../resources/assets/sass/material/layout/_main.scss */
+  /* line 306, ../../resources/assets/sass/material/layout/_main.scss */
   #main-wrap #evaluation-project-wrapper {
     margin-top: 3.4375rem; }
     @media only screen and (min-width: 64.0625em) {
-      /* line 305, ../../resources/assets/sass/material/layout/_main.scss */
+      /* line 306, ../../resources/assets/sass/material/layout/_main.scss */
       #main-wrap #evaluation-project-wrapper {
         margin-top: 2.8125rem; } }
 

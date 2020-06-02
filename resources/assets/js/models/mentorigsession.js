@@ -14,9 +14,9 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
         },
-        idAttribute: '',
+        idAttribute: 'codigo_mentoria',
         defaults: {
-            //
+            // 
         },    
 
         /**
