@@ -12,7 +12,7 @@ app || (app = {});
     app.ProcessMentor = Backbone.View.extend({
 
         el: '#mentoring-content',
-        template: _.template( ($('#mentoring-sessions-tpl').html() || '') ),
+        template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         events: {
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
@@ -62,7 +62,7 @@ app || (app = {});
         */
         render: function() {
             var attributes = {};
-            attributes['tab'] = 'process';
+            // attributes['tab'] = 'process';
 
             this.$wrapperRenderSession = this.$('#mentoring-session');
 
@@ -86,7 +86,7 @@ app || (app = {});
 
         referenceView: function() {
             var attributes = this.model.toJSON();
-            console.log(attributes);
+            
             this.$wrapperRenderSession.html( this.template(attributes) );
            
             this.discussionListView = new app.DiscussionListView({
@@ -103,38 +103,45 @@ app || (app = {});
 
         onConclude: function(e) {
             e.preventDefault();
+            
+                // var conf = {
+                //     text: 'La solicitud de asesoría no se ha aprobado.',
+                //     type: 'alert'
+                // };
+                // confAlert = $.extend({}, this.configAlert, conf);
+                // window.Misc.showAlertBox( confAlert );
 
-            var attributes = {
-                action: 'conclude'
-            }
+            // var attributes = {
+            //     action: 'conclude'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Conclude success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Conclude success');
+            // } });
         },
 
         onAccept: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'accept'
-            }
+            // var attributes = {
+            //     action: 'accept'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Accept success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Accept success');
+            // } });
         },
 
         onRefuse: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'refuse'
-            }
+            // var attributes = {
+            //     action: 'refuse'
+            // }
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-               console.log('Refuse success');
-            } });
+            // this.model.save(attributes, { wait: true, success: function(model, resp) {
+            //    console.log('Refuse success');
+            // } });
         },
 
         loadSpinner: function(target, xhr, opts) {

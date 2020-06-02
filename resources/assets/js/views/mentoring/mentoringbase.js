@@ -259,18 +259,7 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-
-            var code_mentoring = this.parameters.code_mentoring;
-            this.mentorSessionModel.set({'codigo_mentoria': code_mentoring}, {'silent':true});
-
-            this.proccesMentor = new app.ProcessMentor({
-                model: this.mentorSessionModel,
-                parameters: {
-                    tab: this.parameters.tab
-                }
-            });
-            
-            this.mentorSessionModel.fetch({data: { code_mentoring: code_mentoring }});
+            //
         },
 
         /**
@@ -349,6 +338,12 @@ app || (app = {});
         },
 
         getProcess: function(){
+
+             if ( this.mentoringProccessView instanceof Backbone.View ){
+                this.mentoringProccessView.stopListening();
+                this.mentoringProccessView.undelegateEvents();
+                this.mentoringProccessView.remove();
+            }
 
             // Reference to view proccess
             this.mentoringProccessView = new app.ProcessMentoringList({

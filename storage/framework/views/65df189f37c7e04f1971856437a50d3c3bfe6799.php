@@ -841,7 +841,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 				</div>
 				<div class="large-4 columns">
-					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+					<a href="#" class="tp_link-title" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
 					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
