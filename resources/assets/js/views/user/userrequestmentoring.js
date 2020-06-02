@@ -111,10 +111,10 @@ app || (app = {});
         */
         onCreate: function (e) {
             e.preventDefault();
-
+            
             var data = window.Misc.formToJson( e.target );
             // data.codigo_calendario = 3;
-
+            console.log("onCReate", data);
             this.model.save(data);
         },
 

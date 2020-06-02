@@ -59,7 +59,7 @@ class EventoController extends Controller {
 	{
 		if ($request->ajax()) {
 			$data = $request->all();
-
+		
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
 				abort(403);
@@ -69,6 +69,7 @@ class EventoController extends Controller {
 			if ($event->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
+
 	        		$event->fill($data);
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
@@ -89,6 +90,8 @@ class EventoController extends Controller {
 			   			$event->fecha_fin_evento = $date;
 						$event->hora_fin_evento = $time;
 					}
+
+
 
 		   			$event->asistencia_evento = false;
 					$event->save();

@@ -1497,7 +1497,7 @@ var app = app || {};
                     position: { my: "center center", at: "center center", of: window }
                 },
                 '.modal-request-mentoring': {
-                    title: 'Solicitud de sesión de mentoría',
+                    title: 'Crear evento de mentoría',
                     modal: true,
                     dialogClass: 'modal-basic-jq',
                     autoOpen: false,

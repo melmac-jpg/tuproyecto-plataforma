@@ -831,6 +831,111 @@
 	</script>
 
 	
+	<script type="text/template" id="confirm-mentoring-profile-tpl">
+		<div class="content-confirm-mentoring">
+			<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ); ?>
+
+					<div class="row">
+						<div class="small-12 columns">
+							<ul class="no-bullet">
+								<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
+									<li><%- start +' - '+ end %></li>
+								<% } %>	
+								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<p><%- typeof( descripcion_mentoria) !== 'undefined' ? descripcion_mentoria : '' %></p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+							<p><%- typeof( lugar_evento) !== 'undefined' ? lugar_evento : '' %></p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 columns">
+                        <% if(typeof(objetivos_mentoria) !== 'undefined' && !_.isEmpty(objetivos_mentoria)){ %>
+                        <label for="">Objetivos</label>
+                        <ul class="targets-schedule-mentoring list-data-aside">
+                            <% _.each(objetivos_mentoria, function (target) { %>
+                            <li><%- target.texto_tag %></li>
+                            <% }); %>
+                        </ul>
+                        <% } %>
+						</div>
+					</div>
+					<% if( owner && clase_tipo_evento != window._tp.getClassTypeEvent['plataform']) { %>
+					<div class="row">
+						<div class="small-12 columns">
+							<label for="">Lugar de la mentoría</label>
+							<input type="text" required name="lugar_evento" placeholder="Lugar..." value="<%- typeof( lugar_evento) !== 'undefined' ? lugar_evento : '' %>" >
+						</div>
+					</div>
+					<% } %>
+					<div class="row">
+						<% if(stateEvent == 'confirm'){ %>
+							<% if(  owner ) { %>
+								<div class="row">
+									<div class="small-12 medium-3 medium-offset-6 columns">
+										<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>
+									</div>
+									<div class="small-12 medium-3 columns">
+										<?php echo Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')); ?>
+
+									</div>
+								</div>
+			
+							 <% }else{ %> 
+								<div class="small-12 columns">
+									<div data-alert class="notice-box-tp text-center warning">
+										<span>
+											!Pendiente por confirmar mentoría!
+										</span>
+										<i class="icon-alert"></i>
+									</div>
+								</div>
+							<% } %>
+						<% }else if(stateEvent== 'available' && !owner){%>
+							<div class="small-12 columns">
+								<div data-alert class="notice-box-tp text-center secondary">
+									<span>
+										!Pendiente para solicitud de mentoría!
+									</span>
+									<i class="icon-alert"></i>
+								</div>
+							</div>
+                        <% }else if(stateEvent == 'unregistered'){%>
+							<div class="small-12 columns">
+                            <% if(typeof(view) !== 'undefined' && view){%>
+								<div data-alert class="notice-box-tp text-center primaryy">
+									<span>
+                                        <a id="button-participate-unregistered-event" href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>"  target="_blank" class="button xsmall sky-blue radius  btn-bold btn-clean-margin waves-effect waves-light right"><?php echo e(transtp('event.button.participate')); ?></a>
+									</span>
+									<i class="icon-alert"></i>
+								</div>
+                            <% } %>
+							</div>
+						<% }else if(stateEvent == 'confirmed'){%>
+							<div class="small-12 columns">
+								<div data-alert class="notice-box-tp text-center success">
+									<span>
+										!La mentoría ya fue confirmada!
+									</span>
+									<i class="icon-alert"></i>
+								</div>
+							</div>
+						<% } %>
+
+					</div>
+			<?php echo Form::close(); ?>
+
+		</div>
+	</script>
+
+	
 	<script type="text/template" id="confirm-mentoring-schedule-tpl">
 		<div class="content-confirm-mentoring">
 			<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-confirm-mentoring') ); ?>
@@ -838,19 +943,21 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<ul class="no-bullet">
+							<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
 								<li><%- start +' - '+ end %></li>
+							<% } %>	
 								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
 					</div>
 					<div class="row">
 						<div class="small-12 columns">
-							<p><%- descripcion_mentoria %></p>
+							<p><%- typeof( descripcion_mentoria) !== 'undefined' ? descripcion_mentoria : '' %></p>
 						</div>
 					</div>
 					<div class="row">
 						<div class="small-12 columns">
-							<p><%- lugar_evento %></p>
+							<p><%- typeof( lugar_evento ) !== 'undefined' ? lugar_evento  : '' %></p>
 						</div>
 					</div>
 					<div class="row">
@@ -875,7 +982,7 @@
 					<% } %>
 					<div class="row">
 						<% if(stateEvent == 'confirm'){ %>
-							<% if( owner ) { %>
+							<% if(  owner ) { %>
 								<div class="row">
 									<div class="small-12 medium-3 medium-offset-6 columns">
 										<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>

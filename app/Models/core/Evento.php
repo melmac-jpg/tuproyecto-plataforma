@@ -371,6 +371,7 @@ class Evento extends Model {
                         
                         $object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
                         $object->registrado = $event->registrado ?? false;
+                        $object->registrado = true;
                         $object->clase_tipo_evento = $event->codigo_clase_tipo_evento ?? ClaseTipoEvento::getClass('user');
      
                         if(  !$object->owner &&  !$object->registrado ){
@@ -378,6 +379,7 @@ class Evento extends Model {
                                 $object->className = 'disabled';
                                 if(Estado::getState('active') && ($event->fecha_evento >= date("Y-m-d") ) ){
                                     $object->className = 'unregistered';
+                                    //$object->className = 'confirm';
                                 }    
                         }
 		   			break;

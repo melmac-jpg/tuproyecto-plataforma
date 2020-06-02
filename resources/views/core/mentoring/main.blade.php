@@ -2132,7 +2132,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				<div class="small-12 columns">
 					<ul class="no-bullet">
 						<li><%- start +' hasta '+ end %></li>
-						<li><h6 class="inst-color-invert"><%- title %></h6></li>
+						<li><h6 class="inst-color-invert"><%- typeof title != 'undefined' ? title : '' %></h6></li>
 					</ul>
 				</div>
 			</div>
@@ -2167,14 +2167,26 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 			<div class="row">
 				<% if(stateEvent == 'confirm'){ %>
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp text-center warning">
-							<span>
-								!Pendiente para confirmar mentoría!
-							</span>
-							<i class="icon-alert"></i>
+					<% if(  owner ) { %>
+						<div class="row">
+							<div class="small-12 medium-3 medium-offset-6 columns">
+								<a href="#" id="cancel-mentoring" class="button tiny expand inst-bgcolor inst-color">Cancelar</a>
+							</div>
+							<div class="small-12 medium-3 columns">
+								{!! Form::submit('Confirmar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
+							</div>
 						</div>
-					</div>
+
+						<% }else{ %> 
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp text-center warning">
+								<span>
+									!Pendiente por confirmar mentoría!
+								</span>
+								<i class="icon-alert"></i>
+							</div>
+						</div>
+					<% } %>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
 						{!! Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
@@ -2237,7 +2249,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	    			<a href="<%- Route.route('mentoria.{rol?}.sesiones.show', { 'rol' : rol, 'sesiones': url_mentoria }) %>" class="link-title" ><%- window.Misc.maxLen(descripcion_mentoria, 100) %></a>
 			        <span class="thin-text text-sm"><%- mentor ? '{{ Lang::get('mentoring.rol.entrepreneur') }}' : '{{ Lang::get('mentoring.rol.mentor') }}' %>
 			        	<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor }) ) %>" title="<%- mentor ? nombre_usuario_emprendedor : nombre_usuario_mentor %>"><%= window.Misc.strToNickname(mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor) %></a>
-			        </spa>
+			        </span>
 	    		</li>
 	    	</ul>
 	    </td>
