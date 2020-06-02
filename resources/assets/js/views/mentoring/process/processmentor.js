@@ -13,10 +13,15 @@ app || (app = {});
 
         el: '#mentoring-content',
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
+        templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
+        templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
+        templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         events: {
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
-            'click .refuse__Mentoring': 'onRefuse'
+            'click .refuse__Mentoring': 'onRefuse',
+            'click .modify__Session': 'onModifySession',
+            'click .back__Tosession': 'onBackSession'
         },
         parameters: {
         	//
@@ -49,6 +54,9 @@ app || (app = {});
 
                 return _this;
             });
+
+            // Wrapper
+            this.$wrapperBodySesion = this.$('.body-session-content');
 
             this.discussionList = new app.DiscussionList();
             
@@ -142,6 +150,20 @@ app || (app = {});
             // this.model.save(attributes, { wait: true, success: function(model, resp) {
             //    console.log('Refuse success');
             // } });
+        },
+
+        onModifySession: function(e) {
+            e.preventDefault();
+
+            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+
+            this.$el.find('.body-session-content').html(this.templateSessionContent());
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
         loadSpinner: function(target, xhr, opts) {

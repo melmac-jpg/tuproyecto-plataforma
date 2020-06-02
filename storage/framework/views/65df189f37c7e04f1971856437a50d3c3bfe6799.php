@@ -1603,95 +1603,96 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</div>
 
 					<!-- componente formulario de sesion -->
+					<div id="session-container">
+						<div class="large-6 columns">
+							<div class="panel z-depth-1 no-padding">
+								<div class="panel-header gray-light-alt-bg" style="padding:15px;
+																						margin:0;
+																						border-bottom: 1px solid gray;
+																						padding: 11px 20px 6px 20px;
+																						margin: 0;">
+									<h4 class="dark-text thin-text title-session">Sessiones</h4>
+								</div>
+								<div class="panel-body body-session-content" style="padding: 15px;">
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-10 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+										<div class="large-1 columns">
+											<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
+												<i class="mdi mdi-dots-vertical mdi-36px">
+												</i>
+											</a>
+										</div>
+										<div class="large-4 columns">
+											<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+												<li>
+													<div class="row">
+														<div class="large-8 columns">
+															<a href="#" class="modify__Session" >Modificar session</a>
+														</div>
+														<div class="large-4 right columns">
+															<i class="mdi mdi-calendar-clock mdi-24px"></i>
+														</div>
+													</div>
+												</li>
+												<li>
+													<div class="row">
+														<div class="large-8 columns">
+															<a href="#">Cancelar Sesion</a>
+														</div>
+														<div class="large-4 right columns">
+															<i class="mdi mdi-close mdi-24px"></i>
+														</div>
+													</div
+												</li>
+											</ul>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-check sky-blue mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
 
-					<div class="large-6 columns">
-						<div class="panel z-depth-1 no-padding">
-							<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-								<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
-							</div>
-							<div class="panel-body" style="padding: 15px;">
-								<div class="row">
-									<div class="large-1 columns">
-											<span>
-												<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
-											</span>
-									</div>
-									<div class="large-10 columns">
-										<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									</div>
-									<div class="large-1 columns">
-										<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
-											<i class="mdi mdi-dots-vertical mdi-36px">
-											</i>
-										</a>
-									</div>
-									<div class="large-4 columns">
-										<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
-											<li>
-												<div class="row">
-													<div class="large-8 columns">
-														<a href="#">Modificar session</a>
-													</div>
-													<div class="large-4 right columns">
-														<i class="mdi mdi-calendar-clock mdi-24px"></i>
-													</div>
-												</div>
-											</li>
-											<li>
-												<div class="row">
-													<div class="large-8 columns">
-														<a href="#">Cancelar Sesion</a>
-													</div>
-													<div class="large-4 right columns">
-														<i class="mdi mdi-close mdi-24px"></i>
-													</div>
-												</div
-											</li>
-										</ul>
-									</div>
 								</div>
-								<br>
-								<div class="row">
-									<div class="large-1 columns">
-											<span>
-												<i class="mdi mdi-check sky-blue mdi-24px"></i>
-											</span>
-									</div>
-									<div class="large-11 columns">
-										<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									</div>
-								</div>
-								<br>
-								<div class="row">
-									<div class="large-1 columns">
-											<span>
-												<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-											</span>
-									</div>
-									<div class="large-11 columns">
-										<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									</div>
-								</div>
-								<br>
-								<div class="row">
-									<div class="large-1 columns">
-											<span>
-												<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
-											</span>
-									</div>
-									<div class="large-11 columns">
-										<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-									</div>
-								</div>
-
 							</div>
 						</div>
 					</div>
@@ -2358,6 +2359,45 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 		</section>
 	</script>
 
+	<script type="text/template" id="title-session-tpl">
+		<div class="row">
+			<div class="large-6 columns">
+				<h4 class="dark-text thin-text"><%- !list ? 'Sesiones' : 'Desarrollo de sesiones' %></h4>
+			</div>
+			<% if(list) { %>
+				<div class="large-6 columns">
+					<a href="#" class="back__Tosession"><strong class="gray-light-text thin-text right text-sm ">Salir a sesiones &nbsp; <i class="mdi mdi-close mdi-24px"></i></strong></a>
+				</div>
+			<% } %>
+		</div>
+	</script>
+
+	<script type="text/template" id="form-session-development">
+		<div class="rows">
+			<strong>Descripcion de sesion</strong>
+			<div class="input-field">
+				<textarea id="textarea1" class="materialize-textarea"></textarea>
+				<label for="textarea1" style="left:0px">Descripcion</label>
+			</div>
+			<strong>Objetivos</strong><br><br>
+			<p class="gray-dark-text text-md">1. Objetivos 1</p>
+			<hr class="gray-dark">
+			<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
+			<strong>Acuerdos</strong><br><br>
+			<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+			<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+			<div class="large-12">
+				<p class="gray-dark-text text-md">1. Acuerdo 1</p>
+				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+			</div>
+			<hr class="gray-dark">
+			<div class="large-12">
+				<p class="gray-dark-text text-md">2. Acuerdo 2</p>
+				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+			</div>
+		</div>
+	</script>
+
 	<script type="text/template" id="mentoring-confirm-close-tpl">
 		<p><?php echo e(Lang::get('mentoring.close.confirm')); ?></p>
 	</script>
@@ -2441,6 +2481,86 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 		<?php echo Form::close(); ?>
 
+	</script>
+
+	<script type="text/template" id="session-content-tpl">
+		<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-10 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+										<div class="large-1 columns">
+											<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
+												<i class="mdi mdi-dots-vertical mdi-36px">
+												</i>
+											</a>
+										</div>
+										<div class="large-4 columns">
+											<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+												<li>
+													<div class="row">
+														<div class="large-8 columns">
+															<a href="#" class="modify__Session" >Modificar session</a>
+														</div>
+														<div class="large-4 right columns">
+															<i class="mdi mdi-calendar-clock mdi-24px"></i>
+														</div>
+													</div>
+												</li>
+												<li>
+													<div class="row">
+														<div class="large-8 columns">
+															<a href="#">Cancelar Sesion</a>
+														</div>
+														<div class="large-4 right columns">
+															<i class="mdi mdi-close mdi-24px"></i>
+														</div>
+													</div
+												</li>
+											</ul>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-check sky-blue mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+												</span>
+										</div>
+										<div class="large-11 columns">
+											<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+											<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+										</div>
+									</div>
 	</script>
 
 	
