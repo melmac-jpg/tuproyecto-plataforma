@@ -18,10 +18,7 @@ class ProcesoMentoriaController extends Controller
             return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));            
         }
 
-        $user = Usuario::find(Auth::user()->codigo_usuario);
-        $mentor = $user->hasRole('mentor');
-
-        return view('core/mentoring/main', compact('mentor'));
+        return view('core/mentoring/main');
     }
 
     /**

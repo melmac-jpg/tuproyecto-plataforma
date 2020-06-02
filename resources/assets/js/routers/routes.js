@@ -1498,9 +1498,21 @@ app || (app = {});
 
         getMentorProcess: function(mentor) {
             
-            var mentor = mentor;
-            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones', 'nickname': mentor};
+            var code_mentor = mentor;
+            this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
+
+            this.mentorSessionModel = new app.MentoringSessionModel();
+            this.mentorSessionModel.idAttribute = 'codigo_mentoria';
+            this.mentorSessionModel.set({'codigo_mentoria': code_mentor}, {'silent':true});
+
+            if ( this.proccesMentor instanceof Backbone.View ){
+                this.proccesMentor.stopListening();
+                this.proccesMentor.undelegateEvents();
+            }
+
+            this.proccesMentor = new app.ProcessMentor({ model: this.mentorSessionModel });
+            this.mentorSessionModel.fetch();
         },
 
         /**

@@ -57,7 +57,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoring($codigo_asesoria)
    	{
-        $query = Asesoria::query();  
+        $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'fecha_asesoria', 'hora_asesoria', 'descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.biografia_usuario as descripcion_emprendimiento', 'emprendimiento.nickname_usuario as url_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
@@ -134,7 +134,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoringEvaluation($codigo_asesoria)
    	{
-          
+
         $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario',
 		// Entrepreneur data
@@ -221,7 +221,7 @@ class Asesoria extends Model {
 		// Entrepreneurship
 		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
-	
+
 
 
 		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
@@ -239,7 +239,7 @@ class Asesoria extends Model {
       	});
 
 		  // Filter institution
-		  
+
 		if (!Input::has('state')) {
 			$query->join('aprende.asesoria_institucion', function($join) {
 				$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
@@ -288,7 +288,7 @@ class Asesoria extends Model {
 			$query->where('tipo_asesoria.url_tipo_asesoria', Input::get('theme'));
 		}
 
-		if(Input::has('identification')) {	
+		if(Input::has('identification')) {
 			$query->whereRaw("emprendedor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
@@ -301,7 +301,7 @@ class Asesoria extends Model {
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
-	
+
 
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
@@ -321,7 +321,7 @@ class Asesoria extends Model {
    	public static function buildAdvice($advice)
    	{
 		$object = new \stdClass();
-		$object->codigo_asesoria = $advice->codigo_asesoria;
+		$object->codigo_asesoria = TuProyecto::encryptSrcParams([$advice->codigo_asesoria]);
 		$object->url_asesoria = sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria);
 		$object->fecha_asesoria = $advice->fecha_asesoria;
 		$object->hora_asesoria = $advice->hora_asesoria;

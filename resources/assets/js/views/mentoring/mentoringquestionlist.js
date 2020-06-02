@@ -77,7 +77,7 @@ app || (app = {});
             var _this = this,
                 attributes = {};
 
-            attributes.dataFilter = this.parameters['dataFilter'];
+            attributes.dataFilter = this.parameters['dataFilter'];            
 
             this.$el.html( this.template(attributes) );
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');

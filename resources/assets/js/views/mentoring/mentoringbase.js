@@ -16,7 +16,7 @@ app || (app = {});
         parameters: {
             tab: '',
             action: '',
-            nickname: '',
+            code_mentor: '',
             dataFilter: { }
         },
 
@@ -46,6 +46,7 @@ app || (app = {});
             this.mentoringQuestionList = new app.MentoringQuestionList();
             this.mentoringSessionList = new app.MentoringSessionList();
             this.mentorList = new app.MentorList();
+            this.mentorSessionModel = new app.MentoringSessionModel();
 
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
@@ -111,22 +112,6 @@ app || (app = {});
 
             this.mentoringQuestions = new app.MentoringQuestionListView({
                 collection: this.mentoringQuestionList,
-                parameters: {
-                    dataFilter: _.extend({
-                    }, this.parameters['dataFilter'])
-                }
-            });
-
-            // Reference to view proccess
-
-            if ( this.mentoringProccessView instanceof Backbone.View ){
-                this.mentoringProccessView.stopListening();
-                this.mentoringProccessView.undelegateEvents();
-                this.mentoringProccessView.remove();
-            }
-
-            this.mentoringProccessView = new app.ProcessMentoringList({
-                collection: this.mentoringSessionList,
                 parameters: {
                     dataFilter: _.extend({
                     }, this.parameters['dataFilter'])
@@ -274,20 +259,7 @@ app || (app = {});
         * get results of mentoring sessions
         */
         getSessions: function () {
-            if ( this.proccesMentor instanceof Backbone.View ){
-                this.proccesMentor.stopListening();
-                this.proccesMentor.undelegateEvents();
-                this.proccesMentor.remove();
-            }
-
-            this.proccesMentor = new app.ProcessMentor({
-                parameters: {
-                    nickname: this.parameters.nickname,
-                    tab: this.parameters.tab
-                }
-            });
-            
-            this.proccesMentor.render();
+            //
         },
 
         /**
@@ -366,6 +338,22 @@ app || (app = {});
         },
 
         getProcess: function(){
+
+             if ( this.mentoringProccessView instanceof Backbone.View ){
+                this.mentoringProccessView.stopListening();
+                this.mentoringProccessView.undelegateEvents();
+                this.mentoringProccessView.remove();
+            }
+
+            // Reference to view proccess
+            this.mentoringProccessView = new app.ProcessMentoringList({
+                collection: this.mentoringSessionList,
+                parameters: {
+                    dataFilter: _.extend({
+                    }, this.parameters['dataFilter'])
+                }
+            });
+
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
             this.mentoringProccessView.trigger('getDataMentoringPending');
