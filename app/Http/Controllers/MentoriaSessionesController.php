@@ -68,7 +68,7 @@ class MentoriaSessionesController extends Controller
             }
 
             $asesoria = Asesoria::getMentoring($codigo_mentoria);
-            dd(Asesoria::buildAdvice($asesoria));
+            // dd(Asesoria::buildAdvice($asesoria));
             return Response::json(Asesoria::buildAdvice($asesoria));
         }
     }

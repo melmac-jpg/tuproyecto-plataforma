@@ -16,7 +16,7 @@ app || (app = {});
         },
         idAttribute: '',
         defaults: {
-            // 
+            owner: false
         },    
 
         /**
