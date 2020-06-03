@@ -22,7 +22,7 @@ app || (app = {});
 		templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
-			'click #recommendation-mentor': 'onRecommendationMentor'
+			'click #recommendation-mentor': 'onRecommendationMentor',
 		},
 		parameters: {
 		   //
@@ -99,7 +99,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-			//this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+			this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
 
 			// Change modal title
 			this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -233,6 +233,7 @@ app || (app = {});
                     //
                 }
             });
+
 
 			this.mentorAttachments.render();
 			var attributes = {};
@@ -386,8 +387,7 @@ app || (app = {});
 	renderEventSchedule: function (attrsSchedule, calEvent) {
 		attrsSchedule || (attrsSchedule = {});
 		calEvent || (calEvent = {});
-		console.log("attrsSchedule",attrsSchedule);
-		console.log("renderEventSchedule", calEvent);
+
 		this.scheduleMentoring.attrsSchedule = attrsSchedule;
 		this.scheduleMentoring.calEvent = calEvent;
 		this.eventMentoring.resetAttrs({silent:true});
@@ -411,6 +411,8 @@ app || (app = {});
 		this.scheduleAdviser.render();
 		this.scheduleAdviser.$el.dialog('open');
 	},
+
+
 
 
 		// ==============================================

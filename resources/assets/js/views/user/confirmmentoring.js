@@ -95,7 +95,6 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
-
             e.preventDefault();
             this.confirmRemove.render();
         },

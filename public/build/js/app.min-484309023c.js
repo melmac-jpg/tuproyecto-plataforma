@@ -16427,7 +16427,7 @@ app || (app = {});
 		templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
-			'click #recommendation-mentor': 'onRecommendationMentor'
+			'click #recommendation-mentor': 'onRecommendationMentor',
 		},
 		parameters: {
 		   //
@@ -16504,7 +16504,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-			//this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+			this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
 
 			// Change modal title
 			this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -16638,6 +16638,7 @@ app || (app = {});
                     //
                 }
             });
+
 
 			this.mentorAttachments.render();
 			var attributes = {};
@@ -16791,8 +16792,7 @@ app || (app = {});
 	renderEventSchedule: function (attrsSchedule, calEvent) {
 		attrsSchedule || (attrsSchedule = {});
 		calEvent || (calEvent = {});
-		console.log("attrsSchedule",attrsSchedule);
-		console.log("renderEventSchedule", calEvent);
+
 		this.scheduleMentoring.attrsSchedule = attrsSchedule;
 		this.scheduleMentoring.calEvent = calEvent;
 		this.eventMentoring.resetAttrs({silent:true});
@@ -16816,6 +16816,8 @@ app || (app = {});
 		this.scheduleAdviser.render();
 		this.scheduleAdviser.$el.dialog('open');
 	},
+
+
 
 
 		// ==============================================
@@ -30807,7 +30809,6 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
-
             e.preventDefault();
             this.confirmRemove.render();
         },
@@ -30968,7 +30969,6 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
-
             e.preventDefault();
             this.confirmRemove.render();
         },
@@ -31282,14 +31282,16 @@ app || (app = {});
         events: {
             'submit #form-create-calendar-event': 'onCreate',
             'click .on-remove-event': 'onRemove',
-            'change #start-event': 'onDate'
+            'change #start-event': 'onDate',
+            'click #cancel-mentoring': 'onRemoveMentoring'
         },
 
         /**
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest', 
+            'onRemoveMentoring', 'removeMentoring');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -31319,6 +31321,7 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.setRequest );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'destroy', this.removeEvent );
+            this.listenTo( this.model, 'destroy', this.removeMentoring );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -31329,6 +31332,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
+            console.log("attrsSchedule",this.attrsSchedule);
                 
             this.$el.find('.content-modal').html( this.template(attributes) );
 
@@ -31464,7 +31468,23 @@ app || (app = {});
         */
         onRemove: function (e) {
             e.preventDefault();
+            console.log("onRemoveUserRequestMentoring");
+            var confirmRemove = new app.ConfirmWindow({
+                model: this.model,
+                parameters: {
+                    template: _.template( ($('#event-confirm-remove-tpl').html() || '') ),
+                    titleConfirm: '¿Estás seguro que quieres eliminar este evento?'
+                }
+            });
+            confirmRemove.render();
+        },
 
+        /**
+        * destroy event
+        */
+        onRemoveMentoring: function (e) {
+            e.preventDefault();
+                console.log("onRemoveMentoring", this.model.toJSON());
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
                 parameters: {
@@ -31480,6 +31500,12 @@ app || (app = {});
             this.trigger('removeevent', this.calEvent.id );
             this.$('.on-remove-event').removeClass('disabled');
         },
+
+          removeMentoring: function (model, opts) {
+
+            this.trigger('schedule');
+        },
+
 
         onDate: function (e) {
             e.preventDefault();
