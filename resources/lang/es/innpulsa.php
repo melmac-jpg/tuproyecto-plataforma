@@ -6,7 +6,10 @@ return [
 	'mail.body' => 'Bienvenido/a a :nombre_convocatoria, el programa de iNNpulsa Colombia para emprendedores de Alto Impacto.<br/>Te confirmamos que hemos recibido la inscripción de tu emprendimiento, el cual será evaluado en un plazo aproximado de 30 días. Nos estaremos comunicando contigo para darte a conocer los resultados de la postulación realizada
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
-
+	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	<br><br>
+	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
 	'programs' => [
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
 		'mterms' => '<p>La información y datos personales suministrados a iNNpulsa Colombia podrán ser procesados, recolectados, almacenados, usados, circulados, suprimidos, compartidos, actualizados, transmitidos, de acuerdo con los términos y condiciones de las Políticas de Privacidad previsto en el artículo 10 del Decreto 1377 de 2013, reglamentario de la Ley 1581 de 2012.</p>',

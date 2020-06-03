@@ -43,8 +43,10 @@ class Innpulsa
     public static $stage_challenge_empodera_2 = 213;
 
 	public static $evaluation_challenge_empodera_1_2 = 18;
-	
+
 	public static $challenge_empodera_2020 = 124;
+
+
 
 	/**
 	 * Custom actions send mail challenge.
@@ -73,6 +75,39 @@ class Innpulsa
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
 			$data['_nombre_convocatoria'] = $parameters['nombre_convocatoria'];
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public function notificationEmpodera2020($job, $parameters)
+	{
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.empodera2020.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
 
 			SendEmail::notification($data);
 
@@ -1635,6 +1670,75 @@ class Innpulsa
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         return $query->first()->total_evaluation;
 	}
+
+	/**
+	 * Custom scoring empodera 2020
+	 */
+
+	 public static function getScoring__4252__Empodera2020() {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4252);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6993);
+		return $query->first();
+	 }
+
+	 public static function getScoring__4251__Empodera2020() {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4251);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6983);
+		return $query->first();
+	 }
+
+	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {
+		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020()->value) ? 5 : 0;
+		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020()->value) ? 5 : 0;
+
+		$query = RespuestaEncuesta::query();
+		$query->select(
+            DB::raw('
+                SUM(
+                    COALESCE(puntaje_respuesta_encuesta, 0) +
+                    (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4248 AND respuesta_encuesta.codigo_opcion_encuesta = 6974
+						THEN 
+							5			
+						ELSE 
+							0 
+					END) +
+                    (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6943
+						THEN
+							10
+						ELSE 
+							( 
+								CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6941
+								THEN 5
+								ELSE 0
+								END
+							)
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4246 AND respuesta_encuesta.codigo_opcion_encuesta = 6972
+						THEN 
+							5			
+						ELSE 
+							0 
+					END)
+                ) AS total_evaluation
+            ')
+        );
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246]);
+        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+		$scoring = $query->first()->total_evaluation;
+		$scoring += ( $scoring_4252 + $scoring_4251 );
+
+		return $scoring;
+	 }
 
 	/**
 	 * Custom scoring reto 1.2.
