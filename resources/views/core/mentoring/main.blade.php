@@ -2477,7 +2477,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				<div class="small-12 columns">
 					<ul class="no-bullet">
 						<li><%- start +' hasta '+ end %></li>
-						<li><h6 class="inst-color-invert"><%- title %></h6></li>
+						<li><h6 class="inst-color-invert"><%- typeof title != 'undefined' ? title : '' %></h6></li>
 					</ul>
 				</div>
 			</div>
@@ -2512,17 +2512,29 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 			<div class="row">
 				<% if(stateEvent == 'confirm'){ %>
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp text-center warning">
-							<span>
-								!Pendiente para confirmar mentoría!
-							</span>
-							<i class="icon-alert"></i>
+					<% if(  owner ) { %>
+						<div class="row">
+							<div class="small-12 medium-3 medium-offset-6 columns">
+								<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
+							</div>
+							<div class="small-12 medium-3 columns">
+								{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
+							</div>
 						</div>
-					</div>
+
+						<% }else{ %> 
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp text-center warning">
+								<span>
+									!Pendiente por confirmar mentoría!
+								</span>
+								<i class="icon-alert"></i>
+							</div>
+						</div>
+					<% } %>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
-						{!! Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
+						{!! Form::submit('Solicitar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 					</div>
 				<% }else if(stateEvent == 'confirmed'){ %>
 					<div class="small-12 columns">
@@ -2662,7 +2674,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	    			<a href="<%- Route.route('mentoria.{rol?}.sesiones.show', { 'rol' : rol, 'sesiones': url_mentoria }) %>" class="link-title" ><%- window.Misc.maxLen(descripcion_mentoria, 100) %></a>
 			        <span class="thin-text text-sm"><%- mentor ? '{{ Lang::get('mentoring.rol.entrepreneur') }}' : '{{ Lang::get('mentoring.rol.mentor') }}' %>
 			        	<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor }) ) %>" title="<%- mentor ? nombre_usuario_emprendedor : nombre_usuario_mentor %>"><%= window.Misc.strToNickname(mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor) %></a>
-			        </spa>
+			        </span>
 	    		</li>
 	    	</ul>
 	    </td>
@@ -3214,11 +3226,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 																						border-right: 1px solid gray;
 																						padding: 0px 23px;
 																						border-radius: 5px 5px 0px 0px;">
-									<a href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-1" style="border:none;">perfil</a></li>
+									<a href="#panel-perfil" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-perfil" style="border:none;">perfil</a></li>
 									<li class="tab-title" role="presentation" style="border: none;
 																					padding: 0px 23px;
 																					border-bottom: 1px solid gray;">
-										<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2" style="border:none;">agenda</a></li>
+										<a href="#panel-agenda" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-agenda" style="border:none;">agenda</a></li>
 							</ul>
 						</div>
 					</div>
@@ -3229,7 +3241,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- INFORMACION MENTOR -->
 
-						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
+						<section role="tabpanel" aria-hidden="false" class="content active" id="panel-perfil">
 							<div class="row" style="padding: .6rem;">
 								<div class="tablet-6 columns">
 									<div class="<%- owner ? 'editable' : '' %>">
@@ -3325,7 +3337,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- SESIONES Y CALENDARIO-->
 
-						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel-agenda">
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
@@ -3535,4 +3547,5 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 		</div>
 	</script>
+	@include('layout.core.templates')
 @stop
