@@ -58618,7 +58618,7 @@ app || (app = {});
 		* Render all view comment of the collection
 		*/
 		addAll: function () {
-
+			
 			while( this.collection.length < parseInt(this.parameters.thumbs) ){
 				this.collection.push( new app.AttachmentModel(), {silent:true} );
 			}
