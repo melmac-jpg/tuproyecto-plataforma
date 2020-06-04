@@ -72,6 +72,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 
 	public function calculateScore(RegistroFaseUsuario $register)
 	{
+
 		$score = 0;
 		switch ($this->codigo_evaluacion_emprendimiento) {
 			case Innpulsa::$evaluation_challenge_1_2:
@@ -82,6 +83,9 @@ class ResultadoEvaluacionEmprendimiento extends Model
 				break;
 			case Innpulsa::$evaluation_challenge_2:
 				$score = Innpulsa::scoreChallenge_2($register);
+				break;
+			case Innpulsa::$evaluaction_empodera_2020:
+				$score = Innpulsa::scoreEvaluationEmpodera2020($register);
 				break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);

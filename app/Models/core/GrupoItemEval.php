@@ -38,6 +38,7 @@ class GrupoItemEval extends Model
 			case 'market_empodera': return 25;
 			case 'product_empodera': return 26;
 			case 'productive_chains_empodera': return 27;
+			case 'diferential_market_empodera_2020': return 28;
 			default: return 'Not average identified';
 		endswitch;
 	}

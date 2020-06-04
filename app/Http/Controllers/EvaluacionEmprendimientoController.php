@@ -127,7 +127,6 @@ class EvaluacionEmprendimientoController extends Controller
 				abort(404);
 			}
 
-
 			// Validate evaluator
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
 				abort(403);
@@ -141,7 +140,7 @@ class EvaluacionEmprendimientoController extends Controller
 				$evalEntrepreneurship->codigo_usuario = Auth::user()->codigo_usuario;
 				$evalEntrepreneurship->codigo_asignacion_jurado = $assignment->codigo_asignacion_jurado;
 				$evalEntrepreneurship->codigo_evaluacion_emprendimiento = $assignment->codigo_evaluacion_emprendimiento;
-        	}
+			}
 
             $code_evaluation = $assignment->codigo_evaluacion_emprendimiento;
         	$data = $request->all();
@@ -157,7 +156,7 @@ class EvaluacionEmprendimientoController extends Controller
                     $evalEntrepreneurship->fecha_resultado_evaluacion = date('Y-m-d');
                     $evalEntrepreneurship->hora_resultado_evaluacion = date('H:i:s');
 	                $evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
-	                $evalEntrepreneurship->save();
+					$evalEntrepreneurship->save();
 
                     foreach ($items as $item)
                     {
