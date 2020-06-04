@@ -85,7 +85,7 @@ app || (app = {});
          * Render View Element
          */
         render: function () {
-            
+
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
@@ -472,7 +472,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['matriz']: renderQuestion = 'templateMatrizQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
-
+            
             var view = new app.SurveyQuestionView({
                 model: question,
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),

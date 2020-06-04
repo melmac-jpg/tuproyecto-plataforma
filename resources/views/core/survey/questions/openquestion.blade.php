@@ -86,7 +86,6 @@
 					</div>
 
 				<% }else if(tipo_campo_pregunta == window._tp.typeQuestionField['longText']) { %>
-
 					<div class="row">
 						<div class="small-12 columns input-field">
 							<textarea name="pregunta_<%- codigo_pregunta_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" placeholder="Escribe tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="maxWords<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> data-maxlen="<%- longitud_pregunta_encuesta ? longitud_pregunta_encuesta : '200' %>" pattern="longText" class="materialize-textarea"><%- respuesta %></textarea>

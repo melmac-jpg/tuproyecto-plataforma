@@ -53432,7 +53432,7 @@ app || (app = {});
          * Render View Element
          */
         render: function () {
-            
+
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
@@ -53819,7 +53819,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['matriz']: renderQuestion = 'templateMatrizQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
-
+            
             var view = new app.SurveyQuestionView({
                 model: question,
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
@@ -54663,7 +54663,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
-
+            console.log(attributes);
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
             // Initialize renference to elements
@@ -54711,7 +54711,6 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
-
             // if the matriz fields are image uploader
             if(
                 !this.parameters.review &&
@@ -55035,8 +55034,9 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            console.log(attributes);
             attributes.review = this.parameters.review;
-
+            
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -55057,18 +55057,18 @@ app || (app = {});
             }
 
             // set paginations
-			this.$wrapPagination.each(function(index, el) {
+			// this.$wrapPagination.each(function(index, el) {
 
-				var pagination = new app.Paginator({
-					className: 'right pagination tablet-text-right',
-					collection: this.surveyQuestions,
-					parameters: {
-						'data': this.parameters.dataFilter
-					}
-				});
-				$(el).html( pagination.render().el );
+			// 	var pagination = new app.Paginator({
+			// 		className: 'right pagination tablet-text-right',
+			// 		collection: this.surveyQuestions,
+			// 		parameters: {
+			// 			'data': this.parameters.dataFilter
+			// 		}
+			// 	});
+			// 	$(el).html( pagination.render().el );
 
-			}.bind(this));
+			// }.bind(this));
         },
 
         /**

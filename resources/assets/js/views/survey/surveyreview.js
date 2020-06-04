@@ -75,8 +75,9 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            console.log(attributes);
             attributes.review = this.parameters.review;
-
+            
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -97,18 +98,18 @@ app || (app = {});
             }
 
             // set paginations
-			this.$wrapPagination.each(function(index, el) {
+			// this.$wrapPagination.each(function(index, el) {
 
-				var pagination = new app.Paginator({
-					className: 'right pagination tablet-text-right',
-					collection: this.surveyQuestions,
-					parameters: {
-						'data': this.parameters.dataFilter
-					}
-				});
-				$(el).html( pagination.render().el );
+			// 	var pagination = new app.Paginator({
+			// 		className: 'right pagination tablet-text-right',
+			// 		collection: this.surveyQuestions,
+			// 		parameters: {
+			// 			'data': this.parameters.dataFilter
+			// 		}
+			// 	});
+			// 	$(el).html( pagination.render().el );
 
-			}.bind(this));
+			// }.bind(this));
         },
 
         /**
