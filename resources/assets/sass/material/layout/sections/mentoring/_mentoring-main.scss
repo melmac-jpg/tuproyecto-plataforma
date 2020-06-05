@@ -37,6 +37,10 @@
 	}
 
   #notification-add{
+    @media #{$mobile-only}{
+      margin-top: 20px;
+      padding:.8rem;
+    }
     p{
       button{
         text-transform: none;

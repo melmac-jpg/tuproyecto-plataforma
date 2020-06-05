@@ -4,9 +4,8 @@
 	{{-- ------------------ Mentoring Templates JS -------------------- --}}
 
 	<script type="text/template" id="mentoring-sessions-tpl">
-		<!-- proceso de mentoria formulario-->
 
-		<div>
+		<!-- proceso de mentoria formulario -->
 
 		   <div class="row">
 
@@ -188,7 +187,6 @@
 				<% } %>
 			  </div>
 
-
 			  <!-- componente adjuntos -->
 
 			  <div class="large-6 columns">
@@ -244,14 +242,15 @@
 					</div>
 				 </div>
 			  </div>
+
 		   </div>
-		</div>
 
 		<!-- solicitud aceptada emprendedor -->
 
 		<div>
 
 		   <div class="row">
+
 			  <!-- componente formulario de sesion -->
 
 			  <div class="large-6 columns">
@@ -335,12 +334,13 @@
 					</div>
 				 </div>
 			  </div>
+
 		   </div>
 		</div>
 	</script>
 
-
 	{{-- layout mentoring views --}}
+
 	<script type="text/template" id="rol-switch-mentoring-tpl">
         <!-- module navigation -->
 		<div id="" class="wrapper-submenu-section  inst-bgcolor-secondary show-for-large-up">
@@ -371,8 +371,8 @@
             <div class="row collapse">
                 <div class="small-12 columns">
                     <dl class="sub-nav">
-                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Mentoría<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
-x                        <ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right text-md">Mentoría&nbsp;&nbsp;<i class="mdi mdi-menu mdi-18px"></i></button>
+						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
                             <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
                                 <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
                             </li>
@@ -387,10 +387,37 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
                 </div>
             </div>
         </div>
+		<!-- conviertete en mentor -->
+		<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
+			<br>
+			<br>
+			<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+			<hr>
+		</div>
+
+		<!-- conviertete en mentor responsive -->
+
+		<div class="full-width columns show-for-mobile-only gray-light-alt-bg" id="notification-add">
+			<br>
+			<div class="row">
+				<div class="mobile-2 columns">
+					<i class="mdi mdi-tie"></i>
+				</div>
+				<div class="mobile-9 columns">
+					<a class="white-text sky-blue-text text-lg">Conviértete en mentor</a>
+				</div>
+				<div class="mobile-1 columns">
+					<i class="mdi mdi-close gray-dark-text mdi-18px right text-center"></i>
+				</div>
+			</div>
+		</div>
+
+		<div id="container-sections-mentoring" class="">
+
 		{{-- main content mentoring --}}
 		<div class="row">
 			<div class="small-12 columns">
-				<div id="container-sections-mentoring" class="">
+				<div id="container-sections-mentoring no-padding" class="">
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores', 'process']) !== -1 ) { %>
 
 						<div class="row">
@@ -429,7 +456,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 	<script type="text/template">
 
-		<!-- finalizar proceso de mentoria-->
+		<!-- finalizar proceso de mentoria -->
 
 		<div>
 
@@ -607,36 +634,30 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	<script type="text/template" id="mentoring-process">
 
 
-		<div id="container-sections-mentoring" class="">
 
-			<div class="row" style="margin-top: 30px;">
+			<div class="row">
 
 
-			<!-- conviertete en mentor -->
-			<div class="large-12 columns" id="notification-add">
-				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-				<hr>
+
+
+				<!-- soluciones de sesion -->
+
+				<div id="container-sessions-proccess">
+					<!-- Render template-->
+				</div>
+
+				<!-- solicitudes de mentoria -->
+
+				<div id="container-mentoring-pending-proccess">
+					<!-- Render template-->
+				</div>
+
+				<!-- mentorias -->
+				<div id="container-mentoring-finish-proccess">
+					<!-- Render template-->
+				</div>
+
 			</div>
-
-
-
-			<!-- soluciones de sesion -->
-
-			<div id="container-sessions-proccess">
-				<!-- Render template-->
-			</div>
-
-			<!-- solicitudes de mentoria -->
-
-			<div id="container-mentoring-pending-proccess">
-				<!-- Render template-->
-			</div>
-
-			<!-- mentorias -->
-			<div id="container-mentoring-finish-proccess">
-				<!-- Render template-->
-			</div>
-
 		</div>
 
 	</script>
@@ -646,16 +667,9 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	<script type="text/template" id="mentor-list-tpl">
 		<div class="row">
 
-			<!-- seccion de conviertete en mentor -->
-
-			<div class="large-12 columns" id="notification-add">
-				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"  ><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-				<hr>
-			</div>
-
 			<!-- filtro -->
 
-			<div class="small-3 columns panel radius z-depth-1">
+			<div class="small-3 columns panel radius z-depth-1 show-for-small-up">
 			  <!--
 
 
@@ -778,7 +792,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 	{{-- view mentor item --}}
 	<script type="text/template" id="mentor-item-tpl">
-		<div class="item-carduser-list item-wrap-list panel radius no-padding z-depth-1">
+		<div class="item-carduser-list item-wrap-list panel radius no-padding z-depth-1 show-for-tablet-up">
 			<div class="top-item-carduser">
 				<ul class="inline-list-grid">
 					<li class="has-image">
@@ -826,18 +840,94 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</dl>
 			</div>
 	    </div>
+		<div class="show-for-mobile-only">
+			<ul class="inline-list-grid">
+				<li class="has-image">
+					<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">
+						<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50  rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</a>
+				</li>
+				<li>
+					<div class="row">
+						<ul class="no-bullet">
+							<div class="mobile-10 columns">
+								<li>
+									<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" title="<%- nombre_usuario %>"><h6 class="bold-header carduser-name inst-color-secondary bold-text"><%- nombre_usuario %></h6></a>
+								</li>
+								<li>
+									<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><span class="text-sm dark-text"><%= window.Misc.strToNickname(nickname_usuario) %></span></a>
+								</li>
+								<li>
+									<span class="text-sm thin-text gray-base-text"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %><%- nombre_pais ? ', '+ nombre_pais : '' %></span>
+								</li>
+							</div>
+							<div class="mobile-2 columns">
+								<a data-dropdown="drop1" aria-controls="drop1" aria-expanded="false" data-options="align:left">
+									<i class="mdi mdi-dots-vertical mdi-36px">
+									</i>
+								</a>
+							</div>
+						</ul>
+						<div class="large-4 columns">
+							<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+								<li><a href="#">Solicitar mentoria</a></li>
+								<li><a href="#">Recomendar colega</a></li>
+								<li><a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">ver perfil</a></li>
+								<li><a href="#">Cancelar</a></li>
+							</ul>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+
 	</script>
 
 	{{-- Active mentoring template --}}
 	<script type="text/template" id="active-mentoring-tpl">
-		<div class="large-12 columns no-padding">
-			<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+		<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+		<div class="large-12 columns no-padding slick-slider-cenisoft-events">
 			<div class="rows panel rounded z-depth-1 columns">
-				<div class="large-1 columns">
-					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<div class="large-1 mobile-12 columns">
+					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 				</div>
 				<div class="large-4 columns">
-					<a href="#" class="tp_link-title" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
+					<a href="#" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
+					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				</div>
+				<div class="large-3 columns">
+					<% if(emprendedor) { %>
+						<h5 class="text-sm gray-base-text">
+							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+								<i class="mdi mdi-lightbulb white-text"></i>
+							</span>
+							&nbsp;Tu rol es emprendedor
+						</h5>
+					<% } else { %>
+						<h5 class="text-sm gray-base-text">
+							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+								<i class="mdi mdi-tie white-text"></i>
+							</span>
+							&nbsp;Tu rol es mentor
+						</h5>
+					<% } %>
+				</div>
+				<div class="large-4 columns">
+					<% if(emprendedor) { %>
+						<p class="text-sm gray-base-text">Ultima actividad</p>
+						<h4 class="text-md gray-base-text"><%- short_name_mentor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+					<% } else { %>
+						<p class="text-sm gray-base-text">Ultima actividad</p>
+						<h4 class="text-md gray-base-text"><%- short_name_emprendedor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+					<% } %>
+				</div>
+			</div>
+			<div class="rows panel rounded z-depth-1 columns">
+				<div class="large-1 mobile-12 columns">
+					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				</div>
+				<div class="large-4 columns">
+					<a href="#" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
 					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
@@ -1008,11 +1098,6 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="">
 			<div class="row" style="margin-top: 30px;">
-				<div class="large-12 columns" id="notification-add">
-					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-					<hr>
-				</div>
-
 				<div class="large-12 columns">
 					<div id="container-active-mentoring">
 						{{-- Render template active-mentoring --}}
@@ -2477,7 +2562,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				<div class="small-12 columns">
 					<ul class="no-bullet">
 						<li><%- start +' hasta '+ end %></li>
-						<li><h6 class="inst-color-invert"><%- typeof title != 'undefined' ? title : '' %></h6></li>
+						<li><h6 class="inst-color-invert"><%- title %></h6></li>
 					</ul>
 				</div>
 			</div>
@@ -2512,29 +2597,17 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 			<div class="row">
 				<% if(stateEvent == 'confirm'){ %>
-					<% if(  owner ) { %>
-						<div class="row">
-							<div class="small-12 medium-3 medium-offset-6 columns">
-								<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
-							</div>
-							<div class="small-12 medium-3 columns">
-								{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
-							</div>
+					<div class="small-12 columns">
+						<div data-alert class="notice-box-tp text-center warning">
+							<span>
+								!Pendiente para confirmar mentoría!
+							</span>
+							<i class="icon-alert"></i>
 						</div>
-
-						<% }else{ %> 
-						<div class="small-12 columns">
-							<div data-alert class="notice-box-tp text-center warning">
-								<span>
-									!Pendiente por confirmar mentoría!
-								</span>
-								<i class="icon-alert"></i>
-							</div>
-						</div>
-					<% } %>
+					</div>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
-						{!! Form::submit('Solicitar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
+						{!! Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
 					</div>
 				<% }else if(stateEvent == 'confirmed'){ %>
 					<div class="small-12 columns">
@@ -2587,7 +2660,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 														<div class="large-4 right columns">
 															<i class="mdi mdi-close mdi-24px"></i>
 														</div>
-													</div
+													</div>
 												</li>
 											</ul>
 										</div>
@@ -2674,7 +2747,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 	    			<a href="<%- Route.route('mentoria.{rol?}.sesiones.show', { 'rol' : rol, 'sesiones': url_mentoria }) %>" class="link-title" ><%- window.Misc.maxLen(descripcion_mentoria, 100) %></a>
 			        <span class="thin-text text-sm"><%- mentor ? '{{ Lang::get('mentoring.rol.entrepreneur') }}' : '{{ Lang::get('mentoring.rol.mentor') }}' %>
 			        	<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor }) ) %>" title="<%- mentor ? nombre_usuario_emprendedor : nombre_usuario_mentor %>"><%= window.Misc.strToNickname(mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor) %></a>
-			        </span>
+			        </spa>
 	    		</li>
 	    	</ul>
 	    </td>
@@ -3118,6 +3191,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
 
+			<!-- codigo anterior
 			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
 				<div class="row col-equal-height">
 					<div class="mobile-5 tablet-4 medium-3 columns end">
@@ -3147,19 +3221,21 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</div>
 				</div>
 			</div>
-			<div class="row">
+			-->
+
+			<div class="row container-profile">
 
 				<!-- PERFIL DEL MENTOR -->
 
 
-				<div id="content-profile-mentor" class="large-12 panel z-depth-1" style="padding: 0rem 0.6rem;">
+				<div id="content-profile-mentor" class="large-12 panel z-depth-1">
 
 						<!-- HEADER-->
 
-					<div class="row gray-light-alt-bg" style="border-bottom: 1px solid gray;">
-						<div class="tablet-10 columns" style="padding: 1rem;">
+					<div class="row gray-light-alt-bg header-profile show-for-small-up">
+						<div class="tablet-10 columns padding-1">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-							<ul class="no-bullet dark-text" style="margin-left: 110px;">
+							<ul class="no-bullet dark-text">
 								<li><h3 class="thin-header clean-bottom"> <%- nombre_usuario %></h3></li>
 								<li>
 									<span class="text-md">
@@ -3183,7 +3259,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										<div class="large-3 columns">
 											<button class="full-width btn-sm radius z-depth-1" data-reveal-id="myModal"> Solicitar sesion </button>
 											<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
-												<div class="row gray-dark-bg" style="padding:15px 0px;">
+												<div class="row gray-dark-bg">
 													<div class="large-2 columns no-padding">
 														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 													</div>
@@ -3192,7 +3268,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
 													</div>
 												</div>
-												<div class="row" style="padding:25px;">
+												<div class="row body-modal">
 													<div class="large-12">
 														<p class="text-lg">Emprendimiento</p>
 														<select name="" id="">
@@ -3201,7 +3277,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 														<p class="text-lg">Inicia la conversacion con Adriana</p>
 														<input type="text" placeholder="mensaje"><br><br>
 														<button class="btn-sm radius z-depth-1 right">Solicitar</button>
-														<button class="btn-sm radius white-bg sky-blue-text right" style="border:0;">Cancelar</button>
+														<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
 													</div>
 												</div>
 
@@ -3215,25 +3291,68 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</li>
 							</ul>
 						</div>
-						<div class="tablet-2 columns right">
-							<ul class="tabs text-right" data-tab role="tablist" style="position: relative;
-																	bottom: -118px;
-																	right: -6px;">
-								<li class="tab-title active" role="presentation" style="background: white;
-																						border: none;
-																						border-top: 1px solid grey;
-																						border-left: 1px solid grey;
-																						border-right: 1px solid gray;
-																						padding: 0px 23px;
-																						border-radius: 5px 5px 0px 0px;">
-									<a href="#panel-perfil" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-perfil" style="border:none;">perfil</a></li>
-									<li class="tab-title" role="presentation" style="border: none;
-																					padding: 0px 23px;
-																					border-bottom: 1px solid gray;">
-										<a href="#panel-agenda" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-agenda" style="border:none;">agenda</a></li>
+						<div class="tablet-2 columns right container-tab">
+							<ul class="tabs text-right" data-tab role="tablist">
+								<li class="tab-title active" role="presentation">
+									<a href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-1">perfil</a></li>
+								<li class="tab-title" role="presentation">
+									<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2">agenda</a>
+								</li>
 							</ul>
 						</div>
 					</div>
+
+					<div class="row gray-light-alt-bg show-for-mobile-only">
+						<div class="mobile-12 columns">
+							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							<div class="no-bullet dark-text">
+								<li><h3 class="thin-header clean-bottom text-center"> <%- nombre_usuario %></h3></li>
+								<li class="text-center">
+									<span class="text-md">
+										<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
+										<span>&bull;</span>
+										<span><% if(nombre_ciudad) { %><%- nombre_ciudad %>, <%- nombre_pais %><% } %></span>
+									</span>
+								</li>
+								<li>
+									<div>
+										<p class="text-center">última vez hace 5 dias</p>
+									</div>
+								</li>
+							</div>
+							<div class="large-12 columns">
+								<button class="full-width btn-sm radius z-depth-1 lower-text" data-reveal-id="myModal">Solicitar mentoria </button>
+								<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+									<div class="row gray-dark-bg">
+										<div class="large-2 columns no-padding">
+											<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+										</div>
+										<div class="large-10 columns">
+											<small class="text-md white-text">Solicitud de mentoria con</small><br>
+											<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+										</div>
+									</div>
+									<div class="row body-modal">
+										<div class="large-12">
+											<p class="text-lg">Emprendimiento</p>
+											<select name="" id="">
+												<option value="">Elije tu emprendimiento</option>
+											</select><br>
+											<p class="text-lg">Inicia la conversacion con Adriana</p>
+											<input type="text" placeholder="mensaje"><br><br>
+											<button class="btn-sm radius z-depth-1 right">Solicitar</button>
+											<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
+										</div>
+									</div>
+
+									<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+								</div>
+								<button class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
+							</div>
+						</div>
+					</div>
+
+
 
 						<!-- CONTENIDO DE LOS TABS-->
 
@@ -3241,7 +3360,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- INFORMACION MENTOR -->
 
-						<section role="tabpanel" aria-hidden="false" class="content active" id="panel-perfil">
+						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
 							<div class="row" style="padding: .6rem;">
 								<div class="tablet-6 columns">
 									<div class="<%- owner ? 'editable' : '' %>">
@@ -3337,7 +3456,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 						<!-- SESIONES Y CALENDARIO-->
 
-						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel-agenda">
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
@@ -3547,5 +3666,4 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 			</div>
 		</div>
 	</script>
-	@include('layout.core.templates')
 @stop
