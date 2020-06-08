@@ -36,7 +36,8 @@ app || (app = {});
 			'click #change-image-project': 'onChangeImage',
 			'click .on-remove-project': 'onRemove',
 			'change .editable .edit-gallery-images': 'onEditGallery',
-            'click .onBack':'onBack'
+			'click .onBack':'onBack',
+			'click .user-vote': 'onUserVote'
 		},
 		parameters: {
 			tab: 'basico'
@@ -57,6 +58,7 @@ app || (app = {});
 
 			//Init Attribute
 			this.$modalBase = $('#modal-base-tp');
+			this.$modalUserVote = $('#modal-user-vote');
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
@@ -596,7 +598,6 @@ app || (app = {});
 		},
 
 		onGetBasic: function (e) {
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false, replace: true} );
@@ -644,7 +645,7 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-
+			
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'convocatorias'}), {trigger: false, replace: true} );
@@ -878,7 +879,18 @@ app || (app = {});
 		},
 		onBack: function(e){
 		    e.preventDefault();
-        }
+		},
+		
+		onUserVote: function(e) {
+			e.preventDefault();
+
+			var view = new app.VoteUserView({
+				parameters: {
+					entity: $(e.currentTarget).data('entity')
+				}
+			});
+			view.render();
+		}
    });
 
 })(jQuery, this, this.document);

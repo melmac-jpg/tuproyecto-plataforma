@@ -24,13 +24,14 @@ class AuthController extends Controller
         $password = $request_password['password'];
 
         $correo_electronico = $this->my_decrypt($correo_electronico, $key);
-        $password = $this->my_decrypt($password, $key);        
+        $password = $this->my_decrypt($password, $key); 
         
         // $credentials = $request->only('correo_electronico', 'password');
         $credentials = array(
             "correo_electronico" => $correo_electronico,
             "password" => $password
         );
+
         try {
             if (! $token = JWTAuth::attempt($credentials)) {
                 return response()->json(['error' => 'invalid_credentials'], 400);
@@ -44,8 +45,8 @@ class AuthController extends Controller
 
     public function my_decrypt($data, $key) {
 		// Remove the base64 encoding from our key
-		$encryption_key = base64_decode($key);
-
+        $encryption_key = base64_decode($key);
+        
 		// To decrypt, split the encrypted data from our IV - our unique separator used was "::"
 		list($encrypted_data, $iv) = explode('::', base64_decode($data), 2);
 		return openssl_decrypt($encrypted_data, 'aes-256-cbc', $encryption_key, 0, $iv);

@@ -360,7 +360,7 @@
 				<div class="mobile-12 tablet-4 columns">
 					<div class="panel-info radius-tablet-up with-title event-organizers">
 						<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text text-right">
-							<span class="left">Organizadores</span>
+							<span class="left">{{ transtp('event.organizers.title') }}</span>
 							<i class="mdi mdi-book mdi-18 gray-light vcenter"></i>
 						</h6>
 

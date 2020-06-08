@@ -111,7 +111,6 @@ app || (app = {});
                 data._token = this.$el.data('csrf-token');
                 data.auth_like = !this.model.get('auth_like');
 
-
                 if( !this.$el.hasClass('disabled') ) {
                     if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
                             this.model.destroy({

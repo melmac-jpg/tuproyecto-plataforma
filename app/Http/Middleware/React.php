@@ -180,7 +180,7 @@ class React
 			'nickname_usuario' => $user->nickname_usuario,
 			'imagen_usuario' => $user->imagen_usuario,
 			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $user->hasRole('asociado') : true),
-			'channels' => $userinstitution->canales->pluck('codigo_canal')->toArray(),
+			'channels' => $userinstitution->canales,
 			'profesion_usuario' => $user->profesion_usuario,
 			'biografia_usuario' => $user->biografia_usuario,
 			'experiencia_usuario' => $user->experiencia_usuario,

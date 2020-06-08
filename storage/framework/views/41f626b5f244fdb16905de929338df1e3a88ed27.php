@@ -6,7 +6,7 @@
 	<head>
 		<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
-		<link rel="stylesheet" href="<?php echo e(elixir('css/vendor-landing.min.css')); ?>">
+		<link rel="stylesheet " href="<?php echo e(elixir('css/vendor-landing.min.css')); ?>">
 		<link rel="stylesheet" href="<?php echo e(elixir('css/landing.css')); ?>">
 
 		<?php echo HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css'); ?>

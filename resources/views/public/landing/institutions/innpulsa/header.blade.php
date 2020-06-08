@@ -69,10 +69,11 @@
 		</nav>
 	</div>
 </header>
+<!-- ANUNCIO
 <div class="row" id="anounciement-container">
 	<div id="anounciement-landing">
 		<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
-		<p class="text-justify ">Aldea cumplió tres (3) años y tres (3) meses de operación interrumpida en los que se han
+		<p class="text-justify ">Aldea cumplió tres (3) años y tres (3) meses de operación continua en los que se han
 			capitalizado conocimientos, logros y lecciones aprendidas. En este periodo de tiempo, se han logrado entregar
 			más $17.800 millones de pesos para beneficiar un total de 590 emprendimientos de todas las regiones del país,
 			los cuales han podido potenciar sus iniciativas con más de 1600 servicios prestados por una base de asesores
@@ -89,3 +90,4 @@
 		</p>
 	</div>
 </div>
+-->

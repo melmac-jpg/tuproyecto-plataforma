@@ -170,7 +170,7 @@ return [
 		App\Providers\RouteServiceProvider::class,
 		App\Providers\PasswordResetServiceProvider::class,
 		App\Providers\ValidationServiceProvider::class,
-        App\Providers\PdfServiceProvider::class,
+		App\Providers\PdfServiceProvider::class,
 		Jenssegers\Mongodb\MongodbServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
@@ -182,6 +182,7 @@ return [
  		Laravel\Cashier\CashierServiceProvider::class,
 		Artisaninweb\SoapWrapper\ServiceProvider::class,
 		Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
+		PulkitJalan\Google\GoogleServiceProvider::class
 	],
 
 	/*
@@ -210,6 +211,7 @@ return [
 		'Event'     => Illuminate\Support\Facades\Event::class,
 		'File'      => Illuminate\Support\Facades\File::class,
 		'Gate'      => Illuminate\Support\Facades\Gate::class,
+		'Google'    => PulkitJalan\Google\Facades\Google::class,
 		'Hash'      => Illuminate\Support\Facades\Hash::class,
 		'Input'     => Illuminate\Support\Facades\Input::class,
 		'Inspiring' => Illuminate\Foundation\Inspiring::class,

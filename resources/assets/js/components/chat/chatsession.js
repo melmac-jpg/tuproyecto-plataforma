@@ -4,21 +4,32 @@ import Proptypes from 'prop-types';
 import { format } from 'date-fns';
 
 const ChatSession = props => {
-  const { messages } = props;
-  
+  const { messages , currentUser } = props;
   return (
     <ul className="chat-messages">
       {messages.map((message) => {
         const time = format(new Date(`${message.updatedAt}`), 'HH:mm');
-        return (
-          <li className="message" key={message.id}>
-            <div>
-              <span className="user-id">{message.senderId} </span>
-              <span>{message.text}</span>
-            </div>
-            <span className="message-time">{time}</span>
-          </li>
-        )
+        if ( currentUser === message.senderId ){
+            return (
+                <li className="message panel radius message-own" key={message.id}>
+                    <div>
+                        <span className="user-id">{message.senderId} </span>
+                        <span>{message.text}</span>
+                    </div>
+                    <span className="message-time">{time}</span>
+                </li>
+            )
+        }else{
+            return (
+                <li className="message panel radius message-other" key={message.id}>
+                    <div>
+                        <span className="user-id">{message.senderId} </span>
+                        <span>{message.text}</span>
+                    </div>
+                    <span className="message-time">{time}</span>
+                </li>
+            )
+        }
       })}
     </ul>
   )

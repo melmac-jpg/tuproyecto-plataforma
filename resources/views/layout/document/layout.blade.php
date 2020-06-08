@@ -45,7 +45,7 @@
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Main Content Site --}}
-			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
+			<section id="main-wrap" class="main-section login-alert-display">
 
 				@if(isset($preloadedState))
 					<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
@@ -76,7 +76,7 @@
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
 
-		@if( in_array(Request::segment(1), ['comunidad']) )
+		@if( in_array(Request::segment(1), ['chat']) )
 			{{-- Userguiding SDK --}}
 			@include('public.userguiding')
 		@endif

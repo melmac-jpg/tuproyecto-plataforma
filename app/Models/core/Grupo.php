@@ -52,7 +52,7 @@ class Grupo extends Model {
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
 					'http://tuproyecto.com/img/no-project.png',
-					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg',
 					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg'
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');
@@ -82,7 +82,7 @@ class Grupo extends Model {
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
 					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
 					'http://tuproyecto.com/img/no-project.png',
-					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg'
+					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image-770x460.svg',
 					'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg'
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');

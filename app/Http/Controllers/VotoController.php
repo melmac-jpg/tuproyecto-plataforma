@@ -221,4 +221,10 @@ class VotoController extends Controller
         }
         abort(401);
     }
+
+    // View of verify vote
+
+    public function verify() {
+        return view('core.project.vote.verify');
+    }
 }

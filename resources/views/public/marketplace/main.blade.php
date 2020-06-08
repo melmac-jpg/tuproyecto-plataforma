@@ -294,39 +294,41 @@
 
 												{{-- wallet user section  --}}
 												<div class="row">
-													<div class="small-3 columns">
-														<div class="wallet-section">
-															<div class="panel-content with-title radius">
-																<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
-																	<span class="left">Monedero</span><i class="mdi mdi-wallet mdi-18 gray-light vcenter"></i>
-																</h6>
-																<div class="user-wallet">
-																	<ul class="list-separator no-bullet">
-																		<li>
-																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
-																				<li class="text-left">
-																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
-																				</li>
-																				<li class="text-right">
-																					<span class="black-text text-sm">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0' }}</span>
-																				</li>
-																			</ul>
-																		</li>
-																		<li>
-																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
-																				<li class="text-left">
-																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
-																				</li>
-																				<li class="text-right">
-																					<span class="ballance-number bold-text">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0' }}</span>
-																				</li>
-																			</ul>
-																		</li>
-																	</ul>
+													@if (App\RegistroSesion::getIntitutionTypeCoin())
+														<div class="small-3 columns">
+															<div class="wallet-section">
+																<div class="panel-content with-title radius">
+																	<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+																		<span class="left">Monedero</span><i class="mdi mdi-wallet mdi-18 gray-light vcenter"></i>
+																	</h6>
+																	<div class="user-wallet">
+																		<ul class="list-separator no-bullet">
+																			<li>
+																				<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																					<li class="text-left">
+																						<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
+																					</li>
+																					<li class="text-right">
+																						<span class="black-text text-sm">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0' }}</span>
+																					</li>
+																				</ul>
+																			</li>
+																			<li>
+																				<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																					<li class="text-left">
+																						<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
+																					</li>
+																					<li class="text-right">
+																						<span class="ballance-number bold-text">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0' }}</span>
+																					</li>
+																				</ul>
+																			</li>
+																		</ul>
+																	</div>
 																</div>
 															</div>
 														</div>
-													</div>
+													@endif
 
 													{{-- purchases list --}}
 													<div class="small-9 columns">
@@ -668,22 +670,24 @@
 						<div class="content-bottom-item-roster card-action">
 							<ul class="inline-list-grid align-center">
 								<li class="product-price">
-                                    <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
-                                        <span class="gray-light-text heavy-text text-line-through">
-                                            <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
-                                        </span>
-                                        <br>
-                                        <span class="gray-light-text heavy-text text-xbg">
-                                            (-<%- porcentaje_descuento %>%)
-                                        </span>
-                                        <span class="gray-dark-text heavy-text text-xbg">
-                                            <%- window.copCurrencyF.to(parseFloat(descuento)) %>
-                                        </span>
-                                    <% }else{ %>
-                                        <span class="gray-dark-text heavy-text text-xbg">
-                                            <%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
-                                        </span>
-                                    <% } %>
+									<% if(activacion_promocion) { %>
+										<% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
+											<span class="gray-light-text heavy-text text-line-through">
+												<%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
+											</span>
+											<br>
+											<span class="gray-light-text heavy-text text-xbg">
+												(-<%- porcentaje_descuento %>%)
+											</span>
+											<span class="gray-dark-text heavy-text text-xbg">
+												<%- window.copCurrencyF.to(parseFloat(descuento)) %>
+											</span>
+										<% } %>
+									<% } else { %>
+											<span class="gray-dark-text heavy-text text-xbg">
+												<%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
+											</span>
+										<% } %>
 								</li>
 								<li>
 									<span class="right">
@@ -1514,31 +1518,32 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
+																				<% if (activacion_promocion) { %>
+																					<% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
+																						<span class="gray-light-text heavy-text text-line-through">
+																							<%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
+																						</span>
+																						<br>
+																						<span class="gray-light-text heavy-text text-xbg">
+																							(-<%- porcentaje_descuento %>%)
+																						</span>
+																						<span class="gray-dark-text heavy-text text-xbg">
+																							<%- window.copCurrencyF.to(parseFloat(descuento)) %>
+																							<em class="gray-light-text text-xbg normal-text">iva incl.</em>
+																						</span>
+																					<% }else if( (typeof oferta !== 'undefined' && oferta > 0) ){  %>
+																						<span class="gray-dark-text heavy-text text-xbg">
+																							<%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
+																							<em class="gray-light-text text-xbg normal-text">iva incl.</em>
+																						</span>
+																					<% } %>
+																				<% } else {  %>
 
-                                                                                <% if(descuento > 0 && precio_producto > 0 && !producto_sin_precio){ %>
-                                                                                    <span class="gray-light-text heavy-text text-line-through">
-                                                                                        <%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
-                                                                                    </span>
-                                                                                    <br>
-                                                                                    <span class="gray-light-text heavy-text text-xbg">
-                                                                                        (-<%- porcentaje_descuento %>%)
-                                                                                    </span>
-                                                                                    <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- window.copCurrencyF.to(parseFloat(descuento)) %>
-                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
-                                                                                    </span>
-                                                                                <% }else if( (typeof oferta !== 'undefined' && oferta > 0) ){  %>
-                                                                                    <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- oferta > 0 ? window.copCurrencyF.to(parseFloat(oferta)) : ''%>
-                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
-                                                                                    </span>
-                                                                                <% }else{  %>
-
-                                                                                    <span class="gray-dark-text heavy-text text-xbg">
-                                                                                        <%- precio_producto > 0 && !producto_sin_precio ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
-                                                                                        <em class="gray-light-text text-xbg normal-text">iva incl.</em>
-                                                                                    </span>
-                                                                                <% } %>
+																						<span class="gray-dark-text heavy-text text-xbg">
+																							<%- precio_producto > 0 && !producto_sin_precio ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
+																							<em class="gray-light-text text-xbg normal-text">iva incl.</em>
+																						</span>
+																					<% } %>
 
 																			</li>
 																		</ul>

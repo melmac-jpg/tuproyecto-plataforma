@@ -161,40 +161,31 @@
 				}
 			});
 		},
-
 		/**
 		* configuring show and hide of offCanvas menu
 		*/
 		configOffCanvas: function  () {
-			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', function (event) {
-
+		    $('#boton-buttom-menu').click(function(){
+		        $('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
+            });
+			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', '[data-pepe]', function (event) {
 				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
-
 				if( $(event.target).data('offcanvas') !== undefined ){
 					$('.left-off-canvas-menu').addClass('show-right-off-canvas');
-					$('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
-
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
-
                     document.body.style.overflow = 'hidden';
 				}
 			});
-
 			$(document).on('close.fndtn.offcanvas', '[data-offcanvas]', function (event) {
-
 				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
-
 				$('.left-off-canvas-menu').removeClass('show-right-off-canvas');
 				$('.bottom-off-canvas-menu').removeClass('show-top-off-canvas');
-
 				$btnToggle.removeClass('active');
 				$btnToggle.addClass('no-active');
-
                 document.body.style.overflow = 'auto';
 			});
 		},
-
 		/**
 		* focus to
 		*/

@@ -43,8 +43,6 @@ app || (app = {});
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
             attributes['step'] = this.parameters.step;
 
-
-
             // Initialize attributes
 
 			this.$el.html( this.template(attributes) );
@@ -71,7 +69,7 @@ app || (app = {});
 		* render form apply
 		*/
 		renderForm: function () {
-
+			
 			var sendParams = {
 				'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
 				'codigo_convocatoria': this.model.get('codigo_convocatoria')

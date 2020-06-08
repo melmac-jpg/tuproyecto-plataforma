@@ -157,7 +157,7 @@ Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index', 'store', 'show', 'destroy']]);
 
 	Route::get('{nickname}', ['as' => 'nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('{nickname}/{tab?}', ['as' => 'nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos|convocatorias');
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'deactivation', 'uses' => 'UsuarioController@deactivation']);
@@ -453,6 +453,7 @@ Route::group(['prefix' => 'voto', 'as' => 'voto.'], function()
 {
 	Route::get('confirmar/{srcparams}/{user}', ['as' => 'confirmar', 'uses' => 'VotoController@confirmVote']);
 	Route::resource('voto', 'VotoController', ['only' => ['store']]);
+	Route::get('verify/{vote}', ['as' => 'verify', 'uses' => 'VotoController@verify']);
 });
 
 /*

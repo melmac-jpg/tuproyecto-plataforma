@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Custom\Cenisoft;
 use Custom\Dinamiza;
+use App\Custom\Compensar;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -95,7 +96,7 @@ class EncuestaController extends Controller
 		}
 
 		if ($request->ajax()) {
-           
+			
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
@@ -208,7 +209,6 @@ class EncuestaController extends Controller
 					}
 
 
-
 					// User manual
 					if($request->has('codigo_usuario')) {
 						// Decrypt src-params
@@ -285,7 +285,7 @@ class EncuestaController extends Controller
 								break;
 							case 2:
 								$response->orientacion = 'Personas';
-								$response->url_redirect = 'proyecto/'.$user->nickname_usuario.'/convocatorias#project-programs';
+								$response->url_redirect = 'usuario/'.$user->nickname_usuario.'/convocatorias';
 								break;
 						}
                     } else {
@@ -511,8 +511,7 @@ class EncuestaController extends Controller
 					}
 
 					// DB::rollback();
-					// Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
-					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
+					// return response()->json(['success' => false,'errors' => 'Prueba Error']);
                   
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
@@ -529,7 +528,10 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
-                    }
+					}
+					
+					// DB::rollback();
+					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
                     
 					return response()->json($response);
 				}catch(\Exception $e){
@@ -735,7 +737,7 @@ class EncuestaController extends Controller
 	public function informe(Request $request)
 	{
 		if($request->ajax())
-    	{
+    	{			
 			if($request->has('codigo_usuario_encuesta'))
     		{
 				// Decrypt src-params
@@ -756,8 +758,7 @@ class EncuestaController extends Controller
 
 	            // Get data
         		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
-
-
+			
         		// Prepare response
         		$response = new \stdClass();
 
@@ -778,6 +779,10 @@ class EncuestaController extends Controller
 						$response->identificacion_usuario = $user->identificacion_usuario;
 						$response->report = Cenisoft::diagnosticReport($answers, $userSurvey);
 						break;
+					case Compensar::$diagnostic:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Compensar::diagnosticReport($answers,$userSurvey);
+					break;
 				}
             	return response()->json($response);
     		}

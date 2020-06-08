@@ -5,9 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use App\Voucher;
+use App\Voucher, App\TipoPagoInstitucion;
 
-use Session, Cookie, Config, Auth, Cache, Log;
+use Session, Cookie, Config, Auth, Cache, Log, DB;
 
 class RegistroSesion extends Model {
 
@@ -43,6 +43,13 @@ class RegistroSesion extends Model {
             Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario, null, null, null, null, false));
 		}
 
+		// Type Payment
+		$type_payment = TipoPagoInstitucion::getTypePaymentInstitution($institution->codigo_institucion);
+		
+		if ($type_payment instanceof TipoPagoInstitucion) {
+			Cookie::queue(Cookie::forever('_inst_coin', $type_payment->coin));
+		}
+
 		// Session prepare
 		Session::put('_inst_key', $institution->codigo_institucion);
 		Session::put('_inst_privacy', $institution->privacidad_institucion);
@@ -60,7 +67,12 @@ class RegistroSesion extends Model {
 		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
 
         Session::put('_google_analytics', $institution->google_analytics);
-        Session::put('_login_social', $institution->login_social);
+		Session::put('_login_social', $institution->login_social);
+		Session::put('_votacion_entidad', $institution->votacion_entidades);
+
+		if ($type_payment instanceof TipoPagoInstitucion) {
+			Session::put('_inst_coin', $type_payment->coin);
+		}
 	}
 
 	public static function entrySteps()
@@ -99,8 +111,16 @@ class RegistroSesion extends Model {
 		return is_object($data) ?  $data->url_encuesta : NULL;
 	}
 
+	public static function getIntitutionTypeCoin() {
+		return Session::get( '_inst_coin', Cookie::get('_inst_coin') );
+	}
+
 	public static function getInstitution() {
 		return Session::get( '_inst_key', Cookie::get('_inst_key') );
+	}
+
+	public static function getVotation() {
+		return Session::get( '_votacion_entidad', Cookie::get('_votacion_entidad') );
 	}
 
 	public static function getValidateIdentification() {

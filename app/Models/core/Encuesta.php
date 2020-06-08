@@ -423,7 +423,10 @@ class Encuesta extends Model {
             }else if(in_array($this->codigo_encuesta, [Terpel::$challenge])){
 				// Queue email Innpulsa
 				Queue::push('Custom\Terpel@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria ,'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
-            }else{
+            }else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
+				// Queue email Empodera2020
+				Queue::push('Custom\Innpulsa@notificationEmpodera2020', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+			}else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
 
@@ -454,7 +457,6 @@ class Encuesta extends Model {
 	 */
 
 	public function afterApplyDiagnostic(Usuario $user, Request $request, UsuarioEncuesta $userSurvey) {
-
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria')) {
 
@@ -474,6 +476,10 @@ class Encuesta extends Model {
 
 			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
 				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
+			}
+			
+			if (in_array($this->codigo_encuesta, [Compensar::$diagnostic])) {
+				Compensar::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria, RegistroSesion::getInstitutionUrl());
 			}
 
 			activity()
@@ -533,6 +539,14 @@ class Encuesta extends Model {
 				$response->error = $valid->data;
 				return $response;
 			}
+		} else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
+			// Aldea valid apply first challenge empodera 2020
+			$valid = Innpulsa::validFirstChallengeEmpodera2020($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
 		}
 
 		$response->success = true;
@@ -642,6 +656,8 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoreChallenge_1($userSurvey);
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
 			$score = Innpulsa::scoreChallengeEmpodera_1($userSurvey);
+		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
+			$score = Innpulsa::scoreEmpodera2020($userSurvey);
 		}
 		return $score;
 	}

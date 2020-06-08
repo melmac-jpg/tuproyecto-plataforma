@@ -1,6 +1,10 @@
 <?php
 
 return [
+	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	<br><br>
+	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
     'register' => [
 		'principalbutton' => 'Regístrate',
 		'adviselogin' => [
@@ -317,6 +321,9 @@ return [
         'button' => [
             'participate' => 'Participar',
             'stopparticipating' => 'Dejar de participar'
+		],
+		'organizers' => [
+            'title' => 'Organizdores'
         ],
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
@@ -345,6 +352,9 @@ return [
 		],
 		'payment' => 'De pago',
 		'free' => 'Gratis',
-		'inscription' => 'Inscribirme a este curso'
+		'inscription' => 'Inscribirme a este curso',
+		'filter'=> [
+			'title' => 'Cursos'
+		]
     ]
 ];

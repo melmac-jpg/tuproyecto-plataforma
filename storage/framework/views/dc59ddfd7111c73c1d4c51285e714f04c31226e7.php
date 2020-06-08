@@ -141,6 +141,18 @@
 </div>
 
 
+<div id="modal-user-vote" class="reveal-modal-form <?php echo e(App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny'); ?> clearfix scroll-general-v" data-reveal>
+	
+	<div class="content-modal ">
+		<div id="vote-section" class="wrapper-signin">
+			<?php echo $__env->make('core.project.vote.voteform', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		</div>
+	</div>
+	<a class="close close-reveal-modal">&#215;</a>
+</div>
+
+
+
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">
 		<span class="gray-dark-text text-sm"><strong>Al registrarse en esta plataforma, aceptas nuestros <?php echo link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']); ?> y <?php echo link_to_route('privacidad', 'política de datos', [], ['class' => 'sky-blue-text', 'target' => '_blank']); ?>.<strong></span>

@@ -18,7 +18,7 @@ const reduceUser = (state = initialState.user, action) => {
             ...state,
             channels: [
                 ...state.channels,
-                data.codigoCanal
+                data
             ]
         };
     }

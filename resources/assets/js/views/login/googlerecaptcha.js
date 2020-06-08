@@ -16,6 +16,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function() {
+            var _this = this;
             //Init Attributes
             this.configAlert = {
                 'wrapper': '.login-alert-display',
@@ -48,7 +49,7 @@ app || (app = {});
         /*  
         * Event onLogin
         */
-        onLogin: function(token) { 
+        onLogin: function(token) {
             // Google recaptcha
             this.$('#form-login-email').submit();
         }

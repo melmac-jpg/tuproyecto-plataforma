@@ -285,6 +285,7 @@ app || (app = {});
 						category: '',
 						grade: '',
 						name: '',
+						identification: '',
 						dataFilter: ''
 					};
 

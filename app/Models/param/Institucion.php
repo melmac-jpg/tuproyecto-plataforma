@@ -26,7 +26,7 @@ class Institucion extends Model {
 			return 'redemprendedoresbavaria';
   		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
 			return 'andifuturo';
-  		}elseif (strpos(Request::getHost(), 'emprendedoreslafayette') !== false) {
+  		}elseif (strpos(Request::getHost(), 'hilandoempresa') !== false) {
 			return 'hilandoempresa';
   		}elseif (strpos(Request::getHost(), 'rnai') !== false) {
 			return 'rnai';
@@ -68,7 +68,14 @@ class Institucion extends Model {
 			return 'cenisoft';
 		}elseif (strpos(Request::getHost(), 'jucapp') !== false) {
 			return 'jucapp';
+		}elseif (strpos(Request::getHost(), 'serviu') !== false) {
+			return 'serviu';
+		}elseif (strpos(Request::getHost(), 'sja') !== false) {
+			return 'sja';
+		}elseif (strpos(Request::getHost(), 'propace') !== false) {
+			return 'propace';
 		}
+		
 		return 'tuproyecto';
 	}
 
@@ -104,6 +111,9 @@ class Institucion extends Model {
 			case 'compensar': return 30;
 			case 'cenisoft': return 46;
 			case 'jucapp' : return 56;
+			case 'serviu': return 74;
+			case 'sja': return 57;
+			case 'propace': return 75;
 			default: return 'Not institution identified';
 		endswitch;
     }

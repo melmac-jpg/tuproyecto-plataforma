@@ -434,7 +434,7 @@ class UsuarioController extends Controller {
 	 * @return Response
 	 */
 	public function verifyaccount()
-	{
+	{		
 		// Institution
 		$userinstitution = Auth::user()->institucion;
 		if($userinstitution->usuario_verificado) {
@@ -528,7 +528,7 @@ class UsuarioController extends Controller {
 
 						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $lastname]);
 					}
-					return Response::json(['success' => false]);
+					return Response::json(['success' => false, 'vincular_contactos' => $institucion = Institucion::find(RegistroSesion::getInstitution())->vincular_contactos_externos]);
 				}
 				return Response::json(['success' => false, 'errors' => 'email no valido']);
 			}catch(\Exception $e){
@@ -635,6 +635,8 @@ class UsuarioController extends Controller {
 
 		DB::beginTransaction();
 		try {
+
+
 			if($user->codigo_estado == Estado::getState('confirm')) {
 				// Set active state user
 				$user->codigo_estado = Estado::getState('active');

@@ -6,7 +6,7 @@
 	<head>
 		@include('public.meta')
 
-		<link rel="stylesheet" href="{{ elixir('css/vendor-landing.min.css') }}">
+		<link rel="stylesheet " href="{{ elixir('css/vendor-landing.min.css') }}">
 		<link rel="stylesheet" href="{{ elixir('css/landing.css') }}">
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}

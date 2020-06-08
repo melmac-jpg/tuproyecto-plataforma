@@ -73,7 +73,8 @@ app || (app = {});
             'step/perfil': 'getStepProfile',
             'step/entidad': 'getStepEntity',
             'step/canales': 'getStepChannels',
-            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
+            'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware',
+            'voto/verify/:vote': 'verifyVote',
         },
 
         /**
@@ -341,7 +342,7 @@ app || (app = {});
         * @param String queryString
         */
         getMentoringQuestion: function (question, queryString) {
-        
+
             var queries = this.parseQueryString(queryString);
             queries.filter || (queries.filter = 'filtro');
 
@@ -1448,7 +1449,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-
+            console.log("llego");
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -1610,6 +1611,16 @@ app || (app = {});
                 });
                 this.confirmCommitment.render();
             });
+        },
+
+        verifyVote: function(vote) {
+            var view = new app.VoteVerifyView({
+                parameters: {
+                    vote: vote
+                }
+            });
+
+            view.render();
         }
 
     }) );
