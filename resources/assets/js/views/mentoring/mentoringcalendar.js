@@ -24,7 +24,6 @@ app || (app = {});
             // Init Attributes
             this.eventMentoring = new app.EventModel();
             this.scheduleAdviser = new app.ScheduleAdviserView({
-                // el:this.$('#modal-schedule-adviser')[0],
                 model:this.eventMentoring
             });
 

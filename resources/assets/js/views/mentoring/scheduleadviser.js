@@ -44,7 +44,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
-
+            console.log('attt',attributes);
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -99,9 +99,13 @@ app || (app = {});
         */
         onRequestSchedule: function (e) {
             e.preventDefault();
+            var owner =  this.model.get('owner');
 
             var data = window.Misc.formToJson( e.target );
-            data.action = 'schedule-mentoring';
+                
+            data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
+            console.log('onRequestScheduleDataAca', data);
+            console.log('onRequestScheduleModel', this.model.toJSON());
 
             this.model.save(data, {patch:true});
         },

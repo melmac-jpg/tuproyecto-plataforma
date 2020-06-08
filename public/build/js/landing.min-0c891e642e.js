@@ -5311,6 +5311,35 @@ var app = app || {};
                     ]
                     // pauseOnDotsHover: true
                 },
+                    '.slick-slider-mentorias': {
+                        dots: true,
+                        vertical: true,
+                        slidesToShow: 4,
+                        slidesToScroll: 1,
+                        arrows: true,
+                        autoplay: false,
+                        responsive: [
+                            {
+                                breakpoint: 980,
+                                settings: {
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1
+                                }
+
+                            },
+                            {
+                                breakpoint: 640,
+                                settings: {
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1
+                                }
+                            }
+                            // You can unslick at a given breakpoint now by adding:
+                            // settings: "unslick"
+                            // instead of a settings object
+                        ]
+                        // pauseOnDotsHover: true
+                    },
                     '.slick-slider-cenisoft-news': {
                         dots: true,
                         slidesToShow: 1,
