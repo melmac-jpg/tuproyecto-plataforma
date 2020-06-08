@@ -10,8 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.MentoringSessionListItemView = Backbone.View.extend({
-
-        tagName: 'tr',
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
         events: {
             'click #button-confirm-sesion': 'onConfirmSesion',
@@ -54,6 +52,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
            // attributes.rol = this.parameters['rol'];
+           console.log('item',attributes );
             this.$el.html( this.template(attributes) );
             
             return this;

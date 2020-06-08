@@ -2221,7 +2221,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 					</div>
 
 					<!-- componente adjuntos -->
-
+<!-- 
 					<div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
@@ -2246,16 +2246,16 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 
 			<!-- solicitud sin aceptar emprendedor-->
 
 			<div>
 
-				<div class="row">
+				<!-- <div class="row"> -->
 
 					<!-- banner de vista de procesos -->
-
+<!-- 
 					<div class="large-12 columns">
 						<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 							<div class="large-1 columns">
@@ -2286,11 +2286,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente formulario de sesion -->
 
-					<div class="large-6 columns">
+					<!-- <div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
@@ -2314,16 +2314,16 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente de chat -->
 
-					<div class="large-6 columns">
-						<div class="panel z-depth-1 no-padding">
+					<!-- <div class="large-6 columns">
+						<div class="panel z-depth-1 no-padding"> -->
 
 							<!-- header chat -->
 
-							<div class="panel-header gray-light-alt-bg" style="padding:15px;
+							<!-- <div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
@@ -2337,11 +2337,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 									</div>
 								</div>
-							</div>
+							</div> -->
 
 							<!-- body chat -->
 
-							<div class="panel-body">
+							<!-- <div class="panel-body">
 								<div class="row" style="padding:20px;">
 									<div class="large-1 columns">
 											<span>
@@ -2352,11 +2352,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 										<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
 									</div>
 								</div>
-							</div>
+							</div> -->
 
 							<!-- footer chat -->
 
-							<div class="panel-footer">
+							<!-- <div class="panel-footer">
 								<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
 									<div class="large-11 columns">
 										<input type="text" style="background: lightgray;
@@ -2374,11 +2374,11 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 								</div>
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente adjuntos -->
 
-					<div class="large-6 columns">
+					<!-- <div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
@@ -2404,7 +2404,7 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</div>
 			</div>
 
-		</section>
+		</section> -->
 		<!-- <div id="content-mentoring-feedback">
 				<div class="row">
 					<div class="small-6 columns">
@@ -2772,8 +2772,13 @@ x                        <ul id="drop-main-menu" data-dropdown-content class="f-
 				</span>
 		</div>
 		<div class="large-10 columns">
-			<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-			<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
+		<% if (typeof(mentor) !== 'undefined' && mentor) { %>
+			<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
+			<p class="text-sm dark-text" style="margin:0;"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %> - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+		<% } else { %>
+			<h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4>
+			<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+		<% } %>
 		</div>
 		<div class="large-1 columns">
 			<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
