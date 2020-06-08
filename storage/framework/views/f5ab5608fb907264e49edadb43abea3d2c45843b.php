@@ -1518,30 +1518,8 @@
 						</div>
 					</div> -->
 
-					<div class="large-6 columns">
-						<div class="panel z-depth-1 no-padding">
-							<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-								<h4 class="dark-text thin-text">Sesiones 1</h4>
-							</div>
-							<div class="panel-body" style="padding: 15px;" id="container-sessions-proccess-list">
-								<div class="row">
-									<div class="large-1 columns">
-											<span>
-												<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-											</span>
-									</div>
-									<div class="large-11 columns">
-										<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
-									</div>
-								</div>
-								<br>
-
-							</div>
-						</div>
+					<div class="large-6 columns" id="container-sessions-proccess-list">
+							
 					</div>
 
 
@@ -1726,7 +1704,7 @@
 														<div class="large-4 right columns">
 															<i class="mdi mdi-close mdi-24px"></i>
 														</div>
-													</div
+				 									</div>
 												</li>
 											</ul>
 										</div>
@@ -2715,11 +2693,36 @@
 	</script>
 
 	<script type="text/template" id="mentoring-sessions-process-list-tpl">
-		<div class="row">
-			<div class="small-12 columns">
-				<?php echo $__env->make('public.noresults', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<div class="panel z-depth-1 no-padding">
+			<div class="panel-header gray-light-alt-bg" style="padding:15px;
+																	margin:0;
+																	border-bottom: 1px solid gray;
+																	padding: 11px 20px 6px 20px;
+																	margin: 0;">
+				<h4 class="dark-text thin-text title-session">Sesiones 1</h4>
 			</div>
-		</div>
+			<div class="panel-body body-session-content" style="padding: 15px;" >
+				<div class="row">
+					<div class="small-12 columns">
+						<?php echo $__env->make('public.noresults', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					</div>
+				</div>
+			
+				<!-- <div class="row">
+					<div class="large-1 columns">
+							<span>
+								<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+							</span>
+					</div>
+					<div class="large-11 columns">
+						<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
+					</div>
+				</div> 
+				 <br> -->
+
+			</div>
+		</div>			
+		
 	</script>
 
 	
@@ -2735,7 +2738,7 @@
 	    			<a href="<%- Route.route('mentoria.{rol?}.sesiones.show', { 'rol' : rol, 'sesiones': url_mentoria }) %>" class="link-title" ><%- window.Misc.maxLen(descripcion_mentoria, 100) %></a>
 			        <span class="thin-text text-sm"><%- mentor ? '<?php echo e(Lang::get('mentoring.rol.entrepreneur')); ?>' : '<?php echo e(Lang::get('mentoring.rol.mentor')); ?>' %>
 			        	<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor }) ) %>" title="<%- mentor ? nombre_usuario_emprendedor : nombre_usuario_mentor %>"><%= window.Misc.strToNickname(mentor ? nickname_usuario_emprendedor : nickname_usuario_mentor) %></a>
-			        </spa>
+			        </span>
 	    		</li>
 	    	</ul>
 	    </td>
