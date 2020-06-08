@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 
 use TuProyecto;
 
-use Auth, Log, DB, URL, SendEmail, Lang;
+use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
 use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
@@ -42,7 +42,13 @@ class Innpulsa
 
     public static $stage_challenge_empodera_2 = 213;
 
-    public static $evaluation_challenge_empodera_1_2 = 18;
+	public static $evaluation_challenge_empodera_1_2 = 18;
+
+	public static $challenge_empodera_2020 = 124;
+
+	public static $evaluaction_empodera_2020 = 20;
+
+
 
 	/**
 	 * Custom actions send mail challenge.
@@ -71,6 +77,39 @@ class Innpulsa
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
 			$data['_nombre_convocatoria'] = $parameters['nombre_convocatoria'];
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public function notificationEmpodera2020($job, $parameters)
+	{
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.empodera2020.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
 
 			SendEmail::notification($data);
 
@@ -1635,6 +1674,75 @@ class Innpulsa
 	}
 
 	/**
+	 * Custom scoring empodera 2020
+	 */
+
+	 public static function getScoring__4252__Empodera2020() {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4252);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6993);
+		return $query->first();
+	 }
+
+	 public static function getScoring__4251__Empodera2020() {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4251);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6983);
+		return $query->first();
+	 }
+
+	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {
+		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020()->value) ? 5 : 0;
+		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020()->value) ? 5 : 0;
+
+		$query = RespuestaEncuesta::query();
+		$query->select(
+            DB::raw('
+                SUM(
+                    COALESCE(puntaje_respuesta_encuesta, 0) +
+                    (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4248 AND respuesta_encuesta.codigo_opcion_encuesta = 6974
+						THEN 
+							5			
+						ELSE 
+							0 
+					END) +
+                    (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6943
+						THEN
+							10
+						ELSE 
+							( 
+								CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6941
+								THEN 5
+								ELSE 0
+								END
+							)
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4246 AND respuesta_encuesta.codigo_opcion_encuesta = 6972
+						THEN 
+							5			
+						ELSE 
+							0 
+					END)
+                ) AS total_evaluation
+            ')
+        );
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246]);
+        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+		$scoring = $query->first()->total_evaluation;
+		$scoring += ( $scoring_4252 + $scoring_4251 );
+
+		return $scoring;
+	 }
+
+	/**
 	 * Custom scoring reto 1.2.
 	 */
 	public static function scoreChallenge_1_2(RegistroFaseUsuario $register)
@@ -1777,6 +1885,19 @@ class Innpulsa
 		}
 
 		return $score;
+	}
+
+	public static function scoreEvaluationEmpodera2020(RegistroFaseUsuario $register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 20);
+		$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('diferential_market_empodera_2020'));
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+		return round( $query->sum('valor_opc_eval_pregunta') );
 	}
 
 	/**
@@ -2090,6 +2211,112 @@ class Innpulsa
 			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
 			return $response;
 		}
+		return $response;
+	}
+	
+	public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+
+		if(isset($request['current_page']) && $request['current_page'] == 1) {
+
+			if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
+				return $response;		
+			}
+
+			if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
+				return $response;		
+			}
+			
+			$fecha_constitucion = new DateTime($request['pregunta_4211']);
+			$hoy = new DateTime();
+			$annos = $hoy->diff($fecha_constitucion);
+			
+			if($annos->y >= 7) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
+				return $response;		
+			}
+
+			if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
+				return $response;		
+			}
+
+			if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+				return $response;		
+			}
+
+			if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
+				return $response;		
+			}
+
+			if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+				return $response;
+			}
+
+			$numero_mujer = 0;
+			$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
+			$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
+			$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
+			$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+
+			if($lider==32){
+				$numero_mujer++;
+			}		
+			if($integrante_1==32){
+				$numero_mujer++;
+			}
+			if($integrante_2==32){
+				$numero_mujer++;
+			}
+			if($integrante_3==32){
+				$numero_mujer++;
+			}
+
+			if($numero_mujer == 0){
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+				return $response;
+			}
+
+			$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
+			$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
+			$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
+
+			$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+
+			if($ventas_totales <= 0){
+				$response->success = false;
+				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+				return $response;
+			}
+		}	
 		return $response;
     }
 

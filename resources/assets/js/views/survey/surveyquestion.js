@@ -73,7 +73,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
-
+            console.log(attributes);
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
             // Initialize renference to elements
@@ -121,7 +121,6 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
-
             // if the matriz fields are image uploader
             if(
                 !this.parameters.review &&

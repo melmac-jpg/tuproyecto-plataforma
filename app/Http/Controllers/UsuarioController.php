@@ -635,6 +635,8 @@ class UsuarioController extends Controller {
 
 		DB::beginTransaction();
 		try {
+
+
 			if($user->codigo_estado == Estado::getState('confirm')) {
 				// Set active state user
 				$user->codigo_estado = Estado::getState('active');

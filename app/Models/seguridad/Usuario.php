@@ -432,11 +432,15 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			->whereRaw("trim(lower(correo_electronico)) != ''")
 			->whereNotNull('correo_electronico')->first();
 		} else {
-			return Usuario::join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+			$query = Usuario::query();
+			$query->select('usuario.*','usuario_institucion.codigo_usuario_institucion','usuario_institucion.codigo_institucion','usuario_institucion.fecha_registro_usuario' );
+			$query->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
 				->whereRaw("trim(lower(correo_electronico)) != ''")
 				->whereNotNull('correo_electronico')
-				->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion)->first();
+				->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion);
+
+			return $query->first();
 		}
 
    	}

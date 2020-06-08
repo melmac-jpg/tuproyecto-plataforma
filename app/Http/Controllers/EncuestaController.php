@@ -96,7 +96,7 @@ class EncuestaController extends Controller
 		}
 
 		if ($request->ajax()) {
-           
+			
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
