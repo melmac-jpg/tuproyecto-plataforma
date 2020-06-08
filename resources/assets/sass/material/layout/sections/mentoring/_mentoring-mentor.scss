@@ -28,5 +28,63 @@
 				margin-bottom: rem-calc(40);
 			}
 		}
+    .container-profile{
+      #content-profile-mentor{
+        padding: 0rem 0.6rem;
+        .header-profile{
+          border-bottom: 1px solid gray;
+          .padding-1{
+            padding: 1rem;
+            .no-bullet{
+              margin-left: 110px;
+              li{
+                #myModal{
+                  .gray-dark-bg{
+                    padding:15px 0px;
+
+                  }
+                  .body-modal{
+                    padding:25px;
+                  }
+                  button.white-bg{
+                    border:0;
+                  }
+                }
+              }
+            }
+          }
+          .container-tab{
+            @media #{$mobile-only}{
+              display: none;
+            }
+            .tabs{
+              position: relative;
+              bottom: -118px;
+              right: -6px;
+
+              .tab-title{
+                padding: 0px 20px;
+                border-bottom: 1px solid gray;
+                a{
+                  border:none;
+                }
+              }
+              .active{
+                background: white;
+                border-top: 1px solid grey;
+                border-left: 1px solid grey;
+                border-right: 1px solid gray;
+                border-bottom: 0px;
+                padding: 0px 20px;
+                border-radius: 5px 5px 0px 0px;
+                a{
+                  border:none;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
 	}
 }
