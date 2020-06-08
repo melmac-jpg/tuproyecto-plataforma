@@ -54,7 +54,7 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.setRequest );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'destroy', this.removeEvent );
-            this.listenTo( this.model, 'destroy', this.removeMentoring );
+            //this.listenTo( this.model, 'destroy', this.removeMentoring );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -65,7 +65,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
-            console.log("attrsSchedule",this.attrsSchedule);
+            console.log("attrsSchedule",this.attrsEvent);
                 
             this.$el.find('.content-modal').html( this.template(attributes) );
 
@@ -234,7 +234,7 @@ app || (app = {});
             this.$('.on-remove-event').removeClass('disabled');
         },
 
-          removeMentoring: function (model, opts) {
+        removeMentoring: function (model, opts) {
 
             this.trigger('schedule');
         },

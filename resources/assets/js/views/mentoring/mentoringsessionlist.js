@@ -12,12 +12,12 @@ app || (app = {});
     app.MentoringSessionListView = Backbone.View.extend({
 
         el: '#mentoring-process-main',
-        template: _.template( ($('#mentoring-sessions-list-tpl').html() || '') ),
+        template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
         parameters: {
             rol: '',
             dataFilter: {}
         },
-
+      
         /**
         * Constructor Method
         */
@@ -36,92 +36,56 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.listenTo( this.collection, 'remove', this.responseItemDelete );
-            this.on('getData', this.getFirstData);
+            
+            this.collection.fetch({reset:true});
+           
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            console.log('SessionList', this.parameters);
-            var _this = this,
-                attributes = {};
+            attributes = this.collection.toJSON();
+            console.log('SessionListParams', this.parameters);
+            console.log('SessionListData', attributes);
+            var _this = this;
+              
 
-            attributes.rol = this.parameters['rol'];
-            attributes.dataFilter = this.parameters['dataFilter'];
+           // attributes.rol = this.parameters['rol'];
+       
             this.$el.html( this.template(attributes) );
 
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$wrapperData = this.$('#browse-list-mentoring-sessions');
-            this.$blockFilters = this.$('.block-filters-choice');
+           // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
-            this.$wrapPagination.each(function(index, el) {
-
-                var pagination = new app.Paginator({
-                    className: 'right pagination inner-title-section',
-                    collection: _this.collection,
-                    parameters: {
-                        'nameForm': '#form-filter-questions',
-                        'data': this.parameters.dataFilter
-                    }
-                });
-
-                $(el).html( pagination.render().el );
-            });
-
-            // set block filter
-            this.$blockFilters.each(function(index, el) {
-
-                var blockFilter = new app.FilterData({
-                    el: el,
-                    collection: _this.collection,
-                    parameters: {
-                        'nameForm': '#form-filter-questions',
-                        'dataFilter': _.extend({
-                            'rol':_this.parameters.rol
-                        }, _this.parameters.dataFilter)
-                    }
-                });
-            });
-
-            // trigger functions
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
 
             return this;
         },
 
-        getFirstData: function (dataFilter) {
-            dataFilter || (dataFilter = {});
-
-            _.extend( this.parameters.dataFilter, dataFilter );
-
-            //Fetch data
-            this.collection.getFirstPage( {reset:true, data: this.parameters.dataFilter} );
-        },
-
+       
         /**
         * Render view article by model
         * @param Object MentoringEvaluationModel Model instance
         */
         addOne: function (mentoringModel) {
-
-            var view = new app.MentoringSessionItemView({
+            console.log("mentoringModel", mentoringModel);
+            var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {
-                    rol: this.parameters['rol']
+                    //rol: this.parameters['rol']
                 }
             });
-            this.$wrapperData.find('tbody').append( view.render().el );
+            this.$el.append( view.render().el );
+        
+        
         },
 
         /**
         * Render all view theme of the collection
         */
         addAll: function () {
-            this.$wrapperData.find('tbody').html('');
+           //this.$el.html('');
             this.collection.forEach( this.addOne, this );
         },
 
@@ -129,7 +93,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
-            window.Misc.setSpinner( this.$wrapperData );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
