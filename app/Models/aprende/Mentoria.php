@@ -356,7 +356,7 @@ class Mentoria extends Model {
 			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
-			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
+			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor")
 		);
 
 		// Mentor data
@@ -369,8 +369,8 @@ class Mentoria extends Model {
 
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
-				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->whereIn('mentoria_institucion.codigo_estado', [ Estado::getState('pending') ]);
+				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				//->whereIn('mentoria_institucion.codigo_estado', [ Estado::getState('pending') ]);
 		});
 
 		$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
@@ -378,7 +378,7 @@ class Mentoria extends Model {
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
-
+	
 		if(count($data) > 0) {	
 			foreach ($data as $mentoring) {
 				$mentorings[] = Mentoria::buildMentoringSession($mentoring);

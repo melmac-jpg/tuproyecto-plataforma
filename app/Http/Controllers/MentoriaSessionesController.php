@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
-use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
+use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
 use App\Mentoria, App\MentoriaInstitucion, App\RegistroSesion, App\Estado, App\Asesoria;
 
 class MentoriaSessionesController extends Controller
@@ -19,9 +19,12 @@ class MentoriaSessionesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        if (Request::ajax()) {
+        $data = $request->all();
+       
+        if ($request->ajax()) {
+           
             return Response::json(Mentoria::getMentors());
         }
     }
@@ -53,24 +56,28 @@ class MentoriaSessionesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        if (Request::ajax()) {
-            list($codigo_mentoria) = TuProyecto::decryptSrcParams($id);
-
-            $advice = Asesoria::getMentoring($codigo_mentoria);
-            if(!$advice instanceof Asesoria) {
-                abort(404);
-            }
-
-            if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
-                abort(403);
-            }
-
-            $asesoria = Asesoria::getMentoring($codigo_mentoria);
-            // dd(Asesoria::buildAdvice($asesoria));
-            return Response::json(Asesoria::buildAdvice($asesoria));
+        $data = $request->all();
+        
+        list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+        if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+            abort(403);
         }
+   
+        $advice = Asesoria::getMentoring($codigo_asesoria);
+        if(!$advice instanceof Asesoria) {
+            abort(404);
+        }
+
+        if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
+            abort(403);
+        }
+
+        if($request->ajax()){
+            return Response::json(Asesoria::buildAdvice($advice));
+        }
+        return View::make('core/mentoring/main');
     }
 
     /**
@@ -93,7 +100,7 @@ class MentoriaSessionesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (Request::ajax()) {
+        if($request->ajax()) {
             DB::beginTransaction();
             try {
                 $code_mentoring = Request::get('codigo_mentoria');

@@ -33,6 +33,9 @@ app || (app = {});
 
             this.mentoringQuestionList = new app.MentoringQuestionList();
 
+            // Initialize
+            this.mentoringSessionList = new app.MentoringSessionList();
+
         	// Init Attributes
 
             this.listenTo( this.collection, 'reset', this.onReset );
@@ -41,17 +44,24 @@ app || (app = {});
             this.listenTo( this.collection, 'sync', this.responseServer );
 
             this.listenTo( this.mentoringQuestionList, 'reset', this.onResetMentoring );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
 
             this.on('getData', this.getFirstData);
+            this.on('getDataSessions', this.getFirstDataSessions);
             this.on('getDataMentoringPending', this.getFirstDataMentoringPending);
             this.on('getDataMentoringFinish', this.getFirstDataMentoringFinish);
+
+           
+  
+
+            this.mentoringSessionList.trigger('getDataSessions');
         },
 
         /*
         * Render View Element
         */
         render: function() {
-            console.log('Entra');
+           
             this.$el.html(this.template()); 
 
             this.$wrapperData = this.$('#mentoring-process-main');
@@ -106,6 +116,20 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
+        },
+
+        getFirstDataSessions: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.mentoringSessionList.state.currentPage;
         },
 
         getFirstDataMentoringPending: function(dataFilter, replace) {
@@ -193,6 +217,30 @@ app || (app = {});
         onResetMentoring: function(collection) {
             this.$wrapperData.html('');
             this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+        },
+
+        addOneSession: function (mentoringModel) {
+            
+            var view = new app.MentoringItemSessionList({
+                model: mentoringModel,
+                parameters: {
+                    //
+                }
+            });
+
+            this.$wrapSessionMentoring.append( view.render().el );
+
+            // refresh plugins
+            this.ready();
+        },
+
+         /**
+         * Render all view of Sessions
+         */
+
+        addAllSession: function() {
+            this.$wrapperData.html('');
+            this.mentoringSessionList.forEach( this.addOneSession, this );
         },
 
              /**

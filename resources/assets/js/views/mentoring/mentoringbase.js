@@ -118,13 +118,13 @@ app || (app = {});
                 }
             });
 
-            // // Reference to view mentoring sessions
+            // Reference to view mentoring sessions
             // if ( this.mentoringSessions instanceof Backbone.View ){
             //     this.mentoringSessions.stopListening();
             //     this.mentoringSessions.undelegateEvents();
             //     this.mentoringSessions.remove();
             // }
-            // this.mentoringSessions = new app.MentoringSessionListView({
+            // this.mentoringSessions = new app.MentoringSessionPageListView({
             //     collection: this.mentoringSessionList,
             //     parameters: {
             //         rol: this.parameters['rol'],

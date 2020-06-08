@@ -72,6 +72,8 @@ app || (app = {});
 		onConfirm: function (e) {
 			e.preventDefault();
 
+			 console.log("onConfirm");
+
 			var _this = this;
 
 			this.$el.foundation('reveal', 'close');

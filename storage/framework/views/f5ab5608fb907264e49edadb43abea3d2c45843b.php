@@ -58,7 +58,7 @@
 					   </div>
 					</div>
 				 </div>
-				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) {%>
+				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) { %>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 						<div class="large-1 columns">
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -96,7 +96,7 @@
 														   border-bottom: 1px solid gray;
 														   padding: 11px 20px 6px 20px;
 														   margin: 0;">
-					   <h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+					   <h4 class="dark-text thin-text">Desarrollo de sesiones 1</h4>
 					</div>
 					<div class="panel-body" style="padding: 15px;">
 					   <div class="row">
@@ -499,7 +499,7 @@
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-							<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+							<h4 class="dark-text thin-text">Desarrollo de sesiones 2</h4>
 						</div>
 						<div class="panel-body" style="padding: 15px;">
 							<div class="rows">
@@ -643,6 +643,7 @@
 				<!-- soluciones de sesion -->
 
 				<div id="container-sessions-proccess">
+				<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
 					<!-- Render template-->
 				</div>
 
@@ -889,8 +890,6 @@
 
 	
 	<script type="text/template" id="active-mentoring-tpl">
-		<h4 class="text-lg gray-base-text">Mentorías activas</h4>
-		<div class="large-12 columns no-padding slick-slider-cenisoft-events">
 			<div class="rows panel rounded z-depth-1 columns">
 				<div class="large-1 mobile-12 columns">
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -961,11 +960,10 @@
 					<% } %>
 				</div>
 			</div>
-		</div>
 	</script>
 
 	<script type="text/template" id="session-mentorig-tpl">
-		<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+		
 		<div class="rows panel rounded z-depth-1 columns">
 			<div class="large-1 columns">
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1102,8 +1100,16 @@
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="">
 			<div class="row" style="margin-top: 30px;">
-				<div class="large-12 columns">
+				<div class="large-12 columns" id="notification-add">
+					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+					<hr>
+				</div>
+
+				<div class="large-12 columns no-padding">
+				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
 					<div id="container-active-mentoring">
+				
+			
 						
 					</div>
 				</div>
@@ -1342,78 +1348,82 @@
 	<script type="text/template" id="mentoring-feedback-tpl">
 		<section id="mentoring-feedback-section">
 			
-			<div>
-				<div>
-					<div id="header-mentoring-feedback" class="content-header-panel">
-						<div class="row col-equal-height">
-							<div class="small-4 columns">
-								<ul class="no-bullet text-left">
-									<li>
-										<span class="text-md thin-text white-text">conversación de mentoría con:</span>
-									</li>
-									<li>
-										<h3 class="thin-header clean-header white-text"><%- nombre_usuario_mentor %></h3>
-									</li>
-								</ul>
-							</div>
-							<div class="small-4 columns text-center">
-								<ul class="images-profile-feedback inline-list-grid align-center">
-									<li class="text-right">
-										<span class="wrap-avatar-circle-mentoring">
-											<img src="<%- imagen_usuario_mentor %>" alt="<%- nickname_usuario_mentor %>" title="<%- nickname_usuario_mentor %>" class="image-user-profile rounded-img size100" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-											<span class="circle-entrepreneurship mentor invert xsmall icon-21 circle-shadow">
-												<i class="mdi mdi-tie"></i>
-											</span>
-										</span>
-									</li>
-									<li class="text-left">
-										<span class="wrap-avatar-circle-mentoring">
-											<img src="<%- imagen_usuario_emprendedor %>" alt="<%- nickname_usuario_emprendedor %>" title="<%- nickname_usuario_emprendedor %>" class="image-user-profile rounded-img size100" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-											<span class="circle-entrepreneurship entrepreneur invert xsmall icon-21 circle-shadow">
-												<i class="mdi mdi-lightbulb"></i>
-											</span>
-										</span>
-									</li>
-								</ul>
-							</div>
-							<div class="small-4 medium-3 medium-offset-1 columns vbottom text-right">
-								<?php if(Auth::check()): ?>
-									<% if(!owner){ %>
-										<ul class="no-bullet">
-											<li>
-												<a href="javascript:history.back()" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Volver a preguntas!">
-													<i class="mdi mdi-chevron-left icon-btn vtop"></i>
-													Volver a preguntas
-												</a>
-											</li>
-                                            <% if( codigo_estado == window._tp.getState['closed'] ){ %>
-                                                <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-                                                    <li>
-                                                        <a id="opt-evaluate-mentoring-question"  href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="¡Evaluar conversación!">
-                                                            <i class="mdi mdi-export icon-btn vtop"></i>
-                                                            Evaluar
-                                                        </a>
-                                                    </li>
-                                                <% } %>
-                                            <% } else { %>
-                                                 <% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
-                                                    <li>
-                                                        <a id="opt-close-mentoring-question"  href="" title="" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand btn-clean-margin" area-title="<?php echo transtp('mentoring.btn-close-mentoring-question'); ?>">
-                                                            <i class="mdi mdi-export icon-btn vtop"></i>
-                                                            <?php echo transtp('mentoring.btn-close-mentoring-question'); ?>
-
-                                                        </a>
-                                                    </li>
-                                                <% } %>
-										</ul>
-									<% } %>
-                                <% } %>
-								<?php endif; ?>
-							</div>
-						</div>
+			<div id="header-mentoring-feedback" class=" large-12 columns">
+				<% if (estado === window._tp.getState['active']) { %>
+				<div class="rows panel rounded z-depth-1 columns">
+					<div class="large-1 columns">
+					   <img src="<% imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</div>
+					<div class="large-7 columns">
+						<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
+						<strong class="text-lg dark-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
+						<small class="text-sm gray-base-text">Solicitud aceptada</small>
+						<p> No se encontro actividad reciente </p>
+						
+					</div>
+					<div class="large-4 columns">
+						<button class="full-width"
+								style="background: white;
+								border: 1.5px solid gray;
+								color: gray;
+								border-radius: 4px;
+								font-size: 13px;
+								text-transform: none;
+								padding: 8px 0px;
+								bottom: -40px;">
+							<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+						</button>
+					</div>
+				 </div>
+				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 columns">
+						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					</div>
+					<div class="large-6 columns">
+						<small class="text-xlg white-text"><%- nombre_usuario_emprendedor %></small><br>
+						<small class="text-md white-text">@<%- nickname_usuario_emprendedor %> - <small class="text-mb gray-light-text">Bogotá - Colombia</small></small><br>
+						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
+					</div>
+					<div class="large-5 columns">
+					   <small class="text-md white-text right"><i class="mdi mdi-human-greeting"></i> &nbsp; <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong> te ha solicitado este proceso de mentoria </small><br>
+					   <div class="row" style="margin-top:20px;">
+						  <div class="large-6 columns">
+							 <button class="full-width accept__Mentoring btn-sm radius z-depth-1" style="padding: 5px 10px;"> Aceptar solicitud </button>
+						  </div>
+						  <div class="large-6 columns left">
+							 <button class="full-width refuse__Mentoring btn-sm radius z-depth-1 white-skyblue" style="padding: 5px 10px;"> <i class="mdi mdi-human-greeting"></i> Rechazar solicitud </button>
+						  </div>
+					   </div>
+					</div>
+				 </div>
+				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) {%>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+						<div class="large-1 columns">
+							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+						</div>
+						<div class="large-6 columns">
+							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-lg white-text"><%- nombre_usuario_mentor %></small><br>
+							<small class="text-sm gray-light-text">Solicitud enviada</small>
+						</div>
 
-				</div>
+						<div class="large-5 columns">
+						<small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
+							<button class="full-width conclude__Mentoring"
+									style="background: gray;
+								border: 1.5px solid white;
+								color: white;
+								border-radius: 4px;
+								font-size: 13px;
+								text-transform: none;
+								padding: 8px 0px;
+								bottom: -20px;">
+								<i class="mdi mdi-close"></i> &nbsp; Finalizar proceso de mentoria
+							</button>
+						</div>
+				 	</div>
+				 <% } %>
 			</div>
 
 			<div class="row col-equal-height">
@@ -1425,51 +1435,6 @@
 					<label class="label single gray-base-text">Última actividad de <strong class="gray-dark-text"><%- short_name_emprendedor %></strong> hace <span class="bold-text gray-dark-text"><%- ultimo_ingreso_emprendedor_ago %></span></label>
 				</div>
 			</div>
-
-			<div id="content-mentoring-feedback">
-				<div class="row">
-					<div class="small-6 columns">
-						<div class="panel-content radius">
-							<p class="text-md gray-base-text thin-text">Creaste esta conversación de mentoría con <strong><%- short_name_mentor %></strong>, el día <strong><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %></strong></p>
-
-							<a target="_blank" href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto', { 'proyecto' : url_emprendimiento }) ) %>" class="inst-color-secondary"><%- nombre_emprendimiento %></a>
-							<p class="text-md thin-text gray-base-text"><%- descripcion_asesoria %>.</p>
-
-							<div class="attachments-mentoring-feedback">
-                            <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
-								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>
-                                    <section id="wrap-documents" class="">
-                                        
-                                    </section>
-                            <% } %>
-							</div>
-						</div>
-					</div>
-					<div class="small-6 columns">
-						<div class="panel-content radius" id="wrapper-posts-discussion">
-							<?php if(Auth::check()): ?>
-                           <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
-								<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ); ?>
-
-									<div class="textarea-post-discussion clearfix">
-										<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-										<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-										<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-									</div>
-									<input type="hidden" name="codigo_asesoria" value="<%= codigo_asesoria %>" />
-								<?php echo Form::close(); ?>
-
-							<?php endif; ?>
-                            <% } %>
-							<?php echo $__env->make('public.noresults', ['message' => 'No hay discusiones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-							<section id="discussion-posts-wrap" class="">
-								
-							</section>
-						</div>
-					</div>
-				</div>
-			</div>
-
 		</section>
 
 		<section>
@@ -1481,7 +1446,7 @@
 
 					<!-- banner de vista de procesos -->
 
-					<div class="large-12 columns">
+					<!-- <div class="large-12 columns">
 						<div class="rows panel rounded z-depth-1 columns">
 							<div class="large-1 columns">
 								<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1505,11 +1470,11 @@
 								</button>
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente formulario de sesion -->
 
-					<div class="large-6 columns">
+					<!-- <div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
@@ -1518,7 +1483,7 @@
 																					margin: 0;">
 								<div class="row">
 									<div class="large-6 columns">
-										<h4 class="dark-text thin-text">Desarrollo de sesiones</h4>
+										<h4 class="dark-text thin-text">Desarrollo de sesiones 3</h4>
 									</div>
 									<div class="large-6 columns">
 										<a href=""><strong class="gray-light-text thin-text right text-sm ">Salir a sesiones &nbsp; <i class="mdi mdi-close mdi-24px"></i></strong></a>
@@ -1549,6 +1514,32 @@
 										<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
 									</div>
 								</div>
+							</div>
+						</div>
+					</div> -->
+
+					<div class="large-6 columns">
+						<div class="panel z-depth-1 no-padding">
+							<div class="panel-header gray-light-alt-bg" style="padding:15px;
+																					margin:0;
+																					border-bottom: 1px solid gray;
+																					padding: 11px 20px 6px 20px;
+																					margin: 0;">
+								<h4 class="dark-text thin-text">Sesiones 1</h4>
+							</div>
+							<div class="panel-body" style="padding: 15px;" id="container-sessions-proccess-list">
+								<div class="row">
+									<div class="large-1 columns">
+											<span>
+												<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+											</span>
+									</div>
+									<div class="large-11 columns">
+										<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio y gestiona tu disponibilidad</p>
+									</div>
+								</div>
+								<br>
+
 							</div>
 						</div>
 					</div>
@@ -1911,7 +1902,7 @@
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-								<h4 class="dark-text thin-text">Sesiones</h4>
+								<h4 class="dark-text thin-text">Sesiones 2</h4>
 							</div>
 							<div class="panel-body" style="padding: 15px;">
 								<div class="row">
@@ -2039,7 +2030,7 @@
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-								<h4 class="dark-text thin-text">Sesiones</h4>
+								<h4 class="dark-text thin-text">Sesiones 3</h4>
 							</div>
 							<div class="panel-body" style="padding: 15px;">
 								<div class="row">
@@ -2179,7 +2170,7 @@
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-								<h4 class="dark-text thin-text">Sesiones</h4>
+								<h4 class="dark-text thin-text">Sesiones 4</h4>
 							</div>
 							<div class="panel-body" style="padding: 15px;">
 								<div class="row">
@@ -2259,7 +2250,7 @@
 					</div>
 
 					<!-- componente adjuntos -->
-
+<!-- 
 					<div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
@@ -2284,16 +2275,16 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 
 			<!-- solicitud sin aceptar emprendedor-->
 
 			<div>
 
-				<div class="row">
+				<!-- <div class="row"> -->
 
 					<!-- banner de vista de procesos -->
-
+<!-- 
 					<div class="large-12 columns">
 						<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 							<div class="large-1 columns">
@@ -2324,18 +2315,18 @@
 
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente formulario de sesion -->
 
-					<div class="large-6 columns">
+					<!-- <div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
 																					margin: 0;">
-								<h4 class="dark-text thin-text">Sesiones</h4>
+								<h4 class="dark-text thin-text">Sesiones 5</h4>
 							</div>
 							<div class="panel-body" style="padding: 15px;">
 								<div class="row">
@@ -2352,16 +2343,16 @@
 
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente de chat -->
 
-					<div class="large-6 columns">
-						<div class="panel z-depth-1 no-padding">
+					<!-- <div class="large-6 columns">
+						<div class="panel z-depth-1 no-padding"> -->
 
 							<!-- header chat -->
 
-							<div class="panel-header gray-light-alt-bg" style="padding:15px;
+							<!-- <div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
 																					border-bottom: 1px solid gray;
 																					padding: 11px 20px 6px 20px;
@@ -2375,11 +2366,11 @@
 										<img src="<?php echo e(Auth::user()->imagen_usuario); ?>" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 									</div>
 								</div>
-							</div>
+							</div> -->
 
 							<!-- body chat -->
 
-							<div class="panel-body">
+							<!-- <div class="panel-body">
 								<div class="row" style="padding:20px;">
 									<div class="large-1 columns">
 											<span>
@@ -2390,11 +2381,11 @@
 										<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
 									</div>
 								</div>
-							</div>
+							</div> -->
 
 							<!-- footer chat -->
 
-							<div class="panel-footer">
+							<!-- <div class="panel-footer">
 								<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
 									<div class="large-11 columns">
 										<input type="text" style="background: lightgray;
@@ -2412,11 +2403,11 @@
 								</div>
 							</div>
 						</div>
-					</div>
+					</div> -->
 
 					<!-- componente adjuntos -->
 
-					<div class="large-6 columns">
+					<!-- <div class="large-6 columns">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																					margin:0;
@@ -2441,7 +2432,51 @@
 					</div>
 				</div>
 			</div>
-		</section>
+
+		</section> -->
+		<!-- <div id="content-mentoring-feedback">
+				<div class="row">
+					<div class="small-6 columns">
+						<div class="panel-content radius">
+							<p class="text-md gray-base-text thin-text">Creaste esta conversación de mentoría con <strong><%- short_name_mentor %></strong>, el día <strong><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %></strong></p>
+
+							<a target="_blank" href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto', { 'proyecto' : url_emprendimiento }) ) %>" class="inst-color-secondary"><%- nombre_emprendimiento %></a>
+							<p class="text-md thin-text gray-base-text"><%- descripcion_asesoria %>.</p>
+
+							<div class="attachments-mentoring-feedback">
+                            <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
+								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>
+                                    <section id="wrap-documents" class="">
+                                        
+                                    </section>
+                            <% } %>
+							</div>
+						</div>
+					</div>
+					<div class="small-6 columns">
+						<div class="panel-content radius" id="wrapper-posts-discussion">
+							<?php if(Auth::check()): ?>
+                           <% if( (codigo_estado != window._tp.getState['closed']) && (codigo_estado != window._tp.getState['rejected']) ){ %>
+								<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ); ?>
+
+									<div class="textarea-post-discussion clearfix">
+										<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+										<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+										<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+									</div>
+									<input type="hidden" name="codigo_asesoria" value="<%= codigo_asesoria %>" />
+								<?php echo Form::close(); ?>
+
+							<?php endif; ?>
+                            <% } %>
+							<?php echo $__env->make('public.noresults', ['message' => 'No hay discusiones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+							<section id="discussion-posts-wrap" class="">
+								
+							</section>
+						</div>
+					</div>
+				</div>
+			</div> -->
 	</script>
 
 	<script type="text/template" id="title-session-tpl">
@@ -2673,7 +2708,16 @@
 				<div class="wrap-pagination">
 					<!-- Render Pagination-->
 				</div>
-				
+				<div class="content-mentoring-evaluation">
+				</div> 
+			</div>
+		</div>
+	</script>
+
+	<script type="text/template" id="mentoring-sessions-process-list-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<?php echo $__env->make('public.noresults', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 		</div>
 	</script>
@@ -2740,6 +2784,56 @@
 				<% } %>
 			<% } %>
 		</td>
+	</script>
+
+	<script type="text/template" id="mentoring-session-process-item-list-tpl">
+	<div class="row">
+		<div class="large-1 columns">
+				<span>
+					<i class="mdi mdi-human-greeting sky-blue mdi-24px"></i>
+				</span>
+		</div>
+		<div class="large-10 columns">
+		<% if (typeof(mentor) !== 'undefined' && mentor) { %>
+			<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
+			<p class="text-sm dark-text" style="margin:0;"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %> - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+		<% } else { %>
+			<h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4>
+			<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+		<% } %>
+		</div>
+		<div class="large-1 columns">
+			<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
+				<i class="mdi mdi-dots-vertical mdi-36px">
+				</i>
+			</a>
+		</div>
+		<div class="large-4 columns">
+			<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+				<li>
+					<div class="row">
+						<div class="large-8 columns">
+							<a href="#" class="modify__Session" >Modificar session</a>
+						</div>
+						<div class="large-4 right columns">
+							<i class="mdi mdi-calendar-clock mdi-24px"></i>
+						</div>
+					</div>
+				</li>
+				<li>
+					<div class="row">
+						<div class="large-8 columns">
+							<a href="#">Cancelar Sesion</a>
+						</div>
+						<div class="large-4 right columns">
+							<i class="mdi mdi-close mdi-24px"></i>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<br>
 	</script>
 
 	
