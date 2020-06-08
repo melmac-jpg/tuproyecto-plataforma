@@ -1,4 +1,4 @@
-<!-- <section id="compensar-info-talk">
+ <section id="compensar-info-talk">
     <div class="row">
         <div class="mobile-12 tablet-8 tablet-centered columns">
             <div class="text-center">
@@ -16,9 +16,9 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 10 de marzo de 2020</h5>
-                            <p class="talk-time">2:00 pm a 03:30 pm</p>
-                            <p class="talk-place">CALLE 146B N° 91 - 60</p>
+                            <h5>viernes, 12 de junio de 2020</h5>
+                            <p class="talk-time">2:30 pm a 4:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
                 </li>
@@ -28,9 +28,9 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 13 de marzo de 2020</h5>
+                            <h5>miércoles, 17 de junio de 2020</h5>
                             <p class="talk-time">8:30 am a 10:00 am</p>
-                            <p class="talk-place">CALLE 68 N° 6 - 27</p>
+                            <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
                 </li>
@@ -40,9 +40,9 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>lunes, 16 de marzo de 2020</h5>
-                            <p class="talk-time">8:30 am a 10:00 am</p>
-                            <p class="talk-place">Av.1°de Mayo, trans 73D-38c 91sur</p>
+                            <h5>viernes, 26 de junio de 2020</h5>
+                            <p class="talk-time">2:30 pm a 4:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
                 </li>
@@ -52,9 +52,9 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 18 de marzo de 2020</h5>
-							<p class="talk-time">2:00 pm a 03:30 pm</p>
-							<p class="talk-place">CALLE 14 N° 6 - 76</p>
+							<h5>jueves, 2 de julio de 2020</h5>
+							<p class="talk-time">2:30 pm a 4:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
                 </li>
@@ -64,4 +64,4 @@
             </div>
         </div>
     </div>
-</section> -->
+</section>
