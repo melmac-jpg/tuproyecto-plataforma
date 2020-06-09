@@ -33,7 +33,7 @@ app || (app = {});
         initialize : function(opts) {	
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onBackSession');
 
         	//Init Attributes
             this.configAlert = {
@@ -56,8 +56,8 @@ app || (app = {});
             });
 
             // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
+            // this.$wrapperBodySesion = this.$('.body-session-content');
+           
             this.$wrapperData = this.$('#mentoring-process-main');
 
             this.discussionList = new app.DiscussionList();
@@ -246,10 +246,10 @@ app || (app = {});
 
         onBackSession: function(e) {
             e.preventDefault();
-            attributes = this.collection.toJSON();
-            this.$('.body-session-content').html("");
-            //this.render();
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
+            console.log("onBackSession");  
+            this.$('#mentoring-process-main').html("");
+            this.referenceView();
+           
         },
 
         /**

@@ -11769,7 +11769,7 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-/**
+  /**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -11784,14 +11784,9 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
-        templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
-        templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
-        templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         events: {
             'click #button-confirm-sesion': 'onConfirmSesion',
-            'click #button-cancel-sesion': 'onCancelSesion',
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession'
+            'click #button-cancel-sesion': 'onCancelSesion'
         },
         parameters: {
             rol: '',
@@ -11874,14 +11869,14 @@ app || (app = {});
         onModifySession: function(e) {
             e.preventDefault(); 
             console.log("onModifySession");                         
-            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+           /// this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
             this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         onBackSession: function(e) {
             e.preventDefault();
             attributes = this.collection.toJSON();
-            this.$('.body-session-content').html( this.template(attributes) );
+            //this.$('.body-session-content').html( this.template(attributes) );
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
@@ -13203,6 +13198,8 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
+
+          
             this.configAlert = {
                 'wrapper': $('#modal-schedule-mentoring'),
                 'closeTime': 10000,
@@ -18552,7 +18549,7 @@ app || (app = {});
         initialize : function(opts) {	
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onBackSession');
 
         	//Init Attributes
             this.configAlert = {
@@ -18575,8 +18572,8 @@ app || (app = {});
             });
 
             // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
+            // this.$wrapperBodySesion = this.$('.body-session-content');
+           
             this.$wrapperData = this.$('#mentoring-process-main');
 
             this.discussionList = new app.DiscussionList();
@@ -18765,10 +18762,10 @@ app || (app = {});
 
         onBackSession: function(e) {
             e.preventDefault();
-            attributes = this.collection.toJSON();
-            //this.$('.body-session-content').html( this.template(attributes) );
-            this.render();
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
+            console.log("onBackSession");  
+            this.$('#mentoring-process-main').html("");
+            this.referenceView();
+           
         },
 
         /**
@@ -18777,7 +18774,7 @@ app || (app = {});
 
         addAllSession: function() {
             //this.$wrapperData.html('');
-            this.mentoringSessionList.forEach( this.addOneSession, this );
+            //this.mentoringSessionList.forEach( this.addOneSession, this );
         },
 
         loadSpinner: function(target, xhr, opts) {

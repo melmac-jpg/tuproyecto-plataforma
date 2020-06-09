@@ -2576,7 +2576,7 @@
 				<div class="small-12 columns">
 					<ul class="no-bullet">
 						<li><%- start +' hasta '+ end %></li>
-						<li><h6 class="inst-color-invert"><%- title %></h6></li>
+						<li><h6 class="inst-color-invert"><%- typeof title !== 'undefined' ? title : '' %></h6></li>
 					</ul>
 				</div>
 			</div>
@@ -3288,8 +3288,8 @@
 
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
 
-			<!-- codigo anterior
-			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
+			<!-- codigo anterior-->
+			<!-- <div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
 				<div class="row col-equal-height">
 					<div class="mobile-5 tablet-4 medium-3 columns end">
 						@if (Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
@@ -3301,11 +3301,11 @@
 										<i class="mdi mdi-presentation icon-btn vtop"></i>
 										Solicitar mentoría
 									</a>
-									<!--a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
+									<!-a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
 										<i class="mdi mdi-presentation icon-btn vtop"></i>
 										Solicitar mentoría
 									</a-->
-								</li>
+								<!--</li>
 								<li>
 									<a href="#" title="" id="recommendation-mentor" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Recomendar a un colega!">
 										<i class="mdi mdi-human-greeting icon-btn vtop"></i>
@@ -3317,8 +3317,8 @@
 						@endif
 					</div>
 				</div>
-			</div>
-			-->
+			</div> -->
+	
 
 			<div class="row container-profile">
 
