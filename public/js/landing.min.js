@@ -5312,12 +5312,10 @@ var app = app || {};
                     // pauseOnDotsHover: true
                 },
                     '.slick-slider-mentorias': {
-                        dots: true,
                         vertical: true,
                         slidesToShow: 4,
                         slidesToScroll: 1,
-                        arrows: true,
-                        autoplay: false,
+                        autoplay: true,
                         responsive: [
                             {
                                 breakpoint: 980,
