@@ -11769,7 +11769,7 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-/**
+  /**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -11784,6 +11784,10 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             rol: '',
             dataFilter: {}
@@ -11824,10 +11828,12 @@ app || (app = {});
 
            // attributes.rol = this.parameters['rol'];
        
-            this.$el.html( this.template(attributes) );
+            ///this.$el.html(  );
 
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
+            this.$wrapperBodySesion = this.$('.body-session-content');
+            this.$el.html( this.template(attributes));
            // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
 
@@ -11847,7 +11853,7 @@ app || (app = {});
                     //rol: this.parameters['rol']
                 }
             });
-            this.$el.append( view.render().el );
+            this.$('.body-session-content').append( view.render().el );
         
         
         },
@@ -11856,8 +11862,22 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
-           //this.$el.html('');
+            this.$('.body-session-content').html('');
             this.collection.forEach( this.addOne, this );
+        },
+
+        onModifySession: function(e) {
+            e.preventDefault(); 
+            console.log("onModifySession");                         
+           /// this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+            attributes = this.collection.toJSON();
+            //this.$('.body-session-content').html( this.template(attributes) );
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
         /**
@@ -12766,10 +12786,6 @@ app || (app = {});
 
     app.MentoringSessionListItemView = Backbone.View.extend({
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
-        events: {
-            'click #button-confirm-sesion': 'onConfirmSesion',
-            'click #button-cancel-sesion': 'onCancelSesion'
-        },
         parameters: {
             'rol': ''
         },
@@ -12820,9 +12836,19 @@ app || (app = {});
             e.preventDefault();
             var data = { 
                 '_token': $('meta[name="csrf-token"]').attr('content'),
-                'action': 'confirm-mentoring'
+                'action': 'confirm-mentoring',
+                'click .modify__Session': 'onModifySession',
+                'click .back__Tosession': 'onBackSession'
             };
             this.model.save(data, {patch:true, wait:true});
+        },
+
+       
+        onModifySession: function(e) {
+            e.preventDefault(); 
+            console.log("onModifySession");                         
+            //this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            //this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         /**
@@ -13172,6 +13198,8 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
+
+          
             this.configAlert = {
                 'wrapper': $('#modal-schedule-mentoring'),
                 'closeTime': 10000,
@@ -16657,7 +16685,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg',
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 
 			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser');
 
 
@@ -16679,7 +16707,7 @@ app || (app = {});
 			this.eventMentoring = new app.EventModel();
 			this.eventCalendarModel = new app.EventModel();
 			this.scheduleMentoring = new app.ConfirmScheduleMentoringView({ model:this.eventMentoring });
-            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });
+            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel }); 
 			this.scheduleAdviser = new app.ScheduleAdviserView({
                 model:this.eventMentoring
             });
@@ -16694,7 +16722,7 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
-
+			
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -16774,15 +16802,15 @@ app || (app = {});
 
 			if(window.Misc.checkSession(false)) {
 				// call image uploader crop
-				 this.setImgUploaderCrop();
+				this.setImgUploaderCrop();
 
-				// $(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
+				$(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
 
 				this.scheduleMentoring;
 				// set calendar
 				this.setCalendar();
 
-
+			
 			}
 
 			this.ready();
@@ -16863,7 +16891,7 @@ app || (app = {});
 			this.mentorAttachments.render();
 			var attributes = {};
 			attributes.codigo_proyecto = this.codigo_proyecto;
-
+				
 			  this.$calendarMentoring = this.$('#calendar-mentoring');
 			if( this.editMentor )
 				this.editMentor.render();
@@ -16875,7 +16903,7 @@ app || (app = {});
 		// ==============================================
 		setCalendar: function () {
             var _this = this;
-
+	
             this.$calendarMentoring.fullCalendar({
                 header: {
                   left: 'prevYear, prev,next, nextYear today',
@@ -16910,12 +16938,12 @@ app || (app = {});
                 select: this.onEventSelect,
                 eventClick: this.onEventClick
 			});
-
+			
 			if( this.$calendarMentoring.data('fullCalendar') !== undefined )
 				this.$calendarMentoring.fullCalendar('render');
 		},
-
-
+		
+	
 
 	 /**
         * response of events
@@ -16937,13 +16965,13 @@ app || (app = {});
 			};
 
 			var owner =  this.model.get('owner');
-
-
+		
+				
 		if( owner && attrsEvent['now'] < attrsEvent['end'])
 		{
 			this.renderEventEdit(attrsEvent);
 		}
-
+	   
 	},
 
 
@@ -16971,7 +16999,7 @@ app || (app = {});
 			this.renderEventEdit(attrsSchedule, calEvent);
 
 		}else if( calEvent.codigo_evento !== undefined && calEvent.className.indexOf('disabled') === -1 ){
-			this.renderEventScheduleAdviser(attrsSchedule, calEvent);
+			this.renderEventScheduleAdviser(attrsSchedule, calEvent);	
 		}
 		else if( calEvent.className.indexOf('disabled') === -1 ){
 			this.renderEventSchedule(attrsSchedule, calEvent);
@@ -16988,7 +17016,7 @@ app || (app = {});
 		}
 	},
 
-	renderEventEdit: function (attrsEvent, calEvent) {
+	renderEventEdit: function (attrsEvent, calEvent) {  
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
 		console.log("attrsEventRenderEventEdit", attrsEvent);
@@ -18505,11 +18533,11 @@ app || (app = {});
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         events: {
+            'click .modify__Session': 'onModifySession',
+            'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
-            'click .refuse__Mentoring': 'onRefuse',
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession'
+            'click .refuse__Mentoring': 'onRefuse'
         },
         parameters: {
         	//
@@ -18521,7 +18549,7 @@ app || (app = {});
         initialize : function(opts) {	
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onBackSession');
 
         	//Init Attributes
             this.configAlert = {
@@ -18544,8 +18572,8 @@ app || (app = {});
             });
 
             // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
+            // this.$wrapperBodySesion = this.$('.body-session-content');
+           
             this.$wrapperData = this.$('#mentoring-process-main');
 
             this.discussionList = new app.DiscussionList();
@@ -18694,20 +18722,6 @@ app || (app = {});
             // } });
         },
 
-        onModifySession: function(e) {
-            e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
-        },
-
-        onBackSession: function(e) {
-            e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateSessionContent());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
-        },
-
         // getFirstDataSessions: function(dataFilter, replace) {
         //     dataFilter || (dataFilter = {});
         //     replace || (replace = false);
@@ -18739,14 +18753,29 @@ app || (app = {});
         //     this.ready();
         // },
 
+        onModifySession: function(e) {
+            e.preventDefault(); 
+            console.log("onModifySession");                         
+            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+            console.log("onBackSession");  
+            this.$('#mentoring-process-main').html("");
+            this.referenceView();
+           
+        },
+
         /**
          * Render all view of Sessions
          */
 
-        // addAllSession: function() {
-        //     //this.$wrapperData.html('');
-        //     this.mentoringSessionList.forEach( this.addOneSession, this );
-        // },
+        addAllSession: function() {
+            //this.$wrapperData.html('');
+            //this.mentoringSessionList.forEach( this.addOneSession, this );
+        },
 
         loadSpinner: function(target, xhr, opts) {
             window.Misc.setSpinner( this.$el );

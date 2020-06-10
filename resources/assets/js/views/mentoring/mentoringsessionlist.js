@@ -1,4 +1,4 @@
-/**
+  /**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -13,6 +13,10 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             rol: '',
             dataFilter: {}
@@ -53,10 +57,12 @@ app || (app = {});
 
            // attributes.rol = this.parameters['rol'];
        
-            this.$el.html( this.template(attributes) );
+            ///this.$el.html(  );
 
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
+            this.$wrapperBodySesion = this.$('.body-session-content');
+            this.$el.html( this.template(attributes));
            // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
 
@@ -76,7 +82,7 @@ app || (app = {});
                     //rol: this.parameters['rol']
                 }
             });
-            this.$el.append( view.render().el );
+            this.$('.body-session-content').append( view.render().el );
         
         
         },
@@ -85,8 +91,22 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
-           //this.$el.html('');
+            this.$('.body-session-content').html('');
             this.collection.forEach( this.addOne, this );
+        },
+
+        onModifySession: function(e) {
+            e.preventDefault(); 
+            console.log("onModifySession");                         
+           /// this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+            attributes = this.collection.toJSON();
+            //this.$('.body-session-content').html( this.template(attributes) );
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
         /**
