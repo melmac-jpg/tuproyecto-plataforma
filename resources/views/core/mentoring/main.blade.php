@@ -387,30 +387,32 @@
                 </div>
             </div>
         </div>
-		<!-- conviertete en mentor -->
-		<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
-			<br>
-			<br>
-			<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-			<hr>
-		</div>
 
-		<!-- conviertete en mentor responsive -->
+		@if (!$mentor)
+			<!-- conviertete en mentor -->
+			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
+				<br>
+				<br>
+				<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <a href="<%- Route.route('mentoria.mentores.create') %>"><button class="btn btn-sm white-text radius"><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button></a> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
+				<hr>
+			</div>
 
-		<div class="full-width columns show-for-mobile-only gray-light-alt-bg" id="notification-add">
-			<br>
-			<div class="row">
-				<div class="mobile-2 columns">
-					<i class="mdi mdi-tie"></i>
-				</div>
-				<div class="mobile-9 columns">
-					<a class="white-text sky-blue-text text-lg">Conviértete en mentor</a>
-				</div>
-				<div class="mobile-1 columns">
-					<i class="mdi mdi-close gray-dark-text mdi-18px right text-center"></i>
+			<!-- conviertete en mentor responsive -->
+			<div class="full-width columns show-for-mobile-only gray-light-alt-bg" id="notification-add">
+				<br>
+				<div class="row">
+					<div class="mobile-2 columns">
+						<i class="mdi mdi-tie"></i>
+					</div>
+					<div class="mobile-9 columns">
+						<a class="white-text sky-blue-text text-lg">Conviértete en mentor</a>
+					</div>
+					<div class="mobile-1 columns">
+						<i class="mdi mdi-close gray-dark-text mdi-18px right text-center"></i>
+					</div>
 				</div>
 			</div>
-		</div>
+		@endif
 
 		<div id="container-sections-mentoring" class="">
 
@@ -1061,11 +1063,6 @@
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="">
 			<div class="row" style="margin-top: 30px;">
-				<div class="large-12 columns" id="notification-add">
-					<p class="text-center text-md thin-text gray-base-text">Aún no eres mentor &nbsp; <button class="btn btn-sm white-text radius "><i class="mdi mdi-tie white-text"></i>&nbsp; Conviértete en mentor</button> &nbsp; y obtén beneficios ayudando a otros a lograr sus metas</p>
-					<hr>
-				</div>
-
 				<div class="large-12 columns no-padding">
 				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
 					<div id="container-active-mentoring">
@@ -1162,9 +1159,6 @@
 
 
 		</div>
-
-
-
 	</script>
 
 	{{-- view mentoring questions on grid --}}
