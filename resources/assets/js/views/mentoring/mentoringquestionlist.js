@@ -14,7 +14,7 @@ app || (app = {});
         el: '#mentoring-questions',
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
         events: {
-            //
+            'click .redirect___Mentoring': 'onRedirectMentoring',
         },
         parameters: {
             dataFilter: {}
@@ -343,6 +343,16 @@ app || (app = {});
                     });
                 }
             }
+        },
+
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+            
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
         }
     });
 

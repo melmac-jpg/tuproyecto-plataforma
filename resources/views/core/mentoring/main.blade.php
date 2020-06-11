@@ -891,42 +891,7 @@
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 				</div>
 				<div class="large-4 columns">
-					<a href="#" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
-					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
-				</div>
-				<div class="large-3 columns">
-					<% if(emprendedor) { %>
-						<h5 class="text-sm gray-base-text">
-							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-								<i class="mdi mdi-lightbulb white-text"></i>
-							</span>
-							&nbsp;Tu rol es emprendedor
-						</h5>
-					<% } else { %>
-						<h5 class="text-sm gray-base-text">
-							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-								<i class="mdi mdi-tie white-text"></i>
-							</span>
-							&nbsp;Tu rol es mentor
-						</h5>
-					<% } %>
-				</div>
-				<div class="large-4 columns">
-					<% if(emprendedor) { %>
-						<p class="text-sm gray-base-text">Ultima actividad</p>
-						<h4 class="text-md gray-base-text"><%- short_name_mentor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
-					<% } else { %>
-						<p class="text-sm gray-base-text">Ultima actividad</p>
-						<h4 class="text-md gray-base-text"><%- short_name_emprendedor %><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
-					<% } %>
-				</div>
-			</div>
-			<div class="rows panel rounded z-depth-1 columns">
-				<div class="large-1 mobile-12 columns">
-					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-				</div>
-				<div class="large-4 columns">
-					<a href="#" data-session="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
 					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
@@ -965,7 +930,7 @@
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
 			<div class="large-4 columns">
-				<a href="#" class="goSession" data-session="<%- codigo_mentoria %>"><h4 class="text-md gray-base-text"><%- description %></h4></a>
+				<h4 class="text-md gray-base-text"><%- description %></h4>
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
@@ -1012,7 +977,7 @@
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 				</div>
 				<div class="large-4 columns">
-					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
 					<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 				</div>
 				<div class="large-3 columns">
@@ -1114,6 +1079,7 @@
 				<!-- soluciones de sesion -->
 
 				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de Sesión</h4>
 					<div id="container-session-mentoring">
 						{{-- Render template session-mentoring --}}
 					</div>
@@ -1609,67 +1575,43 @@
 					<!-- componente de chat -->
 
 					<div class="large-6 columns">
-						<div class="panel z-depth-1 no-padding">
-
-							<!-- header chat -->
-
-							<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-								<div class="row">
-									<div class="large-6 columns">
-										<h4 class="dark-text thin-text">chat</h4>
-									</div>
-									<div class="large-6 columns">
-										<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-										<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size30 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-									</div>
-								</div>
-							</div>
-
-							<!-- body chat -->
-
-							<div class="panel-body">
-								<div class="row" style="padding:30px;">
+						<% if(estado === window._tp.getState['pending']) { %>
+							<div class="row">
+								<div class="panel-content radius" id="wrapper-posts-discussion">
 									<div class="large-1 columns">
-										<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												<span>
+													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+												</span>
 									</div>
-									<div class="panel large-10 large-offset-1 columns gray-light-alt-bg" style="border:0;border-radius:10px;">
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-										<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-									</div>
-									<div class="panel large-10 columns gray-light-alt-bg" style="border:0;margin-bottom: 3rem;border-radius:10px;">
-										<p class="text-sm dark-text" style="margin:0;">Ricardo P. Sheppherd  - &nbsp; <small class="text-sm gray-base-text">Lunes 22 de abril del 2020, 17:20 </small></p>
-										<p class="text-sm gray-dark-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque rerum porro necessitatibus vel sapiente!</p>
-									</div>
-									<div class="large-1 columns">
-										<img src="{{ Auth::user()->imagen_usuario }}" class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-									</div>
-								</div>
-							</div>
-
-							<!-- footer chat -->
-
-							<div class="panel-footer">
-								<div class="row gray-light-alt-bg full-width" style="padding:15px;margin:0;">
 									<div class="large-11 columns">
-										<input type="text" style="background: lightgray;
-																	border-radius: 5px;
-																	border: none;
-																	margin: 0;
-																	text-indent:8px;">
+										<% if (mentor) { %>
+											<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
+										<% } else { %>
+											<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
+										<% } %>
 									</div>
-									<div class="large-1 columns">
-										<a>
-											<i class="mdi mdi-send gray-light mdi-24px center"></i>
-										</a>
-									</div>
-
 								</div>
 							</div>
-						</div>
+						<% } else { %>
+							<div class="panel-content radius" id="wrapper-posts-discussion">
+								@if(Auth::check())
+									<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) ){ %>
+										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ) !!}
+											<div class="textarea-post-discussion clearfix">
+												<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+												<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+											</div>
+											<input type="hidden" name="codigo_asesoria" value="<%= codigo_mentoria %>" />
+										{!! Form::close() !!}
+								@endif
+									<% } %>
+								@include('public.noresults', ['message' => 'No hay discusiones'])
+								<section id="discussion-posts-wrap" class="">
+									{{-- Render Tasks template --}}
+								</section>
+							</div>
+						<% } %>
 					</div>
 
 					<!-- componente adjuntos -->

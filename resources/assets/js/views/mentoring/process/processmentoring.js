@@ -12,6 +12,9 @@ app || (app = {});
     app.ProcessMentoringList = Backbone.View.extend({
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-process').html() || '') ),
+        events: {
+            'click .redirect___Mentoring': 'onRedirectMentoring',
+        },
         parameters: {
         	'titleConfirm': ''
         },
@@ -241,6 +244,16 @@ app || (app = {});
         addAllSession: function() {
             this.$wrapperData.html('');
             this.mentoringSessionList.forEach( this.addOneSession, this );
+        },
+
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
         },
 
              /**

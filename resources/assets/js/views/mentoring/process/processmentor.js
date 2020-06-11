@@ -69,10 +69,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
           
-
-
-        
-           
             this.mentoringSessionList.getFirstPage();
             //this.mentoringSessionList.trigger('getDataSessions');
             console.log("initList",  this.mentoringSessionList);
