@@ -1,0 +1,35 @@
+#{$wrapper-land}.wrapper-bwee {
+
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+
+
+
+  /**
+  * =========================
+  * Structure styles
+  * =========================
+  */
+
+  // @extend %bolivar-header !optional;
+    @extend %bwee-header !optional;
+
+  #{$main-land} {
+
+    @extend %bwee-banner !optional;
+    @extend %bwee-section1 !optional;
+    @extend %bwee-section2 !optional;
+    @extend %bwee-footer !optional;
+
+
+    /**
+    * =========================
+    * Sections styles
+    * =========================
+    */
+  }
+}
+
