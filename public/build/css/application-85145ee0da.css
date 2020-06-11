@@ -68189,50 +68189,57 @@ ul.format-countdown > li {
     top: -5px;
     border: 2px solid #FFFFFF;
     overflow: visible; }
-/* line 23, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
-#main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .panel-content {
-  margin-top: 1.25rem; }
-/* line 27, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
-#main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .description-knowledge-mentor {
-  margin-bottom: 2.5rem; }
-/* line 32, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+/* line 22, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+#main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor {
+  margin-top: 1.5rem; }
+  @media only screen and (min-width: 0em) and (max-width: 30em) {
+    /* line 22, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+    #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor {
+      margin-top: 0; } }
+  /* line 27, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+  #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .panel-content {
+    margin-top: 1.25rem; }
+  /* line 31, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+  #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .description-knowledge-mentor {
+    margin-bottom: 2.5rem; }
+/* line 36, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
 #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor {
   padding: 0rem 0.6rem; }
-  /* line 34, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+  /* line 38, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
   #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile {
     border-bottom: 1px solid gray; }
-    /* line 36, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+    /* line 40, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
     #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .padding-1 {
       padding: 1rem; }
-      /* line 38, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+      /* line 42, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
       #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .padding-1 .no-bullet {
         margin-left: 110px; }
-        /* line 42, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+        /* line 46, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
         #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .padding-1 .no-bullet li #myModal .gray-dark-bg {
           padding: 15px 0px; }
-        /* line 46, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+        /* line 50, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
         #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .padding-1 .no-bullet li #myModal .body-modal {
           padding: 25px; }
-        /* line 49, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+        /* line 53, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
         #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .padding-1 .no-bullet li #myModal button.white-bg {
           border: 0; }
     @media only screen and (min-width: 0em) and (max-width: 30em) {
-      /* line 56, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+      /* line 60, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
       #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab {
         display: none; } }
-    /* line 60, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+    /* line 64, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
     #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-navigation, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav-alt, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sidemenu, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-choice {
       position: relative;
       bottom: -118px;
       right: -6px; }
-      /* line 65, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+      /* line 69, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
       #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs .tab-title, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-navigation .tab-title, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav .tab-title, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav-alt .tab-title, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sidemenu .tab-title, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-choice .tab-title {
         padding: 0px 20px;
         border-bottom: 1px solid gray; }
-        /* line 68, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+        /* line 72, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
         #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs .tab-title a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-navigation .tab-title a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav .tab-title a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav-alt .tab-title a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sidemenu .tab-title a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-choice .tab-title a {
           border: none; }
-      /* line 72, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+      /* line 76, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
       #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs .active, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-navigation .active, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav .active, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav-alt .active, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sidemenu .active, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-choice .active {
         background: white;
         border-top: 1px solid grey;
@@ -68241,7 +68248,7 @@ ul.format-countdown > li {
         border-bottom: 0px;
         padding: 0px 20px;
         border-radius: 5px 5px 0px 0px; }
-        /* line 80, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+        /* line 84, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
         #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs .active a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-navigation .active a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav .active a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sub-nav-alt .active a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-sidemenu .active a, #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section .container-profile #content-profile-mentor .header-profile .container-tab .tabs-choice .active a {
           border: none; }
 

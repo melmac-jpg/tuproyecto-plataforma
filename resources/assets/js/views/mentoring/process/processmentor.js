@@ -17,11 +17,11 @@ app || (app = {});
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         events: {
+            'click .modify__Session': 'onModifySession',
+            'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
-            'click .refuse__Mentoring': 'onRefuse',
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession'
+            'click .refuse__Mentoring': 'onRefuse'
         },
         parameters: {
         	//
@@ -33,7 +33,7 @@ app || (app = {});
         initialize : function(opts) {	
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onBackSession');
 
         	//Init Attributes
             this.configAlert = {
@@ -56,8 +56,8 @@ app || (app = {});
             });
 
             // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
+            // this.$wrapperBodySesion = this.$('.body-session-content');
+           
             this.$wrapperData = this.$('#mentoring-process-main');
 
             this.discussionList = new app.DiscussionList();
@@ -202,20 +202,6 @@ app || (app = {});
             // } });
         },
 
-        onModifySession: function(e) {
-            e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
-        },
-
-        onBackSession: function(e) {
-            e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateSessionContent());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
-        },
-
         // getFirstDataSessions: function(dataFilter, replace) {
         //     dataFilter || (dataFilter = {});
         //     replace || (replace = false);
@@ -247,14 +233,29 @@ app || (app = {});
         //     this.ready();
         // },
 
+        onModifySession: function(e) {
+            e.preventDefault(); 
+            console.log("onModifySession");                         
+            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+            console.log("onBackSession");  
+            this.$('#mentoring-process-main').html("");
+            this.referenceView();
+           
+        },
+
         /**
          * Render all view of Sessions
          */
 
-        // addAllSession: function() {
-        //     //this.$wrapperData.html('');
-        //     this.mentoringSessionList.forEach( this.addOneSession, this );
-        // },
+        addAllSession: function() {
+            //this.$wrapperData.html('');
+            //this.mentoringSessionList.forEach( this.addOneSession, this );
+        },
 
         loadSpinner: function(target, xhr, opts) {
             window.Misc.setSpinner( this.$el );
