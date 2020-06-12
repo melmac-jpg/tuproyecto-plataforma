@@ -35,6 +35,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\Confirm::class,
             \App\Http\Middleware\Requirements::class,
             \App\Http\Middleware\Commitment::class,
+            \App\Http\Middleware\GeneralCommitment::class,
 			\App\Http\Middleware\EncuestaGeneral::class
         ],
         'api' => [
