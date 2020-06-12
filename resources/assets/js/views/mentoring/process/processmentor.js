@@ -71,7 +71,7 @@ app || (app = {});
           
             this.mentoringSessionList.getFirstPage();
             //this.mentoringSessionList.trigger('getDataSessions');
-            console.log("initList",  this.mentoringSessionList);
+            // console.log("initList",  this.mentoringSessionList);
         },
 
         /*
@@ -81,7 +81,9 @@ app || (app = {});
             var attributes = {};
             // attributes['tab'] = 'process';
 
+            this.$wrapperDocuments = this.$('#wrap-documents');
             this.$wrapperRenderSession = this.$('#mentoring-session');
+
 
             this.referenceView();            
         },
@@ -104,10 +106,9 @@ app || (app = {});
         referenceView: function() {
        
             var attributes = this.model.toJSON();
-            console.log('processmentorData', attributes);
-            console.log('sessionslist', this.mentoringSessionList.toJSON());
-            console.log('parameters',this.parameters);
-
+            // console.log('processmentorData', attributes);
+            // console.log('sessionslist', this.mentoringSessionList.toJSON());
+            // console.log('parameters',this.parameters);
             this.$wrapperRenderSession.html( this.template(attributes) );
            // this.$wrapperSessions = this.$wrapperRenderSession.find('#container-sessions-proccess-list');
            
@@ -119,7 +120,7 @@ app || (app = {});
             }
 
             this.mentoringSessions = new app.MentoringSessionListView({
-                el:'#container-sessions-proccess-list', 
+                el:'#container-swrapperDocumentsessions-proccess-list', 
                 collection: this.mentoringSessionList,
                 parameters: {
                     
@@ -146,6 +147,18 @@ app || (app = {});
             //     //     }, this.parameters['dataFilter'])
             //     // }
             // });
+
+
+            // Instance of Documents of Advice
+            this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
+                el: this.$wrapperRenderSession.find('#wrap-documents'),
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentoringQuestionDocuments.render();
             
             this.discussionListView = new app.DiscussionListView({
                 collection: this.discussionList,
