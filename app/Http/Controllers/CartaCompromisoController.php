@@ -135,7 +135,7 @@ class CartaCompromisoController extends Controller
 	 */
 	public function show($id)
 	{
-		    //$codigo_carta_compromiso = $id;
+		
 		//Decrypt src-params
 		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
@@ -203,16 +203,7 @@ class CartaCompromisoController extends Controller
 		
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
-		
-						switch ($dataCommitment->codigo_clase_emprendimiento) {
-							case ClaseEmprendimiento::getTypeClass('project'):
-								$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso_project', $data)->render());
-							break;
-		
-							case ClaseEmprendimiento::getTypeClass('company'):
-								$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
-							break;
-						}
+						$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
 		
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
