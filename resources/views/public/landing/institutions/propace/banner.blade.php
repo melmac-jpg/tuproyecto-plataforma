@@ -8,9 +8,11 @@
 					</h1>
 					<p>
 						Comparta experiencias, intereses y conocimiento a través de nuestra comunidad especializada y creada por PROPACE para los cuidadores.</p>
-					<button class="button uppercase">
-						Conozca mas
-					</button>
+					<a href="blog">
+						<button class="button uppercase">
+							Conozca mas
+						</button>
+					</a>
 				</div>
 			</div>
 	</div>
