@@ -12,6 +12,8 @@ app || (app = {});
     app.ProcessMentoringList = Backbone.View.extend({
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-process').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-tpl').html() || '') ),
+        templateNotResultMentoring: _.template( ($('#not-result-mentoring-tpl').html() || '') ),
         events: {
             'click .redirect___Mentoring': 'onRedirectMentoring',
         },
@@ -184,8 +186,18 @@ app || (app = {});
         },
 
         onReset: function(collection) {
+
             this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+
+            if (this.collection.length > 0) {
+                this.collection.forEach( this.addOne, this );
+            } else {
+                this.notResultSessions();
+            }
+        },
+
+        notResultSessions: function() {
+            this.$wrapperSessions.html(this.templateNotResultSessions());
         },
 
         addOneMentoring: function(model) {
@@ -218,8 +230,19 @@ app || (app = {});
         },
 
         onResetMentoring: function(collection) {
+            
             this.$wrapperData.html('');
-            this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+
+            if (this.mentoringQuestionList.length) {
+                this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+            } else {
+                this.notResultMentoring();
+            }
+        },
+
+        notResultMentoring: function() {
+            this.$wrapperMentoringPending.html(this.templateNotResultMentoring());
+            this.$wrapperMentoringFinish.html(this.templateNotResultMentoring());
         },
 
         addOneSession: function (mentoringModel) {

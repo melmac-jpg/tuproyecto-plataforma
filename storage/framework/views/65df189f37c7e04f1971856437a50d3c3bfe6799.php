@@ -643,18 +643,18 @@
 
 
 				<!-- soluciones de sesion -->
-
-				<div id="container-sessions-proccess">
 				<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
+				<div id="container-sessions-proccess">
 					<!-- Render template-->
 				</div>
 
 				<!-- solicitudes de mentoria -->
-
+				<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
 				<div id="container-mentoring-pending-proccess">
 					<!-- Render template-->
 				</div>
 
+				<h4 class="text-lg gray-base-text">Mentorías</h4>
 				<!-- mentorias -->
 				<div id="container-mentoring-finish-proccess">
 					<!-- Render template-->
@@ -890,6 +890,14 @@
 
 	</script>
 
+	<script type="text/template" id="not-result-mentoring-tpl">
+		<p><b> No se han encontrado mentorias </b></p>
+	</script>
+
+	<script type="text/template" id="not-result-sessions-tpl"> 
+		<p><b> No se han encontrado solicitudes de sesiones </b></p>
+	</script>
+
 	
 	<script type="text/template" id="active-mentoring-tpl">
 			<div class="rows panel rounded z-depth-1 columns">
@@ -977,7 +985,6 @@
 
 	<script type="text/template" id="mentoring-finished-tpl">
 		<div class="large-12 columns no-padding">
-			<h4 class="text-lg gray-base-text">Mentorías</h4>
 			<div class="rows panel rounded z-depth-1 columns">
 				<div class="large-1 columns">
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1018,7 +1025,6 @@
 	</script>
 
 	<script type="text/template" id="mentoring-pending-tpl">
-		<h4 class="text-lg gray-base-text">Solicitudes de mentoria</h4>
 		<div class="rows panel rounded z-depth-1 columns">
 			<div class="large-1 columns">
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1070,8 +1076,6 @@
 				<div class="large-12 columns no-padding">
 				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
 					<div id="container-active-mentoring">
-				
-			
 						
 					</div>
 				</div>
@@ -1090,8 +1094,9 @@
 
 
 				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitud de mentoria</h4>
 					<div id="container-mentoring-pending">
-
+						
 					</div>
 				</div>
 
