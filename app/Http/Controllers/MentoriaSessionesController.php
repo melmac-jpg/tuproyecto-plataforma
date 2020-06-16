@@ -59,12 +59,12 @@ class MentoriaSessionesController extends Controller
     public function show(Request $request, $id)
     {
         $data = $request->all();
-        
+
         list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
         if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
             abort(403);
-        }        
-   
+        }
+
         $advice = Asesoria::getMentoring($codigo_asesoria);
         if(!$advice instanceof Asesoria) {
             abort(404);

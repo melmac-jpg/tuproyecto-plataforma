@@ -358,18 +358,21 @@ class Asesoria extends Model {
         $object->ultimo_ingreso_mentor = $advice->ultimo_ingreso_mentor;
         $object->ultimo_ingreso_mentor_ago = $advice->ultimo_ingreso_mentor ? TuProyecto::timeAgo($advice->ultimo_ingreso_mentor) : '';
 		$object->evaluation_mentor = $advice->evaluation_mentor;
-		
+
 		if($advice->mentor instanceof Usuario) {
 			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor->codigo_usuario ? true : false;
 		}else{
 			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor ? true : false;
 		}
-		
+
 
 		$object->url_profile = $advice->usuario->getProfileUrl();
 
+		// Data sessions
+		$object->sessions = [];
+
 		return $object;
-   	}
+	}
 
    	public function getAllowedUsers()
   	{
