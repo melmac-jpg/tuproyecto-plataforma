@@ -1677,29 +1677,31 @@ class Innpulsa
 	 * Custom scoring empodera 2020
 	 */
 
-	 public static function getScoring__4252__Empodera2020() {
+	 public static function getScoring__4252__Empodera2020($user) {
 		$query = RespuestaEncuesta::query();
 		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4252);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4252);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6993);
 		return $query->first();
 	 }
 
-	 public static function getScoring__4251__Empodera2020() {
+	 public static function getScoring__4251__Empodera2020($user) {
 		$query = RespuestaEncuesta::query();
 		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_pregunta_encuesta', '=', 4251);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4251);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 6983);
 		return $query->first();
 	 }
 
-	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {
-		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020()->value) ? 5 : 0;
-		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020()->value) ? 5 : 0;
+	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
+		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
+		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 
 		$query = RespuestaEncuesta::query();
 		$query->select(

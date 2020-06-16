@@ -83,8 +83,7 @@ app || (app = {});
 		render: function() {
 
 			var _this = this,
-				attributes = this.model.toJSON();
-
+			attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
