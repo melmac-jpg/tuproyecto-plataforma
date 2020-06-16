@@ -20,7 +20,7 @@
 			
 			<?php echo $__env->make('public.landing.institutions.propace.comunity', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			<?php echo $__env->make('public.landing.institutions.propace.advantage', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-			<?php echo $__env->make('public.landing.institutions.propace.form', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+			
 		</div>
 
 		<footer class="footer" id="footer-land">

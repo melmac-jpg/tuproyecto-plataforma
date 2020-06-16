@@ -18,8 +18,8 @@
 						<label>  Ayuda </label><br><br>
 					</div>
 					<div class="large-6 tablet-6 columns no-padding">
-						<label> beweeinc.com </label><br><br>
-						<label>  tuproyecto.com </label><br><br>
+						<a href="beweeinc.com"><label> beweeinc.com </label></a><br><br>
+						<a href="https://coposoftware.com/"><label>  tuproyecto.com </label></a><br><br>
 						<label> Ventas </label><br><br>
 						<label> Formación </label><br><br>
 						<label>   Recursos </label><br><br>
@@ -58,8 +58,8 @@
 						<label>  Ayuda </label><br><br>
 					</div>
 					<div class="large-6 mobile-6 tablet-6 columns no-padding">
-						<label> beweeinc.com </label><br><br>
-						<label>  tuproyecto.com </label><br><br>
+						<a href="beweeinc.com"><label> beweeinc.com </label></a><br><br>
+						<a href="https://coposoftware.com/"><label>  tuproyecto.com </label></a><br><br>
 						<label> Ventas </label><br><br>
 						<label> Formación </label><br><br>
 						<label>   Recursos </label><br><br>

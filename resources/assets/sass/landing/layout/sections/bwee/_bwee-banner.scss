@@ -1,12 +1,12 @@
 %bwee-banner {
   #bwee-banner{
-    height: 820px;
+    height: 770px;
     @media #{$mobile-only}{
       height: 600px;
     }
     .bwee-background{
-      padding-top: 50px;
-      height: 820px;
+      padding: 50px 170px;
+      height: 770px;
       background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/hero-bwee-background.png');
       background-size: cover;
       background-repeat: no-repeat;

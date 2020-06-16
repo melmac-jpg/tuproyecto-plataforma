@@ -13,15 +13,15 @@
 				</div>
 				<!-- ICONOS REDES MOBIL-->
 				<div class="mobile-12 show-for-mobile-only" id="contenedor-redes">
-					<a href="https://www.facebook.com/DesarrolloEconomicoCali/" target="_blank" class="">
+					<a href="https://www.instagram.com/propace.cuidadores/" target="_blank" class="">
 						<i class="mdi mdi-instagram mdi-30"></i>
 					</a>
 
-					<a href="https://twitter.com/deconomicocali?lang=es" target="_blank" class="">
+					<a href="https://www.facebook.com/PropaceCuidadores/" target="_blank" class="">
 						<i class="mdi mdi-facebook mdi-30"></i>
 					</a>
 
-					<a href="https://www.youtube.com/user/AlcaldiadeCaliTV" target="_blank" class="">
+					<a href="https://www.youtube.com/channel/UCBsNN6OIvt-_NE6-z1mtTSQ" target="_blank" class="">
 						<i class="mdi mdi-youtube mdi-30"></i>
 					</a>
 				</div>
@@ -29,20 +29,20 @@
 				<div class="xlarge-4 medium-7 tablet-7 mobile-12 columns">
 					<h3>CONOZCA NUESTRA OFERTA DE CAPACITACIÓN PRESENCIAL</h3>
 					<br><p>
-						Visitenos en <a href="www.propace.org">www.propace.org</a> y conozca más sobre nosotros y nuestra labor.
+						Visitenos en <a href="http://www.propace.org">www.propace.org</a> y conozca más sobre nosotros y nuestra labor.
 					</p>
 				</div>
 				<!-- REDES -->
 				<div class="xlarge-2 medium-3 tablet-3 columns right hide-for-mobile-only" id="contenedor-redes">
-					<a href="https://www.facebook.com/DesarrolloEconomicoCali/" target="_blank" class="">
+					<a href="https://www.instagram.com/propace.cuidadores/" target="_blank" class="">
 						<i class="mdi mdi-instagram mdi-30"></i>
 					</a>
 
-					<a href="https://twitter.com/deconomicocali?lang=es" target="_blank" class="">
+					<a href="https://www.facebook.com/PropaceCuidadores/" target="_blank" class="">
 						<i class="mdi mdi-facebook mdi-30"></i>
 					</a>
 
-					<a href="https://www.youtube.com/user/AlcaldiadeCaliTV" target="_blank" class="">
+					<a href="https://www.youtube.com/channel/UCBsNN6OIvt-_NE6-z1mtTSQ" target="_blank" class="">
 						<i class="mdi mdi-youtube mdi-30"></i>
 					</a>
 				</div>

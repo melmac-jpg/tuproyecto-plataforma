@@ -33,7 +33,7 @@
 			</div>
 		</div>
 		<div class="show-for-medium-up">
-			<div class="large-6 tablet-6 mobile-12 column">
+			<div class="large-6 tablet-6 mobile-12 column paragraph-vpadding-top">
 				<div class="rows">
 					<div class="large-10 no-padding columns">
 						<h5>STEAM en Colombia</h5>
@@ -48,7 +48,7 @@
 				<p class="text-xsm paragraph-vpadding-both dark-texth">STEAM y el COVID: Soluciones locales en tiempos de pandemia.</p>
 				<hr id="lineunique">
 			</div>
-			<div class="large-6 tablet-6 mobile-12 column">
+			<div class="large-6 tablet-6 mobile-12 column paragraph-vpadding-top">
 				<div class="rows">
 					<div class="large-10 no-padding columns">
 						<h5>W(Study too!)FH: Llegó para quedarse?</h5>

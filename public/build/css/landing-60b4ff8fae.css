@@ -77766,7 +77766,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-size: 10px;
           font-family: "FiraSans Regular"; }
       /* line 55, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
-      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div button {
+      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div a.button {
         width: 80%;
         font-weight: bold;
         background: #AE1026;
@@ -77789,15 +77789,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-banner.scss */
 #wrapper-land.wrapper-bwee #bwee-banner {
-  height: 820px; }
+  height: 770px; }
   @media only screen and (min-width: 0em) and (max-width: 30em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-banner.scss */
     #wrapper-land.wrapper-bwee #bwee-banner {
       height: 600px; } }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-banner.scss */
   #wrapper-land.wrapper-bwee #bwee-banner .bwee-background {
-    padding-top: 50px;
-    height: 820px;
+    padding: 50px 170px;
+    height: 770px;
     background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/hero-bwee-background.png");
     background-size: cover;
     background-repeat: no-repeat;
@@ -77828,19 +77828,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   font-family: 'Lato';
   color: #361399; }
 /* line 7, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-section1.scss */
-#wrapper-land.wrapper-bwee .rows #contenedor-info {
+#wrapper-land.wrapper-bwee #bluebar #contenedor-info {
   height: 75px;
   background: #031362;
   padding: 1rem 0rem; }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-section1.scss */
-  #wrapper-land.wrapper-bwee .rows #contenedor-info p {
+  #wrapper-land.wrapper-bwee #bluebar #contenedor-info p {
     font-family: 'Lato';
     letter-spacing: 1px;
     font-weight: bold;
     line-height: 40px;
     color: white; }
   /* line 18, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-section1.scss */
-  #wrapper-land.wrapper-bwee .rows #contenedor-info button {
+  #wrapper-land.wrapper-bwee #bluebar #contenedor-info button {
     background: #272859;
     font-weight: bold;
     border-radius: 8px;

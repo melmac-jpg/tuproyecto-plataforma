@@ -45,14 +45,16 @@
 					<h1 class="text-center">Únase a nuestra comunidad virtual</h1>
 				</div>
 				<div class="xlarge-2 medium-2 columns left" id="boton-comunidad3">
-					<button>Registrese</button>
+					<a href="register">
+						<button>Registrese</button>
+					</a>
 				</div>
 			</div>
 		</div>
 	</div>
 	<!-- SECCION UNASE A NUESTRA COMUNIDAD VIRTUAL TABLET-->
 	<div class="rows show-for-tablet-only hide-for-medium-up">
-		<div class="xlarge-10 medium-10 xlarge-offset-1 medium-offset-1" id="contenedor-comunidad3">
+		<div class="medium-10 xlarge-offset-1 medium-offset-1" id="contenedor-comunidad3">
 			<div class="row">
 				<div class="tablet-8 tablet-offset-2" id="texto-comunidad3">
 					<h1 class="text-center">Únase a nuestra comunidad virtual</h1>
@@ -61,7 +63,9 @@
 					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/propace/comunity/logo_propace_dark.png" />
 				</div>
 				<div class="tablet-3 columns left" id="boton-comunidad3">
-					<button>Registrese</button>
+					<a href="register">
+						<button>Registrese</button>
+					</a>
 				</div>
 			</div>
 		</div>
@@ -74,7 +78,9 @@
 					<h1 class="text-center">Únase a nuestra comunidad virtual</h1>
 				</div>
 				<div class="mobile-12" id="boton-comunidad3">
-					<button>Registrese</button>
+					<a href="register">
+						<button>Registrese</button>
+					</a>
 				</div>
 			</div>
 		</div>
