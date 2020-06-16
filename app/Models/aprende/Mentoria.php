@@ -369,12 +369,12 @@ class Mentoria extends Model {
 
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
-				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-				//->whereIn('mentoria_institucion.codigo_estado', [ Estado::getState('pending') ]);
+				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
 		});
 
 		$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		
+		$query->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
@@ -495,6 +495,7 @@ class Mentoria extends Model {
 		// Dates of session
 		// TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria])
 		$object->codigo_mentoria = TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria]);
+		$object->id_mentoria = $mentoring->codigo_mentoria;
 		$object->description = $mentoring->descripcion;
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
@@ -523,6 +524,18 @@ class Mentoria extends Model {
         $object->ultimo_ingreso_mentor_ago = $mentoring->ultimo_ingreso_mentor ? TuProyecto::timeAgo($mentoring->ultimo_ingreso_mentor) : '';
 		$object->evaluation_mentor = $mentoring->evaluation_mentor;
 		$object->mentor = Auth::user()->codigo_usuario == $mentoring->mentor ? true : false;
+
+		$dataobjectives = $mentoring->objetivos()->where('codigo_estado', Estado::getState('active'))->get();
+		$objectives = [];
+		if(count($dataobjectives) > 0) {
+			foreach ($dataobjectives as $objective) {
+				$objetivo = new \stdClass();
+				$objetivo->codigo_objetivo_mentoria = $objective->codigo_objetivo_mentoria;
+				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
+				$objectives[] = $objetivo;
+			}
+		}
+		$object->objetivos = $objectives;
 
 		// $object->url_profile = $mentoring->usuario->getProfileUrl();
 
