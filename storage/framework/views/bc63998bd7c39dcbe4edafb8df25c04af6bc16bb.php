@@ -45,9 +45,7 @@
 					<h1 class="text-center">Únase a nuestra comunidad virtual</h1>
 				</div>
 				<div class="xlarge-2 medium-2 columns left" id="boton-comunidad3">
-					<a href="register">
-						<button>Registrese</button>
-					</a>
+					<button>Registrese</button>
 				</div>
 			</div>
 		</div>

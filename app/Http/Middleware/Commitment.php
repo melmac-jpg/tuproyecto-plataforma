@@ -50,7 +50,7 @@ class Commitment
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]) && !Auth::user()->hasRole('seller'))
 		{
 			if($request->segment(1) == 'marketplace') {
-				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
+				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitmentThreeChallenge();
 				if(!$dataCommitment instanceof CartaCompromisoCompra) {
 					abort(403);
 				}elseif (in_array($dataCommitment->codigo_estado_fase_3, [Estado::getState('no_linked')])) {

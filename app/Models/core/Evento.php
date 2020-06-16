@@ -268,8 +268,9 @@ class Evento extends Model {
 			// Case schedule
 		    case 'schedule':
 				// Filter Events
-		    	$query->where(function ($query) {
-                    
+			
+		    	$query->where(function ($query) use ($filters) {
+                 
                     $query->whereRaw("usuario_evento.codigo_usuario_institucion  IN (
                         SELECT usuario_institucion.codigo_usuario_institucion FROM core.usuario_institucion 
                         JOIN core.evento_institucion ON usuario_institucion.codigo_institucion = evento_institucion.codigo_institucion 
@@ -280,12 +281,18 @@ class Evento extends Model {
         
                     $query->orWhere('mentoria.codigo_usuario', '=', Auth::user()->codigo_usuario);
 				    // Decrypt src-params
-			    	if(!empty($filters['codigo_usuario'])){                                                                                                                                 
-						list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
-						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-							abort(403);
+			    	if(isset($filters['codigo_usuario']) && !empty($filters['codigo_usuario'])){    	
+						if(is_numeric($filters['codigo_usuario'])){
+							$codigo_usuario = (int) $filters['codigo_usuario'];
+						}else{
+							list($codigo_usuario) = TuProyecto::decryptSrcParams($filters['codigo_usuario']);
 						}
-                        $query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);     
+						
+						if( !empty($codigo_usuario) && is_numeric($codigo_usuario)) {
+							$query->orWhere('evento.codigo_usuario', '=', $codigo_usuario);  
+						}
+						
+                          
 					}else{
                         $query->orWhere('evento.codigo_usuario', '=', Auth::user()->codigo_usuario);                            
                                  
@@ -301,9 +308,10 @@ class Evento extends Model {
 
 				if(!empty($filters['event']) && $filters['event'] == 'mentoring') {
 					$query->where('tipo_evento_calendario.codigo_tipo_evento', TipoEvento::getTypeEvent('mentoring'));
+
 				}
 				if(!empty($filters['start']) && $filters['start'] ) {
-					//$query->where('evento.fecha_evento', '>=', $filters['start']);  
+					$query->where('evento.fecha_evento', '>=', $filters['start']);  
 				}
 				if(!empty($filters['end']) && $filters['end'] == 'mentoring') {
 					$query->where('evento.fecha_fin_evento', '<=', $filters['end']);  
@@ -363,6 +371,7 @@ class Evento extends Model {
                         
                         $object->owner = Auth::user()->codigo_usuario == $event->owner ? true : false;
                         $object->registrado = $event->registrado ?? false;
+                        $object->registrado = true;
                         $object->clase_tipo_evento = $event->codigo_clase_tipo_evento ?? ClaseTipoEvento::getClass('user');
      
                         if(  !$object->owner &&  !$object->registrado ){
@@ -370,6 +379,7 @@ class Evento extends Model {
                                 $object->className = 'disabled';
                                 if(Estado::getState('active') && ($event->fecha_evento >= date("Y-m-d") ) ){
                                     $object->className = 'unregistered';
+                                    //$object->className = 'confirm';
                                 }    
                         }
 		   			break;

@@ -449,6 +449,15 @@
 
   @import "landing/layout/sections/serviu/serviu-home";
 
+//bwee
+
+@import "landing/layout/sections/bwee/bwee-header";
+@import "landing/layout/sections/bwee/bwee-banner";
+@import "landing/layout/sections/bwee/bwee-section1";
+@import "landing/layout/sections/bwee/bwee-section2";
+@import "landing/layout/sections/bwee/bwee-footer";
+
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -548,3 +557,7 @@
 // serviu
 
 @import "landing/themes/serviu/serviu-main";
+
+// bwee
+
+@import "landing/themes/bwee/bwee-main";

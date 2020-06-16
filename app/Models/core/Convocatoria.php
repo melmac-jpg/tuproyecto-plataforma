@@ -41,7 +41,7 @@ class Convocatoria extends Model {
 		endswitch;
 	}
 
-	public static function getProgramList()
+	public static function getProgramList(array $filters = [])
     {
         $cache = sprintf('_%s_%s', 'program_list', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
@@ -64,6 +64,7 @@ class Convocatoria extends Model {
         });
     }
 
+	
     public static function getProgramListEvaluation()
     {
         $cache = sprintf('_%s_%s', 'program_list_evaluation', RegistroSesion::getInstitution());
@@ -86,7 +87,44 @@ class Convocatoria extends Model {
             $query->orderby('nombre_convocatoria','asc');
             return $query->get();
         });
-    }
+	}
+	
+	/**
+	 * @return array list of programs for selector list
+	 */
+	public static function getProgramSelectorList(array $filters = []){
+				$query = Convocatoria::query();
+				$query->select('convocatoria.codigo_convocatoria as id', 'nombre_convocatoria as text'); //DB::raw("trim(initcap(nombre_convocatoria)  as text")
+				$query->join('core.convocatoria_institucion', function($join) {
+					$join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+						->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+						->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+				});
+	
+				$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+				$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+				
+
+				
+				if(Input::has('id') ){
+					$query->where("convocatoria.codigo_convocatoria", "=", Input::get('id'));
+				}
+
+				if(Input::has('q')) {
+					$query->whereRaw("nombre_convocatoria ilike '%".Input::get('q')."%'");
+				}
+
+				if(Input::has('dataId')) {
+					$query->where("convocatoria.codigo_convocatoria", "=",Input::get('dataId'));
+				}
+
+
+                $query->orderby('nombre_convocatoria','asc');
+				$data = $query->limit( 50 )->get();
+				$data = $query->get();
+
+				return $data;
+	}
 
 	public static function getOpenCalls()
 	{

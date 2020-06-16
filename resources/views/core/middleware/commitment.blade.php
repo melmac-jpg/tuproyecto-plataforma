@@ -15,7 +15,7 @@
 						</div>
 
 						<div class="wrap-description-persistent text-center">
-							<h5 class="text-center clean-header gray-dark-text">Aceptación carta de compromiso Reto 3</h5>
+							<h5 class="text-center clean-header gray-dark-text">Aceptación carta de compromiso</h5>
 						</div>
 					</div>
 				</div>

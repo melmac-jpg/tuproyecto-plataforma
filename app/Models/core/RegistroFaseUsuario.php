@@ -136,4 +136,13 @@ class RegistroFaseUsuario extends Model {
         return $object;
     }
 
+
+    /**
+	 * Defining Relations
+	*/
+	public function project()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
+    }
+
 }

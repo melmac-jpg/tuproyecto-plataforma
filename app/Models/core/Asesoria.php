@@ -57,7 +57,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoring($codigo_asesoria)
    	{
-        $query = Asesoria::query();  
+        $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'fecha_asesoria', 'hora_asesoria', 'descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.biografia_usuario as descripcion_emprendimiento', 'emprendimiento.nickname_usuario as url_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
@@ -108,8 +108,8 @@ class Asesoria extends Model {
       	// Filter institution
 		$query->join('aprende.asesoria_institucion', function($join) {
        		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
-				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-				// ->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
       	$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_mentor', function($join) {
@@ -134,7 +134,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoringEvaluation($codigo_asesoria)
    	{
-          
+
         $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario',
 		// Entrepreneur data
@@ -189,9 +189,10 @@ class Asesoria extends Model {
 	*/
 	public static function getPostsMentoring()
 	{
+
 		$mentorings = [];
 		$query = Asesoria::query();
-		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento',
+		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
@@ -220,7 +221,7 @@ class Asesoria extends Model {
 		// Entrepreneurship
 		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
-	
+
 
 
 		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
@@ -237,12 +238,32 @@ class Asesoria extends Model {
 				->where('asesoria.codigo_usuario','=', Auth::user()->codigo_usuario);
       	});
 
-      	// Filter institution
-		$query->join('aprende.asesoria_institucion', function($join) {
-       		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
-                ->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('rejected'), Estado::getState('closed')]);
-      	});
+		  // Filter institution
+
+		if (!Input::has('state')) {
+			$query->join('aprende.asesoria_institucion', function($join) {
+				$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+					->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active')]);
+			});
+		} else {
+			switch (Input::get('state')) {
+				case Estado::getState('pending'):
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('pending')]);
+					});
+				break;
+				case Estado::getState('finalized'):
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('finalized')]);
+					});
+				break;
+			}
+		}
 
 		$query->join('core.estado', 'asesoria_institucion.codigo_estado', '=', 'estado.codigo_estado');
 
@@ -267,7 +288,7 @@ class Asesoria extends Model {
 			$query->where('tipo_asesoria.url_tipo_asesoria', Input::get('theme'));
 		}
 
-		if(Input::has('identification')) {	
+		if(Input::has('identification')) {
 			$query->whereRaw("emprendedor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
@@ -280,7 +301,7 @@ class Asesoria extends Model {
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
-	
+
 
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
@@ -307,7 +328,8 @@ class Asesoria extends Model {
 		$object->descripcion_asesoria = $advice->descripcion_asesoria;
 		$object->nombre_tipo_asesoria = $advice->nombre_tipo_asesoria;
 		$object->codigo_estado = $advice->codigo_estado;
-        $object->nombre_estado = $advice->nombre_estado;
+		$object->nombre_estado = $advice->nombre_estado;
+		$object->estado = $advice->codigo_estado;
         if(in_array($advice->codigo_estado,[Estado::getState('inactive'),Estado::getState('dropped'), Estado::getState('closed'), Estado::getState('removed')])){
             $object->is_open = false;
         }
@@ -336,7 +358,13 @@ class Asesoria extends Model {
         $object->ultimo_ingreso_mentor = $advice->ultimo_ingreso_mentor;
         $object->ultimo_ingreso_mentor_ago = $advice->ultimo_ingreso_mentor ? TuProyecto::timeAgo($advice->ultimo_ingreso_mentor) : '';
 		$object->evaluation_mentor = $advice->evaluation_mentor;
-		$object->mentor = Auth::user()->codigo_usuario == $advice->mentor ? true : false;
+		
+		if($advice->mentor instanceof Usuario) {
+			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor->codigo_usuario ? true : false;
+		}else{
+			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor ? true : false;
+		}
+		
 
 		$object->url_profile = $advice->usuario->getProfileUrl();
 
