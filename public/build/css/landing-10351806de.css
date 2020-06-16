@@ -51426,11 +51426,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-<<<<<<< HEAD
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
   /* line 61, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> backend01
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51440,11 +51436,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
   /* line 64, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> backend01
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51454,11 +51446,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
   /* line 67, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> backend01
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51468,11 +51456,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
   /* line 56, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> backend01
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56183,11 +56167,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-<<<<<<< HEAD
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
     /* line 4, ../../../../../../var/lib/gems/2.5.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> backend01
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -77509,11 +77489,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   margin: 100px 0px;
   font-size: 22px;
   font-weight: bold;
-<<<<<<< HEAD
   text-transform: none !important; }
-=======
-  text-transform: none; }
->>>>>>> backend01
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
     /* line 16, ../../resources/assets/sass/landing/layout/sections/sja/_sja-campus.scss */
     #wrapper-land.wrapper-sja #sja-campus .contenedor div div button {
@@ -77710,23 +77686,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 /* line 3, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
 #wrapper-land.wrapper-sja .rows .espaciador {
   margin-top: 50px; }
-<<<<<<< HEAD
   /* line 6, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
   #wrapper-land.wrapper-sja .rows .espaciador h3, #wrapper-land.wrapper-sja .rows .espaciador h4 {
     font-family: 'Lato';
     color: #361399; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-=======
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-  #wrapper-land.wrapper-sja .rows .espaciador h3, #wrapper-land.wrapper-sja .rows .espaciador h4 {
-    color: #C7012E; }
-  /* line 8, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
->>>>>>> backend01
   #wrapper-land.wrapper-sja .rows .espaciador p {
     color: #333333;
     font-size: 12px;
     line-height: 30px; }
-<<<<<<< HEAD
   /* line 15, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
   #wrapper-land.wrapper-sja .rows .espaciador img {
     margin-bottom: 15px; }
@@ -77738,19 +77706,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-sja .rows .espaciador h4 {
         font-size: 10px; } }
   /* line 24, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-=======
-  /* line 13, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-  #wrapper-land.wrapper-sja .rows .espaciador img {
-    margin-bottom: 15px; }
-  /* line 16, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-  #wrapper-land.wrapper-sja .rows .espaciador h4 {
-    font-size: 14px; }
-    @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 16, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
-      #wrapper-land.wrapper-sja .rows .espaciador h4 {
-        font-size: 10px; } }
-  /* line 22, ../../resources/assets/sass/landing/layout/sections/sja/_sja-footer.scss */
->>>>>>> backend01
   #wrapper-land.wrapper-sja .rows .espaciador input {
     border: 1px solid #E1E1E1;
     border-radius: 6px;
@@ -77811,11 +77766,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           font-size: 10px;
           font-family: "FiraSans Regular"; }
       /* line 55, ../../resources/assets/sass/landing/layout/sections/serviu/_serviu-home.scss */
-<<<<<<< HEAD
-      #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div button {
-=======
       #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div a.button {
->>>>>>> backend01
         width: 80%;
         font-weight: bold;
         background: #AE1026;
@@ -77836,7 +77787,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         #wrapper-land.wrapper-serviu .rows #image-background .rows div#formulario div small a {
           color: #AE1026; }
 
-<<<<<<< HEAD
 /* line 2, ../../resources/assets/sass/landing/layout/sections/bwee/_bwee-banner.scss */
 #wrapper-land.wrapper-bwee #bwee-banner {
   height: 820px; }
@@ -77961,8 +77911,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-radius: 6px;
     text-indent: 18px; }
 
-=======
->>>>>>> backend01
 /* line 33, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -87725,7 +87673,6 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
 
-<<<<<<< HEAD
 /* line 1, ../../resources/assets/sass/landing/themes/bwee/_bwee-main.scss */
 #wrapper-land.wrapper-bwee {
   /**
@@ -87744,6 +87691,4 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
 
-=======
->>>>>>> backend01
 /*# sourceMappingURL=landing.css.map */
