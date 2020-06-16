@@ -15,6 +15,8 @@ class MentoriaInstitucion extends Model {
 	 */
     protected $table = 'aprende.mentoria_institucion';
 
+	protected $primaryKey = 'codigo_mentoria';
+
 	public $timestamps = false;
 
 	public $incrementing = false;

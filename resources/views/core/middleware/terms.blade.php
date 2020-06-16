@@ -26,7 +26,7 @@
 											</span>
 										</div>
 										<div class="wrap-description-terms text-center">
-											<p class="text-center text-md lighter-text">Valoramos tu privacidad como si fuera la nuestra. <br>
+											<p class="text-center text-md lighter-text">{!! transtp('steps.terms.intro') !!}<br>
 												Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de  {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</p>
 										</div>
 										<div id="terms-content" class="terms-content text-center">

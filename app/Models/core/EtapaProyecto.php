@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use Cache;
+use Input, Auth, Lang, URL, DB, Request, Cache, Log;
 
 class EtapaProyecto extends Model {
 
@@ -33,6 +33,37 @@ class EtapaProyecto extends Model {
         	return $query->get();
         });
     }
+
+    /**
+	 * @return array list of stages for selector list
+	 */
+	public static function getStagesSelectorList(array $filters = []){
+		$query = EtapaProyecto::query();
+        $query->select('etapa_proyecto.codigo_etapa_proyecto as id', 'nombre_etapa_proyecto as text');
+        $query->where('etapa_proyecto.codigo_institucion', '=',RegistroSesion::getInstitution());
+		$query->where('etapa_proyecto.codigo_estado', '=', Estado::getState('active'));
+
+		
+		
+		if(Input::has('id') ){
+			$query->where("etapa_proyecto.codigo_etapa_proyecto", "=", Input::get('id'));
+		}
+
+		if(Input::has('q')) {
+			$query->whereRaw("nombre_etapa_proyecto ilike '%".Input::get('q')."%'");
+		}
+
+		if(Input::has('dataId')) {
+			$query->where("etapa_proyecto.codigo_etapa_proyecto", "=",Input::get('dataId'));
+		}
+
+
+		$query->orderby('nombre_etapa_proyecto','asc');
+		$data = $query->limit( 50 )->get();
+		$data = $query->get();
+
+		return $data;
+	}
 
     /**
     * Stages List.

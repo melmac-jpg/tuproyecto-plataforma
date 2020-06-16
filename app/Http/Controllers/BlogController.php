@@ -230,7 +230,7 @@ class BlogController extends Controller {
 	*/
 	public function showUrl($category, $article)
 	{
-        
+
 		$article = Contenido::getArticle($article);
 		if(!$article instanceof Contenido) {
             App::abort(404);

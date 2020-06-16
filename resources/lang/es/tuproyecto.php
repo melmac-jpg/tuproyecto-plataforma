@@ -34,7 +34,8 @@ return [
 			'description' => 'Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.'
 		],
 		'terms' => [
-			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>'
+			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>',
+			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.'
 		]
 	],
 
@@ -153,8 +154,8 @@ return [
 			'specialties' => 'Especialidades (áreas de experiencia)',
 			'sectors' => 'Sectores Económicos (industrias)',
 			'attached' => 'Adjunto Hoja de vida',
-			'terms1' => 'Acepto los',
-			'terms2' => 'de <span>mentoría de la plataforma.</span>'
+			'terms1' => '<span>Acepto los</span>',
+			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
 			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'	

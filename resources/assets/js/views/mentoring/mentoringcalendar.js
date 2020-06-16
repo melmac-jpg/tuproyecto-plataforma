@@ -24,7 +24,6 @@ app || (app = {});
             // Init Attributes
             this.eventMentoring = new app.EventModel();
             this.scheduleAdviser = new app.ScheduleAdviserView({
-                // el:this.$('#modal-schedule-adviser')[0],
                 model:this.eventMentoring
             });
 
@@ -53,12 +52,14 @@ app || (app = {});
             var attributes = {};
             attributes.codigo_proyecto = this.codigo_proyecto;
 
-            this.$el.find('.content-modal').html( this.templateCalendar(attributes) );
+           this.$el.find('#mentor-calendar-wrap').append (this.templateCalendar(attributes) );
             this.$el.foundation('reveal', 'open');
 
             //Initialize Reference to elements
             this.$calendarMentoring = this.$('#calendar-mentoring');
-            this.$selectAdvisers = this.$('select#chosen-advisers');
+           // this.$selectAdvisers = this.$('select#chosen-advisers');
+
+            return this;
         },
 
         /**

@@ -26,7 +26,6 @@
 		height: 100%;
 		background-color: $white;
 		padding: rem-calc(5 25 25);
-		@include margin-item-top;
 	}
 
 	.section-content-mentoring {
@@ -37,8 +36,30 @@
 		}
 	}
 
+  #notification-add{
+    @media #{$mobile-only}{
+      margin-top: 20px;
+      padding:.8rem;
+    }
+    p{
+      button{
+        text-transform: none;
+        padding: 5px 15px;
+      }
+    }
+  }
 	// block filter
 	.block-filters-choice {
+    .row{
+      .columns{
+        margin-top:0;
+      }
+    }
+    #mentoring-name-search-icon{
+      position: absolute;
+      right: 20px;
+      top: 10px;
+    }
 		> label {
 			margin: {
 				bottom: rem-calc(10);
@@ -55,6 +76,9 @@
 			}
 		}
 	}
+  .content-data-list{
+    padding:0;
+  }
 
 	.list-ordering {
 		margin:{

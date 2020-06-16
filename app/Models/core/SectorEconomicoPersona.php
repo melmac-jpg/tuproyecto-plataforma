@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Log;
+use Input, Auth, Lang, URL, DB, Request, Cache, Log;
 
 class SectorEconomicoPersona extends Model
 {
@@ -43,4 +43,5 @@ class SectorEconomicoPersona extends Model
 		}
 		return $economicSector;
 	}
+
 }

@@ -1495,6 +1495,18 @@ var app = app || {};
                     resizable: false,
                     closeOnEscape: true,
                     position: { my: "center center", at: "center center", of: window }
+                },
+                '.modal-request-mentoring': {
+                    title: 'Crear evento de mentoría',
+                    modal: true,
+                    dialogClass: 'modal-basic-jq',
+                    autoOpen: false,
+                    width: 570,
+                    height: 'auto',
+                    draggable: false,
+                    resizable: false,
+                    closeOnEscape: true,
+                    position: { my: "center center", at: "center center", of: window }
                 }
             };
 

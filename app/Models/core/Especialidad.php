@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use Cache;
+use Input, Auth,  DB, Request, Cache, Log;
 
 class Especialidad extends Model {
 
@@ -52,5 +52,38 @@ class Especialidad extends Model {
 	        })->pluck('nombre_especialidad', 'codigo_especialidad')->toArray();
 		}
 		return $specialties->pluck('nombre_especialidad', 'codigo_especialidad')->toArray();
-    }
+	}
+	
+	/**
+	 * @return array list of specialities for selector list
+	 */
+	public static function getSpecialtiesSelectorList(array $filters = []){
+		$query = Especialidad::query();
+		$query->select('especialidad.codigo_especialidad as id', 'nombre_especialidad as text');
+		$query->where('codigo_estado', Estado::getState('active'));
+		$query->join('core.especialidad_institucion', function($join){
+			$join->on('especialidad.codigo_especialidad', '=', 'especialidad_institucion.codigo_especialidad')
+				->where('especialidad_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
+        
+		if(Input::has('id') ){
+			$query->where("especialidad.codigo_especialidad", "=", Input::get('id'));
+		}
+
+		if(Input::has('q')) {
+			$query->whereRaw("nombre_especialidad ilike '%".Input::get('q')."%'");
+		}
+
+		if(Input::has('dataId')) {
+			$query->where("especialidad.codigo_especialidad", "=",Input::get('dataId'));
+		}
+
+
+		$query->orderby('nombre_especialidad','asc');
+		$data = $query->limit( 50 )->get();
+		$data = $query->get();
+
+		return $data;
+	}
+
 }
