@@ -52,10 +52,16 @@ app || (app = {});
         * Mentoring Cancel Confirm
         */
         onConfirm: function (e) {
-            
+            console.log('onConfirmDelete', this.model.toJSON());
+            attributes = this.model.toJSON();
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
-            this.model.destroy({
+
+            var item = new app.MentoringSessionModel();
+            item.idAtrribute = 'codigo_mentoria';
+            item.set({'codigo_mentoria': attributes['codigo_mentoria'] }, {'silent':true});
+      
+            item.destroy({
             	processData: true,
             	wait: true,
                 data: { '_token': $('meta[name="csrf-token"]').attr('content')}

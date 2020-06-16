@@ -33,10 +33,11 @@ class MentorController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-
             return response()->json(Persona::getMentorsList());
         }
-        return view('core/mentoring/main');
+
+        $mentor = Auth::user()->hasRole(['mentor']);
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**

@@ -115,7 +115,19 @@
 							@endforeach
 
 						</div>
-					<div class="large-12 columns">
+						<div class="row">
+							<div class="small-6 columns input-field">
+								<h4 class="thin-header sky-blue-text">Linkedin</h4>
+								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
+							</div>
+							<div class="small-6 columns input-field">
+								<h4 class="thin-header sky-blue-text">{!! transtp('mentoring.create.attached') !!}</h4>
+								<section id="wrap-documents" class="">
+									{{-- Render Documents --}}
+								</section>
+							</div>
+						</div>
+						<div class="large-12 columns">
 							@php
 								$terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
 							@endphp

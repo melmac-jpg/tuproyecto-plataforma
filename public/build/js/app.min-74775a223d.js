@@ -11124,9 +11124,7 @@ app || (app = {});
                         }
                     }
                 });
-
-        }
-
+        },
     });
 
 })(jQuery, this, this.document);
@@ -11273,7 +11271,7 @@ app || (app = {});
         el: '#mentoring-questions',
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
         events: {
-            //
+            'click .redirect___Mentoring': 'onRedirectMentoring',
         },
         parameters: {
             dataFilter: {}
@@ -11602,6 +11600,16 @@ app || (app = {});
                     });
                 }
             }
+        },
+
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+            
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
         }
     });
 
@@ -11769,7 +11777,7 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-  /**
+/**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -11784,10 +11792,6 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
-        events: {
-            'click #button-confirm-sesion': 'onConfirmSesion',
-            'click #button-cancel-sesion': 'onCancelSesion'
-        },
         parameters: {
             rol: '',
             dataFilter: {}
@@ -11828,12 +11832,10 @@ app || (app = {});
 
            // attributes.rol = this.parameters['rol'];
        
-            ///this.$el.html(  );
+            this.$el.html( this.template(attributes) );
 
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
-            this.$wrapperBodySesion = this.$('.body-session-content');
-            this.$el.html( this.template(attributes));
            // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
 
@@ -11853,7 +11855,7 @@ app || (app = {});
                     //rol: this.parameters['rol']
                 }
             });
-            this.$('.body-session-content').append( view.render().el );
+            this.$el.append( view.render().el );
         
         
         },
@@ -11862,22 +11864,8 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
-            this.$('.body-session-content').html('');
+           //this.$el.html('');
             this.collection.forEach( this.addOne, this );
-        },
-
-        onModifySession: function(e) {
-            e.preventDefault(); 
-            console.log("onModifySession");                         
-           /// this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
-        },
-
-        onBackSession: function(e) {
-            e.preventDefault();
-            attributes = this.collection.toJSON();
-            //this.$('.body-session-content').html( this.template(attributes) );
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
         /**
@@ -12786,6 +12774,10 @@ app || (app = {});
 
     app.MentoringSessionListItemView = Backbone.View.extend({
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             'rol': ''
         },
@@ -12836,19 +12828,9 @@ app || (app = {});
             e.preventDefault();
             var data = { 
                 '_token': $('meta[name="csrf-token"]').attr('content'),
-                'action': 'confirm-mentoring',
-                'click .modify__Session': 'onModifySession',
-                'click .back__Tosession': 'onBackSession'
+                'action': 'confirm-mentoring'
             };
             this.model.save(data, {patch:true, wait:true});
-        },
-
-       
-        onModifySession: function(e) {
-            e.preventDefault(); 
-            console.log("onModifySession");                         
-            //this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            //this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         /**
@@ -13115,7 +13097,7 @@ app || (app = {});
     app.MentoringItemSessionList = Backbone.View.extend({
         template: _.template( ($('#session-mentorig-tpl').html() || '') ),
         events: {
-            'click .goSession': 'onGetSession',
+            //
         },
         parameters: {
             //
@@ -13155,18 +13137,7 @@ app || (app = {});
             }
 
             return this;
-        },
-
-        onGetSession: function(e) {
-            e.preventDefault();
-            
-            var mentoring = $(e.currentTarget).data('session');
-
-            // Redirect to Content Session
-            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
-            Backbone.history.navigate(url, { trigger:true });
         }
-
     });
 
 })(jQuery, this, this.document);
@@ -13198,8 +13169,6 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
-
-          
             this.configAlert = {
                 'wrapper': $('#modal-schedule-mentoring'),
                 'closeTime': 10000,
@@ -18263,6 +18232,9 @@ app || (app = {});
     app.ProcessMentoringList = Backbone.View.extend({
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-process').html() || '') ),
+        events: {
+            'click .redirect___Mentoring': 'onRedirectMentoring',
+        },
         parameters: {
         	'titleConfirm': ''
         },
@@ -18494,6 +18466,16 @@ app || (app = {});
             this.mentoringSessionList.forEach( this.addOneSession, this );
         },
 
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
+        },
+
              /**
         * Load spinner on the request
         */
@@ -18533,11 +18515,11 @@ app || (app = {});
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         events: {
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
-            'click .refuse__Mentoring': 'onRefuse'
+            'click .refuse__Mentoring': 'onRefuse',
+            'click .modify__Session': 'onModifySession',
+            'click .back__Tosession': 'onBackSession'
         },
         parameters: {
         	//
@@ -18549,7 +18531,7 @@ app || (app = {});
         initialize : function(opts) {	
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onBackSession');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
         	//Init Attributes
             this.configAlert = {
@@ -18572,8 +18554,8 @@ app || (app = {});
             });
 
             // Wrapper
-            // this.$wrapperBodySesion = this.$('.body-session-content');
-           
+            this.$wrapperBodySesion = this.$('.body-session-content');
+           ;
             this.$wrapperData = this.$('#mentoring-process-main');
 
             this.discussionList = new app.DiscussionList();
@@ -18585,10 +18567,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
           
-
-
-        
-           
             this.mentoringSessionList.getFirstPage();
             //this.mentoringSessionList.trigger('getDataSessions');
             console.log("initList",  this.mentoringSessionList);
@@ -18722,6 +18700,20 @@ app || (app = {});
             // } });
         },
 
+        onModifySession: function(e) {
+            e.preventDefault();
+
+            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        onBackSession: function(e) {
+            e.preventDefault();
+
+            this.$el.find('.body-session-content').html(this.templateSessionContent());
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
+        },
+
         // getFirstDataSessions: function(dataFilter, replace) {
         //     dataFilter || (dataFilter = {});
         //     replace || (replace = false);
@@ -18753,29 +18745,14 @@ app || (app = {});
         //     this.ready();
         // },
 
-        onModifySession: function(e) {
-            e.preventDefault(); 
-            console.log("onModifySession");                         
-            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
-        },
-
-        onBackSession: function(e) {
-            e.preventDefault();
-            console.log("onBackSession");  
-            this.$('#mentoring-process-main').html("");
-            this.referenceView();
-           
-        },
-
         /**
          * Render all view of Sessions
          */
 
-        addAllSession: function() {
-            //this.$wrapperData.html('');
-            //this.mentoringSessionList.forEach( this.addOneSession, this );
-        },
+        // addAllSession: function() {
+        //     //this.$wrapperData.html('');
+        //     this.mentoringSessionList.forEach( this.addOneSession, this );
+        // },
 
         loadSpinner: function(target, xhr, opts) {
             window.Misc.setSpinner( this.$el );
