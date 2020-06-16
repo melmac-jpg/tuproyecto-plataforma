@@ -12,7 +12,7 @@ return [
 	],
 	'steps' => [
 		'terms' => [
-			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad y politicas del <a href=":seller" target="_blank" class="sky-blue-text bold-text">marketplace</a></a>'
+			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad</a> y politicas del <a href=":seller" target="_blank" class="sky-blue-text bold-text">marketplace</a>'
 		]
 	],
 	'entities' => [

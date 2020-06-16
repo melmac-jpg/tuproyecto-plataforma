@@ -31,7 +31,8 @@ class Fase extends Model {
 		    case 'three_challenge': return 138;
 		    case 'four_challenge': return 139;
 		    case 'challenge_1.2': return 150;
-			default: return 'Not phase identified';
+		    case 'empodera2020_two': return 250;
+			default: return null;
 		endswitch;
     }
 
