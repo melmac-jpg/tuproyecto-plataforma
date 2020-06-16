@@ -1,22 +1,16 @@
 @font-face {
-	font-family: 'Lato';
-	font-style: normal;
-	font-weight: normal;
-	src: local('Sansation'), url('../../../build/css/fonts/Lato-Bold.ttf') format('ttf');
-}
-
-
-@font-face {
-	font-family: 'Lato Light';
-	font-style: normal;
-	font-weight: normal;
-		src: local('Sansation'), url('../../../build/css/fonts/Lato-Regular.ttf') format('ttf');
-}
-
-
-@font-face {
 	font-family: 'Lato Bold';
 	font-style: normal;
 	font-weight: normal;
-		src: local('Sansation'), url('../../../build/css/fonts/Lato-Light.ttf') format('ttf');
+	src: local('Lato Bold'), url('../../../build/css/fonts/lato-bold.woff') format('woff');
 }
+
+
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-weight: normal;
+		src: local('Lato'), url('../../../build/css/fonts/lato-regular.woff') format('woff');
+}
+
+

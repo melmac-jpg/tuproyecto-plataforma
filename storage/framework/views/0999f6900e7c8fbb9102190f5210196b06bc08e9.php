@@ -1,50 +1,54 @@
-<section>
-	<div class="row">
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+165.svg" alt="">
-			<h2>CURSOS VIRTUALES</h2>
-			<small>Formación para estudiantes y formadores con videos, presentaciones, pruebas y contenido especializado.</small>
+<section class="paragraph-vpadding-both">
+	<div class="xlarge-8 xlarge-offset-2 row paragraph-vpadding-both">
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+165.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">CURSOS VIRTUALES</h4>
+			<p class="text-xsm lato-font-color text-center">Formación para estudiantes y formadores con videos, presentaciones, pruebas y contenido especializado.</p>
 		</div>
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+207.svg" alt="">
-			<h2>FOROS Y COMUNIDAD</h2>
-			<small>Participa, comparte e interactúa con la comunidad internacional de BWEE.</small>
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+207.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">FOROS Y COMUNIDAD</h4>
+			<p class="text-xsm text-center lato-font-color">Participa, comparte e interactúa con la comunidad internacional de BWEE.</p>
 		</div>
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+314.svg" alt="">
-			<h2>OPORTUNIDADES</h2>
-			<small>Encuentra artículos de interés y noticias relacionadas con ciencia, tecnología y robótica.</small>
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+262.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">OPORTUNIDADES</h4>
+			<p class="text-xsm text-center lato-font-color">Inscríbete y participa en diferentes iniciativas como torneos de robótica, convocatorias, entre otros.</p>
 		</div>
 	</div>
-	<div class="row">
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+231.svg" alt="">
-			<h2>CALENDARIO</h2>
-			<small>Mantente informado de eventos en torno a la educación STEAM y la robótica.</small>
+	<div class="xlarge-8 xlarge-offset-2 row paragraph-vpadding-both">
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+314.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">CALENDARIO</h4>
+			<p class="text-xsm text-center lato-font-color">Mantente informado de eventos en torno a la educación STEAM y la robótica.</p>
 		</div>
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+262.svg" alt="">
-			<h2>ACOMPAÑAMIENTO</h2>
-			<small>Solicita ayuda de expertos en temas o proyectos en los que estés trabajando.</small>
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+231.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">ACOMPAÑAMIENTO</h4>
+			<p class="text-xsm text-center lato-font-color">Solicita ayuda de expertos en temas o proyectos en los que estés trabajando.</p>
 		</div>
-		<div class="large-4 tablet-6 mobile-12 column">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+281.svg" alt="">
-			<h2>NOTICIAS Y ARTÍCULOS</h2>
-			<small>Encuentra artículos de interés y noticias relacionadas con ciencia, tecnología y robótica.</small>
+		<div class="xlarge-4 tablet-6 mobile-12 column">
+			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/bwee/Grupo+281.svg" class="center-block" alt="">
+			<h4 class="text-center paragraph-vpadding-both lato-font-color">NOTICIAS Y ARTÍCULOS</h4>
+			<p class="text-xsm text-center lato-font-color">Encuentra artículos de interés y noticias relacionadas con ciencia, tecnología y robótica.</p>
 		</div>
-
 	</div>
-
-	<div class="rows no-padding show-for-medium-up">
+</section><br>
+<section class="show-for-small-up paragraph-vpadding-both">
+	<div class="rows">
 		<div id="contenedor-info">
-			<div class="large-7 tablet-7 large-offset-2 tablet-offset-2 columns no-padding">
-				<p>
-					Inscríbete a nuestro Newsletter diario para estar informado de las últimas actividades
-				</p>
-			</div>
-			<div class="large-1 tablet-1 left columns no-padding">
-				<button>INSCRIBIRME</button>
+			<div class="large-8 large-offset-2">
+				<div class="xlarge-9 columns">
+					<p class="text-md">
+						Inscríbete a nuestro Newsletter diario para estar informado de las últimas actividades
+					</p>
+				</div>
+				<div class="xlarge-3 columns">
+					<button class="right">INSCRIBIRME</button>
+				</div>
 			</div>
 		</div>
 	</div>
+
 </section>
+
