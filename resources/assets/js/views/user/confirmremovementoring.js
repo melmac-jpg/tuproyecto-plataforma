@@ -54,18 +54,23 @@ app || (app = {});
         onConfirm: function (e) {
             console.log('onConfirmDelete', this.model.toJSON());
             attributes = this.model.toJSON();
+            attributes.action = 'remove';
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
 
-            var item = new app.MentoringSessionModel();
-            item.idAtrribute = 'codigo_mentoria';
-            item.set({'codigo_mentoria': attributes['codigo_mentoria'] }, {'silent':true});
+            //var item = new app.MentoringSessionModel();
+            //item.idAtrribute = 'codigo_mentoria';
+            //item.set({'codigo_mentoria': attributes['codigo_mentoria'] }, {'silent':true});
+          
+            this.model.save(attributes, { wait: true, success: function(model, resp) {
+               console.log('Refuse success');
+            } });
       
-            item.destroy({
-            	processData: true,
-            	wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content')}
-           	});
+            // item.destroy({
+            // 	processData: true,
+            // 	wait: true,
+            //     data: { '_token': $('meta[name="csrf-token"]').attr('content')}
+           	// });
         }
    });
 

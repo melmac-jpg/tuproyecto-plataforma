@@ -369,12 +369,12 @@ class Mentoria extends Model {
 
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
-				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-				//->whereIn('mentoria_institucion.codigo_estado', [ Estado::getState('pending') ]);
+				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
 		});
 
 		$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		
+		$query->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();

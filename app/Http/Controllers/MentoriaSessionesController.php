@@ -103,9 +103,9 @@ class MentoriaSessionesController extends Controller
         if($request->ajax()) {
             DB::beginTransaction();
             try {
-                $code_mentoring = Request::get('codigo_mentoria');
+                $code_mentoring = $request->get('codigo_mentoria');
                 list($codigo_mentoria) = TuProyecto::decryptSrcParams($code_mentoring);
-                $data = Request::get('action');
+                $action = $request->get('action');
 
                 if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
                     abort(403);
@@ -121,13 +121,16 @@ class MentoriaSessionesController extends Controller
                     abort(404);
                 }
 
-                switch ($data) {
+                $message = '';
+                switch ($action) {
                     case 'conclude':
                         $mentoringInstitution->codigo_estado = Estado::getState('finalized');
                         $mentoringInstitution->save();
 
                         $mentoring->codigo_estado = Estado::getState('finalized');
                         $mentoring->save();
+
+                        $message = 'Mentoria finalizada correctamente';
                     break; 
                     case 'accept':
                         $mentoringInstitution->codigo_estado = Estado::getState('active');
@@ -135,6 +138,8 @@ class MentoriaSessionesController extends Controller
 
                         $mentoring->codigo_estado = Estado::getState('active');
                         $mentoring->save();
+
+                        $message = 'Mentoria aceptada correctamente';
                     break;
                     case 'refuse':
                         $mentoringInstitution->codigo_estado = Estado::getState('cancelled');
@@ -142,12 +147,23 @@ class MentoriaSessionesController extends Controller
 
                         $mentoring->codigo_estado = Estado::getState('cancelled');
                         $mentoring->save();
+
+                        $message = 'Mentoria cancelada correctamente';
+                    break;
+                    case 'remove':
+                        $mentoringInstitution->codigo_estado = Estado::getState('removed');
+                        $mentoringInstitution->save();
+
+                        $mentoring->codigo_estado = Estado::getState('removed');
+                        $mentoring->save();
+
+                        $message = 'Mentoria eliminada correctamente' ;
                     break;
                 }
 
                 // Commit Transaction
                 DB::commit();
-                return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$code_mentoring]), 'message' => 'Mentoria cancelada correctamente']);
+                return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$code_mentoring]), 'message' => $message]);
             } catch (\Exception $e) {
                 DB::rollback();
                 Log::error(sprintf('%s:%s', 'Update Mentoring', $e->getMessage()));
@@ -164,6 +180,24 @@ class MentoriaSessionesController extends Controller
      */
     public function destroy($id)
     {
-        dd("OnDelete");
+        
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($id);
+        
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            abort(403);
+        }
+
+        $mentoring = Mentoria::find($codigo_mentoria);
+        if (!$mentoring instanceof Mentoria) {
+            abort(404);
+        }
+       
+        $mentoringInstitution = MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+        if (!$mentoringInstitution instanceof MentoriaInstitucion) {
+            abort(404);
+        }
+
+        dd($mentoringInstitution);
     }
 }

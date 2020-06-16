@@ -65,7 +65,7 @@ app || (app = {});
 
             this.discussionList = new app.DiscussionList();
             
-            this.mentoringSessionList = new app.MentoringItemList();
+            this.mentoringSessionList = new app.MentoringSessionList();
           
             
             this.listenTo( this.model, 'change', this.render );
@@ -183,25 +183,25 @@ app || (app = {});
         onAccept: function(e) {
             e.preventDefault();
 
-            // var attributes = {
-            //     action: 'accept'
-            // }
+            var attributes = {
+                action: 'accept'
+            }
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Accept success');
-            // } });
+            this.model.save(attributes, { wait: true, success: function(model, resp) {
+               console.log('Accept success');
+            } });
         },
 
         onRefuse: function(e) {
             e.preventDefault();
 
-            // var attributes = {
-            //     action: 'refuse'
-            // }
+            var attributes = {
+                action: 'refuse'
+            }
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Refuse success');
-            // } });
+            this.model.save(attributes, { wait: true, success: function(model, resp) {
+               console.log('Refuse success');
+            } });
         },
 
         // getFirstDataSessions: function(dataFilter, replace) {
@@ -271,12 +271,6 @@ app || (app = {});
                 });
 
                 this.confirmRemove.render();
-
-                mentoringSessionModel.destroy({
-                    processData: true,
-                    wait: true,
-                    data: { '_token': $('meta[name="csrf-token"]').attr('content')}
-                   });
             }
             
          },
