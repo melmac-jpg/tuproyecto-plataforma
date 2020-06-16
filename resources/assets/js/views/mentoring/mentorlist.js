@@ -14,6 +14,7 @@ app || (app = {});
 		el: '#mentoring-mentors',
 		template: _.template( ($('#mentor-list-tpl').html() || '') ),
 		events: {
+			'keyup #mentoring-name': 'onFilterMentorName'
 		},
 		parameters: {
 			rol: '',
@@ -81,6 +82,7 @@ app || (app = {});
 
 			//Init Attributes
 			this.$blockFilters = this.$('.block-filters-choice');
+			this.$formFilters =  this.$('#form-filters-mentor');
 			this.$wrapperData = this.$('#list-mentoring-mentor');
 			this.$spinnerEvents = $('<div>').attr('id','spinner-load-questions');
 
@@ -211,6 +213,15 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': false
 			});
+		},
+
+		onFilterMentorName: function (e) {
+			e.preventDefault();
+	
+			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentor'));
+			//dataFilter.user = this.parameters['user'];
+			console.log('onFilterMentorName',dataFilter );
+			this.getFirstData(dataFilter);
 		},
 
 		/**

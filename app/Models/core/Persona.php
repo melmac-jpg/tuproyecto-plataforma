@@ -22,7 +22,7 @@ class Persona extends BaseModel
 
    	public $timestamps = false;
 
-    protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma', 'codigo_especialidad', 'codigo_especialidad_destacada'];
+    protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'codigo_sector_trabajo', 'cor_codigo_ciudad', 'codigo_nivel_idioma', 'codigo_especialidad', 'forma_ayuda_mentoria', 'codigo_especialidad_destacada'];
 
     /**
 	 * The attributes nulleables from the model.
@@ -99,15 +99,25 @@ class Persona extends BaseModel
 
 		$query->where('rol_usuario.role_id', Rol::getRole('mentor'));
 		$query->where('rol_usuario.codigo_institucion', RegistroSesion::getInstitution());
-        $query->where('rol_usuario.codigo_estado', Estado::getState('active'));
+		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
+		
+		if(Input::has('q') &&  Input::get('q') !== '') {
+			$q = Input::get('q');
+			$query->where( function($query) use ($q) {
+				$query->whereRaw("nombre_usuario ilike '%".$q."%'");
+				$query->orWhereRaw("nickname_usuario ilike '%".$q."%'");
+				$query->orWhereRaw("persona.primer_apellido_persona ilike '%".$q."%'");
+				$query->orWhereRaw("persona.segundo_apellido_persona ilike '%".$q."%'");
+			});
+		}
        
  		if(Input::has('specialty')) {
-
- 			$specialty = Input::get('specialty');
+ 			$specialty = (int) Input::get('specialty');
 
  			$query->where(function($query) use ($specialty) {
 	         	$query->where('persona.codigo_especialidad', '=', $specialty);
 	            $query->orWhere(function($query) use($specialty){
+
                 	$query->whereIn('usuario.codigo_usuario', function($query) use($specialty){
 					    $query->select('especialidad_usuario.codigo_usuario')
 						    ->from('core.especialidad_usuario')
@@ -120,17 +130,23 @@ class Persona extends BaseModel
     	}
 
     	if(Input::has('sectors')) {
- 			$query->join('core.sector_economico_persona', function($join) {
-		        $join->on('persona.codigo_persona', '=', 'sector_economico_persona.codigo_persona')
-		            ->where('sector_economico_persona.codigo_sector_economico', '=', Input::get('sectors'));
+			$sectors = (int) Input::get('sectors');
+ 			$query->join('core.sector_economico_persona', function($query)  use ($sectors) {
+		        $query->on('persona.codigo_persona', '=', 'sector_economico_persona.codigo_persona')
+		            ->where('sector_economico_persona.codigo_sector_economico', '=', $sectors);
 		    });
     	}
 
     	if(Input::has('level')) {
-    		$query->join('core.etapa_mentoria', function($join) {
-		        $join->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
-		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', Input::get('level'));
+			$level = (int) Input::get('level');
+    		$query->join('core.etapa_mentoria', function($query)  use ($level) {
+		        $query->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
+		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', $level);
 		    });
+		}
+		
+    	if(Input::has('city')) {
+    		$query->where('ciudad.codigo_ciudad', '=', Input::get('city'));    
     	}
 
 		// Get total posts

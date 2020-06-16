@@ -261,5 +261,28 @@ class ConvocatoriaController extends Controller {
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
     	}
     	abort(404);
-    }
+	}
+
+
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return Response
+	 */
+	public function selectorlist(Request $request)
+	{	
+		
+		if($request->ajax()){
+			$data = $request->all();
+		
+			
+				$return = Convocatoria::getProgramSelectorList($data);
+				
+				return response()->json($return);
+			}
+			abort('404');
+           		
+	}
+
+	
 }

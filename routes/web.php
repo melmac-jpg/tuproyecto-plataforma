@@ -1,4 +1,4 @@
-<?php
+ <?php
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -86,8 +86,14 @@ Route::group(['middleware' => 'auth'], function()
 				Route::resource('mentor', 'EvaluacionAsesoriaController', ['only' => ['index', 'store']]);
 			});
 		});
+
+		Route::group(['prefix' => 'mentores', 'as' => 'mentores.'], function() {
+			Route::resource('procesos', 'ProcesoMentoriaController', ['only' => ['index', 'show']]);
+		});
+
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store','update']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
+		Route::resource('sessiones', 'MentoriaSessionesController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 	});
 	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
 
@@ -112,8 +118,19 @@ Route::group(['middleware' => 'auth'], function()
 Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
 	Route::resource('identificacion', 'TipoIdentificacionController', ['only' => ['index']]);
+	
+	Route::group(['prefix' => 'economicos', 'as' => 'economicos.'], function()
+	{
+		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'SectorEconomicoPersonaController@selectorlist']);	
+	});
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
+
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
+	
+	Route::group(['prefix' => 'especialidades', 'as' => 'especialidades.'], function()
+	{
+		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'EspecialidadUsuarioController@selectorlist']);	
+	});
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('educaciones', 'NivelEducacionUsuarioController', ['only' => ['index', 'store', 'destroy']]);
@@ -215,7 +232,8 @@ Route::group(['prefix' => 'foro', 'as' => 'foro.'], function()
 */
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
 Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
-{
+{	
+	Route::resource('etapa', 'EtapaProyectoController', ['only' => ['index']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('categoriaclase', 'CategoriaClaseEspacioController', ['only' => ['show']]);
@@ -255,7 +273,8 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 | Prefix Calls
 */
 Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
-{
+{	
+	Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'ConvocatoriaController@selectorlist']);
 	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
 	Route::group(['prefix' => 'fase', 'as' => 'fase.'], function()

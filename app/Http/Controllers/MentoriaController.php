@@ -30,6 +30,7 @@ class MentoriaController extends Controller
             return redirect()->route('mentoria.preguntas.index');
         }
         return view('core/mentoring/main');
+
     }
 
     /**

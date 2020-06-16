@@ -31,6 +31,7 @@ class AsesoriaController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Asesoria::getPostsMentoring());
 		}
+
 		return View::make('core/mentoring/main');
    	}
 

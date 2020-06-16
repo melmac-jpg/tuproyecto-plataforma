@@ -13,9 +13,9 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('mentoria.sesiones.index') );
+           return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
         },
-        model: app.MentoringModel,
+        model: app.MentoringSessionModel,
 
         state: {
             firstPage: 0,
@@ -34,6 +34,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
+            console.log("MentoringSessionListPageableCollection ON!");
         },
 
         /**

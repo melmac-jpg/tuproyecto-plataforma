@@ -127,6 +127,26 @@ class SectorEconomicoPersonaController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    public function selectorlist(Request $request)
+    {	
+        
+        if($request->ajax()){
+            $data = $request->all();
+                
+                $return = SectorEconomico::getSectorSelectorList($data);
+                
+                return response()->json($return);
+            }
+            
+            abort('404');
+                
+    }
+
+    /**
      * Remove the specified resource from storage.
      *
      * @param  int  $id

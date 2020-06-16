@@ -123,6 +123,12 @@
 <div id="modal-create-calendar-event" class="modal-event-calendar" role="dialog">
 	{{-- Content modal --}}
 	<div class="content-modal"></div>
+
+</div>
+{{-- Modal create calendar event --}}
+<div id="modal-create-request-mentoring" class="modal-request-mentoring" role="dialog">
+	{{-- Content modal --}}
+	<div class="content-modal"></div>
 </div>
 
 {{-- Modal login --}}
