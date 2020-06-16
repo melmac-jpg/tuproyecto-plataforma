@@ -17,7 +17,7 @@
 					</div>
 					<div class="large-7 columns">
 						<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-						<strong class="text-lg dark-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
+						<strong class="text-lg dark-text"><%- typeof mentor !== 'undefined' && mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
 						<small class="text-sm gray-base-text">Solicitud aceptada</small>
 						<p> No se encontro actividad reciente </p>
 						
@@ -36,7 +36,7 @@
 						</button>
 					</div>
 				 </div>
-				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
+				 <% } else if (estado === window._tp.getState['pending'] && typeof mentor !== 'undefined' && mentor) { %>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 					<div class="large-1 columns">
 						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -155,7 +155,7 @@
 										</span>
 							</div>
 							<div class="large-11 columns">
-								<% if (mentor) { %>
+								<% if (typeof mentor && mentor) { %>
 									<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
 								<% } else { %>
 									<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
@@ -388,7 +388,7 @@
             </div>
         </div>
 
-		<?php if(!$mentor): ?>
+		<?php if(isset($mentor) && !$mentor): ?>
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>
@@ -940,7 +940,7 @@
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
-				<% if(mentor) { %>
+				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<h5 class="text-sm gray-base-text">
 					<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 						<i class="mdi mdi-tie white-text"></i>
@@ -1139,7 +1139,7 @@
 	    </td>
 		<% if( codigo_estado == window._tp.getState['active'] ){ %>
 	    <td class="text-right">
-	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+	    	<% if( typeof mentor !== 'undefined' && mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question1" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
 				<ul id="drop-opts-mentoring-question1" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>

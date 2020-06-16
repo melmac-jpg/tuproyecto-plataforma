@@ -19,7 +19,7 @@
 					</div>
 					<div class="large-7 columns">
 						<small class="text-sm gray-base-text">Proceso de mentoria con:</small><br>
-						<strong class="text-lg dark-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
+						<strong class="text-lg dark-text"><%- typeof mentor !== 'undefined' && mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
 						<small class="text-sm gray-base-text">Solicitud aceptada</small>
 						<p> No se encontro actividad reciente </p>
 						{{-- <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small> --}}
@@ -38,7 +38,7 @@
 						</button>
 					</div>
 				 </div>
-				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
+				 <% } else if (estado === window._tp.getState['pending'] && typeof mentor !== 'undefined' && mentor) { %>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 					<div class="large-1 columns">
 						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
@@ -157,7 +157,7 @@
 										</span>
 							</div>
 							<div class="large-11 columns">
-								<% if (mentor) { %>
+								<% if (typeof mentor && mentor) { %>
 									<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
 								<% } else { %>
 									<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
@@ -388,7 +388,7 @@
             </div>
         </div>
 
-		@if (!$mentor)
+		@if(isset($mentor) && !$mentor)
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>
@@ -492,44 +492,7 @@
 					</div>
 				</div>
 
-				<!-- componente formulario de sesion -->
-
-				<div class="large-6 columns">
-					<div class="panel z-depth-1 no-padding">
-						<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-							<h4 class="dark-text thin-text">Desarrollo de sesiones 2</h4>
-						</div>
-						<div class="panel-body" style="padding: 15px;">
-							<div class="rows">
-								<strong>Descripcion de sesion</strong>
-								<div class="input-field">
-									<textarea id="textarea1" class="materialize-textarea"></textarea>
-									<label for="textarea1" style="left:0px">Descripcion</label>
-								</div>
-								<strong>Objetivos</strong><br><br>
-								<p class="gray-dark-text text-md">1. Objetivos 1</p>
-								<hr class="gray-dark">
-								<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
-								<strong>Acuerdos</strong><br><br>
-								<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-								<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
-								<div class="large-12">
-									<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-								<hr class="gray-dark">
-								<div class="large-12">
-									<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+	
 
 
 				<!-- componente de chat -->
@@ -936,7 +899,7 @@
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
-				<% if(mentor) { %>
+				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<h5 class="text-sm gray-base-text">
 					<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 						<i class="mdi mdi-tie white-text"></i>
@@ -1197,7 +1160,7 @@
 	    </td>
 		<% if( codigo_estado == window._tp.getState['active'] ){ %>
 	    <td class="text-right">
-	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+	    	<% if( typeof mentor !== 'undefined' && mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question1" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
 				<ul id="drop-opts-mentoring-question1" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
@@ -2381,16 +2344,13 @@
 			<% } %>
 			<strong>Acuerdos</strong><br><br>
 			<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-			<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+			<button class="btn radius add-target-schedule"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
 			<div class="large-12">
 				<p class="gray-dark-text text-md">1. Acuerdo 1</p>
 				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
 			</div>
 			<hr class="gray-dark">
-			<div class="large-12">
-				<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-			</div>
+	
 		</div>
 	</script>
 
