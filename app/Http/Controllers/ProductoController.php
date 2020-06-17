@@ -55,7 +55,7 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-        // Only create products when institucion has permission create-products
+       // Only create products when institucion has permission create-products
         if(!Institucion::hasPermission('create-products')) {
             abort(403);
         }
@@ -168,7 +168,7 @@ class ProductoController extends Controller {
 
 		// Only owner user and product active
 		if(!in_array($product->codigo_estado, [Estado::getState('active')])) {
-			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuario]) ) {
+			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuari0, $product->seg_codigo_usuario]) ) {
 				abort(404);
 			}
 		}
