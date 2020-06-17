@@ -26,13 +26,13 @@
 											</span>
 										</div>
 										<div class="wrap-description-terms text-center">
-											<p class="text-center text-md lighter-text">Valoramos tu privacidad como si fuera la nuestra. <br>
+											<p class="text-center text-md lighter-text">{!! transtp('steps.terms.intro') !!}<br>
 												Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de  {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</p>
 										</div>
 										<div id="terms-content" class="terms-content text-center">
 											{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
 											<label for="aceptacion_terminos" class="label-terms dark-text">
-												{!! transtp('steps.terms.text', ['terms' => route('terminos'), 'privacy' => route('privacidad')]) !!}
+												{!! transtp('steps.terms.text', ['terms' => route('terminos'), 'privacy' => route('privacidad'), 'seller' => route('politicaventas')]) !!}
 											 	de <span class="bold-text dark-text">{{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</span>
 											</label>
 											<small class="error">Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.</small>

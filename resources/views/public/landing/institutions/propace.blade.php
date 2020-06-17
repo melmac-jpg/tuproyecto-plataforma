@@ -22,7 +22,7 @@
 			{{-- requisitos --}}
 			@include('public.landing.institutions.propace.comunity')
 			@include('public.landing.institutions.propace.advantage')
-			@include('public.landing.institutions.propace.form')
+			{{--@include('public.landing.institutions.propace.form')--}}
 		</div>
 
 		<footer class="footer" id="footer-land">

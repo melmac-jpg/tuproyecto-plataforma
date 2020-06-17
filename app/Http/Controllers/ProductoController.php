@@ -94,16 +94,18 @@ class ProductoController extends Controller {
 						abort(403);
 					}
 				}
-
+			
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
+
+				
 
 				DB::beginTransaction();
 	        	try {
 					// Product
 					$product->fill($data);
-					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') ? Auth::user()->codigo_usuario : $seg_codigo_usuario;
-
+				
+					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') == Usuario::typeUser('person') ? Auth::user()->codigo_usuario : $seg_codigo_usuario;
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = Producto::validateUrl($seo_url);
@@ -168,7 +170,7 @@ class ProductoController extends Controller {
 
 		// Only owner user and product active
 		if(!in_array($product->codigo_estado, [Estado::getState('active')])) {
-			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuari0, $product->seg_codigo_usuario]) ) {
+			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuario, $product->seg_codigo_usuario]) ) {
 				abort(404);
 			}
 		}

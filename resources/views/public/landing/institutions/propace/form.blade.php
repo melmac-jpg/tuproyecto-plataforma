@@ -1,4 +1,4 @@
-<section id="propace-form">
+ <section id="propace-form">
 	<div class="row">
  		<div class="xlarge-8 tablet-10 xlarge-offset-2 tablet-offset-1 columns" id="contenedor-form">
 			<div class="rows">
@@ -35,4 +35,4 @@
 			</div>
 		</div>
 	</div>
-</section>
+ </section>
