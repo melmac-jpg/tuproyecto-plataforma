@@ -12,7 +12,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, SendEmail, Auth, DB, Log, Lang, App;
 
-use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
+use App\ResultadoEvaluacionEmprendimiento, App\RegistroSesion, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -189,6 +189,20 @@ class EvaluacionEmprendimientoController extends Controller
 
                     // callback
 					$evalEntrepreneurship->callback($register, $code_evaluation);
+
+					// Validate if is attach
+
+					if (!empty(RegistroSesion::getInstitutionEvalTem()) && RegistroSesion::getInstitutionEvalTem() != null) {
+						// Evaluation Item Entrepreneurship
+						$evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
+						$evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalEntrepreneurship->codigo_resultado_evaluacion;
+						$evalItemEntrepreneurship->codigo_estado = Estado::getState('active');
+						$evalItemEntrepreneurship->codigo_item_evaluacion = $item->codigo_item_evaluacion;
+						$evalItemEntrepreneurship->comentario_evaluacion_item = RegistroSesion::getInstitutionEvalTem();
+						$evalItemEntrepreneurship->save();
+
+						$request->session()->put('_inst_evaluation_temp', null);
+					}
 
                     // Prepare response
                     $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
