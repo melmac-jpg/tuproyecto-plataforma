@@ -13,9 +13,9 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
+           return window.Misc.urlFull( Route.route('mentoria.sesiones.index') );
         },
-        model: app.MentoringSessionModel,
+        model: app.MentoringModel,
 
         state: {
             firstPage: 0,
@@ -34,7 +34,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-            //
         },
 
         /**

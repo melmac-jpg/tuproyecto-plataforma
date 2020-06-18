@@ -59,8 +59,7 @@ app || (app = {});
             });
 
             this.mentoringModel.set('url_mentoria', this.model.get('url_mentoria'), {silent:true});
-            console.log('confirmentoringAttr', attributes);
-            attributes.stateEvent = 'confirm';
+        
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -81,7 +80,6 @@ app || (app = {});
         onConfirmSchedule: function (e) {
 
             e.preventDefault();
-            console.log("onConfirmSchedule");
 
             var attributes = this.model.toJSON();
 
@@ -95,6 +93,7 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
+
             e.preventDefault();
             this.confirmRemove.render();
         },

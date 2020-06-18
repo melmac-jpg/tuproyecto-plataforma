@@ -11,6 +11,10 @@ app || (app = {});
 
     app.MentoringSessionListItemView = Backbone.View.extend({
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             'rol': ''
         },
@@ -61,19 +65,9 @@ app || (app = {});
             e.preventDefault();
             var data = { 
                 '_token': $('meta[name="csrf-token"]').attr('content'),
-                'action': 'confirm-mentoring',
-                'click .modify__Session': 'onModifySession',
-                'click .back__Tosession': 'onBackSession'
+                'action': 'confirm-mentoring'
             };
             this.model.save(data, {patch:true, wait:true});
-        },
-
-       
-        onModifySession: function(e) {
-            e.preventDefault(); 
-            console.log("onModifySession");                         
-            //this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            //this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         /**
