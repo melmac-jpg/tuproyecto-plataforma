@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request, App\RegistroSesion;
+use Illuminate\Http\Request, App\RegistroSesion, App\EvaluacionItemEmprendimiento;
 use AWS;
 
 class AdjuntoEvaluacionController extends Controller
@@ -12,9 +12,17 @@ class AdjuntoEvaluacionController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        dd('Entra index');
+        if ($request->ajax()) {
+            $attached = EvaluacionItemEmprendimiento::getAttachedEval($request->codigo_item);
+
+            if($attached instanceof EvaluacionItemEmprendimiento) {
+                $attached_build = EvaluacionItemEmprendimiento::buildAttached($attached);
+            }
+
+            return response()->json($attached_build);
+        }
     }
 
     /**

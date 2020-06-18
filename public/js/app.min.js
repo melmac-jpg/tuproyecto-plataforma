@@ -59291,14 +59291,13 @@ app || (app = {});
             this.$uploaderFile.fineUploader({
                 debug: false,
                 template: 'qq-attachments-evaluation-template',
-                // session: {
-                //     endpoint: window.Misc.urlFull(Route.route('adjunto.evaluacion.index')),
-                //     params: {
-                //         'codigo_usuario': _this.model.get('codigo_usuario'),
-                //         'codigo_founder': _this.model.get('codigo_founder')
-                //     },
-                //     refreshOnRequest: false
-                // },
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.evaluacion.index')),
+                    params: {
+                        'codigo_item': _this.parameters.codigo_item_evaluacion,
+                    },
+                    refreshOnRequest: false
+                },
                 request: {
                     inputName: 'file',
                     endpoint: window.Misc.urlFull(Route.route('adjunto.evaluacion.index')),
@@ -59445,20 +59444,16 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
+            console.log('Response', success);
             var _this = this,
                 count = 0;
 
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
-            if( success ) {
-                _.each(resp, function(file) {
-
-                    var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', count);
-                    this.itemWasLoaded($itemFile, file);
-
-                    count++;
-                }, this);
+            if( resp.uuid ) {
+                var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', count);
+                this.itemWasLoaded($itemFile, resp);
             }
         },
 
@@ -60309,7 +60304,7 @@ app || (app = {});
 		},
 
 		referenceViews: function() {
-			var attributes = this.model.toJSON(), _this = this;;
+			var attributes = this.model.toJSON(), _this = this;
 
 			_.each(attributes.items, function (item) {
 				_this.$wrapperDocuments = _this.$('#wrap-documents-' + item.codigo_item_evaluacion);

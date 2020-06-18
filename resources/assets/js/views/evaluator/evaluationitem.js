@@ -76,7 +76,7 @@ app || (app = {});
 		},
 
 		referenceViews: function() {
-			var attributes = this.model.toJSON(), _this = this;;
+			var attributes = this.model.toJSON(), _this = this;
 
 			_.each(attributes.items, function (item) {
 				_this.$wrapperDocuments = _this.$('#wrap-documents-' + item.codigo_item_evaluacion);
