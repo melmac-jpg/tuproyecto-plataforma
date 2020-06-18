@@ -74,6 +74,8 @@ class Institucion extends Model {
 			return 'sja';
 		}elseif (strpos(Request::getHost(), 'propace') !== false) {
 			return 'propace';
+		}elseif (strpos(Request::getHost(), 'bwee') !== false) {
+			return 'bwee';
 		}
 		
 		return 'tuproyecto';
@@ -114,6 +116,7 @@ class Institucion extends Model {
 			case 'serviu': return 74;
 			case 'sja': return 57;
 			case 'propace': return 75;
+			case 'bwee': return 73;
 			default: return 'Not institution identified';
 		endswitch;
     }
