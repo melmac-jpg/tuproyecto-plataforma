@@ -40,5 +40,13 @@ return [
 		'emails' => [
 			'discution' => ':owner_mail ha realizado un comentario relacionado con tu proceso de acompañamiento en la ruta de emprendimiento.'
 		]
-	]
+		],
+
+	// Marketplace
+	'marketplace' => [
+		'create' => [
+			'typeownerentity'=>'Proyecto/Empresa'
+		]
+	],
+
 ];

@@ -850,7 +850,7 @@
 				<div class="row">
 					<div class="tablet-6 columns">
 						<div id="section-content-product-detail" class="panel-content radius">
-							<h6 class="gray-dark-text bold-header">Sobre el proveedor</h6>
+							<h6 class="gray-dark-text bold-header">{{ transtp('marketplace.product.user-product-detail_title') }}</h6>
 
 							<div class="card-user-product-detail card-user-info">
 								<ul class="inline-list-grid align-center">

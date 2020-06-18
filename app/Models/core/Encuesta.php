@@ -541,11 +541,11 @@ class Encuesta extends Model {
 			}
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
 			// Aldea valid apply first challenge empodera 2020
-			$valid = Innpulsa::validFirstChallengeEmpodera2020($userSurvey, $request);
-			if(!$valid->success) {
-				$response->error = $valid->data;
-				return $response;
-			}
+			// $valid = Innpulsa::validFirstChallengeEmpodera2020($userSurvey, $request);
+			// if(!$valid->success) {
+			// 	$response->error = $valid->data;
+			// 	return $response;
+			// }
 
 		}
 

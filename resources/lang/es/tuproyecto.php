@@ -193,7 +193,8 @@ return [
 			'purchaseinDevelopment' => 'En desarrollo'
 		],
 		'product' => [
-			'abstract' => 'Descripción del producto'
+			'abstract' => 'Descripción del producto',
+			'user-product-detail_title' => 'Sobre el Proveedor - Contacto'
 		],
 
 		'commitment' => [
@@ -250,7 +251,8 @@ return [
 		],
 		'create' => [
 			'products' => 'Crear producto',
-			'promos' => 'Crear promoción'
+			'promos' => 'Crear promoción',
+			'typeownerentity'=>'Proyecto/Empresa'
 		]
 	],
 
