@@ -65,6 +65,7 @@ class RegistroSesion extends Model {
         Session::put('_inst_recaptcha_key', $institution->clave_sitio_captcha ?: config('tuproyecto.grecatcha_api_key'));
 		Session::put('_inst_voucher_encuesta_general', self::voucherGeneralEvaluation($institution->codigo_institucion) ?: NULL );
 		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
+		Session::put('_inst_evaluation_temp', null);
 
         Session::put('_google_analytics', $institution->google_analytics);
 		Session::put('_login_social', $institution->login_social);
@@ -109,6 +110,10 @@ class RegistroSesion extends Model {
 		$data = $query->first();
 
 		return is_object($data) ?  $data->url_encuesta : NULL;
+	}
+
+	public static function getInstitutionEvalTem() {
+		return Session::get( '_inst_evaluation_temp', 'Prueba Brahian');
 	}
 
 	public static function getIntitutionTypeCoin() {

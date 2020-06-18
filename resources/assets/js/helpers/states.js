@@ -327,7 +327,8 @@
             typeItemEvaluation: {
                 'select': 1,
                 'boolean': 2,
-                'stars': 3
+                'stars': 3,
+                'upload': 4
             },
 
             typePrivacy: {

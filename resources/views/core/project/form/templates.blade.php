@@ -338,6 +338,15 @@
 
 </script>
 
+{{-- Template attachment evaluation file uploader --}}
+<script type="text/template" id="edit-evaluation-documents-form-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+		</div>
+	</div>
+</script>
+
 {{-- Template attachments file uploader --}}
 <script type="text/template" id="qq-attachments-template">
 

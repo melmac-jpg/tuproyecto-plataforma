@@ -375,6 +375,15 @@
 </script>
 
 
+<script type="text/template" id="edit-evaluation-documents-form-tpl">
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+		</div>
+	</div>
+</script>
+
+
 <script type="text/template" id="qq-attachments-template">
 
 	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
