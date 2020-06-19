@@ -10,9 +10,9 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.MentoringQuestionItemView = Backbone.View.extend({
-        template: _.template( ($('#active-mentoring-tpl').html() || '') ),
-        templateMentoringPending: _.template( ($('#mentoring-pending-tpl').html() || '') ),
-        templateMentoringFinish: _.template( ($('#mentoring-finished-tpl').html() || '') ),
+
+        tagName: 'tr',
+        template: _.template( ($('#mentoring-question-tpl').html() || '') ),
         events: {
             'click .tp_link-title': 'onValidateTitle',
             'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
@@ -46,10 +46,10 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
+
             var attributes = this.model.toJSON();
-            console.log('mantoringquestionitemview', attributes);
-            this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
-            
+            this.$el.html( this.template(attributes) );
+
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -59,8 +59,6 @@ app || (app = {});
 
         onValidateTitle: function (e) {
             e.preventDefault();
-
-            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true} );
 
             if(this.model.get('codigo_estado') == window._tp.getState['pending']){
                 var conf = {
