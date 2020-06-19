@@ -84,6 +84,7 @@ app || (app = {});
 
 			var _this = this,
 			attributes = this.model.toJSON();
+			console.log('Attributes Template', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -297,7 +298,7 @@ app || (app = {});
 
 			var _this = this;
 			var data = window.Misc.formToJson( e.target );
-
+			this.$el.find('#url_attached_171').val('Otro cambio');
 			data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
 			data.codigo_asignacion_jurado = this.model.get('codigo_asignacion_jurado');
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');

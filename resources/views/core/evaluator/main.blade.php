@@ -619,6 +619,12 @@
 										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 									</div>
+								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('upload')] ) { %>
+									<div id="evaluation-documents-container" class="editable-item">
+										<section id="wrap-documents-<%- item.codigo_item_evaluacion %>" class="">
+											{{-- Render  Documents --}}
+										</section>
+									</div>
 								<% } %>
 							</div>
 						</div>
