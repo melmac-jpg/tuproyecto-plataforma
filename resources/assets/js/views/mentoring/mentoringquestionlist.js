@@ -232,18 +232,19 @@ app || (app = {});
         addOne: function (questionModel) {
             var attributes = questionModel.toJSON();
             
-            if (attributes.codigo_estado === window._tp.getState['pending']) {
-                var view = new app.MentoringQuestionItemView({
-                    model: questionModel,
-                    parameters: {
-                      template: 'templateMentoringPending'
-                    }
-                });
+            // if (attributes.codigo_estado === window._tp.getState['pending']) {
+            //     var view = new app.MentoringQuestionItemView({
+            //         model: questionModel,
+            //         parameters: {
+            //           template: 'templateMentoringPending'
+            //         }
+            //     });
 
-                this.$wrapMentoringPending.append( view.render().el );
-            }
+            //     this.$wrapMentoringPending.append( view.render().el );
+            //     this.$wrapperData.append( view.render().el )
+            // }
 
-            if (attributes.codigo_estado === window._tp.getState['active']) {
+            // if (attributes.codigo_estado === window._tp.getState['active']) {
                 var view = new app.MentoringQuestionItemView({
                     model: questionModel,
                     parameters: {
@@ -252,9 +253,10 @@ app || (app = {});
                 });
 
                 this.$wrapActiveMentoring.append( view.render().el );
-            }
+                this.$wrapperData.append( view.render().el )
+            // }
 
-
+           
             // refresh plugins
             this.ready();
         },
