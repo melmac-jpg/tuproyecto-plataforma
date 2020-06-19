@@ -67,8 +67,33 @@ app || (app = {});
 			attributes.evaluation = this.parameters['evaluation'];
 			attributes.subgrupos_evaluacion_emprendimiento = this.parameters['subgrupos_evaluacion_emprendimiento'];
 
+			console.log('Attributes questions', attributes);
+
 			this.$el.html( this.template(attributes) )
 					.fadeIn('slow');
+
+			this.referenceViews();
+		},
+
+		referenceViews: function() {
+			var attributes = this.model.toJSON(), _this = this;
+
+			_.each(attributes.items, function (item) {
+				_this.$wrapperDocuments = _this.$('#wrap-documents-' + item.codigo_item_evaluacion);
+
+				switch (item.codigo_tipo_evaluacion_item) {
+					case window._tp.typeItemEvaluation[('upload')]:
+						this.evaluationUploader = new app.EvaluationItemDocument({
+							el: _this.$wrapperDocuments,
+							model: _this.model,
+							parameters: {
+								codigo_item_evaluacion: item.codigo_item_evaluacion
+							}
+						});
+						this.evaluationUploader.render();
+					break;
+				}
+			});
 		},
 
 		/**

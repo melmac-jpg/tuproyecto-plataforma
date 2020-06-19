@@ -1699,9 +1699,77 @@ class Innpulsa
 		return $query->first();
 	 }
 
+	 public static function getScoringFechaEmpodera2020($user) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.texto_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4211);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
+		return $query->first();
+	 }
+
+	 public static function getScoringWomenEmpodera2020($user) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4217);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6923);
+		$query->where('respuesta_encuesta.texto_respuesta_encuesta', '=', '32');
+		return $query->first();
+	 }
+
+	 public static function getScoringSalesEmpodera2020($user) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.texto_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4218);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);		
+		$ventas = $query->get();
+		$total = 0;
+		foreach($ventas as $venta){
+			$total = $total + $venta->value;
+		}
+		return $total;
+		
+	 }
+
+	 public static function getScoringPeriodoVentasEmpodera2020($user) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4214);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
+		$query->whereNotIn('respuesta_encuesta.codigo_opcion_encuesta',[6894,6895]);
+		return $query->first();
+	 }
+
 	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
+
+		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -30 : 0;
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
+		$scoring_women = isset(Innpulsa::getScoringWomenEmpodera2020($userSurvey->codigo_usuario)->value) ? 0 : -30;
+		$sales = Innpulsa::getScoringSalesEmpodera2020($userSurvey->codigo_usuario);
+		$scoring_sales = 0;
+		$scoring_fecha_constitucion = 0;
+		if($sales <= 0){
+			$scoring_sales = -30;
+		}
+		$respuesta_fecha = Innpulsa::getScoringFechaEmpodera2020($userSurvey->codigo_usuario)->value;
+		
+		$fecha_constitucion = new DateTime($respuesta_fecha);
+		$hoy = new DateTime();
+		$annos = $hoy->diff($fecha_constitucion);
+		
+		if($annos->y >= 7) {
+			$scoring_fecha_constitucion = -30;
+		}		
 
 		$query = RespuestaEncuesta::query();
 		$query->select(
@@ -1730,17 +1798,46 @@ class Innpulsa
 							5			
 						ELSE 
 							0 
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4209 AND respuesta_encuesta.codigo_opcion_encuesta != 6886
+						THEN 
+							-30			
+						ELSE 
+							0 
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4210 AND respuesta_encuesta.codigo_opcion_encuesta != 6889
+						THEN 
+							-30			
+						ELSE 
+							0 
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4212 AND respuesta_encuesta.codigo_opcion_encuesta != 6890
+						THEN 
+							-30			
+						ELSE 
+							0 
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
+						THEN 
+							-30			
+						ELSE 
+							0 
+					END) +
+					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4216 AND respuesta_encuesta.texto_respuesta_encuesta::integer <= 1
+						THEN 
+							-30			
+						ELSE 
+							0 
 					END)
                 ) AS total_evaluation
             ')
         );
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246]);
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246, 4209, 4210, 4212, 4215, 4216]);
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_evaluation;
-		$scoring += ( $scoring_4252 + $scoring_4251 );
-
+		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion + $scoring_periodo);
 		return $scoring;
 	 }
 
@@ -2216,111 +2313,111 @@ class Innpulsa
 		return $response;
 	}
 	
-	public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
-	{
-		$response = new \stdClass();
-		$response->success = true;
+	// public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
+	// {
+	// 	$response = new \stdClass();
+	// 	$response->success = true;
 
-		// Get user entity
-		$query = Usuario::query();
-		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
-		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
-		$user = $query->first();
+	// 	// Get user entity
+	// 	$query = Usuario::query();
+	// 	$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+	// 	$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+	// 	$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+	// 	$user = $query->first();
 
-		if(!$user instanceof Usuario) {
-			$response->success = false;
-			$response->data = trans('app.exception');
-			return $response;
-		}
+	// 	if(!$user instanceof Usuario) {
+	// 		$response->success = false;
+	// 		$response->data = trans('app.exception');
+	// 		return $response;
+	// 	}
 
-		if(isset($request['current_page']) && $request['current_page'] == 1) {
+	// 	if(isset($request['current_page']) && $request['current_page'] == 1) {
 
-			if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
-				return $response;		
-			}
+	// 		if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
+	// 			return $response;		
+	// 		}
 
-			if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
-				return $response;		
-			}
+	// 		if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
+	// 			return $response;		
+	// 		}
 			
-			$fecha_constitucion = new DateTime($request['pregunta_4211']);
-			$hoy = new DateTime();
-			$annos = $hoy->diff($fecha_constitucion);
+	// 		$fecha_constitucion = new DateTime($request['pregunta_4211']);
+	// 		$hoy = new DateTime();
+	// 		$annos = $hoy->diff($fecha_constitucion);
 			
-			if($annos->y >= 7) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
-				return $response;		
-			}
+	// 		if($annos->y >= 7) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
+	// 			return $response;		
+	// 		}
 
-			if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
-				return $response;		
-			}
+	// 		if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
+	// 			return $response;		
+	// 		}
 
-			if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-				return $response;		
-			}
+	// 		if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+	// 			return $response;		
+	// 		}
 
-			if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
-				return $response;		
-			}
+	// 		if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
+	// 			return $response;		
+	// 		}
 
-			if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
-				return $response;
-			}
+	// 		if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+	// 			return $response;
+	// 		}
 
-			$numero_mujer = 0;
-			$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
-			$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
-			$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
-			$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+	// 		$numero_mujer = 0;
+	// 		$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
+	// 		$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
+	// 		$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
+	// 		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
 
-			if($lider==32){
-				$numero_mujer++;
-			}		
-			if($integrante_1==32){
-				$numero_mujer++;
-			}
-			if($integrante_2==32){
-				$numero_mujer++;
-			}
-			if($integrante_3==32){
-				$numero_mujer++;
-			}
+	// 		if($lider==32){
+	// 			$numero_mujer++;
+	// 		}		
+	// 		if($integrante_1==32){
+	// 			$numero_mujer++;
+	// 		}
+	// 		if($integrante_2==32){
+	// 			$numero_mujer++;
+	// 		}
+	// 		if($integrante_3==32){
+	// 			$numero_mujer++;
+	// 		}
 
-			if($numero_mujer == 0){
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
-				return $response;
-			}
+	// 		if($numero_mujer == 0){
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener un equipo directivo heterogéneo de por lo menos 2 personas.";
+	// 			return $response;
+	// 		}
 
-			$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
-			$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
-			$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
+	// 		$ventas_ano_1 = $request['pregunta_4218_opcion_6922_campo_6919'];
+	// 		$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
+	// 		$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
 
-			$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+	// 		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
 
-			if($ventas_totales <= 0){
-				$response->success = false;
-				$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-				return $response;
-			}
-		}	
-		return $response;
-    }
+	// 		if($ventas_totales <= 0){
+	// 			$response->success = false;
+	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
+	// 			return $response;
+	// 		}
+	// 	}	
+	// 	return $response;
+    // }
 
     public static function scoreChallengeEmpodera_1_2(RegistroFaseUsuario $register)
 	{        
