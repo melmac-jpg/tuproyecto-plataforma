@@ -1717,27 +1717,34 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4217);
 		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6923);
-		$query->where('respuesta_encuesta.texto_respuesta_encuesta::integer', '=', 32);
+		$query->where('respuesta_encuesta.texto_respuesta_encuesta', '=', '32');
 		return $query->first();
 	 }
 
 	 public static function getScoringSalesEmpodera2020($user) {
 		$query = RespuestaEncuesta::query();
-		$query->select('SUM(respuesta_encuesta.codigo_respuesta_encuesta::integer) as value');
+		$query->select('respuesta_encuesta.texto_respuesta_encuesta as value');
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4218);
 		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);		
-		return $query->first();
+		$ventas = $query->get();
+		$total = 0;
+		foreach($ventas as $venta){
+			$total = $total + $venta->value;
+		}
+		return $total;
+		
 	 }
 
 	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_women = isset(Innpulsa::getScoringWomenEmpodera2020($userSurvey->codigo_usuario)->value) ? 0 : -25;
-		$sales = Innpulsa::getScoringSalesEmpodera2020($userSurvey->codigo_usuario)->value;
-
+		$sales = Innpulsa::getScoringSalesEmpodera2020($userSurvey->codigo_usuario);
+		$scoring_sales = 0;
+		$scoring_fecha_constitucion = 0;
 		if($sales <= 0){
 			$scoring_sales = -25;
 		}
@@ -1824,7 +1831,6 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_evaluation;
 		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion);
-		// dd($scoring);
 		return $scoring;
 	 }
 

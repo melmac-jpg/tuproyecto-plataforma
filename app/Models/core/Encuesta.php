@@ -390,7 +390,9 @@ class Encuesta extends Model {
       
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
-
+		// dd($total_score);
+		\Log::info("CREA usuario: ".$total_score."\n");
+		
 		// Set complete user survey
 		$userSurvey->codigo_version_encuesta = $this->codigo_version_encuesta;
 		$userSurvey->codigo_estado = Estado::getState('complete');
