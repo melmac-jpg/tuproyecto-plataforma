@@ -1738,7 +1738,20 @@ class Innpulsa
 		
 	 }
 
+	 public static function getScoringPeriodoVentasEmpodera2020($user) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4214);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
+		$query->whereNotIn('respuesta_encuesta.codigo_opcion_encuesta',[6894,6895]);
+		return $query->first();
+	 }
+
 	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
+
+		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -25 : 0;
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_women = isset(Innpulsa::getScoringWomenEmpodera2020($userSurvey->codigo_usuario)->value) ? 0 : -25;
@@ -1748,8 +1761,8 @@ class Innpulsa
 		if($sales <= 0){
 			$scoring_sales = -25;
 		}
-
 		$respuesta_fecha = Innpulsa::getScoringFechaEmpodera2020($userSurvey->codigo_usuario)->value;
+		
 		$fecha_constitucion = new DateTime($respuesta_fecha);
 		$hoy = new DateTime();
 		$annos = $hoy->diff($fecha_constitucion);
@@ -1804,12 +1817,6 @@ class Innpulsa
 						ELSE 
 							0 
 					END) +
-					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4214 AND respuesta_encuesta.codigo_opcion_encuesta != 6895
-						THEN 
-							-25			
-						ELSE 
-							0 
-					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
 						THEN 
 							-25			
@@ -1826,11 +1833,11 @@ class Innpulsa
             ')
         );
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246, 4209, 4210, 4212, 4214, 4215, 4216]);
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [4251, 4252, 4248, 4234, 4246, 4209, 4210, 4212, 4215, 4216]);
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_evaluation;
-		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion);
+		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion + $scoring_periodo);
 		return $scoring;
 	 }
 
