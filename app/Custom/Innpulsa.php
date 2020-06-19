@@ -1751,15 +1751,15 @@ class Innpulsa
 
 	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
 
-		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -25 : 0;
+		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -30 : 0;
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
 		$scoring_4251 = isset(Innpulsa::getScoring__4251__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
-		$scoring_women = isset(Innpulsa::getScoringWomenEmpodera2020($userSurvey->codigo_usuario)->value) ? 0 : -25;
+		$scoring_women = isset(Innpulsa::getScoringWomenEmpodera2020($userSurvey->codigo_usuario)->value) ? 0 : -30;
 		$sales = Innpulsa::getScoringSalesEmpodera2020($userSurvey->codigo_usuario);
 		$scoring_sales = 0;
 		$scoring_fecha_constitucion = 0;
 		if($sales <= 0){
-			$scoring_sales = -25;
+			$scoring_sales = -30;
 		}
 		$respuesta_fecha = Innpulsa::getScoringFechaEmpodera2020($userSurvey->codigo_usuario)->value;
 		
@@ -1768,7 +1768,7 @@ class Innpulsa
 		$annos = $hoy->diff($fecha_constitucion);
 		
 		if($annos->y >= 7) {
-			$scoring_fecha_constitucion = -25;
+			$scoring_fecha_constitucion = -30;
 		}		
 
 		$query = RespuestaEncuesta::query();
@@ -1801,31 +1801,31 @@ class Innpulsa
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4209 AND respuesta_encuesta.codigo_opcion_encuesta != 6886
 						THEN 
-							-25			
+							-30			
 						ELSE 
 							0 
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4210 AND respuesta_encuesta.codigo_opcion_encuesta != 6889
 						THEN 
-							-25			
+							-30			
 						ELSE 
 							0 
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4212 AND respuesta_encuesta.codigo_opcion_encuesta != 6890
 						THEN 
-							-25			
+							-30			
 						ELSE 
 							0 
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
 						THEN 
-							-25			
+							-30			
 						ELSE 
 							0 
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4216 AND respuesta_encuesta.texto_respuesta_encuesta::integer <= 1
 						THEN 
-							-25			
+							-30			
 						ELSE 
 							0 
 					END)
