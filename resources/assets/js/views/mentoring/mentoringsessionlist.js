@@ -83,8 +83,6 @@ app || (app = {});
                 }
             });
             this.$('.body-session-content').append( view.render().el );
-        
-        
         },
 
         /**

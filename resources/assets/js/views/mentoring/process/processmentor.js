@@ -17,6 +17,7 @@ app || (app = {});
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
         events: {
             'click .modify__Session': 'onModifySession',
             'click .cancel__Session': 'onCancelSesion',
@@ -60,6 +61,7 @@ app || (app = {});
             });
 
             this.$wrapperData = this.$('.body-session-content');
+            this.$noResults = this.$('.no-results-filter');
 
             this.discussionList = new app.DiscussionList();
 
@@ -133,22 +135,6 @@ app || (app = {});
 
             this.mentoringSessions.render();
 
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
-
             // Instance of Discucion component
             this.discussionListView = new app.DiscussionListView({
                 collection: this.discussionList,
@@ -161,16 +147,26 @@ app || (app = {});
                 }
             });
 
-            // Instance of Documents of Advice
-            this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
-                el: this.$wrapperRenderSession.find('#wrap-documents'),
-                model: this.model,
-                parameters: {
-                    //
-                }
-            });
+            if (attributes.sessions.total_entries > 0) {
+                // Instance of Documents of Advice
+                this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
+                    el: this.$wrapperRenderSession.find('#wrap-documents'),
+                    model: this.model,
+                    parameters: {
+                        //
+                    }
+                });
 
-            this.mentoringQuestionDocuments.render();
+                this.mentoringQuestionDocuments.render();
+            } else {
+                this.noResultsAttached();
+            }
+        },
+
+        noResultsAttached: function() {
+            var attributes = this.model.toJSON();
+
+            this.$wrapperRenderSession.find('#wrap-documents').html( this.templateNotResultSessions(attributes) );
         },
 
         onConclude: function(e) {

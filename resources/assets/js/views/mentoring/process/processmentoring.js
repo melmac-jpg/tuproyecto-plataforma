@@ -56,9 +56,6 @@ app || (app = {});
             this.on('getDataMentoringPending', this.getFirstDataMentoringPending);
             this.on('getDataMentoringFinish', this.getFirstDataMentoringFinish);
 
-           
-  
-
             this.mentoringSessionList.trigger('getDataSessions');
         },
 
@@ -66,8 +63,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           
-            this.$el.html(this.template()); 
+            this.$el.html(this.template());
 
             this.$wrapperData = this.$('#mentoring-process-main');
             this.$wrapperSessions = this.$('#container-sessions-proccess');
@@ -108,7 +104,7 @@ app || (app = {});
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
         },
-        
+
         getFirstData: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
