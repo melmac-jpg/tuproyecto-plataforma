@@ -1,6 +1,6 @@
 /**
 * Class ProcessMentor extends of Backbone View
-* @author TuProyecto || Desarrollador : @rfigueredo 
+* @author TuProyecto || Desarrollador : @rfigueredo
 * @link http://TuProyecto.com
 */
 
@@ -85,13 +85,9 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var attributes = {};
-            // attributes['tab'] = 'process';
-
             this.$wrapperDocuments = this.$('#wrap-documents');
             this.$wrapperRenderSession = this.$('#mentoring-session');
-
-
+            console.log('Entry to render');
             this.referenceView();
         },
 
@@ -206,9 +202,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
@@ -255,9 +248,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
@@ -304,9 +294,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }

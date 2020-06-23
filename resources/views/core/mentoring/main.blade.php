@@ -339,8 +339,391 @@
 		</div>
 	</script>
 
-	{{-- layout mentoring views --}}
+	{{-- Section Detail Mentor --}}
+	<script type="text/template" id="mentor-detail-tpl">
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing content medium radius" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content medium radius" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown content large radius" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
 
+
+		<section id="profile-mentor-section" class="">
+
+			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
+
+			<!-- codigo anterior
+			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
+				<div class="row col-equal-height">
+					<div class="mobile-5 tablet-4 medium-3 columns end">
+						@if (Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
+							<% if(!owner){ %>
+							<ul class="no-bullet">
+								<li>
+									<a href="<%- window.Misc.urlFull( Route.route('mentoria.preguntas.create', {'nickname': nickname_usuario}) ) %>" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
+										<i class="mdi mdi-presentation icon-btn vtop"></i>
+										Solicitar mentoría
+									</a>
+									<!--a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
+										<i class="mdi mdi-presentation icon-btn vtop"></i>
+										Solicitar mentoría
+									</a-->
+								</li>
+								<li>
+									<a href="#" title="" id="recommendation-mentor" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Recomendar a un colega!">
+										<i class="mdi mdi-human-greeting icon-btn vtop"></i>
+										Recomendar a un colega
+									</a>
+								</li>
+							</ul>
+							<% } %>
+						@endif
+					</div>
+				</div>
+			</div>
+			-->
+
+			<div class="row container-profile">
+
+				<!-- PERFIL DEL MENTOR -->
+
+
+				<div id="content-profile-mentor" class="large-12 panel z-depth-1">
+
+						<!-- HEADER-->
+
+					<div class="row gray-light-alt-bg header-profile show-for-small-up">
+						<div class="tablet-10 columns padding-1">
+							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							<ul class="no-bullet dark-text">
+								<li><h3 class="thin-header clean-bottom"> <%- nombre_usuario %></h3></li>
+								<li>
+									<span class="text-md">
+										<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
+										<span>&bull;</span>
+										<span><% if(nombre_ciudad) { %><%- nombre_ciudad %>, <%- nombre_pais %><% } %></span>
+									</span>
+								</li>
+								<!--<li>
+									<div id="mentor-expertise-container" class="editable-item">
+										{{-- Render info expertise --}}
+									</div>
+								</li>-->
+								<li>
+									<div>
+										<p>última vez hace 5 dias</p>
+									</div>
+								</li>
+								<li>
+									<div class="row">
+										<div class="large-3 columns">
+											<button class="full-width btn-sm radius z-depth-1" data-reveal-id="myModal"> Solicitar sesion </button>
+											<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+												<div class="row gray-dark-bg">
+													<div class="large-2 columns no-padding">
+														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+													</div>
+													<div class="large-10 columns">
+														<small class="text-md white-text">Solicitud de mentoria con</small><br>
+														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+													</div>
+												</div>
+												<div class="row body-modal">
+													<div class="large-12">
+														<p class="text-lg">Emprendimiento</p>
+														<select name="" id="">
+															<option value="">Elije tu emprendimiento</option>
+														</select><br>
+														<p class="text-lg">Inicia la conversacion con Adriana</p>
+														<input type="text" placeholder="mensaje"><br><br>
+														<button class="btn-sm radius z-depth-1 right">Solicitar</button>
+														<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
+													</div>
+												</div>
+
+												<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+											</div>
+										</div>
+										<div class="large-4 columns left">
+											<button class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="tablet-2 columns right container-tab">
+							<ul class="tabs text-right" data-tab role="tablist">
+								<li class="tab-title active" role="presentation">
+									<a href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-1">perfil</a></li>
+								<li class="tab-title" role="presentation">
+									<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2">agenda</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="row gray-light-alt-bg show-for-mobile-only">
+						<div class="mobile-12 columns">
+							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+							<div class="no-bullet dark-text">
+								<li><h3 class="thin-header clean-bottom text-center"> <%- nombre_usuario %></h3></li>
+								<li class="text-center">
+									<span class="text-md">
+										<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%= window.Misc.strToNickname(nickname_usuario) %></a>
+										<span>&bull;</span>
+										<span><% if(nombre_ciudad) { %><%- nombre_ciudad %>, <%- nombre_pais %><% } %></span>
+									</span>
+								</li>
+								<li>
+									<div>
+										<p class="text-center">última vez hace 5 dias</p>
+									</div>
+								</li>
+							</div>
+							<div class="large-12 columns">
+								<button class="full-width btn-sm radius z-depth-1 lower-text" data-reveal-id="myModal">Solicitar mentoria </button>
+								<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+									<div class="row gray-dark-bg">
+										<div class="large-2 columns no-padding">
+											<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+										</div>
+										<div class="large-10 columns">
+											<small class="text-md white-text">Solicitud de mentoria con</small><br>
+											<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
+										</div>
+									</div>
+									<div class="row body-modal">
+										<div class="large-12">
+											<p class="text-lg">Emprendimiento</p>
+											<select name="" id="">
+												<option value="">Elije tu emprendimiento</option>
+											</select><br>
+											<p class="text-lg">Inicia la conversacion con Adriana</p>
+											<input type="text" placeholder="mensaje"><br><br>
+											<button class="btn-sm radius z-depth-1 right">Solicitar</button>
+											<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
+										</div>
+									</div>
+
+									<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+								</div>
+								<button class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
+							</div>
+						</div>
+					</div>
+
+
+
+						<!-- CONTENIDO DE LOS TABS-->
+
+					<div class="tabs-content">
+
+						<!-- INFORMACION MENTOR -->
+
+						<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
+							<div class="row" style="padding: .6rem;">
+								<div class="tablet-6 columns">
+									<div class="<%- owner ? 'editable' : '' %>">
+										<div id="mentor-asisstance-container" class="description-knowledge-mentor editable-item ">
+											<h4 class="thin-header">
+												<span class="field-text">En qué puedo ayudar</span>
+												<button class="edit-field-button right edit-field" data-edit-template="assistance"><i class="mdi mdi-pencil"></i></button>
+											</h4>
+											<div class="content-assistance-mentoring field-for-edit edit-field clearfix  wrap-text" data-edit-template="assistance">
+												{{-- Render info assistance--}}
+											</div>
+											<div class="field-editing">
+												{{-- Render template edit form--}}
+											</div>
+										</div>
+
+										<div id="mentor-experience-container" class="description-knowledge-mentor editable-item">
+											<h4 class="thin-header">
+												<span class="field-text">{!! transtp('mentoring.create.experience') !!}</span>
+												<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
+											</h4>
+											<div class="content-experience-mentor field-for-edit edit-field clearfix wrap-text" data-edit-template="experience">
+												{{-- Render info experience--}}
+											</div>
+											<div class="field-editing">
+												{{-- Render template edit form--}}
+											</div>
+										</div>
+										<div id="mentor-level-development-container" class="editable-item">
+											{{-- Render info level development --}}
+										</div>
+
+										<div id="mentor-socials-container" class="editable-item">
+											{{-- Render info Socials --}}
+										</div>
+										<% if(owner){ %>
+										<div id="mentor-curriculum-container">
+											<br>
+											<h4 class="thin-header sky-blue-text">Adjunto Hoja de vida</h4>
+											<section id="wrap-documents" class="">
+												{{-- Render Documents --}}
+											</section>
+										</div>
+										<% if(!terminos_aceptados){ %>
+										<div id="mentor-terms-container">
+											{{-- Render Terms --}}
+										</div>
+										<% } %>
+										<% } %>
+									</div>
+								</div>
+
+								<div class="tablet-6 columns">
+
+									<div class="<%- owner ? 'editable' : '' %>">
+										<div id="mentor-specialities-container" class="input-field">
+											<h4 class="thin-header">{!! transtp('mentoring.create.specialties') !!}</h4>
+											<% if(owner){ %>
+											<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
+												<option value="" selected disabled>Seleccione una especialidad</option>
+												@foreach( App\Especialidad::getSpecialties() as $key => $value)
+													<option value="{{ $key }}">{{ $value }}</option>
+												@endforeach
+											</select>
+											<% } %>
+											<div class="content-data-list content-specialities-list">
+												<ul class="list-info-editing list-specialities-mentor disc text-md gray-dark-text list-highlighted">
+													{{-- Render views item of specialities --}}
+												</ul>
+											</div>
+										</div>
+										<br>
+										<div id="mentor-economic-sector-container" class="input-field">
+											<h4 class="thin-header">{!! transtp('mentoring.create.sectors') !!}</h4>
+											<% if(owner){ %>
+											<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
+												<option value="" selected disabled>Seleccione sector económico</option>
+												@foreach( App\SectorEconomico::getSectors() as $sector)
+													<option value="{{ $sector->codigo_sector_economico }}">{{ $sector->nombre_sector_economico }}</option>
+												@endforeach
+											</select>
+											<% } %>
+											<div class="content-data-list content-economic-sector-list">
+												<ul class="list-info-editing list-economic-sector-mentor disc text-md gray-dark-text list-highlighted">
+													{{-- Render views item of economic-sector --}}
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- SESIONES Y CALENDARIO-->
+
+						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="large-12 columns">
+
+							<!-- SESIONES-->
+
+								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
+								<table>
+									<tbody>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div class="rows">
+												<div class="large-1 columns">
+													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+												</div>
+												<div class="large-11 columns">
+													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
+												</div>
+											</div>
+										</td>
+										<td>
+											<h5 class="text-sm gray-base-text">
+												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+													<i class="mdi mdi-lightbulb white-text"></i>
+												</span>
+												&nbsp;Tu rol es emprendedor
+											</h5>
+										</td>
+										<td>
+											<p class="text-sm gray-base-text">Ultima actividad</p>
+											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+								<hr>
+
+								<!-- ESPACIO PARA EL CALENDARIO -->
+								<div id="calendar-mentoring" class="calendar-mentoring"></div>
+
+								<div>
+
+								</div>
+
+							</div>
+						</section>
+					</div>
+				</div>
+			</div>
+			{!! Form::close() !!}
+		</section>
+	</script>
+
+	{{-- layout mentoring views --}}
 	<script type="text/template" id="rol-switch-mentoring-tpl">
         <!-- module navigation -->
 		<div id="" class="wrapper-submenu-section  inst-bgcolor-secondary show-for-large-up">
@@ -480,6 +863,7 @@
 				<!-- solicitud de mentoria -->
 
 				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de Mentoría</h4>
 					<div id="container-mentoring-pending">
 						{{-- Render template mentoring-pending --}}
 					</div>
@@ -937,7 +1321,7 @@
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
 			<div class="large-4 columns">
-				<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">

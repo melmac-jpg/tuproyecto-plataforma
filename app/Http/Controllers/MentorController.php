@@ -161,6 +161,8 @@ class MentorController extends Controller
      */
     public function show(Request $request, $id)
     {
+        $mentor = Auth::user()->hasRole(['mentor']);
+
         // Type encrypt params
         switch (Input::has('type')) {
             case 'encrypt':
@@ -184,7 +186,7 @@ class MentorController extends Controller
         if ($request->ajax()) {
             return response()->json(Usuario::buildUser($mentor));
         }
-        return view('core/mentoring/main');
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**

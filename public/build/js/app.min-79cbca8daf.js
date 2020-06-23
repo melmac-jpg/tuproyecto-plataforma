@@ -11453,6 +11453,7 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
+            this.parameters.fetching = 'mentoring_pending';
         },
 
         getFirstDataSessions: function(dataFilter, replace) {
@@ -11482,6 +11483,7 @@ app || (app = {});
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
+            this.parameters.fetching = 'mentoring_active';
         },
 
         /**
@@ -11523,9 +11525,7 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
-
             this.$wrapperData.html('');
-
             if (this.collection.length > 0) {
                 this.collection.forEach( this.addOne, this );
             } else {
@@ -11534,8 +11534,11 @@ app || (app = {});
         },
 
         notResultMentoring: function() {
-            this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
-            this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
+            if (this.parameters.fetching == "mentoring_active") {
+                this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
+            } else {
+                this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
+            }
         },
 
         addOneSession: function (mentoringModel) {
@@ -18560,7 +18563,7 @@ app || (app = {});
 
 /**
 * Class ProcessMentor extends of Backbone View
-* @author TuProyecto || Desarrollador : @rfigueredo 
+* @author TuProyecto || Desarrollador : @rfigueredo
 * @link http://TuProyecto.com
 */
 
@@ -18645,13 +18648,9 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            var attributes = {};
-            // attributes['tab'] = 'process';
-
             this.$wrapperDocuments = this.$('#wrap-documents');
             this.$wrapperRenderSession = this.$('#mentoring-session');
-
-
+            console.log('Entry to render');
             this.referenceView();
         },
 
@@ -18766,9 +18765,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
@@ -18815,9 +18811,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
@@ -18864,9 +18857,6 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
-
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
@@ -62519,7 +62509,6 @@ app || (app = {});
         * @param user
         */
         getMentorProfile: function (mentor) {
-
             this.mentorProfileModel = new app.MentorModel();
 
             this.mentorProfileModel.idAttribute = 'codigo_usuario';

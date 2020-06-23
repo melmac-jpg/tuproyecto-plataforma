@@ -1529,7 +1529,6 @@ app || (app = {});
         * @param user
         */
         getMentorProfile: function (mentor) {
-
             this.mentorProfileModel = new app.MentorModel();
 
             this.mentorProfileModel.idAttribute = 'codigo_usuario';

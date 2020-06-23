@@ -125,9 +125,6 @@ class MentoriaSessionesController extends Controller
                             ->where('codigo_institucion', RegistroSesion::getInstitution())
                             ->update(['codigo_estado' => Estado::getState('closed')]);
 
-                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
-                        ->update(['codigo_estado' => Estado::getState('closed')]);
-
                         $message = 'Mentoria finalizada correctamente';
                     break;
                     case 'accept':
@@ -135,17 +132,11 @@ class MentoriaSessionesController extends Controller
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('active')]);
 
-                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
-                        ->update(['codigo_estado' => Estado::getState('active')]);
-
                         $message = 'Mentoria aceptada correctamente';
                     break;
                     case 'refuse':
                         AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
-                        ->update(['codigo_estado' => Estado::getState('rejected')]);
-
-                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
                         ->update(['codigo_estado' => Estado::getState('rejected')]);
 
                         $message = 'Mentoria rechazada correctamente';
@@ -163,7 +154,7 @@ class MentoriaSessionesController extends Controller
 
                 // Commit Transaction
                 DB::commit();
-                return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$code_mentoring]), 'message' => $message]);
+                return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$codigo_asesoria]), 'message' => $message]);
             } catch (\Exception $e) {
                 DB::rollback();
                 Log::error(sprintf('%s:%s', 'Update Mentoring', $e->getMessage()));
