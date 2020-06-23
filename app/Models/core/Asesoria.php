@@ -109,7 +109,7 @@ class Asesoria extends Model {
 		$query->join('aprende.asesoria_institucion', function($join) {
        		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
 				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->whereIn('asesoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('finalized')]);
+				->whereIn('asesoria_institucion.codigo_estado', [Estado::getState('active'), Estado::getState('finalized'), Estado::getState('pending')]);
       	});
 
       	$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_mentor', function($join) {

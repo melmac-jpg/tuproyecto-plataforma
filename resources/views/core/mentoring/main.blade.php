@@ -455,17 +455,106 @@
 			</div>
 		</div>
 	</script>
+	
+	{{--  mentoring questions view --}}
+	<script type="text/template" id="mentoring-viewquestions-tpl">
+		<div id="container-sections-mentoring" class="">
+			<div class="row" style="margin-top: 30px;">
+				<div class="large-12 columns no-padding">
+				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+					<div id="container-active-mentoring">
+						{{-- Render template active-mentoring --}}
+					</div>
+				</div>
+
+
+				<!-- soluciones de sesion -->
+
+				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de Sesión</h4>
+					<div id="container-session-mentoring">
+						{{-- Render template session-mentoring --}}
+					</div>
+				</div>
+
+				<!-- solicitud de mentoria -->
+
+				<div class="large-12 columns">
+					<div id="container-mentoring-pending">
+						{{-- Render template mentoring-pending --}}
+					</div>
+				</div>
+
+				<!-- mentores destacados -->
+
+				{{-- <h4 class="text-lg gray-base-text">Mentores destacados</h4>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+										<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+									</span>
+						</div>
+					</div>
+				</div>
+				<div class="large-3 columns">
+					<div class="rows panel rounded z-depth-1 columns">
+						<div class="large-4 columns">
+							<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						</div>
+						<div class="large-8 columns">
+							<h4 class="text-md gray-base-text">Raul A. Rodriguéz</h4>
+							<a class="">@andrestobon</a><br>
+							<small class="text-sm gray-base-text tiny-text"><i class="mdi mdi-18px mdi-map-marker-radius "></i> Bogotá, Colombia</small>
+							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+											<i class="mdi mdi-24px mdi-certificate gray-base-text right"></i>
+										</span>
+						</div>
+					</div>
+				</div>
+			</div> --}}
+		</div>
+	</script>
 
 
 	<script type="text/template" id="mentoring-process">
-
-
-
 			<div class="row">
-
-
-
-
 				<!-- soluciones de sesion -->
 				<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
 				<div id="container-sessions-proccess">
@@ -483,10 +572,8 @@
 				<div id="container-mentoring-finish-proccess">
 					<!-- Render template-->
 				</div>
-
 			</div>
 		</div>
-
 	</script>
 
 
@@ -1113,7 +1200,7 @@
 							{{-- <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small> --}}
 						</div>
 						<div class="large-4 columns">
-							<button class="full-width"
+							<button class="full-width conclude__Mentoring"
 									style="background: white;
 									border: 1.5px solid gray;
 									color: gray;

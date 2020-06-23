@@ -127,4 +127,12 @@
 	<script type="text/template" id="mentoring-end-confirm-tpl">
 		{{ transtp('mentoring.confirmation.end') }}
 	</script>
+
+	<script type="text/template" id="mentoring-accept-confirm-tpl">
+		{{ transtp('mentoring.confirmation.accept') }}
+	</script>
+
+	<script type="text/template" id="mentoring-refuse-confirm-tpl">
+		{{ transtp('mentoring.confirmation.refuse') }}
+	</script>
 @stop

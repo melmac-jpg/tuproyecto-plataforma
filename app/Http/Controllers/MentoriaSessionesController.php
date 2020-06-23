@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
 use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-use App\Mentoria, App\MentoriaInstitucion, App\RegistroSesion, App\Estado, App\Asesoria;
+use App\Mentoria, App\MentoriaInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Asesoria;
 
 class MentoriaSessionesController extends Controller
 {
@@ -101,58 +101,60 @@ class MentoriaSessionesController extends Controller
         if($request->ajax()) {
             DB::beginTransaction();
             try {
-                $code_mentoring = $request->get('codigo_mentoria');
-                list($codigo_mentoria) = TuProyecto::decryptSrcParams($code_mentoring);
+                list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
                 $action = $request->get('action');
 
-                if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+                if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
                     abort(403);
                 }
 
-                $mentoring = Mentoria::find($codigo_mentoria);
-                if (!$mentoring instanceof Mentoria) {
+                $advice = Asesoria::getMentoring($codigo_asesoria);
+                if(!$advice instanceof Asesoria) {
                     abort(404);
                 }
 
-                $mentoringInstitution = MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-                if (!$mentoringInstitution instanceof MentoriaInstitucion) {
+                $adviceInstitution = AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+                if (!$adviceInstitution instanceof AsesoriaInstitucion) {
                     abort(404);
                 }
 
                 $message = '';
                 switch ($action) {
                     case 'conclude':
-                        $mentoringInstitution->codigo_estado = Estado::getState('finalized');
-                        $mentoringInstitution->save();
+                        AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
+                            ->where('codigo_institucion', RegistroSesion::getInstitution())
+                            ->update(['codigo_estado' => Estado::getState('closed')]);
 
-                        $mentoring->codigo_estado = Estado::getState('finalized');
-                        $mentoring->save();
+                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
+                        ->update(['codigo_estado' => Estado::getState('closed')]);
 
                         $message = 'Mentoria finalizada correctamente';
-                    break; 
+                    break;
                     case 'accept':
-                        $mentoringInstitution->codigo_estado = Estado::getState('active');
-                        $mentoringInstitution->save();
+                        AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
+                        ->where('codigo_institucion', RegistroSesion::getInstitution())
+                        ->update(['codigo_estado' => Estado::getState('active')]);
 
-                        $mentoring->codigo_estado = Estado::getState('active');
-                        $mentoring->save();
+                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
+                        ->update(['codigo_estado' => Estado::getState('active')]);
 
                         $message = 'Mentoria aceptada correctamente';
                     break;
                     case 'refuse':
-                        $mentoringInstitution->codigo_estado = Estado::getState('cancelled');
-                        $mentoringInstitution->save();
+                        AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
+                        ->where('codigo_institucion', RegistroSesion::getInstitution())
+                        ->update(['codigo_estado' => Estado::getState('rejected')]);
 
-                        $mentoring->codigo_estado = Estado::getState('cancelled');
-                        $mentoring->save();
+                        Asesoria::where('codigo_asesoria', $codigo_asesoria)
+                        ->update(['codigo_estado' => Estado::getState('rejected')]);
 
-                        $message = 'Mentoria cancelada correctamente';
+                        $message = 'Mentoria rechazada correctamente';
                     break;
                     case 'remove':
-                        $mentoringInstitution->codigo_estado = Estado::getState('removed');
+                        $mentoringInstitution->codigo_estado = Estado::getState('finalized');
                         $mentoringInstitution->save();
 
-                        $mentoring->codigo_estado = Estado::getState('removed');
+                        $mentoring->codigo_estado = Estado::getState('finalized');
                         $mentoring->save();
 
                         $message = 'Mentoria eliminada correctamente' ;

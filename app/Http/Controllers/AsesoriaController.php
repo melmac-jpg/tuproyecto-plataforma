@@ -220,13 +220,12 @@ class AsesoriaController extends Controller {
             abort(404);
 		}
 
-        if(Request::ajax()) {            
+        if(Request::ajax()) {
             $data = Input::all();
-            try{       
+            try{
                 AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
                 ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
                 ->update(['codigo_estado' => Estado::getState('closed')]);
-                
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
@@ -234,7 +233,6 @@ class AsesoriaController extends Controller {
             }
 
             return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.closed')]);
-            
         }
 
         abort(404);

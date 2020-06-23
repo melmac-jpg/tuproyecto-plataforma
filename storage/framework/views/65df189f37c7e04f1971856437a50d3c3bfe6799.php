@@ -455,17 +455,45 @@
 			</div>
 		</div>
 	</script>
+	
+	
+	<script type="text/template" id="mentoring-viewquestions-tpl">
+		<div id="container-sections-mentoring" class="">
+			<div class="row" style="margin-top: 30px;">
+				<div class="large-12 columns no-padding">
+				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+					<div id="container-active-mentoring">
+						
+					</div>
+				</div>
+
+
+				<!-- soluciones de sesion -->
+
+				<div class="large-12 columns">
+					<h4 class="text-lg gray-base-text">Solicitudes de Sesión</h4>
+					<div id="container-session-mentoring">
+						
+					</div>
+				</div>
+
+				<!-- solicitud de mentoria -->
+
+				<div class="large-12 columns">
+					<div id="container-mentoring-pending">
+						
+					</div>
+				</div>
+
+				<!-- mentores destacados -->
+
+				
+		</div>
+	</script>
 
 
 	<script type="text/template" id="mentoring-process">
-
-
-
 			<div class="row">
-
-
-
-
 				<!-- soluciones de sesion -->
 				<h4 class="text-lg gray-base-text">Solicitudes de sesión</h4>
 				<div id="container-sessions-proccess">
@@ -483,10 +511,8 @@
 				<div id="container-mentoring-finish-proccess">
 					<!-- Render template-->
 				</div>
-
 			</div>
 		</div>
-
 	</script>
 
 
@@ -1114,7 +1140,7 @@
 							
 						</div>
 						<div class="large-4 columns">
-							<button class="full-width"
+							<button class="full-width conclude__Mentoring"
 									style="background: white;
 									border: 1.5px solid gray;
 									color: gray;

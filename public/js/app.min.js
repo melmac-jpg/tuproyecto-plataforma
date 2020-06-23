@@ -18731,44 +18731,149 @@ app || (app = {});
 
         onConclude: function(e) {
             e.preventDefault();
-                // var conf = {
-                //     text: 'La solicitud de asesoría no se ha aprobado.',
-                //     type: 'alert'
-                // };
-                // confAlert = $.extend({}, this.configAlert, conf);
-                // window.Misc.showAlertBox( confAlert );
 
-            // var attributes = {
-            //     action: 'conclude'
-            // }
+            var _this = this,
+                data = {
+                    action: 'conclude'
+                };
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Conclude success');
-            // } });
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de finalizar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onAccept: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'accept'
-            }
+            var _this = this,
+                data = {
+                    action: 'accept'
+                };
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-                console.log('Accept success');
-            } });
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-accept-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de aceptar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onRefuse: function(e) {
             e.preventDefault();
 
-            var attributes = {
-                action: 'refuse'
-            }
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
 
-            this.model.save(attributes, { wait: true, success: function(model, resp) {
-                console.log('Refuse success');
-            } });
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: _this.model.get('codigo_asesoria') } ), { trigger:true });
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         // getFirstDataSessions: function(dataFilter, replace) {
