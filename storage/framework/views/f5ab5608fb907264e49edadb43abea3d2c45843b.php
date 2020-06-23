@@ -492,44 +492,7 @@
 					</div>
 				</div>
 
-				<!-- componente formulario de sesion -->
-
-				<div class="large-6 columns">
-					<div class="panel z-depth-1 no-padding">
-						<div class="panel-header gray-light-alt-bg" style="padding:15px;
-																					margin:0;
-																					border-bottom: 1px solid gray;
-																					padding: 11px 20px 6px 20px;
-																					margin: 0;">
-							<h4 class="dark-text thin-text">Desarrollo de sesiones 2</h4>
-						</div>
-						<div class="panel-body" style="padding: 15px;">
-							<div class="rows">
-								<strong>Descripcion de sesion</strong>
-								<div class="input-field">
-									<textarea id="textarea1" class="materialize-textarea"></textarea>
-									<label for="textarea1" style="left:0px">Descripcion</label>
-								</div>
-								<strong>Objetivos</strong><br><br>
-								<p class="gray-dark-text text-md">1. Objetivos 1</p>
-								<hr class="gray-dark">
-								<p class="gray-dark-text text-md">2. Objetivos 2</p><br>
-								<strong>Acuerdos</strong><br><br>
-								<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-								<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
-								<div class="large-12">
-									<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-								<hr class="gray-dark">
-								<div class="large-12">
-									<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-									<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+	
 
 
 				<!-- componente de chat -->
@@ -2323,18 +2286,29 @@
 				<% }); %>
 			<% } %>
 			<strong>Acuerdos</strong><br><br>
-			<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-			<button class="btn radius"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+			<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+			<button class="btn radius add-mentoring-task-session"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
 			<div class="large-12">
-				<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+				<ul id="mentoring-task-session-list" style="list-style-type:none">
+					<li>
+						<p class="gray-dark-text text-md">1. Acuerdo 1</p>
+						<a href=""><i class="mdi mdi-close right remove-agreement" style="transform: translateY(-40px);"></i></a>
+						<hr class="gray-dark">
+					</li>
+				</ul>
+				
 			</div>
-			<hr class="gray-dark">
-			<div class="large-12">
-				<p class="gray-dark-text text-md">2. Acuerdo 2</p>
-				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
-			</div>
+			
+	
 		</div>
+	</script>
+
+	<script type="text/template" id="mentoring-task-session-item-tpl">
+		<li>
+			<p class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></p>
+			<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" style="transform: translateY(-40px);"></i></a>
+			<hr class="gray-dark">
+		</li>	
 	</script>
 
 	<script type="text/template" id="mentoring-confirm-close-tpl">
@@ -2404,7 +2378,7 @@
 					</div>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
-						<?php echo Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')); ?>
+						<?php echo Form::submit('Solicitar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')); ?>
 
 					</div>
 				<% }else if(stateEvent == 'confirmed'){ %>

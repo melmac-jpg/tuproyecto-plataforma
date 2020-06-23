@@ -66,7 +66,9 @@ class TareaMentoriaController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-		 	$data = Input::all();
+
+			 $data = Input::all();
+			 
 		 	// Decrypt src-params
 			list($codigo_mentoria) = TuProyecto::decryptSrcParams(Input::get('codigo_mentoria'));
 			if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {

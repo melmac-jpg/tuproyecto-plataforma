@@ -2343,15 +2343,29 @@
 				<% }); %>
 			<% } %>
 			<strong>Acuerdos</strong><br><br>
-			<input type="text"  placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
-			<button class="btn radius add-target-schedule"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
+			<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" style="display:inline-block;width: 85%;"> &nbsp;
+			<button class="btn radius add-mentoring-task-session"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
 			<div class="large-12">
-				<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-				<a href=""><i class="mdi mdi-close right" style="transform: translateY(-40px);"></i></a>
+				<ul id="mentoring-task-session-list" style="list-style-type:none">
+					<li>
+						<p class="gray-dark-text text-md">1. Acuerdo 1</p>
+						<a href=""><i class="mdi mdi-close right remove-agreement" style="transform: translateY(-40px);"></i></a>
+						<hr class="gray-dark">
+					</li>
+				</ul>
+				
 			</div>
-			<hr class="gray-dark">
+			
 	
 		</div>
+	</script>
+
+	<script type="text/template" id="mentoring-task-session-item-tpl">
+		<li>
+			<p class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></p>
+			<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" style="transform: translateY(-40px);"></i></a>
+			<hr class="gray-dark">
+		</li>	
 	</script>
 
 	<script type="text/template" id="mentoring-confirm-close-tpl">
@@ -2420,7 +2434,7 @@
 					</div>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
-						{!! Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')) !!}
+						{!! Form::submit('Solicitar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 					</div>
 				<% }else if(stateEvent == 'confirmed'){ %>
 					<div class="small-12 columns">
