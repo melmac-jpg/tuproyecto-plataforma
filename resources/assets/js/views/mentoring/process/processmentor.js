@@ -42,8 +42,8 @@ app || (app = {});
 
         	//Init Attributes
             this.configAlert = {
-                'wrapper': '#modal-base-material',
-                'closeTime': 7000,
+                'wrapper': '#mentoring-wrapper',
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -103,7 +103,13 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            // this.ready();
+            var _this = this;
+
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
         },
 
         referenceView: function() {
