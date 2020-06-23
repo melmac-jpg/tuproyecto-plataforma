@@ -65,6 +65,7 @@ class Rol extends EntrustRole {
      */
     public function hasPermission($name, $module = null, $requireAll = false)
     {
+       
         if (is_array($name)) {
             foreach ($name as $permissionName) {
                 $hasPermission = $this->hasPermission($permissionName, $module);
