@@ -87,7 +87,7 @@ app || (app = {});
         render: function() {
             this.$wrapperDocuments = this.$('#wrap-documents');
             this.$wrapperRenderSession = this.$('#mentoring-session');
-            console.log('Entry to render');
+
             this.referenceView();
         },
 
@@ -208,6 +208,8 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
                             }
                         });
                     }
@@ -254,6 +256,8 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
                             }
                         });
                     }
@@ -300,6 +304,8 @@ app || (app = {});
                                     'type': type
                                 };
                                 _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
                             }
                         });
                     }
