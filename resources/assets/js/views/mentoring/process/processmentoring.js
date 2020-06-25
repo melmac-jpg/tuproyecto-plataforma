@@ -12,6 +12,8 @@ app || (app = {});
     app.ProcessMentoringList = Backbone.View.extend({
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-process').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-tpl').html() || '') ),
+        templateNotResultMentoring: _.template( ($('#not-result-mentoring-tpl').html() || '') ),
         events: {
             'click .redirect___Mentoring': 'onRedirectMentoring',
         },
@@ -54,9 +56,6 @@ app || (app = {});
             this.on('getDataMentoringPending', this.getFirstDataMentoringPending);
             this.on('getDataMentoringFinish', this.getFirstDataMentoringFinish);
 
-           
-  
-
             this.mentoringSessionList.trigger('getDataSessions');
         },
 
@@ -64,8 +63,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           
-            this.$el.html(this.template()); 
+            this.$el.html(this.template());
 
             this.$wrapperData = this.$('#mentoring-process-main');
             this.$wrapperSessions = this.$('#container-sessions-proccess');
@@ -106,7 +104,7 @@ app || (app = {});
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
         },
-        
+
         getFirstData: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
@@ -184,8 +182,18 @@ app || (app = {});
         },
 
         onReset: function(collection) {
+
             this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+
+            if (this.collection.length > 0) {
+                this.collection.forEach( this.addOne, this );
+            } else {
+                this.notResultSessions();
+            }
+        },
+
+        notResultSessions: function() {
+            this.$wrapperSessions.html(this.templateNotResultSessions());
         },
 
         addOneMentoring: function(model) {
@@ -218,8 +226,19 @@ app || (app = {});
         },
 
         onResetMentoring: function(collection) {
+            
             this.$wrapperData.html('');
-            this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+
+            if (this.mentoringQuestionList.length) {
+                this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+            } else {
+                this.notResultMentoring();
+            }
+        },
+
+        notResultMentoring: function() {
+            this.$wrapperMentoringPending.html(this.templateNotResultMentoring());
+            this.$wrapperMentoringFinish.html(this.templateNotResultMentoring());
         },
 
         addOneSession: function (mentoringModel) {

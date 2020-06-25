@@ -378,8 +378,8 @@ class Mentoria extends Model {
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
-	
-		if(count($data) > 0) {	
+
+		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
 				$mentorings[] = Mentoria::buildMentoringSession($mentoring);
 			}

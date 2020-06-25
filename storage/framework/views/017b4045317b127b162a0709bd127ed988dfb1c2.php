@@ -131,6 +131,16 @@
 		<?php echo e(transtp('mentoring.confirmation.end')); ?>
 
 	</script>
+
+	<script type="text/template" id="mentoring-accept-confirm-tpl">
+		<?php echo e(transtp('mentoring.confirmation.accept')); ?>
+
+	</script>
+
+	<script type="text/template" id="mentoring-refuse-confirm-tpl">
+		<?php echo e(transtp('mentoring.confirmation.refuse')); ?>
+
+	</script>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layout.core.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

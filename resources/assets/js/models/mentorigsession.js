@@ -17,7 +17,7 @@ app || (app = {});
         idAttribute: 'codigo_mentoria',
         defaults: {
             owner: false
-        },    
+        },
 
         /**
         * Constructor Method

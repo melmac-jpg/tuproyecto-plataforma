@@ -15,7 +15,7 @@ class ProcesoMentoriaController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));            
+            return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));
         }
 
         $mentor = Auth::user()->hasRole(['mentor']);

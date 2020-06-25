@@ -189,7 +189,7 @@ app || (app = {});
                                     _.extend( _this.configAlert, config );
 
                                     Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });   
+                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                                 }
                             });
                         }
