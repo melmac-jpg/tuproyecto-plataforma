@@ -27,7 +27,7 @@ app || (app = {});
             'click .refuse__Mentoring': 'onRefuse',
             'click .add-mentoring-task-session': 'onAddTask',
             'keypress #mentoring-task-session': 'onAddTask',
-            'click .remove-agreement': 'onRemoveTask',
+            'click .remove-mentoring-task-session': 'onRemoveTask',
         },
         parameters: {
         	//
@@ -63,13 +63,17 @@ app || (app = {});
                 return _this;
             });
 
-            
+            this.confCollection = { reset: true, data: {} };
            
             this.$wrapperData = this.$('.body-session-content');
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
 
             this.discussionList = new app.DiscussionList();
             
             this.mentoringSessionList = new app.MentoringSessionList();
+            this.mentoringTaskList = new app.MentoringTaskList();
+
+
 
             this.mentoringSessionModel =   new app.MentoringModel
           
@@ -82,6 +86,11 @@ app || (app = {});
             this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
             this.listenTo( this.mentoringSessionList, 'remove', this.responseItemDelete );
+            this.listenTo( this.mentoringTaskList, 'add', this.addOneTask );
+            this.listenTo( this.mentoringTaskList, 'reset', this.addAllTask );
+            this.listenTo( this.mentoringTaskList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringTaskList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringTaskList, 'remove', this.responseItemDelete );
           
             
             console.log("initList",  this.mentoringSessionList);
@@ -147,43 +156,26 @@ app || (app = {});
             }
 
             
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
-            
             
         },
 
         onConclude: function(e) {
             e.preventDefault();
             
-                // var conf = {
-                //     text: 'La solicitud de asesoría no se ha aprobado.',
-                //     type: 'alert'
-                // };
-                // confAlert = $.extend({}, this.configAlert, conf);
-                // window.Misc.showAlertBox( confAlert );
+                var conf = {
+                    text: 'La solicitud de asesoría no se ha aprobado.',
+                    type: 'alert'
+                };
+                confAlert = $.extend({}, this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
 
-            // var attributes = {
-            //     action: 'conclude'
-            // }
+            var attributes = {
+                action: 'conclude'
+            }
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Conclude success');
-            // } });
+            this.model.save(attributes, { wait: true, success: function(model, resp) {
+               console.log('Conclude success');
+            } });
         },
 
         onAccept: function(e) {
@@ -210,26 +202,19 @@ app || (app = {});
             } });
         },
 
-        // getFirstDataSessions: function(dataFilter, replace) {
-        //     dataFilter || (dataFilter = {});
-        //     replace || (replace = false);
-        //     console.log('dataFilter',dataFilter);
-        //     if(replace) {
-        //         this.parameters.dataFilter = dataFilter;
-        //     }else{
-        //         _.extend( this.parameters.dataFilter, dataFilter );
-        //     }
-
-        //     this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-        //     this.pageOld = this.mentoringSessionList.state.currentPage;
-        // },
-
 
 
         addOneSession: function (mentoringModel) {
             console.log("addSession");
 
             console.log("mentoringModel", mentoringModel);
+            
+            if ( view instanceof Backbone.View ){
+                view.stopListening();
+                view.undelegateEvents();
+                view.remove();
+            }
+
             var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {
@@ -246,24 +231,41 @@ app || (app = {});
 
         addOneTask: function (taskModel) {
             console.log("addTask", taskModel);
-
-       
-        
-            var listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
-            listTaskWrapper.append(this.templateTaskItem(data));
+            
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
 
         },
 
         onModifySession: function(e) {
             e.preventDefault(); 
             e.stopPropagation();
-            var id = $(e.currentTarget).data('id') || null;
-            this.mentoringSessionModel.resetAttrs();
+            _this = this;
+            this.mentoringTaskList.reset();
+            this.listTaskWrapper.html("");
+            var id = $(e.target).data('id') || null;
+            this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});     
+            
             var attributes =  this.mentoringSessionModel.toJSON() || {};
-        
-            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+
+            /* if was passed mentoring code */
+            if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
+            {
+                this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
+                this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
+                    attributes.tareas = _this.mentoringTaskList.toJSON();
+                    console.log("onModifySession2", attributes);
+                    _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
+                    _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
+                } } );
+                
+            }
+                
+
+            console.log("onModifySession", attributes);
+                this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+                this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         /**
@@ -272,7 +274,7 @@ app || (app = {});
         onCancelSesion: function (e) {
 
             e.preventDefault(); 
-            e.stopPropagation();
+            e.stopImmediatePropagation();
             var id = $(e.currentTarget).data('id') || null;
             console.log('id', id);
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});     
@@ -294,12 +296,13 @@ app || (app = {});
 
         onBackSession: function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             console.log("onBackSession");  
             this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
             console.log('beforeReset',this.mentoringSessionList.toJSON() );
             this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
-            this.mentoringSessionModel.resetAttrs();
+          
             console.log('afterReset',this.mentoringSessionList.toJSON() );
            
         },
@@ -318,6 +321,16 @@ app || (app = {});
      
         },
 
+        /**
+         * Render all view of Sessions
+         */
+
+        addAllTask: function() {
+            this.listTaskWrapper.html("");
+            this.mentoringTaskList.forEach( this.addOneTask, this ); 
+     
+        },
+
           /**
         * add a new target to the adviser schedule 
         */
@@ -331,7 +344,7 @@ app || (app = {});
             e.preventDefault();
         }
 
-        var listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+        this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
         var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session'); 
        
         var fieldTask = $fieldTaskInput.val() || '';
@@ -345,7 +358,7 @@ app || (app = {});
                 codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
             }); 
             taskModel.save();
-            listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
             $fieldTaskInput.val('');
         }
 
@@ -358,38 +371,64 @@ app || (app = {});
     * add a new target to the adviser schedule 
     */
     onRemoveTask: function (e) {
-        e.preventDefault();
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var id = $(e.currentTarget).data('id') || null;
+            var li =   $(e.target).parents('li');
+            console.log('onRemoveTask', this.mentoringTaskList.toJSON());
 
-        $(e.target).parents('li').remove();
+            var taskModel = this.mentoringTaskList.findWhere({item: id});    
+            
+           
+            
+            if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
+            {
+                console.log("onRemoveTask",  taskModel.toJSON());
+
+                taskModel.destroy({
+                    processData: true,
+                    wait: true,
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
+                    }
+                   });
+                   
+                   li.remove();
+
+            } else {
+                    li.remove();
+                }
+        },
+         
+
+    loadSpinner: function(target, xhr, opts) {
+        window.Misc.setSpinner( this.$el );
     },
 
+        /**
+    * response of the server item delete
+    */
+    responseItemDelete: function (model, resp, opts) {
+        //complete proccess
+        console.log();
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    },
 
-        loadSpinner: function(target, xhr, opts) {
-            window.Misc.setSpinner( this.$el );
-        },
+    responseServer: function(target, resp, opts) {
 
-         /**
-        * response of the server item delete
-        */
-       responseItemDelete: function (model, resp, opts) {
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        },
+        if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
+            this.$noResults.fadeIn('fast');
 
-        responseServer: function(target, resp, opts) {
 
-            if( !target.length && target instanceof Backbone.Collection )
-                this.$noResults.fadeIn('fast');
-
-  
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        }
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    }
 
    });
 

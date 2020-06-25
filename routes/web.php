@@ -94,7 +94,7 @@ Route::group(['middleware' => 'auth'], function()
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store','update']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 		Route::group(['prefix' => 'sesiones', 'as' => 'sesiones.'], function() {
-			Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store', 'destroy']]);
+			Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store', 'destroy','update']]);
 		});
 		Route::resource('sessiones', 'MentoriaSessionesController', ['except' => ['edit']]);
 	});

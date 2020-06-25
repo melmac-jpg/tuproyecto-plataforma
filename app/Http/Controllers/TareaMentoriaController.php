@@ -36,6 +36,7 @@ class TareaMentoriaController extends Controller {
 				if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
 					App::abort(403);
 				}
+			
 				$taskMentoring = Mentoria::find($codigo_mentoria);
 				if(!$taskMentoring instanceof Mentoria) {
 		            App::abort(404);
@@ -98,7 +99,7 @@ class TareaMentoriaController extends Controller {
 					return Response::json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'TareaMentoriaController store', $e->getMessage()));
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
@@ -140,18 +141,6 @@ class TareaMentoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
-	}
-
-
-	/**
-	 * Remove the specified resource from storage.
-	 *
-	 * @param  int  $id
-	 * @return Response
-	 */
-	public function destroy($id)
-	{
 		if (Request::ajax()) {
 
 			// Decrypt src-params
@@ -180,7 +169,60 @@ class TareaMentoriaController extends Controller {
 					return Response::json(array('success' => true));
 				}catch(\Exception $e){
 					DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'TareaMentoriaController update', $e->getMessage()));
+					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				}
+			}
+			App::abort(403);
+		}
+    	App::abort(404);
+	}
+
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		if (Request::ajax()) {
+
+			// Decrypt src-params
+	        list($codigo_tarea_mentoria) = TuProyecto::decryptSrcParams(Input::get('codigo_tarea_mentoria'));
+	        if(!$codigo_tarea_mentoria || !is_numeric($codigo_tarea_mentoria)) {
+				$errormsg = "El codigo de tarea de mentoria es inválido" + $codigo_tarea_mentoria;
+				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
+	            App::abort(403);
+	        }
+			$taskMentoring = TareaMentoria::find($codigo_tarea_mentoria);
+			if(!$taskMentoring instanceof TareaMentoria) {
+				$errormsg = "No se encuentra tarea de mentoria de codigo " + $codigo_tarea_mentoria;
+				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
+				App::abort(404);
+			}
+
+			$mentoring = Mentoria::find($taskMentoring->codigo_mentoria);
+			if(!$mentoring instanceof Mentoria) {
+				$errormsg = "No se encuentra mentoria de codigo " + $taskMentoring->codigo_mentoria;
+				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
+				App::abort(404);
+			}
+
+			if(Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario || Auth::user()->codigo_usuario == $mentoring->codigo_usuario ) 
+			{
+				DB::beginTransaction();
+				try {
+					// Set removed state
+					TareaMentoria::where('codigo_tarea_mentoria', '=', $taskMentoring->codigo_tarea_mentoria)
+						->update(array('codigo_estado' => Estado::getState('removed')));
+
+					DB::commit();
+					return Response::json(array('success' => true));
+				}catch(\Exception $e){
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $e->getMessage()));
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}

@@ -2347,11 +2347,7 @@
 			<button class="btn radius add-mentoring-task-session"><i class="mdi mdi-plus text-center" style="display:block;margin:auto;"></i></button>
 			<div class="large-12">
 				<ul id="mentoring-task-session-list" style="list-style-type:none">
-					<li>
-						<p class="gray-dark-text text-md">1. Acuerdo 1</p>
-						<a href=""><i class="mdi mdi-close right remove-agreement" style="transform: translateY(-40px);"></i></a>
-						<hr class="gray-dark">
-					</li>
+
 				</ul>
 				
 			</div>
@@ -2363,7 +2359,7 @@
 	<script type="text/template" id="mentoring-task-session-item-tpl">
 		<li>
 			<p class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></p>
-			<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" style="transform: translateY(-40px);"></i></a>
+			<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>" style="transform: translateY(-40px);"></i></a>
 			<hr class="gray-dark">
 		</li>	
 	</script>
@@ -2596,17 +2592,17 @@
 		<% } %>
 		</div>
 		<div class="large-1 columns">
-			<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
+			<a data-dropdown="drop_<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 1 %>" aria-controls="drop_<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 1 %>" class="gray-light-text" aria-expanded="false">
 				<i class="mdi mdi-dots-vertical mdi-36px">
 				</i>
 			</a>
 		</div>
 		<div class="large-4 columns">
-			<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+			<ul id="drop_<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 1 %>" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
 				<li>
 					<div class="row">
 						<div class="large-8 columns">
-							<a href="#" class="modify__Session" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>" >Modificar session</a>
+							<a href="#" class="modify__Session" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>" >Modificar session </a>
 						</div>
 						<div class="large-4 right columns">
 							<i class="mdi mdi-calendar-clock mdi-24px"></i>
@@ -2616,7 +2612,7 @@
 				<li>
 					<div class="row">
 						<div class="large-8 columns">
-							<a href="#" class="cancel__Session" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>" >Cancelar Sesion</a>
+							<a href="#" class="cancel__Session" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>" >Cancelar Sesion </a>
 						</div>
 						<div class="large-4 right columns">
 							<i class="mdi mdi-close mdi-24px"></i>
