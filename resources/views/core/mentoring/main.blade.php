@@ -731,18 +731,26 @@
                 <div class="small-12">
                     <div class="tabs-container">
                         <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
-							<li class="left tab-title">
-								<a class="text-xlg">&nbsp; Mentorías  <i class="mdi mdi-presentation"></i></a>
-							</li>
-							<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %> small-offset-1">
-                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Principal" aria-controls="mentoring-questions">Principal</a>
-                            </li>
-                            <li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
-                                <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
-                            </li>
-							<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
-								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
-							</li>
+							<div class="row">
+								<div class="small-1 no-padding columns">
+									<li class="left tab-title disabled">
+										<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+									</li>
+								</div>
+								<div class="small-4 text-right no-padding right columns">
+									<li class="tab-title <%- tab == 'preguntas' ? 'active' : '' %>">
+										<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Principal" aria-controls="mentoring-questions">Principal</a>
+									</li>
+
+									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
+										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+									</li>
+
+									<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
+										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+									</li>
+								</div>
+							</div>
                         </ul>
                     </div>
                 </div>
@@ -806,7 +814,7 @@
 					<% if( jQuery.inArray(tab, ['preguntas','sesiones', 'disponibilidad','mentores', 'process']) !== -1 ) { %>
 
 						<div class="row">
-							<div class="small-12 columns">
+							<div class="large-12 small-12 columns">
 								<div class="tabs-content section-content-mentoring">
 
 									<section class="content <%- tab == 'mentores' ? 'active' : '' %>" id="mentoring-mentors">
@@ -838,36 +846,34 @@
 			</div>
 		</div>
 	</script>
-	
+
 	{{--  mentoring questions view --}}
 	<script type="text/template" id="mentoring-viewquestions-tpl">
-		<div id="container-sections-mentoring" class="">
-			<div class="row" style="margin-top: 30px;">
-				<div class="large-12 columns no-padding">
-				<h4 class="text-lg gray-base-text">Mentorías activas</h4>
+		<div id="container-sections-mentoring" class="no-padding">
+			<div class="row">
+					<h4 class="text-lg gray-base-text">Mentorías activas</h4>
 					<div id="container-active-mentoring">
 						{{-- Render template active-mentoring --}}
 					</div>
-				</div>
 
 
 				<!-- soluciones de sesion -->
 
-				<div class="large-12 columns">
+
 					<h4 class="text-lg gray-base-text">Solicitudes de Sesión</h4>
 					<div id="container-session-mentoring">
 						{{-- Render template session-mentoring --}}
 					</div>
-				</div>
+
 
 				<!-- solicitud de mentoria -->
 
-				<div class="large-12 columns">
+
 					<h4 class="text-lg gray-base-text">Solicitudes de Mentoría</h4>
 					<div id="container-mentoring-pending">
 						{{-- Render template mentoring-pending --}}
 					</div>
-				</div>
+
 
 				<!-- mentores destacados -->
 
@@ -967,7 +973,7 @@
 
 
 			<div class="small-3 columns panel radius z-depth-1 show-for-small-up">
-			 
+
 
 			<!-- filtro -->
 
@@ -1138,16 +1144,18 @@
 	</script>
 
 	<script type="text/template" id="not-result-mentoring-tpl">
-		<p><b> No se han encontrado mentorias </b></p>
+		<div class="rounded panel z-depth-1">
+			<p class="text-md gray-light-text text-center"> No se encontrarón mentorias </p>
+		</div>
 	</script>
 
-	<script type="text/template" id="not-result-sessions-tpl"> 
+	<script type="text/template" id="not-result-sessions-tpl">
 		<p><b> No se han encontrado solicitudes de sesiones </b></p>
 	</script>
 
 	{{-- Active mentoring template --}}
 	<script type="text/template" id="active-mentoring-tpl">
-			<div class="rows panel rounded z-depth-1 columns">
+			<div class="rows z-depth-1 columns">
 				<div class="large-1 mobile-12 columns">
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 				</div>
@@ -1185,8 +1193,8 @@
 	</script>
 
 	<script type="text/template" id="session-mentorig-tpl">
-		
-		<div class="rows panel rounded z-depth-1 columns">
+
+		<div class="rows z-depth-1 columns">
 			<div class="large-1 columns">
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
@@ -1232,7 +1240,7 @@
 
 	<script type="text/template" id="mentoring-finished-tpl">
 		<div class="large-12 columns no-padding">
-			<div class="rows panel rounded z-depth-1 columns">
+			<div class="rows columns">
 				<div class="large-1 columns">
 					<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 				</div>
@@ -1272,7 +1280,7 @@
 	</script>
 
 	<script type="text/template" id="mentoring-pending-tpl">
-		<div class="rows panel rounded z-depth-1 columns">
+		<div class="rows z-depth-1 columns">
 			<div class="large-1 columns">
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
@@ -1317,7 +1325,7 @@
 	</script>
 
 	{{--  mentoring questions view --}}
-	
+
 	{{-- view mentoring questions on grid --}}
 	<script type="text/template" id="mentoring-question-tpl">
 	    <td class="vcenter">
@@ -1526,7 +1534,7 @@
 	<script type="text/template" id="mentoring-feedback-tpl">
 		<section id="mentoring-feedback-section">
 			{{-- header panel --}}
-			<div id="header-mentoring-feedback" class=" large-12 columns">
+			<div id="header-mentoring-feedback" class="large-12 columns no-padding">
 				<% if (estado === window._tp.getState['active']) { %>
 					<div class="rows panel rounded z-depth-1 columns">
 						<div class="large-1 columns">
@@ -1700,7 +1708,7 @@
 					</div>
 
 					<!-- componente adjuntos -->
-					<div class="large-6 columns">
+					<div class="large-6 columns left">
 						<div class="panel z-depth-1 no-padding">
 							<div class="panel-header gray-light-alt-bg" style="padding:15px;
 																						margin:0;
@@ -1870,7 +1878,7 @@
 					<!-- Render Pagination-->
 				</div>
 				<div class="content-mentoring-evaluation">
-				</div> 
+				</div>
 			</div>
 		</div>
 	</script>
@@ -1890,11 +1898,11 @@
 						@include('public.noresults')
 					</div>
 				</div>
-		
+
 
 			</div>
-		</div>			
-		
+		</div>
+
 	</script>
 
 	{{-- item Mentoring Evaluation --}}
@@ -2352,8 +2360,8 @@
 				<input type="radio" name="evaluacion_tarea_<%-item %>" id="evaluacion_tarea_<%-item %>_1" value="1" required="required" >
 				<label for="evaluacion_tarea_<%-item %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 			</div>
-			
-	
+
+
 		</div>
 	</script>
 
@@ -2362,7 +2370,7 @@
 		<div class="rows">
 			<strong>Descripcion de sesion</strong>
 			<div class="input-field">
-				<textarea id="textarea1" class="materialize-textarea"></textarea>
+				<textarea id="textarea1" class="materialize-textarea" disabled></textarea>
 				<label for="textarea1" style="left:0px"><%- typeof description != 'undefined' ?  description : ''%></label>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
@@ -2382,14 +2390,14 @@
 			</div>
 		</div>
 	</script>
-		
+
 
 	<script type="text/template" id="mentoring-task-session-item-tpl">
 		<li>
 			<p class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></p>
 			<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>" style="transform: translateY(-40px);"></i></a>
 			<hr class="gray-dark">
-		</li>	
+		</li>
 	</script>
 
 	<script type="text/template" id="mentoring-confirm-close-tpl">
