@@ -16696,6 +16696,7 @@ app || (app = {});
 		el: '#mentoring-content',
 		template: _.template( ($('#mentor-detail-tpl').html() || '') ),
 		templateCalendar: _.template( ($('#calendar-mentoring-tpl').html() || '') ),
+		templateSessionsCalendar: _.template( ($('#mentoring-session-calendar-list-item').html() || '') ),
 		templateAsisstance: _.template( ($('#info-assistance-mentor-tpl').html() || '') ),
 		templateExperience: _.template( ($('#info-experience-mentor-tpl').html() || '') ),
 		templateExpertise: _.template( ($('#info-expertise-mentor-tpl').html() || '') ),
@@ -16715,7 +16716,8 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg',
-			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser');
+			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser',
+			'addAllSession', 'addOneSession', 'responseServer', 'loadSpinner');
 
 
 			this.setElement( this.el );
@@ -16732,6 +16734,7 @@ app || (app = {});
 
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
+			this.mentoringSessionList = new app.MentoringSessionList();
 
 			this.eventMentoring = new app.EventModel();
 			this.eventCalendarModel = new app.EventModel();
@@ -16776,7 +16779,14 @@ app || (app = {});
 			this.listenTo( this.model, 'change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+			
+			// Sessions Listener
+			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+            this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
+        
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -16799,6 +16809,11 @@ app || (app = {});
 
 			// Initialize attributes
 			this.$wrapperDocuments = this.$('#wrap-documents');
+
+			this.$wrapperData = this.$('#body-sesiones-calendario');
+
+			this.mentoringSessionList.fetch({reset:true});
+
 			// overwrite model id attribute
 			if( this.model.changed.id !== undefined ) {
 
@@ -16926,6 +16941,29 @@ app || (app = {});
 				this.editMentor.render();
 
 		},
+
+
+		/**
+		 * Render all view of Sessions
+		 */
+        addAllSession: function() {
+            this.$wrapperData.html('');
+
+            this.mentoringSessionList.forEach( this.addOneSession, this );
+            
+		},
+		
+		/**
+		 *  render session item
+		 * @param {} mentoringModel 
+		 */
+		addOneSession: function (mentoringModel) {
+			console.log('addOneSession', mentoringModel.toJSON() );
+			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
+			
+            // // refresh plugins
+            this.ready();
+        },
 
 		// ==============================================
 		//           start calendar
@@ -18930,7 +18968,6 @@ app || (app = {});
         },
 
         addOneTask: function (taskModel) {
-            console.log("addTask", taskModel);
             
             this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
             this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
@@ -18947,23 +18984,19 @@ app || (app = {});
             this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});     
             
-            var attributes =  this.mentoringSessionModel.toJSON() || {};
-
+            var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
             /* if was passed mentoring code */
             if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
             {
                 this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
                 this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
                     attributes.tareas = _this.mentoringTaskList.toJSON();
-                    console.log("onModifySession2", attributes);
                     _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
                     _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
                 } } );
                 
             }
                 
-
-            console.log("onModifySession", attributes);
                 this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
                 this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
@@ -19031,39 +19064,43 @@ app || (app = {});
         * add a new target to the adviser schedule 
         */
        onAddTask: function (e) {
+
         var codeKey = e.keyCode || e.which;
+        var _this = this;
+            if( e.type == 'keypress' ){
+                if( codeKey !== 13 )
+                    return;
+            }else{
+                e.preventDefault();
+            }
 
-        if( e.type == 'keypress' ){
-            if( codeKey !== 13 )
-                return;
-        }else{
-            e.preventDefault();
-        }
-
-        this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
-        var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session'); 
-       
-        var fieldTask = $fieldTaskInput.val() || '';
-            fieldTask = fieldTask.trim();
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session'); 
         
-        if( fieldTask.length ){
-         
-                
-            var taskModel = new app.MentoringTaskModel({
-                descripcion_tarea_mentoria: fieldTask,
-                codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
-            }); 
-            taskModel.save({
-                data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content')}
-            });
-            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
-            $fieldTaskInput.val('');
-        }
+            var fieldTask = $fieldTaskInput.val() || '';
+                fieldTask = fieldTask.trim();
+            
+            if( fieldTask.length ){
+            
+                    
+                var taskModel = new app.MentoringTaskModel({
+                    descripcion_tarea_mentoria: fieldTask,
+                    codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
+                }); 
+                taskModel.save({
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')}
+                },{success: function(model, response) {
+                    _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+                    _this.mentoringTaskList.add(model);
+                }});
+                this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+                $fieldTaskInput.val('');
+            }
 
 
 
-        if( codeKey === 13 ) return false;
+            if( codeKey === 13 ) return false;
     },
 
     /**
