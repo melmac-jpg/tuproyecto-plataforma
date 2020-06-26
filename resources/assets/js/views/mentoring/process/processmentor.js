@@ -353,7 +353,6 @@ app || (app = {});
         },
 
         addOneTask: function (taskModel) {
-            console.log("addTask", taskModel);
             
             this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
             this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
@@ -370,23 +369,19 @@ app || (app = {});
             this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});     
             
-            var attributes =  this.mentoringSessionModel.toJSON() || {};
-
+            var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
             /* if was passed mentoring code */
             if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
             {
                 this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
                 this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
                     attributes.tareas = _this.mentoringTaskList.toJSON();
-                    console.log("onModifySession2", attributes);
                     _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
                     _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
                 } } );
                 
             }
                 
-
-            console.log("onModifySession", attributes);
                 this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
                 this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
@@ -454,39 +449,43 @@ app || (app = {});
         * add a new target to the adviser schedule 
         */
        onAddTask: function (e) {
+
         var codeKey = e.keyCode || e.which;
+        var _this = this;
+            if( e.type == 'keypress' ){
+                if( codeKey !== 13 )
+                    return;
+            }else{
+                e.preventDefault();
+            }
 
-        if( e.type == 'keypress' ){
-            if( codeKey !== 13 )
-                return;
-        }else{
-            e.preventDefault();
-        }
-
-        this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
-        var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session'); 
-       
-        var fieldTask = $fieldTaskInput.val() || '';
-            fieldTask = fieldTask.trim();
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session'); 
         
-        if( fieldTask.length ){
-         
-                
-            var taskModel = new app.MentoringTaskModel({
-                descripcion_tarea_mentoria: fieldTask,
-                codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
-            }); 
-            taskModel.save({
-                data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content')}
-            });
-            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
-            $fieldTaskInput.val('');
-        }
+            var fieldTask = $fieldTaskInput.val() || '';
+                fieldTask = fieldTask.trim();
+            
+            if( fieldTask.length ){
+            
+                    
+                var taskModel = new app.MentoringTaskModel({
+                    descripcion_tarea_mentoria: fieldTask,
+                    codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
+                }); 
+                taskModel.save({
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')}
+                },{success: function(model, response) {
+                    _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+                    _this.mentoringTaskList.add(model);
+                }});
+                this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+                $fieldTaskInput.val('');
+            }
 
 
 
-        if( codeKey === 13 ) return false;
+            if( codeKey === 13 ) return false;
     },
 
     /**

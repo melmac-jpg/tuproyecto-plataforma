@@ -631,8 +631,9 @@
 
 								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
 								<table>
-									<tbody>
-									<tr>
+									<tbody id="body-sesiones-calendario">
+						
+									<!-- <tr>
 										<td>
 											<div class="rows">
 												<div class="large-1 columns">
@@ -655,55 +656,7 @@
 											<p class="text-sm gray-base-text">Ultima actividad</p>
 											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
 										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="rows">
-												<div class="large-1 columns">
-													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-												</div>
-												<div class="large-11 columns">
-													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-												</div>
-											</div>
-										</td>
-										<td>
-											<h5 class="text-sm gray-base-text">
-												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-													<i class="mdi mdi-lightbulb white-text"></i>
-												</span>
-												&nbsp;Tu rol es emprendedor
-											</h5>
-										</td>
-										<td>
-											<p class="text-sm gray-base-text">Ultima actividad</p>
-											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-										</td>
-									</tr>
-									<tr>
-										<td>
-											<div class="rows">
-												<div class="large-1 columns">
-													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-												</div>
-												<div class="large-11 columns">
-													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-												</div>
-											</div>
-										</td>
-										<td>
-											<h5 class="text-sm gray-base-text">
-												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-													<i class="mdi mdi-lightbulb white-text"></i>
-												</span>
-												&nbsp;Tu rol es emprendedor
-											</h5>
-										</td>
-										<td>
-											<p class="text-sm gray-base-text">Ultima actividad</p>
-											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-										</td>
-									</tr>
+									</tr> -->
 									</tbody>
 								</table>
 								<hr>
@@ -1931,13 +1884,13 @@
 		<% } %>
 		</div>
 		<div class="large-1 columns">
-			<a data-dropdown="drop1" aria-controls="drop1" class="gray-light-text" aria-expanded="false">
+			<a data-dropdown="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" aria-controls="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="gray-light-text" aria-expanded="false">
 				<i class="mdi mdi-dots-vertical mdi-36px">
 				</i>
 			</a>
 		</div>
 		<div class="large-4 columns">
-			<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
+			<ul id="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
 				<li>
 					<div class="row">
 						<div class="large-8 columns">
@@ -1962,6 +1915,47 @@
 		</div>
 	</div>
 	<br>
+	</script>
+
+	<script type="text/template" id="mentoring-session-calendar-list-item">
+		<tr>
+			<td>
+				<div class="rows">
+					<div class="large-1 columns">
+						<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					</div>
+					<div class="large-11 columns">
+						<h4 class="text-md gray-base-text"> <%- typeof description !== 'undefined' ? description : '' %></h4>
+					</div>
+				</div>
+			</td>
+			<td>
+				<% if(typeof mentor !== 'undefined' && mentor) { %>
+					<h5 class="text-sm gray-base-text">
+					<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+						<i class="mdi mdi-tie white-text"></i>
+					</span>
+					&nbsp;Tu rol es mentor
+					</h5>
+				<% } else { %>
+					<h5 class="text-sm gray-base-text">
+					<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
+						<i class="mdi mdi-lightbulb white-text"></i>
+					</span>
+					&nbsp;Tu rol es emprendedor
+					</h5>
+				<% } %>
+			</td>
+			<td>
+				<% if(emprendedor) { %>
+					<p class="text-sm gray-base-text">Ultima actividad</p>
+					<h4 class="text-md gray-base-text"><%- nombre_usuario_mentor %><small class="text-sm tiny-text gray-light-text"> <%- typeof ultimo_ingreso_emprendedor_ago !== 'undefined' && ultimo_ingreso_emprendedor_ago ? ultimo_ingreso_emprendedor_ago : 'No hay actividad registrada'%></small></h4>
+				<% } else { %>
+					<p class="text-sm gray-base-text">Ultima actividad</p>
+					<h4 class="text-md gray-base-text"><%- nombre_usuario_emprendedor %><small class="text-sm tiny-text gray-light-text"><%- typeof ultimo_ingreso_mentor_ago !== 'undefined' && ultimo_ingreso_mentor_ago ? ultimo_ingreso_mentor_ago : 'No hay actividad registrada'%></small></h4>
+				<% } %>
+			</td>
+		</tr>
 	</script>
 
 	
