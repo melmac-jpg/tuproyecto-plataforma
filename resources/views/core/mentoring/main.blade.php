@@ -505,7 +505,7 @@
 											<select name="" id="">
 												<option value="">Elije tu emprendimiento</option>
 											</select><br>
-											<p class="text-lg">Inicia la conversacion con Adriana</p>
+											<p class="text-lg">Inicia la conversacion con Aca</p>
 											<input type="text" placeholder="mensaje"><br><br>
 											<button class="btn-sm radius z-depth-1 right">Solicitar</button>
 											<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>

@@ -93,6 +93,7 @@ class TareaMentoriaController extends Controller {
 					$response = TareaMentoria::buildTaskMentoring(TareaMentoria::find($taskMentoring->codigo_tarea_mentoria), $mentoring->seg_codigo_usuario);
 
 					$response->success = true;
+				
 
 					// Commit Transaction
 					DB::commit();
@@ -194,23 +195,24 @@ class TareaMentoriaController extends Controller {
 	        if(!$codigo_tarea_mentoria || !is_numeric($codigo_tarea_mentoria)) {
 				$errormsg = "El codigo de tarea de mentoria es inválido" + $codigo_tarea_mentoria;
 				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
-	            App::abort(403);
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 	        }
 			$taskMentoring = TareaMentoria::find($codigo_tarea_mentoria);
 			if(!$taskMentoring instanceof TareaMentoria) {
 				$errormsg = "No se encuentra tarea de mentoria de codigo " + $codigo_tarea_mentoria;
 				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
-				App::abort(404);
-			}
-
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception'))); 
+			}	
 			$mentoring = Mentoria::find($taskMentoring->codigo_mentoria);
 			if(!$mentoring instanceof Mentoria) {
 				$errormsg = "No se encuentra mentoria de codigo " + $taskMentoring->codigo_mentoria;
 				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
 				App::abort(404);
 			}
+			
 
-			if(Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario || Auth::user()->codigo_usuario == $mentoring->codigo_usuario ) 
+			// 45379 357190
+			if( Auth::user()->codigo_usuario == $mentoring->codigo_usuario or Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario ) 
 			{
 				DB::beginTransaction();
 				try {
@@ -226,7 +228,10 @@ class TareaMentoriaController extends Controller {
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 			}
-			App::abort(403);
+
+			$errormsg = "El usuario no esta autorizado para realizar esta acción";
+			Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
+			return Response::json(array('success' => false, 'errors' => $errormsg ));
 		}
     	App::abort(404);
 	}

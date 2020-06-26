@@ -472,15 +472,56 @@ app || (app = {});
                     descripcion_tarea_mentoria: fieldTask,
                     codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
                 }); 
+
+                window.Misc.setSpinner( this.$el );
+
                 taskModel.save({
                     data: {
                         '_token': $('meta[name="csrf-token"]').attr('content')}
-                },{success: function(model, response) {
+                },{success: function(model, resp) {
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
+
                     _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
-                    _this.mentoringTaskList.add(model);
+
+                    var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                    if( resp.success ){
+
+                        _this.mentoringTaskList.add(model);
+                        $fieldTaskInput.val('');
+                        
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
+                    } 
+                    
+                    
+                        
+                   
                 }});
-                this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
-                $fieldTaskInput.val('');
+                
             }
 
 
@@ -512,11 +553,76 @@ app || (app = {});
                     data: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
-                    }
-                   });
-                   
-                   li.remove();
+                    },
+                    success: function(model, resp) {
+                                console.log('sucess', resp);
+                            _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+        
+                            var text = resp.success ? resp.message : resp.errors,
+                                            type = resp.success ? 'success' : 'alert';
+        
+                                        if( _.isObject(resp.errors) ){
+        
+                                            var listError = '<ul>';
+        
+                                            $.each(resp.errors, function(field, item) {
+                                                listError += '<li>'+ item[0] +'</li>';
+                                            });
+                                            listError += '</ul>';
+        
+                                            text = listError;
+                                        }
+        
+                                        var config = {
+                                            'text': text,
+                                            'type': type
+                                        };
+                                        _.extend( _this.configAlert, config );
+        
+                                        window.Misc.removeSpinner({
+                                            'wrap': _this.$el,
+                                            'direct': false
+                                        });
 
+                            if( resp.success ){
+                                li.remove();
+                            }else{
+                                window.Misc.showAlertBox( _this.configAlert );
+                            }                      
+                    },
+                    error: function (model, resp) {  
+                        console.log('errorResp!',resp );  
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$el,
+                            'direct': false
+                        });
+    
+                        _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                        var text = resp.errors ? resp.errors : '' ,
+                            type =  'alert';
+        
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+        
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }});
+                   
             } else {
                     li.remove();
                 }
