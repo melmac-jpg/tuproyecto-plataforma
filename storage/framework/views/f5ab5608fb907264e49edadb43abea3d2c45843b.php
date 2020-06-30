@@ -1005,9 +1005,8 @@
 							<ul id="drop1" class="f-dropdown" data-dropdown-content>
 								<div class="panel">
 									<li><a href="#">Solicitar mentoria</a></li>
-									<li><a href="#">Recomendar colega</a></li>
+									<li><a id="recommendation-mentor" href="#">Recomendar un colega</a></li>
 									<li><a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">ver perfil</a></li>
-									<li><a href="#">Cancelar</a></li>
 								</div>
 							</ul>
 						</div>
