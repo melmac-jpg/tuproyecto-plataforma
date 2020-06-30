@@ -367,8 +367,8 @@
 								</li>-->
 								<li>
 									<div>
-									<?php if(isset($mentor) && $mentor ): ?>
-										<p>última vez hace   <?php echo e($mentor->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentor->ultimo_ingreso_usuario) : ''); ?>  </p>
+									<?php if(isset($mentorUser) && $mentorUser ): ?>
+										<p>última vez hace   <?php echo e($mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''); ?>  </p>
 									<?php endif; ?>
 									</div>
 								</li>
@@ -376,12 +376,10 @@
 									<div class="row">
 										<div class="large-3 columns">
 
-										<?php if(isset($mentor) && $mentor ): ?>
-											<?php if($mentor->id !== Auth::user()->codigo_usuario): ?>
+										<?php if(isset($mentorUser) && $mentorUser ): ?>
+											<?php if($mentorUser->id !== Auth::user()->codigo_usuario): ?>
 												<button id="request-advisory" class="full-width btn-sm radius z-depth-1" > Solicitar sesion </button>
 											<?php endif; ?>
-
-											
 										<?php endif; ?>
 										</div>
 										<div class="large-4 columns left">
@@ -738,44 +736,41 @@
 	<script type="text/template" id="request-mentor-advisory-tpl">
 		<?php echo Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')); ?>
 
-			<div class="no-padding"  aria-hidden="true" >
-				<div class="row gray-dark-bg">
-					<div class="large-2 columns no-padding">
+				<div class="row gray-dark-bg"  style="padding:1rem;">
+					<div class="large-2 columns">
 						<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</div>
 					<div class="large-10 columns">
 						<small class="text-md white-text">Solicitud de mentoria con </small><br>
-						<?php if(isset($mentor) && $mentor ): ?>
-						<small class="text-xlg white-text"><?php echo e($mentor->nombre_usuario . ' ' . $mentor->primer_apellido_persona . ' ' . $mentor->segundo_apellido_persona); ?></small><br>
-						<input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentor->codigo_usuario])); ?>">
+						<?php if(isset($mentorUser) && $mentorUser ): ?>
+						<small class="text-xlg white-text"><?php echo e($mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona); ?></small><br>
+						<input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario])); ?>">
 						<?php endif; ?>
 					</div>
 				</div>
-				<div class="row ">
-					<div class="large-12">
-						<p class="text-lg">Emprendimiento</p>
-						<select name="codigo_entidad" id="entidad" style="display:block" required >
+				<div class="row body-modal" style="padding:2rem 0rem;">
+					<div class="large-10 large-offset-1" from="codigo_entidad">
+						<label class="text-lg">Emprendimiento</label>
+						<select name="codigo_entidad" id="codigo_entidad" style="display:block" required >
 							<option selected disabled>Elije tu emprendimiento</option>
 							<?php $__currentLoopData = App\Entidad::getEntitysList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e(TuProyecto::encryptSrcParams([$value->key])); ?>"><?php echo e($value->value); ?></option>
 							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 						</select><br>
+						<label for="codigo_tipo_asesoria" class="text-lg">Tema:</label>
 						<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" style="display:block" required data-placeholder="Elige un tema" placeholder="Elige un tema">
 							<option value="" selected disabled>Elige un tema</option>
 							<?php $__currentLoopData = App\TemaMentoria::getThemesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e($value->codigo_tipo_asesoria); ?>"><?php echo e($value->nombre_tipo_asesoria); ?></option>
 							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 						</select>
-						<label for="codigo_tipo_asesoria" class="sky-blue-text">Tema:</label>
+						
 						<p class="text-lg">Inicia la conversacion con </p>
 						<input name="descripcion_asesoria" type="text" placeholder="mensaje" required><br><br>
-						<button  type="submit" class="btn-sm radius z-depth-1 right">Solicitar</button>
-						<button class="btn-sm  radius white-bg sky-blue-text right">Cancelar</button>
+						<button  type="submit" class="btn-sm text-sm radius right">Solicitar</button>
+						<button class="btn-sm text-sm radius white-bg sky-blue-text right close-reveal-modal">Cancelar</button>
 					</div>
 				</div>
-
-			</div>
-
 		<?php echo Form::close(); ?>
 
 	</script>

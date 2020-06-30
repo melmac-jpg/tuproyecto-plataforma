@@ -182,11 +182,13 @@ class MentorController extends Controller
         if(!$mentor instanceof Usuario) {
             abort(404);
         }
-   
+        $mentorUser = $mentor;
         if ($request->ajax()) {
             return response()->json(Usuario::buildUser($mentor));
         }
-        return view('core/mentoring/main', compact('mentor'));
+
+       
+        return view('core/mentoring/main', compact('mentorUser'));
     }
 
     /**

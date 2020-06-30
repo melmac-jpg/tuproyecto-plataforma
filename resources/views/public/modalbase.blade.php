@@ -127,8 +127,15 @@
 
 {{-- Modal request mentor advisory --}}
 <div id="modal-request-mentor-advisory" class="modal-request-mentor-advisory  reveal-modal-form xsmall clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top">
+		<h4 class="inner-title-modal text-center">Solicitar Sesión</h4>
+	</div>
 	{{-- Content modal --}}
 	<div class="content-modal"></div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal create calendar event --}}

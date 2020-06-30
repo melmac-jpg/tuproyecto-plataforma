@@ -132,7 +132,14 @@
 
 <div id="modal-request-mentor-advisory" class="modal-request-mentor-advisory  reveal-modal-form xsmall clearfix" data-reveal>
 	
+	<div class="title-modal-top">
+		<h4 class="inner-title-modal text-center">Solicitar Sesión</h4>
+	</div>
+	
 	<div class="content-modal"></div>
+	
+	<div class="footer-modal hidesoft"></div>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 

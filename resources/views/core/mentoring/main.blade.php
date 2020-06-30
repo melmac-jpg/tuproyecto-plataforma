@@ -366,8 +366,8 @@
 								</li>-->
 								<li>
 									<div>
-									@if(isset($mentor) && $mentor )
-										<p>última vez hace   {{ $mentor->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentor->ultimo_ingreso_usuario) : ''  }}  </p>
+									@if(isset($mentorUser) && $mentorUser )
+										<p>última vez hace   {{ $mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''  }}  </p>
 									@endif
 									</div>
 								</li>
@@ -375,36 +375,10 @@
 									<div class="row">
 										<div class="large-3 columns">
 
-										@if(isset($mentor) && $mentor )
-											@if($mentor->id !== Auth::user()->codigo_usuario)
+										@if(isset($mentorUser) && $mentorUser )
+											@if($mentorUser->id !== Auth::user()->codigo_usuario)
 												<button id="request-advisory" class="full-width btn-sm radius z-depth-1" > Solicitar sesion </button>
 											@endif
-
-											{{-- <div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
-												<div class="row gray-dark-bg" style="padding:1rem;">
-													<div class="large-2 columns">
-														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-													</div>
-													<div class="large-10 columns">
-														<small class="text-md white-text">Solicitud de mentoria con</small><br>
-														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
-													</div>
-												</div>
-												<div class="row body-modal" style="padding:2rem 0rem;">
-													<div class="large-10 large-offset-1"">
-														<p class="text-lg">Emprendimiento</p>
-														<select name="" id="">
-															<option value="">Elije tu emprendimiento</option>
-														</select><br>
-														<p class="text-lg">Inicia la conversacion con Adriana</p>
-														<input type="text" placeholder="mensaje"><br><br><br>
-														<div class="btn-group">
-															<button class="btn-sm text-sm radius right">Solicitar</button>
-															<button class="btn-sm text-sm radius white-bg sky-blue-text right close-reveal-modal" style="border:0;" aria-label="Close">Cancelar</button>
-														</div>
-														<br>
-													</div>
-												</div>	 --}}
 										@endif
 										</div>
 										<div class="large-4 columns left">
@@ -759,44 +733,41 @@
 	{{-- form request mentory --}}
 	<script type="text/template" id="request-mentor-advisory-tpl">
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')) !!}
-			<div class="no-padding"  aria-hidden="true" >
-				<div class="row gray-dark-bg">
-					<div class="large-2 columns no-padding">
+				<div class="row gray-dark-bg"  style="padding:1rem;">
+					<div class="large-2 columns">
 						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 					</div>
 					<div class="large-10 columns">
 						<small class="text-md white-text">Solicitud de mentoria con </small><br>
-						@if(isset($mentor) && $mentor )
-						<small class="text-xlg white-text">{{ $mentor->nombre_usuario . ' ' . $mentor->primer_apellido_persona . ' ' . $mentor->segundo_apellido_persona }}</small><br>
-						<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentor->codigo_usuario]) }}">
+						@if(isset($mentorUser) && $mentorUser )
+						<small class="text-xlg white-text">{{ $mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona }}</small><br>
+						<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
 						@endif
 					</div>
 				</div>
-				<div class="row ">
-					<div class="large-12">
-						<p class="text-lg">Emprendimiento</p>
-						<select name="codigo_entidad" id="entidad" style="display:block" required >
+				<div class="row body-modal" style="padding:2rem 0rem;">
+					<div class="large-10 large-offset-1" from="codigo_entidad">
+						<label class="text-lg">Emprendimiento</label>
+						<select name="codigo_entidad" id="codigo_entidad" style="display:block" required >
 							<option selected disabled>Elije tu emprendimiento</option>
 							@foreach( App\Entidad::getEntitysList() as $value)
 								<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 							@endforeach
 						</select><br>
+						<label for="codigo_tipo_asesoria" class="text-lg">Tema:</label>
 						<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" style="display:block" required data-placeholder="Elige un tema" placeholder="Elige un tema">
 							<option value="" selected disabled>Elige un tema</option>
 							@foreach( App\TemaMentoria::getThemesList() as $value)
 								<option value="{{$value->codigo_tipo_asesoria}}">{{ $value->nombre_tipo_asesoria }}</option>
 							@endforeach
 						</select>
-						<label for="codigo_tipo_asesoria" class="sky-blue-text">Tema:</label>
+						
 						<p class="text-lg">Inicia la conversacion con </p>
 						<input name="descripcion_asesoria" type="text" placeholder="mensaje" required><br><br>
-						<button  type="submit" class="btn-sm radius z-depth-1 right">Solicitar</button>
-						<button class="btn-sm  radius white-bg sky-blue-text right">Cancelar</button>
+						<button  type="submit" class="btn-sm text-sm radius right">Solicitar</button>
+						<button class="btn-sm text-sm radius white-bg sky-blue-text right close-reveal-modal">Cancelar</button>
 					</div>
 				</div>
-
-			</div>
-
 		{!! Form::close() !!}
 	</script>
 
