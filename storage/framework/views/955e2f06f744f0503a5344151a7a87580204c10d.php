@@ -309,7 +309,9 @@
             </div>
         <?php echo Form::close(); ?>
 
-    </script>
+	</script>
+
+
 
 	<script type="text/template" id="edit-mentor-socials-form-tpl">
 		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-socials') ); ?>

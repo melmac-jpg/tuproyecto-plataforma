@@ -185,7 +185,7 @@ class Entidad extends BaseModel {
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
         }
-  
+
 		return Cache::rememberForever($cache, function() {
 			$query = Convocatoria::query();
 			$query->select('usuario.codigo_usuario','usuario.nombre_usuario');
@@ -392,11 +392,11 @@ class Entidad extends BaseModel {
                 $join->on('imentor.codigo_usuario', '=', 'mentor.codigo_usuario');
                 $join->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
             });
-            
-        }    
+
+        }
 		$query->where(function ($query) {
 			$query->whereIn('dato_entidad.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
-			if(Auth::check()) {  
+			if(Auth::check()) {
                 $query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
                 $query->orWhere(function ($query) {
                     $query->where('mentor.codigo_usuario',  Auth::user()->codigo_usuario);
@@ -407,7 +407,7 @@ class Entidad extends BaseModel {
 		});
 
         $query->whereRaw("trim(lower(usuario.nickname_usuario)) = trim(lower('$nickname'))");
-          
+
         return $query->first();
 	}
 

@@ -358,38 +358,6 @@
 		<section id="profile-mentor-section" class="">
 
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
-
-			<!-- codigo anterior
-			<div id="header-profile-mentor" class=" <%- owner ? 'editable' : '' %>">
-				<div class="row col-equal-height">
-					<div class="mobile-5 tablet-4 medium-3 columns end">
-						@if (Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
-							<% if(!owner){ %>
-							<ul class="no-bullet">
-								<li>
-									<a href="<%- window.Misc.urlFull( Route.route('mentoria.preguntas.create', {'nickname': nickname_usuario}) ) %>" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
-										<i class="mdi mdi-presentation icon-btn vtop"></i>
-										Solicitar mentoría
-									</a>
-									<!--a href="#" title="" id="request-mentoring" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Solicitar Mentoría!">
-										<i class="mdi mdi-presentation icon-btn vtop"></i>
-										Solicitar mentoría
-									</a-->
-								</li>
-								<li>
-									<a href="#" title="" id="recommendation-mentor" class="button xsmall white-skyblue radius btn-lowerc btn-shadow expand" area-title="¡Recomendar a un colega!">
-										<i class="mdi mdi-human-greeting icon-btn vtop"></i>
-										Recomendar a un colega
-									</a>
-								</li>
-							</ul>
-							<% } %>
-						@endif
-					</div>
-				</div>
-			</div>
-			-->
-
 			<div class="row container-profile">
 
 				<!-- PERFIL DEL MENTOR -->
@@ -418,41 +386,23 @@
 								</li>-->
 								<li>
 									<div>
-										<p>última vez hace 5 dias</p>
+									@if(isset($mentor) && $mentor )
+										<p>última vez hace   {{ $mentor->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentor->ultimo_ingreso_usuario) : ''  }}  </p>
+									@endif
 									</div>
 								</li>
 								<li>
 									<div class="row">
 										<div class="large-3 columns">
-											<button class="full-width btn-sm radius z-depth-1" data-reveal-id="myModal"> Solicitar sesion </button>
-											<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
-												<div class="row gray-dark-bg">
-													<div class="large-2 columns no-padding">
-														<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-													</div>
-													<div class="large-10 columns">
-														<small class="text-md white-text">Solicitud de mentoria con</small><br>
-														<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
-													</div>
-												</div>
-												<div class="row body-modal">
-													<div class="large-12">
-														<p class="text-lg">Emprendimiento</p>
-														<select name="" id="">
-															<option value="">Elije tu emprendimiento</option>
-														</select><br>
-														<p class="text-lg">Inicia la conversacion con Adriana</p>
-														<input type="text" placeholder="mensaje"><br><br>
-														<button class="btn-sm radius z-depth-1 right">Solicitar</button>
-														<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
-													</div>
-												</div>
+										@if(isset($mentor) && $mentor )
+											@if($mentor->id !== Auth::user()->codigo_usuario)
+												<button id="request-advisory" class="full-width btn-sm radius z-depth-1" > Solicitar sesion </button>
+											@endif
 
-												<a class="close-reveal-modal" aria-label="Close">&#215;</a>
-											</div>
+										@endif
 										</div>
 										<div class="large-4 columns left">
-											<button class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
+											<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
 										</div>
 									</div>
 								</li>
@@ -488,14 +438,14 @@
 								</li>
 							</div>
 							<div class="large-12 columns">
-								<button class="full-width btn-sm radius z-depth-1 lower-text" data-reveal-id="myModal">Solicitar mentoria </button>
+								<button class="full-width btn-sm radius z-depth-1 lower-text" data-reveal-id="myModal">Solicitar mentoria 1</button>
 								<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
 									<div class="row gray-dark-bg">
 										<div class="large-2 columns no-padding">
 											<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 										</div>
 										<div class="large-10 columns">
-											<small class="text-md white-text">Solicitud de mentoria con</small><br>
+											<small class="text-md white-text">Solicitud de mentoria con </small><br>
 											<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
 										</div>
 									</div>
@@ -505,7 +455,7 @@
 											<select name="" id="">
 												<option value="">Elije tu emprendimiento</option>
 											</select><br>
-											<p class="text-lg">Inicia la conversacion con Aca</p>
+											<p class="text-lg">Inicia la conversacion con</p>
 											<input type="text" placeholder="mensaje"><br><br>
 											<button class="btn-sm radius z-depth-1 right">Solicitar</button>
 											<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
@@ -631,7 +581,7 @@
 								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
 								<table>
 									<tbody id="body-sesiones-calendario">
-						
+
 									<!-- <tr>
 										<td>
 											<div class="rows">
@@ -798,6 +748,50 @@
 
 			</div>
 		</div>
+	</script>
+
+	{{-- form request mentory --}}
+	<script type="text/template" id="request-mentor-advisory-tpl">
+		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')) !!}
+			<div class="no-padding"  aria-hidden="true" >
+				<div class="row gray-dark-bg">
+					<div class="large-2 columns no-padding">
+						<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-10 columns">
+						<small class="text-md white-text">Solicitud de mentoria con </small><br>
+						@if(isset($mentor) && $mentor )
+						<small class="text-xlg white-text">{{ $mentor->nombre_usuario . ' ' . $mentor->primer_apellido_persona . ' ' . $mentor->segundo_apellido_persona }}</small><br>
+						<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentor->codigo_usuario]) }}">
+						@endif
+					</div>
+				</div>
+				<div class="row ">
+					<div class="large-12">
+						<p class="text-lg">Emprendimiento</p>
+						<select name="codigo_entidad" id="entidad" style="display:block" required >
+							<option selected disabled>Elije tu emprendimiento</option>
+							@foreach( App\Entidad::getEntitysList() as $value)
+								<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
+							@endforeach
+						</select><br>
+						<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" style="display:block" required data-placeholder="Elige un tema" placeholder="Elige un tema">
+							<option value="" selected disabled>Elige un tema</option>
+							@foreach( App\TemaMentoria::getThemesList() as $value)
+								<option value="{{$value->codigo_tipo_asesoria}}">{{ $value->nombre_tipo_asesoria }}</option>
+							@endforeach
+						</select>
+						<label for="codigo_tipo_asesoria" class="sky-blue-text">Tema:</label>
+						<p class="text-lg">Inicia la conversacion con </p>
+						<input name="descripcion_asesoria" type="text" placeholder="mensaje" required><br><br>
+						<button  type="submit" class="btn-sm radius z-depth-1 right">Solicitar</button>
+						<button class="btn-sm  radius white-bg sky-blue-text right">Cancelar</button>
+					</div>
+				</div>
+
+			</div>
+
+		{!! Form::close() !!}
 	</script>
 
 	{{--  mentoring questions view --}}
@@ -1083,7 +1077,7 @@
 						</ul>
 						<div class="large-4 columns">
 							<ul id="drop1" class="f-dropdown" data-dropdown-content aria-hidden="true" tabindex="-1">
-								<li><a href="#">Solicitar mentoria</a></li>
+								<li><a href="#">Solicitar sesión</a></li>
 								<li><a href="#">Recomendar colega</a></li>
 								<li><a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">ver perfil</a></li>
 								<li><a href="#">Cancelar</a></li>

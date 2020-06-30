@@ -16706,6 +16706,7 @@ app || (app = {});
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
 			'click #recommendation-mentor': 'onRecommendationMentor',
+			'click #request-advisory': 'onRequestAdvisory'
 		},
 		parameters: {
 		   //
@@ -16754,6 +16755,7 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
+			this.$modalAdvisory = $('#modal-request-mentor-advisory');
 
 
 			var _this = this;
@@ -16780,13 +16782,13 @@ app || (app = {});
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.model, 'request', this.loadSpinner );
-			
+
 			// Sessions Listener
 			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
             this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
-        
+
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -16804,7 +16806,7 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-
+			console.log('mentorDetails', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -16950,17 +16952,17 @@ app || (app = {});
             this.$wrapperData.html('');
 
             this.mentoringSessionList.forEach( this.addOneSession, this );
-            
+
 		},
-		
+
 		/**
 		 *  render session item
-		 * @param {} mentoringModel 
+		 * @param {} mentoringModel
 		 */
 		addOneSession: function (mentoringModel) {
 			console.log('addOneSession', mentoringModel.toJSON() );
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
-			
+
             // // refresh plugins
             this.ready();
         },
@@ -17420,7 +17422,50 @@ app || (app = {});
 			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
+        },
+        
+
+		/**
+		* Event request mentoring
+		*/
+		onRequestAdvisory: function (e) {
+
+            if( e !== undefined)
+            e.preventDefault();
+
+            this.adviceModel = new app.AdviceModel();
+
+
+
+            // Reference to view requestAdvisory
+			if ( this.requestAdvisory instanceof Backbone.View ){
+				this.requestAdvisory.stopListening();
+				this.requestAdvisory.undelegateEvents();
+				this.requestAdvisory.remove();
+			}
+
+			this.requestAdvisory = new app.RequestAdvisoryView({
+				model: this.adviceModel,
+				parameters: {
+				   //
+				}
+            });
+
+            // this.requestAdvisory = new app.RequestMentoringView({
+            //     model: this.model,
+            //     parameters: {
+            //        //
+            //     }
+            // });
+
+
+           // this.$modalBase.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
+            this.$modalAdvisory.find('.content-modal').html( this.requestAdvisory.render().el );
+            this.$modalAdvisory.foundation('reveal', 'open');
+
 		}
+
+
    });
 
 })(jQuery, this, this.document);
@@ -53392,6 +53437,194 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+/**
+* Class RequestAdvisoryView extend of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.RequestAdvisoryView = Backbone.View.extend({
+
+        template: _.template( ($('#request-mentor-advisory-tpl').html() || '') ),
+        events: {
+            'submit #form-request-mentor-advisory': 'onStore'
+        },
+        parameters: {
+            type: '',
+            institucion: ''
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(opts){
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+             // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
+            //Init Attributes
+            this.configAlert = {
+                'wrapper': '#modal-request-mentor-advisory',
+                'closeTime': 7000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+            // Events Listener
+            this.listenTo( this.model, "request", this.loadSpinner );
+            this.listenTo( this.model, "sync", this.responseServer );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = this.model.toJSON();
+
+            this.$el.html( this.template(attributes) );
+
+            //Init Attributes
+            this.$formCreate = this.$('#form-request-mentor-advisory');
+
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+
+        },
+
+        /**
+        * Event for create request mentory
+        */
+        onStore: function (e) {
+
+            e.preventDefault();
+
+            var data = window.Misc.formToJson( e.target );
+
+            data.type = this.parameters['type'];
+            data.institucion = this.parameters['institucion'];
+
+            this.model.save( data, {patch: true} );
+            console.log("OnREquestMentorSEssion", data);
+            this.$formCreate.find(':submit').addClass('disabled');
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function ( target, xhr, opts ) {
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function (model, resp, opts) {
+
+            this.$el.foundation('reveal', 'close');
+            // response success or error
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ?
+                    (resp.message !== undefined ? resp.message : '')
+                    : resp.errors;
+
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, $formReset) {
+                    return function () {
+                        $formReset.find(':submit').removeClass('disabled');
+
+                        if( re.success && re.success !== undefined ){
+
+                            $formReset[0].reset();
+                            $formReset.find('.chosen-select')
+                                      .trigger("chosen:updated");
+
+                        }else{
+                            window.Misc.showAlertBox( conf );
+                        }
+                    };
+                })(this.configAlert, resp, this.$formCreate)
+            });
+        }
+    });
+
+})(jQuery, this, this.document);
+
 /**
 * Class GroupButtonActionsView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina

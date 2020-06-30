@@ -24,6 +24,7 @@ app || (app = {});
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
 			'click #recommendation-mentor': 'onRecommendationMentor',
+			'click #request-advisory': 'onRequestAdvisory'
 		},
 		parameters: {
 		   //
@@ -72,6 +73,7 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
+			this.$modalAdvisory = $('#modal-request-mentor-advisory');
 
 
 			var _this = this;
@@ -98,13 +100,13 @@ app || (app = {});
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.model, 'request', this.loadSpinner );
-			
+
 			// Sessions Listener
 			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
             this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
-        
+
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -122,7 +124,7 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-
+			console.log('mentorDetails', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -268,17 +270,17 @@ app || (app = {});
             this.$wrapperData.html('');
 
             this.mentoringSessionList.forEach( this.addOneSession, this );
-            
+
 		},
-		
+
 		/**
 		 *  render session item
-		 * @param {} mentoringModel 
+		 * @param {} mentoringModel
 		 */
 		addOneSession: function (mentoringModel) {
 			console.log('addOneSession', mentoringModel.toJSON() );
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
-			
+
             // // refresh plugins
             this.ready();
         },
@@ -738,7 +740,50 @@ app || (app = {});
 			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
+        },
+        
+
+		/**
+		* Event request mentoring
+		*/
+		onRequestAdvisory: function (e) {
+
+            if( e !== undefined)
+            e.preventDefault();
+
+            this.adviceModel = new app.AdviceModel();
+
+
+
+            // Reference to view requestAdvisory
+			if ( this.requestAdvisory instanceof Backbone.View ){
+				this.requestAdvisory.stopListening();
+				this.requestAdvisory.undelegateEvents();
+				this.requestAdvisory.remove();
+			}
+
+			this.requestAdvisory = new app.RequestAdvisoryView({
+				model: this.adviceModel,
+				parameters: {
+				   //
+				}
+            });
+
+            // this.requestAdvisory = new app.RequestMentoringView({
+            //     model: this.model,
+            //     parameters: {
+            //        //
+            //     }
+            // });
+
+
+           // this.$modalBase.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
+            this.$modalAdvisory.find('.content-modal').html( this.requestAdvisory.render().el );
+            this.$modalAdvisory.foundation('reveal', 'open');
+
 		}
+
+
    });
 
 })(jQuery, this, this.document);

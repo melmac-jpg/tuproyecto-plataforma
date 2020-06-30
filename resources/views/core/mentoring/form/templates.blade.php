@@ -283,7 +283,9 @@
             	</div>
             </div>
         {!! Form::close() !!}
-    </script>
+	</script>
+
+
 
 	<script type="text/template" id="edit-mentor-socials-form-tpl">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-mentor-socials') ) !!}

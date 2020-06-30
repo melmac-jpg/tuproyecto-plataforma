@@ -612,6 +612,7 @@ var PATHS = {
 			'views/middleware/stepchannels.js',
 			'views/filterdata.js',
 			'views/recommendation.js',
+			'views/requestadvisory.js',
 			'views/group/groupbuttonaction.js',
 			'views/group/groupitem.js',
 			'views/group/groupitemroster.js',

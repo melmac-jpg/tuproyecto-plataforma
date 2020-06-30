@@ -161,7 +161,7 @@ class MentorController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $mentor = Auth::user()->hasRole(['mentor']);
+        //$mentor = Auth::user()->hasRole(['mentor']);
 
         // Type encrypt params
         switch (Input::has('type')) {
@@ -171,8 +171,8 @@ class MentorController extends Controller
                 if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                     App::abort(403);
                 }
-                $user = Usuario::find($codigo_usuario);
-                $mentor = Usuario::getDataUser($user->nickname_usuario);
+                $mentorItem = Usuario::find($codigo_usuario);
+                $mentor = Usuario::getDataUser($mentorItem->nickname_usuario);
                 break;
             default:
                 $mentor = Usuario::getDataUser($id);
@@ -182,7 +182,7 @@ class MentorController extends Controller
         if(!$mentor instanceof Usuario) {
             abort(404);
         }
-
+   
         if ($request->ajax()) {
             return response()->json(Usuario::buildUser($mentor));
         }

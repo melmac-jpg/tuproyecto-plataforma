@@ -54,7 +54,7 @@ class AsesoriaController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-
+			
 			// Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
