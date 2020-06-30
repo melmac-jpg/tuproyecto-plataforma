@@ -69,6 +69,7 @@ app || (app = {});
             this.$wrapperSessions = this.$('#container-sessions-proccess');
             this.$wrapperMentoringPending = this.$('#container-mentoring-pending-proccess');
             this.$wrapperMentoringFinish = this.$('#container-mentoring-finish-proccess');
+
         },
 
         /**
@@ -185,6 +186,8 @@ app || (app = {});
 
             this.$wrapperData.html('');
 
+            console.log('length', this.collection.length);
+
             if (this.collection.length > 0) {
                 this.collection.forEach( this.addOne, this );
             } else {
@@ -228,15 +231,17 @@ app || (app = {});
         onResetMentoring: function(collection) {
             
             this.$wrapperData.html('');
-
-            if (this.mentoringQuestionList.length) {
+            
+            if (this.mentoringQuestionList.length > 0) {
                 this.mentoringQuestionList.forEach( this.addOneMentoring, this );
             } else {
-                this.notResultMentoring();
+
+                //this.notResultMentoring();
             }
         },
 
         notResultMentoring: function() {
+            
             this.$wrapperMentoringPending.html(this.templateNotResultMentoring());
             this.$wrapperMentoringFinish.html(this.templateNotResultMentoring());
         },

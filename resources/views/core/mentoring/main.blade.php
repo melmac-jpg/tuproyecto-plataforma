@@ -336,6 +336,59 @@
 
 
 		<section id="profile-mentor-section" class="">
+			 <!-- module navigation -->
+		<div id="" class="wrapper-submenu-section  inst-bgcolor-secondary show-for-large-up">
+            <div class="rows">
+                <div class="small-12">
+                    <div class="tabs-container">
+                        <ul id="mentor-list-tabs-filter" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
+							<div class="row" style="padding: 0rem 1rem;">
+								<div class="small-1 no-padding columns">
+									<li class="left tab-title disabled">
+										<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+									</li>
+								</div>
+								<div class="small-4 text-right no-padding right columns">
+									<li class="tab-title ">
+										<a href="<%- Route.route('mentoria.preguntas.index') %>" title="Principal" aria-controls="mentoring-questions">Principal</a>
+									</li>
+
+									<li class="tab-title ">
+										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+									</li>
+
+									<li class="tab-title ">
+										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+									</li>
+								</div>
+							</div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- module responsive navigation -->
+        <div id="module-responsive-nav-bar" class="wrapper-module-responsive-nav hide-for-large-up inst-bgcolor-secondary">
+            <div class="row collapse">
+                <div class="small-12 columns">
+                    <dl class="sub-nav">
+                        <button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right text-md">Mentoría&nbsp;&nbsp;<i class="mdi mdi-menu mdi-18px"></i></button>
+						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+                            <li class="tab-title ">
+                                <a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+                            </li>
+                            <li class="tab-title ">
+                                <a href="<%- Route.route('mentoria.preguntas.index') %>" title="Preguntas" aria-controls="mentoring-questions">Principal</a>
+                            </li>
+							<li class="tab-title ">
+								<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+							</li>
+                        </ul>
+                    </dl>
+                </div>
+            </div>
+        </div>
 
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
 			<div class="row container-profile">
@@ -1072,7 +1125,7 @@
 
 	<script type="text/template" id="not-result-mentoring-tpl">
 		<div class="large-12 columns" style="border-bottom: 1px solid #c3c3c3; padding-top: 10px;">
-			<p class="text-md gray-light-text text-center"> No se encontrarón mentorias </p>
+			<p class="text-md gray-light-text text-center"> No se encontraron mentorias </p>
 		</div>
 	</script>
 
