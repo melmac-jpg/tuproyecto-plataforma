@@ -510,7 +510,7 @@ class EncuestaController extends Controller
 						$survey->callback($user, $request, $userSurvey);
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error']);
-					}					
+					}
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
