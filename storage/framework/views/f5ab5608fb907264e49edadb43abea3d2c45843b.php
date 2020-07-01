@@ -787,15 +787,7 @@
 							<?php $__currentLoopData = App\Entidad::getEntitysList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e(TuProyecto::encryptSrcParams([$value->key])); ?>"><?php echo e($value->value); ?></option>
 							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-						</select><br>
-						<label for="codigo_tipo_asesoria" class="text-lg">Tema:</label>
-						<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" style="display:block" required data-placeholder="Elige un tema" placeholder="Elige un tema">
-							<option value="" selected disabled>Elige un tema</option>
-							<?php $__currentLoopData = App\TemaMentoria::getThemesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-								<option value="<?php echo e($value->codigo_tipo_asesoria); ?>"><?php echo e($value->nombre_tipo_asesoria); ?></option>
-							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-						</select>
-						
+						</select><br>		
 						<p class="text-lg">Inicia la conversacion con </p>
 						<input name="descripcion_asesoria" type="text" placeholder="mensaje" required><br><br>
 						<button  type="submit" class="btn-sm text-sm radius right">Solicitar</button>
