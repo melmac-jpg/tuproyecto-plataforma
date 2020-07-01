@@ -466,7 +466,7 @@
 								</li>
 								<li>
 									<div>
-										<?php if(isset($mentorUser) && $mentorUser ): ?>												
+										<?php if(isset($mentorUser) && $mentorUser ): ?>
 											<p>última vez hace   <?php echo e($mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''); ?>  </p>
 										<?php endif; ?>
 									</div>
@@ -475,7 +475,7 @@
 							<div class="large-12 columns">
 								<?php if(isset($mentorUser) && $mentorUser && $mentorUser->codigo_usuario !== Auth::user()->codigo_usuario): ?>
 									<button id="request-advisory" class="full-width btn-sm radius z-depth-1 lower-text" > Solicitar Proceso</button>
-								<?php endif; ?>   
+								<?php endif; ?>
 								<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
 							</div>
 						</div>
@@ -787,7 +787,7 @@
 							<?php $__currentLoopData = App\Entidad::getEntitysList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e(TuProyecto::encryptSrcParams([$value->key])); ?>"><?php echo e($value->value); ?></option>
 							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-						</select><br>		
+						</select><br>
 						<p class="text-lg">Inicia la conversacion con </p>
 						<input name="descripcion_asesoria" type="text" placeholder="mensaje" required><br><br>
 						<button  type="submit" class="btn-sm text-sm radius right">Solicitar</button>
@@ -1660,75 +1660,7 @@
 		<br>
 	</script>
 
-	<script type="text/template" id="schedule-adviser-tpl">
-		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-schedule-adviser') ); ?>
 
-			<div class="row">
-				<div class="small-12 columns">
-					<ul class="no-bullet">
-						<li><%- start +' hasta '+ end %></li>
-						<li><h6 class="inst-color-invert"><%- typeof title !== 'undefined' ? title : '' %></h6></li>
-					</ul>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns">
-					<% if(stateEvent == 'available') { %>
-						<textarea name="descripcion_mentoria" required placeholder="Descripción" row="2" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-					<% }else {%>
-						<p><%- descripcion_mentoria %></p>
-					<% } %>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns">
-					<label for="">Objetivos</label>
-					<% if(stateEvent == 'available') { %>
-						<div class="row collapse">
-							<div class="small-10 columns">
-								<input type="text" id="target_mentoring" value="" placeholder="Agregue un objetivo">
-							</div>
-							<div class="small-2 columns">
-								<a href="#" class="button secondary postfix add-target-schedule">+</a>
-							</div>
-						</div>
-					<% } %>
-					<ul class="targets-schedule-mentoring list-data-aside">
-						<% _.each(objetivos_mentoria, function (target) { %>
-						<li><%- target.texto_tag %></li>
-						<% }); %>
-					</ul>
-				</div>
-			</div>
-			<div class="row">
-				<% if(stateEvent == 'confirm'){ %>
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp text-center warning">
-							<span>
-								!Pendiente para confirmar mentoría!
-							</span>
-							<i class="icon-alert"></i>
-						</div>
-					</div>
-				<% }else if(stateEvent== 'available'){ %>
-					<div class="small-12 medium-3 medium-offset-9 columns">
-						<?php echo Form::submit('Solicitar', array('class' => 'button tiny expand inst-bgcolor inst-color')); ?>
-
-					</div>
-				<% }else if(stateEvent == 'confirmed'){ %>
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp text-center success">
-							<span>
-								!La mentoría ya fue confirmada!
-							</span>
-							<i class="icon-alert"></i>
-						</div>
-					</div>
-				<% } %>
-			</div>
-		<?php echo Form::close(); ?>
-
-	</script>
 
 
 	
@@ -2364,14 +2296,21 @@
 			</div>
 			<div class="row">
 				<% if(stateEvent == 'confirm'){ %>
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp text-center warning">
-							<span>
-								!Pendiente para confirmar mentoría!
-							</span>
-							<i class="icon-alert"></i>
+					<% if(owner){ %>
+						<div class="small-12 medium-3 medium-offset-9 columns">
+							<?php echo Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')); ?>
+
 						</div>
-					</div>
+					<% } else { %>
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp text-center warning">
+								<span>
+									!Pendiente para confirmar mentoría!
+								</span>
+								<i class="icon-alert"></i>
+							</div>
+						</div>
+					<% } %>
 				<% }else if(stateEvent== 'available'){ %>
 					<div class="small-12 medium-3 medium-offset-9 columns">
 						<?php echo Form::submit('Solicitar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')); ?>
