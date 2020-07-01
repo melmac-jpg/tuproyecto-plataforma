@@ -659,8 +659,7 @@ class Encuesta extends Model {
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
 			$score = Innpulsa::scoreEmpodera2020($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
-			// $score = Innpulsa::scoringAldea20($userSurvey);
-			// dd($score);
+			$score = Innpulsa::scoringAldea20($userSurvey);
 		}
 		return $score;
 	}
