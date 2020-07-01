@@ -133,27 +133,6 @@ class MentoriaSessionesController extends Controller
 						->update(['codigo_estado' => Estado::getState('active')]);
 
 						$message = 'Sesión de mentoria aceptado correctamente';
-
-						// Send notification
-						$data = [];
-						$data['_template'] = 'emails.mentoring.acceptadvice';
-						$data['_inst'] = RegistroSesion::getInstitution();
-						$data['_subject'] = 'Solicitud de mentoría aceptada';
-						$data['_to'] = $advice->correo_emprendedor;
-						$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
-						$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
-						$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
-						SendEmail::notification($data);
-
-						// Broadcasting event
-						event(new Notification([
-							'title' => 'Solicitud de mentoría aceptada',
-							'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-							'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
-							'receivedBy' => $advice->emprendedor,
-							'module' => Modulo::getModule('mentoring'),
-							'resource' => $advice->codigo_asesoria
-						]));
                     break;
                     case 'refuse':
                         AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
