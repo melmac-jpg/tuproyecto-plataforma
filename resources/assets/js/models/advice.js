@@ -20,7 +20,7 @@ app || (app = {});
             'titulo_asesoria': '',
             'descripcion_asesoria': '',
             'propuesta_asesoria': '',
-            'codigo_tipo_asesoria': 0,
+            'codigo_tipo_asesoria': null,
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',

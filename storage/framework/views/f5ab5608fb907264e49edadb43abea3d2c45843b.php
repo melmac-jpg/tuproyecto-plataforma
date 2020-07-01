@@ -227,7 +227,7 @@
 
 		<!-- solicitud aceptada emprendedor -->
 
-		<div>
+		<div>S
 
 		   <div class="row">
 
@@ -429,14 +429,13 @@
 									<div class="row">
 										<div class="large-3 columns">
 
-										<?php if(isset($mentorUser) && $mentorUser ): ?>
-											<?php if($mentorUser->id !== Auth::user()->codigo_usuario): ?>
-												<button id="request-advisory" class="full-width btn-sm radius z-depth-1" > Solicitar sesion </button>
-											<?php endif; ?>
+										<?php if(isset($mentorUser) && $mentorUser && $mentorUser->codigo_usuario !== Auth::user()->codigo_usuario): ?>
+
+												<button id="request-advisory" class="full-width btn-sm radius z-depth-1" > Solicitar Proceso de Mentoría </button>
 										<?php endif; ?>
 										</div>
 										<div class="large-4 columns left">
-											<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar un colega </button>
+											<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting"></i> Recomendar a un colega </button>
 										</div>
 									</div>
 								</li>
@@ -467,38 +466,17 @@
 								</li>
 								<li>
 									<div>
-										<p class="text-center">última vez hace 5 dias</p>
+										<?php if(isset($mentorUser) && $mentorUser ): ?>												
+											<p>última vez hace   <?php echo e($mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''); ?>  </p>
+										<?php endif; ?>
 									</div>
 								</li>
 							</div>
 							<div class="large-12 columns">
-								<button class="full-width btn-sm radius z-depth-1 lower-text" data-reveal-id="myModal">Solicitar mentoria 1</button>
-								<div id="myModal" class="reveal-modal large-3 no-padding" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
-									<div class="row gray-dark-bg">
-										<div class="large-2 columns no-padding">
-											<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-										</div>
-										<div class="large-10 columns">
-											<small class="text-md white-text">Solicitud de mentoria con </small><br>
-											<small class="text-xlg white-text">Raul A. Rodriguéz</small><br>
-										</div>
-									</div>
-									<div class="row body-modal">
-										<div class="large-12">
-											<p class="text-lg">Emprendimiento</p>
-											<select name="" id="">
-												<option value="">Elije tu emprendimiento</option>
-											</select><br>
-											<p class="text-lg">Inicia la conversacion con</p>
-											<input type="text" placeholder="mensaje"><br><br>
-											<button class="btn-sm radius z-depth-1 right">Solicitar</button>
-											<button class="btn-sm radius white-bg sky-blue-text right">Cancelar</button>
-										</div>
-									</div>
-
-									<a class="close-reveal-modal" aria-label="Close">&#215;</a>
-								</div>
-								<button class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
+								<?php if(isset($mentorUser) && $mentorUser && $mentorUser->codigo_usuario !== Auth::user()->codigo_usuario): ?>
+									<button id="request-advisory" class="full-width btn-sm radius z-depth-1 lower-text" > Solicitar Proceso</button>
+								<?php endif; ?>   
+								<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
 							</div>
 						</div>
 					</div>
@@ -1799,7 +1777,7 @@
 																	border-bottom: 1px solid gray;
 																	padding: 11px 20px 6px 20px;
 																	margin: 0;">
-				<h4 class="dark-text thin-text title-session">Sesiones 1</h4>
+				<h4 class="dark-text thin-text title-session">Sesiones</h4>
 			</div>
 			<div class="panel-body body-session-content" style="padding: 15px;" >
 				<div class="row">
