@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 12 de junio de 2020</h5>
-                            <p class="talk-time">2:30 pm a 4:00 pm</p>
+                            <h5>martes, 7 de julio de 2020</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -28,8 +28,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 17 de junio de 2020</h5>
-                            <p class="talk-time">8:30 am a 10:00 am</p>
+                            <h5>jueves, 16 de julio de 2020</h5>
+                            <p class="talk-time">3:30 pm a 5:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 26 de junio de 2020</h5>
-                            <p class="talk-time">2:30 pm a 4:00 pm</p>
+                            <h5>viernes, 24 de julio de 2020</h5>
+                            <p class="talk-time">3:30 pm a 5:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,8 +52,8 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 2 de julio de 2020</h5>
-							<p class="talk-time">2:30 pm a 4:00 pm</p>
+							<h5>martes, 28 de julio de 2020</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
