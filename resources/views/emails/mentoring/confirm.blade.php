@@ -3,17 +3,24 @@
 @section('content')
 	<p>
 		<a href="{{{ $_inst_url.$_url_user_action }}}">{{{ $_name_user_action }}}</a>
-		<span>{{{ Lang::get('mentoring.mail.confirm.body') }}} 
+		<span>{{{ Lang::get('mentoring.mail.confirm.body') }}}
 		<br>
-		 	{{{ Lang::get('mentoring.mail.body.time.start') }}} 
+		 	{{{ Lang::get('mentoring.mail.body.time.start') }}}
 			{{{$date_start}}}
-		<br>	
-		 	{{{ Lang::get('mentoring.mail.body.time.end') }}} 
+		<br>
+		 	{{{ Lang::get('mentoring.mail.body.time.end') }}}
 			{{{$date_end}}}
-		<br>	  
+		<br>
 			{{{ Lang::get('mentoring.mail.body.time.zone') }}}
 		<br>
-			{{{ Lang::get('mentoring.mail.body.site') }}} 
-		  	{{{$lugar_evento}}}
+			{{{ Lang::get('mentoring.mail.body.site') }}}
+			  {{{$lugar_evento}}}
+		<br>
 	</p>
+	@if(isset($url) && !empty($url))
+		<p style="text-align:justify">
+			Se agendó una reunión, puedes ingresar mediante el siguiente link:
+		</p>
+		@include('emails.calltoaction', ['label' => (isset($label_action) ? $label_action : 'Conectarse'), 'action' => "$_url", 'color' => $_inst_color])
+	@endif
 @stop
