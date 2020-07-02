@@ -6,7 +6,7 @@ use App\Custom\Compensar;
 use App\Usuario;
 use Illuminate\Database\Eloquent\Model;
 
-use Validator;
+use Validator, SendEmail;
 
 use Custom\Innpulsa;
 
@@ -87,11 +87,41 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluaction_empodera_2020:
 				$score = Innpulsa::scoreEvaluationEmpodera2020($register);
 				break;
+			case Innpulsa::$evaluation_aldea_20:
+				$score = Innpulsa::scoreEvaluationAldea20($register);
+				if ($score > 0) {
+					$data_user = self::getEntityOwner($register->codigo_usuario);
+					$data = [];
+					$data['_template'] = 'emails.evaluation.returned-aldea20';
+					$data['_inst'] = 51;
+					$data['_subject'] = 'Resultados de evaluación';
+					$data['_to'] = $data_user->correo_electronico;
+					$data['_emprendimiento'] = $data_user->emprendimiento;
+					$data['_fecha_aplicacion'] = date("d-m-Y",strtotime($data_user->fecha_registro_convocatoria."+ 12 month"));
+					$data['_to_name'] = ucwords(strtolower($data_user->nombre_usuario));
+					SendEmail::notification($data);
+				} else {
+					$register->codigo_estado = Estado::getState('finalized');
+					$register->save();
+				}
+
+				break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
 				break;
 		}
 		return $score;
+	}
+
+	public static function getEntityOwner($user) {
+		$query = Usuario::query();
+		$query->select('usuario.nombre_usuario', 'usuario.correo_electronico', 'user_e.nombre_usuario as emprendimiento', 'registro_convocatoria.fecha_registro_convocatoria');
+		$query->join('core.entidad', 'entidad.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('seguridad.usuario as user_e', 'user_e.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->leftJoin('core.registro_convocatoria', 'registro_convocatoria.codigo_usuario', '=', 'user_e.codigo_usuario');
+		$query->where('entidad.codigo_usuario', '=', $user);
+
+		return $query->first();
 	}
 
 	public function calculateKeyassignment(RegistroFaseUsuario $register)
