@@ -25,6 +25,8 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
+
+          
             this.configAlert = {
                 'wrapper': $('#modal-schedule-mentoring'),
                 'closeTime': 10000,
