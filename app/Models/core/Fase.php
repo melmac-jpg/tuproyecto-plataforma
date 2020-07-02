@@ -31,7 +31,8 @@ class Fase extends Model {
 		    case 'three_challenge': return 138;
 		    case 'four_challenge': return 139;
 		    case 'challenge_1.2': return 150;
-		    case 'empodera2020_two': return 250;
+			case 'empodera2020_two': return 250;
+			case 'moment_3__Aldea20': return 255;
 			default: return null;
 		endswitch;
     }

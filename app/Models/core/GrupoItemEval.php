@@ -29,7 +29,6 @@ class GrupoItemEval extends Model
 			case 'market': return 6;
 			case 'product': return 7;
             case 'productive_chains': return 8;
-            
             case 'average_differential_empodera': return 20;
 			case 'average_commercial_empodera': return 21;
 			case 'validation_commercial_empodera': return 22;
@@ -39,6 +38,7 @@ class GrupoItemEval extends Model
 			case 'product_empodera': return 26;
 			case 'productive_chains_empodera': return 27;
 			case 'diferential_market_empodera_2020': return 28;
+			case 'aldea_20': return 12;
 			default: return 'Not average identified';
 		endswitch;
 	}
