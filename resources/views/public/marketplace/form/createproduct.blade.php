@@ -5,10 +5,10 @@
 				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
 					<option value="" disabled selected>Elige un propietario</option>
                     @if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) )     
-					    <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+					    <option value="{{ App\Usuario::typeUser('entity') }}"> {{ transtp('marketplace.create.typeownerentity') }} </option>
                     @else
                         <option value="{{ App\Usuario::typeUser('person') }}">Usuario</option>
-                        <option value="{{ App\Usuario::typeUser('entity') }}">Entidad</option>
+                        <option value="{{ App\Usuario::typeUser('entity') }}">{{ transtp('marketplace.create.typeownerentity') }} </option>
                     @endif    
 				</select>
 				<label>Propietario:</label>

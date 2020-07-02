@@ -1,7 +1,7 @@
 <section id="sja-campus">
 	<div class="titulo1">
 		<h4 class="text-center">BIENVENIDO AL CAMPUS VIRTUAL DEL COLEGIO BILINGÜE SAN JUAN DE ÁVILA,</h4>
-		<h4 class="text-center">¿HACIA DONDE SE DIRIJE?</h4>
+		<h4 class="text-center">¿HACIA DÓNDE SE DIRIJE?</h4>
 	</div>
 	<div class="row contenedor">
 		<div class="large-10 tablet-10 tablet-offset-1 large-offset-1 columns">
@@ -83,7 +83,7 @@
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 50</p>
 											</div>
 										</div>
 									</div>
@@ -114,7 +114,7 @@
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 30</p>
 											</div>
 										</div>
 									</div>
@@ -145,7 +145,7 @@
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 120</p>
 											</div>
 										</div>
 									</div>
@@ -174,13 +174,13 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 7-8-9</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 30</p>
 											</div>
 										</div>
 									</div>
@@ -209,13 +209,13 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 7</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 50</p>
 											</div>
 										</div>
 									</div>
@@ -244,13 +244,13 @@
 									<div class="panel-footer">
 										<div class="rows">
 											<div class="large-5 tablet-5 columns no-padding">
-												<p for="" class="text-center">Grados: 5-6-7</p>
+												<p for="" class="text-center">Grados: 10-11</p>
 											</div>
 											<div class="large-1 tablet-1 columns">
 												<label for="">|</label>
 											</div>
 											<div class="large-5 tablet-4 columns no-padding right">
-												<p for="" class="text-center">Duración: 55</p>
+												<p for="" class="text-center">Duración: 120</p>
 											</div>
 										</div>
 									</div>

@@ -374,6 +374,30 @@
                 'grouptwo': 5
             },
 
+            getPhases: {
+		        'general': 1,
+		        'one_challenge': 134,
+		        'two_challenge': 137,
+		        'three_challenge': 138,
+		        'four_challenge': 139,
+				'challenge_1.2': 150,
+				'empodera2020_two':250
+		    },
+
+		    getProgram: {
+				'invitation_entrepreneurs': 113,
+				'empodera': 198,
+				'empodera2020': 471 ,
+                'specialized_service_advisors': 185,
+		        'club_best': 115,
+		        'award_innova': 121,
+				'participants_only': 122,
+				'register': 196,
+                'reg_mentores_provedores': 350,
+                'reg_entidades_provedores': 351
+		    },
+
+
             getTypeAttached: {
                 'pdf': 1,
                 'youtube': 2,
@@ -7962,7 +7986,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-            console.log("MentoringSessionListPageableCollection ON!");
+            //
         },
 
         /**
@@ -16654,7 +16678,7 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg',
 			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser');
 
 
@@ -16676,7 +16700,7 @@ app || (app = {});
 			this.eventMentoring = new app.EventModel();
 			this.eventCalendarModel = new app.EventModel();
 			this.scheduleMentoring = new app.ConfirmScheduleMentoringView({ model:this.eventMentoring });
-            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel }); 
+            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });
 			this.scheduleAdviser = new app.ScheduleAdviserView({
                 model:this.eventMentoring
             });
@@ -16691,7 +16715,7 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
-			
+
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -16771,15 +16795,15 @@ app || (app = {});
 
 			if(window.Misc.checkSession(false)) {
 				// call image uploader crop
-				this.setImgUploaderCrop();
+				 this.setImgUploaderCrop();
 
-				$(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
+				// $(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
 
 				this.scheduleMentoring;
 				// set calendar
 				this.setCalendar();
 
-			
+
 			}
 
 			this.ready();
@@ -16860,7 +16884,7 @@ app || (app = {});
 			this.mentorAttachments.render();
 			var attributes = {};
 			attributes.codigo_proyecto = this.codigo_proyecto;
-				
+
 			  this.$calendarMentoring = this.$('#calendar-mentoring');
 			if( this.editMentor )
 				this.editMentor.render();
@@ -16872,7 +16896,7 @@ app || (app = {});
 		// ==============================================
 		setCalendar: function () {
             var _this = this;
-	
+
             this.$calendarMentoring.fullCalendar({
                 header: {
                   left: 'prevYear, prev,next, nextYear today',
@@ -16907,12 +16931,12 @@ app || (app = {});
                 select: this.onEventSelect,
                 eventClick: this.onEventClick
 			});
-			
+
 			if( this.$calendarMentoring.data('fullCalendar') !== undefined )
 				this.$calendarMentoring.fullCalendar('render');
 		},
-		
-	
+
+
 
 	 /**
         * response of events
@@ -16934,13 +16958,13 @@ app || (app = {});
 			};
 
 			var owner =  this.model.get('owner');
-		
-				
+
+
 		if( owner && attrsEvent['now'] < attrsEvent['end'])
 		{
 			this.renderEventEdit(attrsEvent);
 		}
-	   
+
 	},
 
 
@@ -16968,7 +16992,7 @@ app || (app = {});
 			this.renderEventEdit(attrsSchedule, calEvent);
 
 		}else if( calEvent.codigo_evento !== undefined && calEvent.className.indexOf('disabled') === -1 ){
-			this.renderEventScheduleAdviser(attrsSchedule, calEvent);	
+			this.renderEventScheduleAdviser(attrsSchedule, calEvent);
 		}
 		else if( calEvent.className.indexOf('disabled') === -1 ){
 			this.renderEventSchedule(attrsSchedule, calEvent);
@@ -16985,7 +17009,7 @@ app || (app = {});
 		}
 	},
 
-	renderEventEdit: function (attrsEvent, calEvent) {  
+	renderEventEdit: function (attrsEvent, calEvent) {
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
 		console.log("attrsEventRenderEventEdit", attrsEvent);
@@ -26985,7 +27009,7 @@ app || (app = {});
 			var attributes = this.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
-            console.log(attributes);
+            console.log('attributes');
 			// Initialize attributes
 
 			this.$el.html( this.template(attributes) );
@@ -27222,7 +27246,7 @@ app || (app = {});
         * get results of mentoring questions
         */
         getForm: function (triggerRoute) {
-
+			
         	triggerRoute || (triggerRoute = false);
 
             app.AppRouter.navigate( Route.route('convocatoria.aplicar', {convocatoria: this.programModel.get('url_convocatoria'), step: 'formulario'}), {trigger: triggerRoute} );
@@ -27368,7 +27392,7 @@ app || (app = {});
 			var attributes = this.parameters.programModel.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
-
+			
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -27744,8 +27768,6 @@ app || (app = {});
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
             attributes['step'] = this.parameters.step;
 
-
-
             // Initialize attributes
 
 			this.$el.html( this.template(attributes) );
@@ -27772,7 +27794,7 @@ app || (app = {});
 		* render form apply
 		*/
 		renderForm: function () {
-
+			
 			var sendParams = {
 				'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
 				'codigo_convocatoria': this.model.get('codigo_convocatoria')
@@ -27879,7 +27901,7 @@ app || (app = {});
 			var attributes = this.model.toJSON();
 			attributes['url_convocatoria'] = this.parameters.url_convocatoria;
 			attributes['step'] = this.parameters.step;
-
+			
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -46608,6 +46630,8 @@ app || (app = {});
                 attributes = this.model.toJSON();
             // }
 
+			console.log(attributes);
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -55288,6 +55312,7 @@ app || (app = {});
          * Render View Element
          */
         render: function () {
+
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
@@ -55456,7 +55481,7 @@ app || (app = {});
          * @param Object question Model instance
          */
         addOne: function (questionModel, collection, opts) {
-
+            
             if( opts.onRemove )
                 return
 
@@ -55674,7 +55699,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['matriz']: renderQuestion = 'templateMatrizQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
-
+            
             var view = new app.SurveyQuestionView({
                 model: question,
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
@@ -55696,6 +55721,7 @@ app || (app = {});
          * @param Mixin value
          */
         renderQuestions: function (model, value) {
+            
             if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
             var _this = this,
@@ -56517,7 +56543,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
-
+            console.log(attributes);
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
             // Initialize renference to elements
@@ -56565,7 +56591,6 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
-
             // if the matriz fields are image uploader
             if(
                 !this.parameters.review &&
@@ -56889,8 +56914,9 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
+            console.log(attributes);
             attributes.review = this.parameters.review;
-
+            
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -58968,7 +58994,7 @@ app || (app = {});
 		render: function () {
 			var attributes = {
                 section: this.parameters.section
-            };
+			};
 
 			this.$el.html( this.template(attributes) );
 
@@ -59076,7 +59102,6 @@ app || (app = {});
 		* get evaluation detail
 		*/
 		getEvaluation: function () {
-            
             this.projectEvaluationModel = new app.ProjectEvaluationModel();
             this.projectEvaluationModel.set({'url_asignacion_jurado': this.parameters.evaluation}, {'silent':true});
 
@@ -59496,8 +59521,7 @@ app || (app = {});
 		render: function() {
 
 			var _this = this,
-				attributes = this.model.toJSON();
-
+			attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -60474,7 +60498,7 @@ app || (app = {});
 		* Render all view comment of the collection
 		*/
 		addAll: function () {
-
+			
 			while( this.collection.length < parseInt(this.parameters.thumbs) ){
 				this.collection.push( new app.AttachmentModel(), {silent:true} );
 			}

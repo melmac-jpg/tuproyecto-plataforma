@@ -1,6 +1,10 @@
 <?php
 
 return [
+	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	<br><br>
+	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
     'register' => [
 		'principalbutton' => 'Regístrate',
 		'adviselogin' => [
@@ -30,7 +34,8 @@ return [
 			'description' => 'Los canales son espacios que están diseñados para segmentar el contenido y los intereses de los usuarios. Selecciona los canales que te generen interés y obtendrás contenido segmentado.'
 		],
 		'terms' => [
-			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>'
+			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>',
+			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.'
 		]
 	],
 
@@ -190,7 +195,8 @@ return [
 			'purchaseinDevelopment' => 'En desarrollo'
 		],
 		'product' => [
-			'abstract' => 'Descripción del producto'
+			'abstract' => 'Descripción del producto',
+			'user-product-detail_title' => 'Sobre el Proveedor - Contacto'
 		],
 
 		'commitment' => [
@@ -247,7 +253,8 @@ return [
 		],
 		'create' => [
 			'products' => 'Crear producto',
-			'promos' => 'Crear promoción'
+			'promos' => 'Crear promoción',
+			'typeownerentity'=>'Proyecto/Empresa'
 		]
 	],
 

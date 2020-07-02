@@ -43,9 +43,9 @@ class RedUsuarioController extends Controller {
                     abort(404);
 				}
 				
-				$chat = RedUsuario::createUserChatRoom($user);
+				//$chat = RedUsuario::createUserChatRoom($user);
 
-				dd($chat);
+				//dd($chat);
                 return response()->json(RedUsuario::getNetworkUsers( $request->all(), $user ));
             }
         }

@@ -11,7 +11,7 @@
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number" style="font-size: 17px !important;">$18.100.000.000</h3>
+                <h3 class="title-medium stat-number" style="font-size: 17px !important;">$18.120.000.000</h3>
                 <p class="stats-numbers-text white-text">Millones en llaves destinadas a 600 emprendimientos</p>
             </div>
         </div>
@@ -35,7 +35,7 @@
         </div>
         <div class="wrap-img-slider">
             <div class="stats-item text-center">
-                <h3 class="title-medium stat-number">39</h3>
+                <h3 class="title-medium stat-number">39%</h3>
                 <p class="stats-numbers-text white-text">Crecimiento en empleados</p>
             </div>
         </div>

@@ -10,8 +10,6 @@
 				<?php echo $__env->yieldContent('mentoring.content'); ?>
 			</section>
 
-			<section id="prueba"></section>
-
 		</section>
 
 		

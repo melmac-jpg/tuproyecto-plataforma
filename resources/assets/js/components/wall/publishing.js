@@ -28,7 +28,7 @@ const SwitchForm = ({ match, ...props }) => {
 };
 
 const Publishing = ({ match, location, history, ownerData, channels, passPrivacity }) => {
-
+    
     // validated attributes
     const isModal = !!(
         location.state &&

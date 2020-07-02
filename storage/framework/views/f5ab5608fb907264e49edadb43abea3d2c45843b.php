@@ -695,7 +695,10 @@
             </div>
         </div>
 
-		<?php if(isset($mentor) && !$mentor): ?>
+		<?php
+			$terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
+		?>
+		<?php if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false && $terms): ?>
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>

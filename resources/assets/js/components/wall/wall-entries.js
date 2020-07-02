@@ -104,14 +104,15 @@ class WallEntries extends Component {
     passChannelPrivacity() {
         const channelLocation = this.state.channelLocation;
         const { ownerData, channels } = this.props;
-
+        
         const stateChannel = channelLocation.state && channelLocation.state.channel;
         const stateCodChannel = channelLocation.state && channelLocation.state.codChannel;
         const evalChannelPrivacity = ch => ((ch.urlCanal === stateChannel) && ch.canalAbierto);
+        const owner_channels =  ownerData.channels.find(channel => (channel.codigoCanal === stateCodChannel && channel.codigoEstado === 8));
 
         return !!(
             channels.findIndex(evalChannelPrivacity) !== -1 ||
-            ownerData.channels.indexOf(stateCodChannel) !== -1 ||
+            typeof owner_channels != 'undefined' ||
             stateChannel === '' ||
             stateChannel === 'general' ||
             typeof channelLocation.state === 'undefined'
@@ -120,7 +121,7 @@ class WallEntries extends Component {
 
     render() {
         const { match, location, listId, isLoading, isAdding, pageQuery } = this.props;
-
+        
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}

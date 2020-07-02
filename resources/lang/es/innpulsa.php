@@ -6,10 +6,13 @@ return [
 	'mail.body' => 'Bienvenido/a a :nombre_convocatoria, el programa de iNNpulsa Colombia para emprendedores de Alto Impacto.<br/>Te confirmamos que hemos recibido la inscripción de tu emprendimiento, el cual será evaluado en un plazo aproximado de 30 días. Nos estaremos comunicando contigo para darte a conocer los resultados de la postulación realizada
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
-
+	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	<br><br>
+	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
 	'programs' => [
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
-		'mterms' => '<p>De acuerdo con la comunicación publicada en la página de iNNpulsa Colombia, nos encontramos en una pausa del proceso de inscripción de emprendedores al programa, con el propósito de renovar los procesos inherentes al desarrollo del Primer Reto ¡Conozcámonos!, buscando sofisticar y/o actualizar los modelos de identificación de emprendimientos y ofrecer una experiencia de mayor valor para los postulantes.</p><p>No obstante, el programa permitirá la postulación de emprendimientos de la economía naranja que se encuentren operando fuera de Bogotá y se enmarquen en la siguiente clasificación de las actividades económicas (Código CIIU) autorizadas por el DANE, los cuales se pueden encontrar en el siguiente link: <a href="https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx" target="_blank">https://innpulsacolombia.com/sites/default/files/anexo_8_-_ciiu_economia_naranja_actualizado_2.xlsx</a></p><p>La información y datos personales suministrados a iNNpulsa Colombia podrán ser procesados, recolectados, almacenados, usados, circulados, suprimidos, compartidos, actualizados, transmitidos, de acuerdo con los términos y condiciones de las Políticas de Privacidad previsto en el artículo 10 del Decreto 1377 de 2013, reglamentario de la Ley 1581 de 2012.</p>',
+		'mterms' => '<p>La información y datos personales suministrados a iNNpulsa Colombia podrán ser procesados, recolectados, almacenados, usados, circulados, suprimidos, compartidos, actualizados, transmitidos, de acuerdo con los términos y condiciones de las Políticas de Privacidad previsto en el artículo 10 del Decreto 1377 de 2013, reglamentario de la Ley 1581 de 2012.</p>',
 		'discussions' => 'Preguntas Frecuentes',
 		'step1' => 'Inicio',
 		'step4' => 'Formulario de inscripción'

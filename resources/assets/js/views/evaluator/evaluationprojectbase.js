@@ -57,7 +57,7 @@ app || (app = {});
 		render: function () {
 			var attributes = {
                 section: this.parameters.section
-            };
+			};
 
 			this.$el.html( this.template(attributes) );
 
@@ -165,7 +165,6 @@ app || (app = {});
 		* get evaluation detail
 		*/
 		getEvaluation: function () {
-            
             this.projectEvaluationModel = new app.ProjectEvaluationModel();
             this.projectEvaluationModel.set({'url_asignacion_jurado': this.parameters.evaluation}, {'silent':true});
 

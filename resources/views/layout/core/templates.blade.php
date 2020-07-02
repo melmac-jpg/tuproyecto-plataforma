@@ -1272,7 +1272,7 @@
 								<div class="mobile-12 small-8 tablet-9 columns">
 									<ul id="drop-opts-finish-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
 										<li>
-											<a href="#" class="finish-product">Terminar Publicación</a>
+											<a href="#" class="finish-product">Pausar Publicación</a>
 										</li>
 									</ul>
 									<ul class="inline-list-grid align-top">

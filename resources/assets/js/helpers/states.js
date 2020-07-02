@@ -137,6 +137,30 @@
                 'grouptwo': 5
             },
 
+            getPhases: {
+		        'general': 1,
+		        'one_challenge': 134,
+		        'two_challenge': 137,
+		        'three_challenge': 138,
+		        'four_challenge': 139,
+				'challenge_1.2': 150,
+				'empodera2020_two':250
+		    },
+
+		    getProgram: {
+				'invitation_entrepreneurs': 113,
+				'empodera': 198,
+				'empodera2020': 471 ,
+                'specialized_service_advisors': 185,
+		        'club_best': 115,
+		        'award_innova': 121,
+				'participants_only': 122,
+				'register': 196,
+                'reg_mentores_provedores': 350,
+                'reg_entidades_provedores': 351
+		    },
+
+
             getTypeAttached: {
                 'pdf': 1,
                 'youtube': 2,
@@ -303,7 +327,8 @@
             typeItemEvaluation: {
                 'select': 1,
                 'boolean': 2,
-                'stars': 3
+                'stars': 3,
+                'upload': 4
             },
 
             typePrivacy: {

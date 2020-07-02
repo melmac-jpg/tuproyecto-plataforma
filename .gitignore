@@ -112,5 +112,3 @@ fabric.properties
 *.code-*
 
 
-# google service account credentials
-/storage/app/google-api/calendar/service-account-credentials.json

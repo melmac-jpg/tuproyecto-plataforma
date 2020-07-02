@@ -21,7 +21,7 @@ class CartaCompromisoCompra extends Model
 
 	public $timestamps = false;
 
-	public static function getNotLinkedCommitment()
+	public static function getClosedCommitmentbyPhaseId($phase)
 	{
 		$query = CartaCompromisoCompra::query();
 		$query->select('carta_compormiso_compra.*', 'registro_fase_usuario.codigo_estado as codigo_estado_fase_3');
@@ -30,7 +30,24 @@ class CartaCompromisoCompra extends Model
 		$query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
-		$query->where('registro_fase_usuario.codigo_fase', Fase::getIdPhase('three_challenge'));
+		$query->where('registro_fase_usuario.codigo_fase', $phase);
+		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
+		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
+		$return = $query->first();
+		return $return;
+	}
+
+	public static function getNotLinkedCommitment()
+	{
+		$query = CartaCompromisoCompra::query();
+		$query->select('carta_compormiso_compra.*', 'registro_fase_usuario.codigo_estado as codigo_estado_fase');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'carta_compormiso_compra.codigo_registro_fase_usuario');
+		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
+		$query->where('registro_fase_usuario.codigo_estado',  Estado::getState('no_linked') );
+		$query->whereIn('registro_fase_usuario.codigo_fase', [Fase::getIdPhase('empodera2020_two')]);
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
 		return $query->first();
@@ -39,7 +56,7 @@ class CartaCompromisoCompra extends Model
 	public static function getDataCommitment($codigo_carta_compormiso_compra)
 	{
 		$query = RegistroFaseUsuario::query();
-		$query->select('registro_fase_usuario.codigo_usuario', 'valor_asignacion_rfu', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal', 'entidad.seg_codigo_usuario as owner', 'carta_compormiso_compra.fecha_aceptacion_carta_compormiso_compra',
+		$query->select('registro_fase_usuario.codigo_usuario', 'valor_asignacion_rfu', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','registro_fase_usuario.codigo_fase','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal', 'entidad.seg_codigo_usuario as owner', 'carta_compormiso_compra.fecha_aceptacion_carta_compormiso_compra',
 			DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario")
 		);
 

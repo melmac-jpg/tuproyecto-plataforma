@@ -9,7 +9,7 @@ use Request, Redirect, View, Input, Response, Session, URL;
 
 use TuProyecto;
 
-use App\TerminosCondiciones, App\RegistroSesion, App\Institucion, App\LandingPage;
+use App\TerminosCondiciones, App\TipoPagoInstitucion, App\RegistroSesion, App\Institucion, App\LandingPage;
 
 class HomeController extends Controller {
 
@@ -32,6 +32,7 @@ class HomeController extends Controller {
     public function index()
     {
         $institution = Institucion::find(RegistroSesion::getInstitution());
+        
         if($institution instanceof Institucion) {
             // Compile style institution
             Institucion::compileStyleLanding($institution);
@@ -55,6 +56,7 @@ class HomeController extends Controller {
     public function show($slug)
     {
         $institution = Institucion::getInstitutionSlug($slug);
+        
         if($institution instanceof Institucion) {
             // Compile style institution
             Institucion::compileStyleLanding($institution);

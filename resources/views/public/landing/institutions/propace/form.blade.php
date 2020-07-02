@@ -1,4 +1,4 @@
-<section id="propace-form">
+ <section id="propace-form">
 	<div class="row">
  		<div class="xlarge-8 tablet-10 xlarge-offset-2 tablet-offset-1 columns" id="contenedor-form">
 			<div class="rows">
@@ -27,7 +27,7 @@
 							<button class="uppercase full-width">Registrarme</button>
 						</div>
 					</div>
-					<br><h4 class="text-center">Si ya tiene creada una cuenta, inicie sesión <a href="">aquí</a></h4>
+					<br><h4 class="text-center">Si ya tiene creada una cuenta, inicie sesión <a href="/login">aquí</a></h4>
 					<br><p class="text-center show-for-medium-up" id="terminos">Al registrarse en esta plataforma, acepta nuestros <a href=""> términos de uso y política de datos. </a></p>
 				</div>
 				<!-- TERMINOS Y CONDICIONES-->
@@ -35,4 +35,4 @@
 			</div>
 		</div>
 	</div>
-</section>
+ </section>

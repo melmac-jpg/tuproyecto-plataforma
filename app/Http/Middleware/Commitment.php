@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use Auth, TuProyecto;
 
-use App\CartaCompromisoCompra, App\RegistroSesion, App\Institucion, App\Estado;
+use App\CartaCompromisoCompra, App\RegistroSesion, App\Institucion, App\Estado, App\Fase;
 
 class Commitment
 {
@@ -50,7 +50,7 @@ class Commitment
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]) && !Auth::user()->hasRole('seller'))
 		{
 			if($request->segment(1) == 'marketplace') {
-				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
+				$dataCommitment = CartaCompromisoCompra::getClosedCommitmentbyPhaseId(Fase::getIdPhase('three_challenge'));
 				if(!$dataCommitment instanceof CartaCompromisoCompra) {
 					abort(403);
 				}elseif (in_array($dataCommitment->codigo_estado_fase_3, [Estado::getState('no_linked')])) {

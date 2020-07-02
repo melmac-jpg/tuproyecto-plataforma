@@ -11,8 +11,6 @@
 				@yield('mentoring.content')
 			</section>
 
-			<section id="prueba"></section>
-
 		</section>
 
 		{{-- Modal agendar mentoria --}}

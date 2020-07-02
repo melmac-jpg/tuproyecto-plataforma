@@ -640,6 +640,7 @@ var PATHS = {
 			'views/discussion/discussionparticipantslist.js',
 			'views/discussion/discussionparticipantsitem.js',
 			'views/evaluator/evaluationprojectbase.js',
+			'views/evaluator/evaluationitemdocument.js',
 			'views/evaluator/evaluationprojectitem.js',
 			'views/evaluator/evaluationprojectlist.js',
 			'views/evaluator/evaluationprojectdetail.js',

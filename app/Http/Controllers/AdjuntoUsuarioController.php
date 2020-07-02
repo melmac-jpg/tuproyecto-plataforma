@@ -72,14 +72,15 @@ class AdjuntoUsuarioController extends Controller {
 	        		$attached = null;
 
 	        		if(Request::has('codigo_tipo_adjunto') && Request::get('codigo_tipo_adjunto') == TipoAdjunto::getTypeAttached('gallery')) {
-						// Adjunto
+
+						//Adjunto
 			   			$attached = new Adjunto();
 						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('gallery');
 			   			$attached->direccion_adjunto = Request::get('direccion_adjunto');
 						$attached->codigo_privacidad_contenido =  Input::get('codigo_privacidad_contenido');
                         $attached->fecha_adjunto = date('Y-m-d H:i:s');
-			   			$attached->save();
-
+						$attached->save();
+					
 	        		}elseif (Request::hasFile('file')) {
 						$file = Input::file('file');
 						$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
@@ -94,7 +95,10 @@ class AdjuntoUsuarioController extends Controller {
 						}
 					}
 
+					
+
 					if($attached instanceof Adjunto) {
+						
 						// Adjunto Usuario
 						$attachedUser->fill($data);
 						$attachedUser->codigo_adjunto = $attached->codigo_adjunto;

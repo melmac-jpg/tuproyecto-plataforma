@@ -288,7 +288,7 @@ class Mentoria extends Model {
 	      throw new Exception("Event not found");
 		}
 
-		$url_conference = null //Artisan::call('googleapi:makecalendarconference');
+		$url_conference = null; //Artisan::call('googleapi:makecalendarconference');
 
 
 	    // User Mail Notification

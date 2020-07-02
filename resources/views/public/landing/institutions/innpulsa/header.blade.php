@@ -69,6 +69,7 @@
 		</nav>
 	</div>
 </header>
+<!-- ANUNCIO
 <div class="row" id="anounciement-container">
 	<div id="anounciement-landing">
 		<h5 class="text-center">¡ANUNCIO IMPORTANTE!</h5>
@@ -89,3 +90,4 @@
 		</p>
 	</div>
 </div>
+-->
