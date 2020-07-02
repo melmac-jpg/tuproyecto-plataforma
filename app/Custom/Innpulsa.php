@@ -12,7 +12,7 @@ use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Est
 
 class Innpulsa
 {
-    public static $challenge = 49;    
+    public static $challenge = 49;
 
     public static $program_challenge = 113;
 
@@ -21,7 +21,7 @@ class Innpulsa
 	public static $stage_challenge_1_2 = 150;
 
     public static $stage_challenge_3 = 138;
-    
+
     public static $stage_challenge_2 = 137;
 
 	public static $evaluation_challenge_2 = 10;
@@ -31,7 +31,7 @@ class Innpulsa
 	public static $email_user_institution = 'moises.carrillo@innpulsacolombia.com';
 
     public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
-    
+
     public static $challenge_empodera = 92;
 
     public static $program_challenge_empodera = 198;
@@ -1979,6 +1979,20 @@ class Innpulsa
 							)
 						END
 						)
+					END
+				) + (
+					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4373 AND respuesta_encuesta.codigo_opcion_encuesta = 7267 AND respuesta_encuesta.cor_codigo_opcion_encuesta IN (7270, 7271, 7272)
+					THEN
+						(
+							CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 123 OR  respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 124 OR respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 125
+							THEN
+								10
+							ELSE
+								0
+							END
+						)
+					ELSE
+						0
 					END
 				)
 			) as total_scoring
