@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Console\Commands\GoogleApi;
+
 use Illuminate\Console\Command;
 use Carbon\Carbon;
 
@@ -40,12 +42,13 @@ use URL, DB, Log, Google, SendEmail;
     {
   
         $client = Google::getClient();
-        $service =  Google::make('calendar');
+         $client->setSubject('comunicaciones@tuproyecto.com');
+        $service =  Google::make('Calendar');
 
     
 
         // Print the next 10 events on the user's calendar.
-        $calendarId = 'laravel-calendar@quickstart-1587999455219.iam.gserviceaccount.com';
+        $calendarId = 'comunicaciones@tuproyecto.com';
         $optParams = array(
         'maxResults' => 10,
         'orderBy' => 'startTime',
@@ -65,6 +68,17 @@ use URL, DB, Log, Google, SendEmail;
         $end =  Carbon::now()->addHour()->toIso8601String();
         $eventDateTimeEnd =  Google::make('Calendar_EventDateTime');
         $eventDateTimeEnd->setDateTime($end);
+
+        $eventAtendeesList = [];
+         // event attendee 
+         $eventAtendee =  Google::make('Calendar_EventAttendee');
+         $eventAtendee->setEmail('diego.gomez@tuproyecto.com');
+         $eventAtendeesList[] = $eventAtendee;
+
+         $eventAtendee =  Google::make('Calendar_EventAttendee');
+         $eventAtendee->setEmail('sebastians@me.com');
+         $eventAtendeesList[] = $eventAtendee;
+        
         
         $events = [];
         try {
@@ -78,14 +92,16 @@ use URL, DB, Log, Google, SendEmail;
 
         $count =  !empty($events) ? count($events) : 0 ; 
 
+       
         // $event 
-        $event =  Google::make('calendar_event');
-        $event->setSummary('Prueba de llamada ' . $start);
+        $event =  Google::make('Calendar_Event');
+        $event->setSummary('VideoConference start at ' . $start);
         $event->setLocation('VideoConference');
         $event->setDescription("VideoConference");
         $event->setStart($eventDateTimeStart);
         $event->setEnd($eventDateTimeEnd);
-        
+        $event->setAttendees($eventAtendeesList);
+       
         $this->info(sprintf("Summary: %s\n", $event->getSummary()));
         $this->info(sprintf("Location: %s\n", $event->getLocation()));
         $this->info(sprintf("Description: %s\n", $event->getDescription()));
@@ -96,8 +112,7 @@ use URL, DB, Log, Google, SendEmail;
      
         try {
             $event = $service->events->insert($calendarId, $event);
-            $response = $event->htmlLink;
-            $this->info('Conference Link: '.$event->htmlLink);            
+            $this->info('Event Created!');            
 
         } catch (Exception $e) {
             dd($e->getMessage());
@@ -105,40 +120,44 @@ use URL, DB, Log, Google, SendEmail;
 
         try {
 
-          $entryPoint = Google::make('Calendar_EntryPoint');
-          $entryPoint->setAccessCode('wx12z3s');
-          $entryPoint->setEntryPointType('video');
-          $entryPoint->setLabel('meet.google.com/wx12z3s');
-          $entryPoint->setMeetingCode('wx12z3s');
-          $entryPoint->setPasscode('wx12z3s');
-          $entryPoint->setPassword('wx12z3s');
-          $entryPoint->setPin('wx12z3s');
-          $entryPoint->setUri('https://meet.google.com/wx12z3s');
+          // $entryPoint = Google::make('Calendar_EntryPoint');
+          // $entryPoint->setAccessCode('wx12z3s');
+          // $entryPoint->setEntryPointType('video');
+          // $entryPoint->setLabel('meet.google.com/wx12z3s');
+          // $entryPoint->setMeetingCode('wx12z3s');
+          // $entryPoint->setPasscode('wx12z3s');
+          // $entryPoint->setPassword('wx12z3s');
+          // $entryPoint->setPin('wx12z3s');
+          // $entryPoint->setUri('https://meet.google.com/wx12z3s');
 
           $conference = Google::make('Calendar_ConferenceData');
-          $conference->setEntryPoints($entryPoint);
+         // $conference->setEntryPoints($entryPoint);
           $conferenceRequest = Google::make('Calendar_CreateConferenceRequest');
           $conferenceRequest->setRequestId('randomString12345');
           $conference->setCreateRequest($conferenceRequest);
           $event->setConferenceData($conference);          
           $event->setAnyoneCanAddSelf(true);
           $event = $service->events->patch($calendarId, $event->id, $event, ['conferenceDataVersion' => 1]);
-          
+         
           $this->info(sprintf('<br>Conference created: %s', $event->hangoutLink));
-
-          // \Log::info($event->getConferenceData());
-          
-          dd($event->getConferenceData());
-          
+          $response = $event->htmlLink;
           // Send mail
-          $data = [];
-          $data['_template'] = 'emails.meet';
-          $data['_subject'] = "Agenda de meet";
-          $data['_to'] = "diego.gomez@tuproyecto.com";
-          $data['to_copy'] = 'backend02tuproyecto@gmail.com';
-          $data['_to_name'] = "Diego Gomez";
-          $data['_inst'] = 51;
-          $data['_url'] = $event->hangoutLink;
+          // $data = [];
+          // $data['_template'] = 'emails.meet';
+          // $data['_subject'] = "Agenda de meet";
+          // $data['_to'] = "diego.gomez@tuproyecto.com";
+          // $data['_to_name'] = "Diego Gomez";
+          // $data['_inst'] = 51;
+          // $data['_url'] = $event->hangoutLink;
+          // SendEmail::notification($data);
+
+          // $data = [];
+          // $data['_template'] = 'emails.meet';
+          // $data['_subject'] = "Agenda de meet";
+          // $data['_to'] = "sebastians@me.com";          
+          // $data['_to_name'] = "Sebastian";
+          // $data['_inst'] = 51;
+          // $data['_url'] = $event->hangoutLink;
           // SendEmail::notification($data);
           
         } catch (Exception $e) {

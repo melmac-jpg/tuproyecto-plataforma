@@ -267,7 +267,6 @@ class EventoController extends Controller {
 						$message = Evento::scheduleMentoring($event);
 						break;
 					case 'confirm-mentoring':
-						
 						$message = Evento::confirmMentoring($event);
 						break;
 					case 'edit-event':

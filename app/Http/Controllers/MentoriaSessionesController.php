@@ -144,10 +144,9 @@ class MentoriaSessionesController extends Controller
                     case 'remove':
                         $mentoringInstitution->codigo_estado = Estado::getState('finalized');
                         $mentoringInstitution->save();
-
                         $mentoring->codigo_estado = Estado::getState('finalized');
                         $mentoring->save();
-
+                        
                         $message = 'Mentoria eliminada correctamente' ;
                     break;
                 }

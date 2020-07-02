@@ -8,7 +8,7 @@ use App\Models, App\Rol;
 
 use TuProyecto;
 
-use DB, Input, Auth, Config, Validator, Lang, URL, SendEmail;
+use DB, Input, Auth, Artisan, Config, Validator, Lang, URL, SendEmail;
 
 class Mentoria extends Model {
 	/**
@@ -62,7 +62,7 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -157,7 +157,7 @@ class Mentoria extends Model {
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
-			
+
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"));
 
@@ -167,7 +167,7 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -203,7 +203,7 @@ class Mentoria extends Model {
 		$object->nickname_usuario_mentor = $mentoring->nickname_usuario_mentor;
 
 		$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
-		
+
 		// Valid date available evaluation
 		$object->evaluacion = false;
 		if( sprintf("%s %s", $mentoring->fecha_fin_evento, $mentoring->hora_fin_evento) <= date('Y-m-d H:i:s') && $mentoring->codigo_estado == Estado::getState('confirmed') ){
@@ -242,7 +242,7 @@ class Mentoria extends Model {
 	    if(!$event instanceof Evento) {
 	      throw new Exception("Event not found");
 	    }
-	    // Mail notification
+	    // Mail notification User
 	    $data = array();
 	    $data['_subject'] = Lang::get('mentoring.mail.request.subject',['user' => $mentoring->usuario->nombre_usuario]);
 	    $data['_template'] = 'emails.mentoring.request';
@@ -267,7 +267,8 @@ class Mentoria extends Model {
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 	    $data['lugar_evento'] = $event->lugar_evento;
-	    SendEmail::notification($data);
+		SendEmail::notification($data);
+
 
 	    // Delete Job
 	    $job->delete();
@@ -285,22 +286,39 @@ class Mentoria extends Model {
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
 	      throw new Exception("Event not found");
-	    }
-	    // Mail notification
+		}
+
+		$url_conference = null //Artisan::call('googleapi:makecalendarconference');
+
+
+	    // User Mail Notification
 	    $data = [];
 	    $data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);
 	    $data['_template'] = 'emails.mentoring.confirm';
-
-	    // Data Template
 	    $data['_name_user_action'] = $event->usuario->nombre_usuario;
 	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $event ->usuario->nickname_usuario], false);
-	    $data['lugar_evento'] = $event->lugar_evento;
+	    $data['_url'] =$url_conference ;
+		$data['lugar_evento'] = $event->lugar_evento;
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 	    $data['_to'] = $mentoring->usuario->correo_electronico;
-	    $data['_to_name'] = $mentoring->usuario->nombre_usuario;
+		$data['_to_name'] = $mentoring->usuario->nombre_usuario;
 
-	    SendEmail::notification($data);
+
+		SendEmail::notification($data);
+
+		// Mentor Mail Notification
+		$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);
+	    $data['_template'] = 'emails.mentoring.mentorconfirm';
+		$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
+	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
+	    $data['_url'] =$url_conference ;
+		$data['lugar_evento'] = $event->lugar_evento;
+	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
+	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
+	    $data['_to'] = $mentoring->mentor->correo_electronico;
+		$data['_to_name'] = $mentoring->mentor->nombre_usuario;
+		SendEmail::notification($data);
 
 	    // Delete Job
 	    $job->delete();
@@ -441,7 +459,7 @@ class Mentoria extends Model {
 		}
 
 		$response = new \stdClass();
-		
+
 		$response->items = $mentorings;
 
    		return $mentorings;
@@ -549,6 +567,11 @@ class Mentoria extends Model {
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
+
+	public function mentor()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
+	}
 
     public function estado()
     {
