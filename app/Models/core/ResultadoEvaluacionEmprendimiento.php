@@ -90,6 +90,18 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_aldea_20:
 				$score = Innpulsa::scoreEvaluationAldea20($register);
 				if ($score > 0) {
+					$registerPhase = new RegistroFaseUsuario();
+					$registerPhase->codigo_fase = Fase::getIdPhase('moment_3__Aldea20');
+					$registerPhase->codigo_estado = Estado::getState('active');
+					$registerPhase->codigo_usuario = $register->codigo_usuario;
+					$registerPhase->fecha_registro_fase_usuario = date('Y-m-d');
+					$registerPhase->hora_registro_fase_usuario = date('H:i:s');
+					$registerPhase->codigo_registro_convocatoria = $register->codigo_registro_convocatoria;
+					$registerPhase->save();
+				} else {
+					$register->codigo_estado = Estado::getState('finalized');
+					$register->save();
+
 					$data_user = self::getEntityOwner($register->codigo_usuario);
 					$data = [];
 					$data['_template'] = 'emails.evaluation.returned-aldea20';
@@ -100,9 +112,6 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$data['_fecha_aplicacion'] = date("d-m-Y",strtotime($data_user->fecha_registro_convocatoria."+ 12 month"));
 					$data['_to_name'] = ucwords(strtolower($data_user->nombre_usuario));
 					SendEmail::notification($data);
-				} else {
-					$register->codigo_estado = Estado::getState('finalized');
-					$register->save();
 				}
 
 				break;
