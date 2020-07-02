@@ -132,11 +132,22 @@
 
 <div id="modal-request-mentor-advisory" class="modal-request-mentor-advisory  reveal-modal-form xsmall clearfix" data-reveal>
 	
-	<div class="title-modal-top">
-		<h4 class="inner-title-modal text-center">Solicitar Proceso de Mentoría</h4>
+	<div class="title-modal-top no-padding">
+		<div class="row gray-dark-bg"  style="padding:1rem;">
+			<div class="large-2 mobile-3 columns">
+				<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+			</div>
+			<div class="large-10 mobile-9 columns">
+				<small class="text-md white-text">Solicitud de mentoria con </small><br>
+				<?php if(isset($mentorUser) && $mentorUser ): ?>
+					<small class="text-xlg white-text"><?php echo e($mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona); ?></small><br>
+					<input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario])); ?>">
+				<?php endif; ?>
+			</div>
+		</div>
 	</div>
 	
-	<div class="content-modal"></div>
+	<div class="content-modal no-padding"></div>
 	
 	<div class="footer-modal hidesoft"></div>
 	<a class="close close-reveal-modal">&#215;</a>
