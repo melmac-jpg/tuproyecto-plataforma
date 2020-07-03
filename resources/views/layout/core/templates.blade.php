@@ -847,7 +847,7 @@
 							<ul class="no-bullet">
 								<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
 									<li><%- start +' - '+ end %></li>
-								<% } %>	
+								<% } %>
 								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
@@ -883,7 +883,7 @@
 					</div>
 					<% } %>
 					<div class="row">
-						<% if(stateEvent == 'confirm'){ %>
+						<% if(typeof stateEvent !== 'undefined' && stateEvent == 'confirm'){ %>
 							<% if(  owner ) { %>
 								<div class="row">
 									<div class="small-12 medium-3 medium-offset-6 columns">
@@ -893,8 +893,8 @@
 										{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 									</div>
 								</div>
-			
-							 <% }else{ %> 
+
+							 <% }else{ %>
 								<div class="small-12 columns">
 									<div data-alert class="notice-box-tp text-center warning">
 										<span>
@@ -904,7 +904,7 @@
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available' && !owner){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
@@ -913,7 +913,7 @@
 									<i class="icon-alert"></i>
 								</div>
 							</div>
-                        <% }else if(stateEvent == 'unregistered'){%>
+                        <% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'unregistered'){%>
 							<div class="small-12 columns">
                             <% if(typeof(view) !== 'undefined' && view){%>
 								<div data-alert class="notice-box-tp text-center primaryy">
@@ -924,7 +924,7 @@
 								</div>
                             <% } %>
 							</div>
-						<% }else if(stateEvent == 'confirmed'){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
 									<span>
@@ -949,7 +949,7 @@
 							<ul class="no-bullet">
 							<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
 								<li><%- start +' - '+ end %></li>
-							<% } %>	
+							<% } %>
 								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
@@ -985,7 +985,7 @@
 					</div>
 					<% } %>
 					<div class="row">
-						<% if(stateEvent == 'confirm'){ %>
+						<% if(typeof stateEvent !== 'undefined' && stateEvent == 'confirm'){ %>
 							<% if(  owner ) { %>
 								<div class="row">
 									<div class="small-12 medium-3 medium-offset-6 columns">
@@ -1005,7 +1005,7 @@
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available' && !owner){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
@@ -1014,7 +1014,7 @@
 									<i class="icon-alert"></i>
 								</div>
 							</div>
-                        <% }else if(stateEvent == 'unregistered'){%>
+                        <% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'unregistered'){%>
 							<div class="small-12 columns">
                             <% if(typeof(view) !== 'undefined' && view){%>
 								<div data-alert class="notice-box-tp text-center primaryy">
@@ -1025,7 +1025,7 @@
 								</div>
                             <% } %>
 							</div>
-						<% }else if(stateEvent == 'confirmed'){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
 									<span>

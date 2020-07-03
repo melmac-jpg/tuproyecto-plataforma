@@ -8,7 +8,7 @@ use App\Models, App\Rol;
 
 use TuProyecto;
 
-use DB, Input, Auth, Artisan, Config, Validator, Lang, URL, SendEmail;
+use DB, Input, Auth, Log, Artisan, Config, Validator, Lang, URL, SendEmail;
 
 class Mentoria extends Model {
 	/**
@@ -288,9 +288,9 @@ class Mentoria extends Model {
 	      throw new Exception("Event not found");
 		}
 
-		$url_conference = null; //Artisan::call('googleapi:makecalendarconference');
+		$url_conference = Artisan::call('googleapi:makecalendarconference');
 
-
+		Log::debug(["error" => $url_conference]);
 	    // User Mail Notification
 	    $data = [];
 	    $data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);

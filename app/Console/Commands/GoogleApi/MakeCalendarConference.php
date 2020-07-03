@@ -41,8 +41,10 @@ use URL, DB, Log, Google, SendEmail;
     public function handle()
     {
 
+		$this->info('googleapi is running make calendar conference');
+
         $client = Google::getClient();
-         $client->setSubject('comunicaciones@tuproyecto.com');
+        $client->setSubject('comunicaciones@tuproyecto.com');
         $service =  Google::make('Calendar');
 
 
@@ -87,7 +89,10 @@ use URL, DB, Log, Google, SendEmail;
             $events = $results->getItems();
 
         } catch (Exception $e) {
-            dd($e->getMessage());
+            $message = $e->getMessage();
+			Log::error(sprintf('%s:%s', 'App\Console\Commands\GoogleApi\MakeCalandarConference', $message));
+			$this->info($message);
+			dd($message);
         }
 
         $count =  !empty($events) ? count($events) : 0 ;
@@ -115,7 +120,10 @@ use URL, DB, Log, Google, SendEmail;
             $this->info('Event Created!');
 
         } catch (Exception $e) {
-            dd($e->getMessage());
+			$message = $e->getMessage();
+			Log::error(sprintf('%s:%s', 'App\Console\Commands\GoogleApi\MakeCalandarConference', $message));
+			$this->info($message);
+            dd($message);
         }
 
         try {
@@ -139,7 +147,9 @@ use URL, DB, Log, Google, SendEmail;
           $event->setAnyoneCanAddSelf(true);
           $event = $service->events->patch($calendarId, $event->id, $event, ['conferenceDataVersion' => 1]);
 
-          $this->info(sprintf('<br>Conference created: %s', $event->hangoutLink));
+		  $this->info(sprintf('Conference created: %s', $event->hangoutLink));
+		  Log::info(sprintf('Conference created: %s', $event->hangoutLink));
+
           $response = $event->htmlLink;
           // Send mail
           // $data = [];
@@ -161,7 +171,10 @@ use URL, DB, Log, Google, SendEmail;
           // SendEmail::notification($data);
 
         } catch (Exception $e) {
-          dd($e->getMessage());
+			$message = $e->getMessage();
+			Log::error(sprintf('%s:%s', 'App\Console\Commands\GoogleApi\MakeCalandarConference', $message));
+			$this->info($message);
+			dd($message);
         }
 
         return $response;

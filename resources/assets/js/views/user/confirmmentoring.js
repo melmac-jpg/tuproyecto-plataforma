@@ -49,6 +49,8 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
+            console.log("confirmmentoring.js!");
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
             this.confirmRemove = new app.ConfirmRemoveMentoringView({
@@ -59,7 +61,7 @@ app || (app = {});
             });
 
             this.mentoringModel.set('url_mentoria', this.model.get('url_mentoria'), {silent:true});
-        
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -115,11 +117,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 

@@ -377,6 +377,8 @@ app || (app = {});
 					return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
 				})
 			};
+            console.log("onEventClick@attrsSchedule", attrsSchedule);
+            console.log("onEventClick@calEvent", calEvent);
 
 		if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1  && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
 			_.extend(attrsSchedule, {
@@ -741,7 +743,7 @@ app || (app = {});
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
         },
-        
+
 
 		/**
 		* Event request mentoring
