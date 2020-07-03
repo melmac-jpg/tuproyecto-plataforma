@@ -419,10 +419,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	}
 
    	public static function getUserMail($email)
-   	{	
-		
+   	{
+
 		$institucion = Institucion::find(RegistroSesion::getInstitution());
-		
+
 		if (!$institucion instanceof Institucion) {
 			abort(404);
 		}
@@ -646,7 +646,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			}
 		}
 
-		
+
 		$object->stage_mentoring = [];
 
 		if($user->mentor) {
@@ -663,9 +663,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// attachment
 			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
 		}
-		
+
 		// $person = $user->persona()->first();
-	
+
 		// if($person instanceof Persona) {
 		// 	$object->forma_ayuda_mentoria = $user->forma_ayuda_mentoria ?: $person->forma_ayuda_mentoria;
 		// }
@@ -844,7 +844,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	{
 		$query = Usuario::query();
 		$query->select('usuario.codigo_usuario as id', DB::raw("initcap(CASE WHEN usuario.tipo_usuario = ".Usuario::typeUser('person')." THEN ( (COALESCE(usuario.nombre_usuario, '') || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) ) ELSE usuario.nombre_usuario END) AS text") );
-
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -869,12 +868,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		        $query->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		    });
 		}else{
-
-			$query->join('seguridad.rol_usuario', function($join) {
-				$join->on('rol_usuario.user_id', '=', 'usuario.codigo_usuario')
-					->where('rol_usuario.codigo_institucion', '=', RegistroSesion::getInstitution())
-					->where('rol_usuario.codigo_estado', '=', Estado::getState('active'))
-					->where('rol_usuario.role_id','=', Rol::getRole('seller'));
+			$query->join('core.producto', function($join){
+				$join->on('usuario.codigo_usuario', '=', 'producto.seg_codigo_usuario')
+				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 			});
 		}
 
