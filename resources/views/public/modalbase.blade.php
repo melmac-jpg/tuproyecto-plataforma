@@ -131,7 +131,8 @@
 	<div class="title-modal-top no-padding">
 		<div class="row gray-dark-bg"  style="padding:1rem;">
 			<div class="large-2 mobile-3 columns">
-				<img src="{{ Auth::user()->imagen_usuario }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+
+				<img src="{{  Auth::user() ? Auth::user()->imagen_usuario : '' }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
 			<div class="large-10 mobile-9 columns">
 				<small class="text-md white-text">Solicitud de mentoria con </small><br>
