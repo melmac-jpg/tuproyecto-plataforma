@@ -52,7 +52,7 @@ class Innpulsa
 
 	public static $final_evaluation_empresarios = 113;
 
-
+	public static $evaluation_aldea_20 = 22;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -2333,6 +2333,19 @@ class Innpulsa
 		return round( $query->sum('valor_opc_eval_pregunta') );
 	}
 
+	public static function scoreEvaluationAldea20(RegistroFaseUsuario $register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 22);
+		$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('aldea_20'));
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+		return round( $query->sum('valor_opc_eval_pregunta') );
+	}
+
 	/**
 	 * Custom keys reto 2.
 	 */
@@ -2913,7 +2926,7 @@ class Innpulsa
 				$data['_template'] = 'emails.program.reto4';
 				$data['_subject'] = '¡Levantemos Capital! - ALDEA';
 				$data['_to'] = $dataUser->correo_electronico;
-				$data['_to_name'] = ucwords(strtolower($dataUser->user_name));
+				$data['_to_name'] = ucwords(strtolower($dataUser->nombre_usuario));
 				$data['_inst'] = Institucion::getInstitution('innpulsa');
 				$data['url_action'] = sprintf('/encuesta/aplicar/aldea-reto4/%s?url_fase=%s', TuProyecto::encryptSrcParams([$fase->codigo_usuario]), $phase_4->url_fase);
 				SendEmail::notification($data);
