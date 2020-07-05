@@ -332,7 +332,7 @@ class AlgoliaDesync extends Command
   
             // Eliminar indice
             default:
-            $res = $this->testSave($object, 'delete index');
+              $res = $this->testSave($object, 'delete index');
               break;
           }
       }elseif($this->remote_sync ||  $this->option('force')){           

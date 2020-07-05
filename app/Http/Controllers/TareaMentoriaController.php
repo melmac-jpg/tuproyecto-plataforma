@@ -210,9 +210,25 @@ class TareaMentoriaController extends Controller {
 				App::abort(404);
 			}
 			
+			$authorized = False;
+			
+			switch(Auth::user()->codigo_usuario){
+				case $mentoring->codigo_usuario:
+					$authorized = True;
+					break;
+				case $mentoring->seg_codigo_usuario:
+					$authorized = True;
+					break;
+				default:
+					$authorized = False;
+					break;
 
-			// 45379 357190
-			if( Auth::user()->codigo_usuario == $mentoring->codigo_usuario or Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario ) 
+			}
+
+			// Auth 45379  codigo_usuario 357190  seg_codigo_usuario = 45379
+		
+		
+			if($authorized) 
 			{
 				DB::beginTransaction();
 				try {
