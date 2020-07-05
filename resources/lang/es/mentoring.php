@@ -4,12 +4,12 @@ return array(
 	'mentor' => 'Mentor|Mentores',
 	'mentoring' => 'Mentorías',
 	'error.title' => 'Ya hay una mentoría asociada con esta descripción para este proyecto, <a href=":url" target="_blank">Ver</a>.',
-	
-    'new.question.mentoring' => 'Pregunta en mentoría',
-    'new.question' =>'Crear nueva pregunta', 
 
-    'view.mentor' => 'Ver como mentor', 
-    'view.entrepreneur' => 'Ver como emprendedor', 
+    'new.question.mentoring' => 'Pregunta en mentoría',
+    'new.question' =>'Crear nueva pregunta',
+
+    'view.mentor' => 'Ver como mentor',
+    'view.entrepreneur' => 'Ver como emprendedor',
 
     'mail.subject' => 'Respuesta en Mentoría',
     'mail.body' => 'ha realizado un comentario en la mentoría',
@@ -22,8 +22,10 @@ return array(
     'mail.request.view' => 'Ver Calendario',
     'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
 
-    'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+	'mail.mentorconfirm.subject' => 'has confirmado la solicitud de programar una sesión de mentoría con :user .',
     'mail.confirm.body' => 'ha confirmado tu solicitud de programar una sesión de mentoría:',
+    'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar una sesión de mentoría con ',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Lugar:',

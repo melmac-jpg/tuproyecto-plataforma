@@ -23,7 +23,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest', 
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest',
             'onRemoveMentoring', 'removeMentoring');
 
             //Init Attributes
@@ -66,7 +66,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
             console.log("attrsSchedule",this.attrsEvent);
-                
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -115,10 +115,8 @@ app || (app = {});
         */
         onCreate: function (e) {
             e.preventDefault();
-            
+
             var data = window.Misc.formToJson( e.target );
-            // data.codigo_calendario = 3;
-            console.log("onCReate", data);
             this.model.save(data);
         },
 
@@ -201,7 +199,6 @@ app || (app = {});
         */
         onRemove: function (e) {
             e.preventDefault();
-            console.log("onRemoveUserRequestMentoring");
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
                 parameters: {

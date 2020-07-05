@@ -236,11 +236,11 @@ class Mentoria extends Model {
     {
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
+	      throw new \Exception("Event not found");
 	    }
 	    // Mail notification User
 	    $data = array();
@@ -279,46 +279,23 @@ class Mentoria extends Model {
 	*/
   	public function notificationConfirm($job, $data)
     {
+
+
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
+	      throw new \Exception("Event not found");
 		}
 
-		$url_conference = Artisan::call('googleapi:makecalendarconference');
+		Artisan::call('googleapi:makementorconference', [
+			'mentoringID' => $mentoring->codigo_mentoria,
+			'sessionID' => $event->codigo_evento,
+			'institution' => RegistroSesion::getInstitution(),
 
-		Log::debug(["error" => $url_conference]);
-	    // User Mail Notification
-	    $data = [];
-	    $data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);
-	    $data['_template'] = 'emails.mentoring.confirm';
-	    $data['_name_user_action'] = $event->usuario->nombre_usuario;
-	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $event ->usuario->nickname_usuario], false);
-	    $data['_url'] =$url_conference ;
-		$data['lugar_evento'] = $event->lugar_evento;
-	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
-	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
-	    $data['_to'] = $mentoring->usuario->correo_electronico;
-		$data['_to_name'] = $mentoring->usuario->nombre_usuario;
-
-
-		SendEmail::notification($data);
-
-		// Mentor Mail Notification
-		$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);
-	    $data['_template'] = 'emails.mentoring.mentorconfirm';
-		$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
-	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
-	    $data['_url'] =$url_conference ;
-		$data['lugar_evento'] = $event->lugar_evento;
-	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
-	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
-	    $data['_to'] = $mentoring->mentor->correo_electronico;
-		$data['_to_name'] = $mentoring->mentor->nombre_usuario;
-		SendEmail::notification($data);
+		]);
 
 	    // Delete Job
 	    $job->delete();
@@ -332,11 +309,11 @@ class Mentoria extends Model {
 
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($mentoring->codigo_evento);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
+	      throw new \Exception("Event not found");
 	    }
 	    // Mail notification
 	    $data = [];

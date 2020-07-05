@@ -811,7 +811,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
+					<input type="text" name="lugar_evento" id="lugar_evento" value="virtual" required class="validate" readonly>
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
@@ -828,9 +828,11 @@
 				</div>
 			</div>
 			<div class="row save-section">
+				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
 				<div class="small-12 medium-3 medium-offset-6 columns">
 					<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
 				</div>
+				<% } %>
 				<div class="small-12 medium-3 columns">
 					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Solicitar" type="submit">
 				</div>

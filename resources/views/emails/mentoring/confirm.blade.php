@@ -13,11 +13,16 @@
 		<br>
 			{{{ Lang::get('mentoring.mail.body.time.zone') }}}
 		<br>
-			{{{ Lang::get('mentoring.mail.body.site') }}}
+		@if(isset($lugar_evento) && !empty($lugar_evento))
+		{{{ Lang::get('mentoring.mail.body.site') }}}
 			  {{{$lugar_evento}}}
+		@else
+		{{{ Lang::get('mentoring.mail.body.site') }}}
+				virtual
+		@endif
 		<br>
 	</p>
-	@if(isset($url) && !empty($url))
+	@if(isset($_url) && !empty($_url))
 		<p style="text-align:justify">
 			Se agendó una reunión, puedes ingresar mediante el siguiente link:
 		</p>
