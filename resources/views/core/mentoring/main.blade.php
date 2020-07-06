@@ -137,7 +137,7 @@
 										</span>
 							</div>
 							<div class="large-11 columns">
-								<% if (typeof mentor && mentor) { %>
+								<% if (typeof mentor !=='undefined' && mentor) { %>
 									<p class="text-md gray-light-text" style="margin:0;">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
 								<% } else { %>
 									<p class="text-md gray-light-text" style="margin:0;">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
@@ -419,19 +419,20 @@
 								</li>-->
 								<li>
 									<div>
-									@if(isset($mentorUser) && $mentorUser )
-										<p>última vez hace   {{ $mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''  }}  </p>
-									@endif
+									<% if(typeof ultimo_ingreso_usuario_ago !=='undefined' && ultimo_ingreso_usuario_ago) { %>
+							
+										<p>última vez hace   <%- ultimo_ingreso_usuario_ago %> </p>
+									<% }%>	 
 									</div>
 								</li>
 								<li>
 									<div class="row">
 										<div class="large-5 columns">
-
-										@if(isset($mentorUser) && $mentorUser && $mentorUser->codigo_usuario !== Auth::user()->codigo_usuario)
+										
+										<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
 
 												<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> Solicitar Proceso de Mentoría </button>
-										@endif
+										<% }%>
 										</div>
 										<div class="large-4 columns left">
 											<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting sky-blue-text"></i> Recomendar a un colega </button>
@@ -465,16 +466,16 @@
 								</li>
 								<li>
 									<div>
-										@if(isset($mentorUser) && $mentorUser )
-											<p>última vez hace   {{ $mentorUser->ultimo_ingreso_usuario ? TuProyecto::timeAgo($mentorUser->ultimo_ingreso_usuario) : ''  }}  </p>
-										@endif
+										<% if(typeof ultimo_ingreso_usuario_ago !=='undefined' && ultimo_ingreso_usuario_ago) { %>
+											<p>última vez hace  <%- ultimo_ingreso_usuario_ago %>  </p>
+										<% } %>
 									</div>
 								</li>
 							</div>
 							<div class="large-12 columns">
-								@if(isset($mentorUser) && $mentorUser && $mentorUser->codigo_usuario !== Auth::user()->codigo_usuario)
+								<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
 									<button id="request-advisory" class="full-width btn-sm radius z-depth-1 lower-text" > Solicitar Proceso</button>
-								@endif
+								<% } %>
 								<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
 							</div>
 						</div>
@@ -691,8 +692,8 @@
                 </div>
             </div>
         </div>
-
-		@if (isset($mentor) && !$mentor)
+		
+		@if (isset($mentor) && !$mentor) 
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>

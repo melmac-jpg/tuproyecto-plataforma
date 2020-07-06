@@ -65,7 +65,7 @@ app || (app = {});
             attributes['tab'] = this.parameters['tab'];
             
             this.$el.html( this.template(attributes) );
-
+            console.log(attributes);
             this.referenceToSections();
 
             return this;

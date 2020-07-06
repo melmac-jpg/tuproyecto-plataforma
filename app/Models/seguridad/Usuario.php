@@ -618,6 +618,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->codigo_profesion_persona = $user->codigo_profesion_persona;
 		$object->codigo_ocupacion_persona = $user->codigo_ocupacion_persona;
 		$object->last_income = session('last_income');
+		$object->ultimo_ingreso_usuario = $user->ultimo_ingreso_usuario;
+		if(isset($user->ultimo_ingreso_usuario) && !empty($user->ultimo_ingreso_usuario))
+		{
+			$object->ultimo_ingreso_usuario_ago = TuProyecto::timeAgo($user->ultimo_ingreso_usuario) ; 
+		}else{
+			$object->ultimo_ingreso_usuario_ago = NULL;	
+		}
+		
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
