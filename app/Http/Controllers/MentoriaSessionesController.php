@@ -197,12 +197,12 @@ class MentoriaSessionesController extends Controller
 				}
 
 				DB::beginTransaction();					
-					$mentoring->codigo_estado = Estado::getState('finalized');
+					$mentoring->codigo_estado = Estado::getState('removed');
 					$mentoring->save();
 
 					MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
-						->update(['codigo_estado' => Estado::getState('finalized')]);
+						->update(['codigo_estado' => Estado::getState('removed')]);
 
 					$message = 'Sesión de mentoria eliminada correctamente' ;
 				DB::commit();

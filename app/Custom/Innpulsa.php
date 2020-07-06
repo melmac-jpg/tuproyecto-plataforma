@@ -12,7 +12,7 @@ use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Est
 
 class Innpulsa
 {
-    public static $challenge = 49;    
+    public static $challenge = 49;
 
     public static $program_challenge = 113;
 
@@ -21,7 +21,7 @@ class Innpulsa
 	public static $stage_challenge_1_2 = 150;
 
     public static $stage_challenge_3 = 138;
-    
+
     public static $stage_challenge_2 = 137;
 
 	public static $evaluation_challenge_2 = 10;
@@ -31,7 +31,7 @@ class Innpulsa
 	public static $email_user_institution = 'moises.carrillo@innpulsacolombia.com';
 
     public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
-    
+
     public static $challenge_empodera = 92;
 
     public static $program_challenge_empodera = 198;
@@ -50,7 +50,9 @@ class Innpulsa
 
 	public static $evaluaction_empodera_2020 = 20;
 
+	public static $final_evaluation_empresarios = 113;
 
+	public static $evaluation_aldea_20 = 22;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -1980,6 +1982,20 @@ class Innpulsa
 						END
 						)
 					END
+				) + (
+					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4373 AND respuesta_encuesta.codigo_opcion_encuesta = 7267 AND respuesta_encuesta.cor_codigo_opcion_encuesta IN (7270, 7271, 7272)
+					THEN
+						(
+							CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 123 OR  respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 124 OR respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 125
+							THEN
+								10
+							ELSE
+								0
+							END
+						)
+					ELSE
+						0
+					END
 				)
 			) as total_scoring
 		'));
@@ -2313,6 +2329,19 @@ class Innpulsa
 		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
 		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 20);
 		$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('diferential_market_empodera_2020'));
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+		return round( $query->sum('valor_opc_eval_pregunta') );
+	}
+
+	public static function scoreEvaluationAldea20(RegistroFaseUsuario $register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 22);
+		$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('aldea_20'));
 		$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 		return round( $query->sum('valor_opc_eval_pregunta') );
 	}
@@ -2846,6 +2875,67 @@ class Innpulsa
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
         $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
         return $query->first()->total_evaluation;
-    }
+	}
+	
+	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {	
+
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 3728);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $userSurvey->codigo_usuario);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 5642);
+		$invest = $query->first();
+
+		$answer_invest = isset($invest->value) ? true : false;
+
+		if($answer_invest){
+
+			// Consultar registro_fase_usuario con el detalle voucher por medio del codigo de usuario
+
+			$detalle_voucher = DetalleVoucher::where('codigo_usuario',$userSurvey->codigo_usuario)->first();
+			$codigo_registro_fase_usuario = $detalle_voucher->codigo_registro_fase_usuario; // reto tres
+			$fase = RegistroFaseUsuario::find($codigo_registro_fase_usuario);
+			
+			$dataUser = Usuario::find($userSurvey->codigo_usuario);
+			// modificar la fase actual
+
+			$phase_4 = Fase::find( Fase::getIdPhase('four_challenge') );
+					
+			if($fase instanceof RegistroFaseUsuario){
+	
+				$register = new RegistroFaseUsuario;
+				$register->codigo_fase = $phase_4->codigo_fase;
+				$register->codigo_usuario = $fase->codigo_usuario;
+				$register->fecha_registro_fase_usuario = date('Y-m-d');
+				$register->hora_registro_fase_usuario = date('H:i:s');
+				$register->codigo_estado = Estado::getState('active');
+				$register->codigo_registro_convocatoria = $fase->codigo_registro_convocatoria;
+				$register->visualizacion_usuario = false;
+				$register->save();
+
+				$fase->codigo_estado = Estado::getState('finalized');
+				$fase->visualizacion_usuario = true;
+				$fase->notificacion_cambio_registro_fase = date('Y-m-d H:i:s');
+				$fase->notificacion_registro_fase_usuario = true;
+				$fase->seg_codigo_usuario = 45352;
+				$fase->save();
+
+				$data = [];
+				$data['_template'] = 'emails.program.reto4';
+				$data['_subject'] = '¡Levantemos Capital! - ALDEA';
+				$data['_to'] = $dataUser->correo_electronico;
+				$data['_to_name'] = ucwords(strtolower($dataUser->nombre_usuario));
+				$data['_inst'] = Institucion::getInstitution('innpulsa');
+				$data['url_action'] = sprintf('/encuesta/aplicar/aldea-reto4/%s?url_fase=%s', TuProyecto::encryptSrcParams([$fase->codigo_usuario]), $phase_4->url_fase);
+				SendEmail::notification($data);
+			}			
+		}else {
+			$answer_invest = 0;
+		}
+
+		return $answer_invest;
+	 }
 
 }

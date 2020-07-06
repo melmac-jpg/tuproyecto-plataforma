@@ -334,6 +334,7 @@ class Mentoria extends Model {
 	  }
 
 	  public static function getMentors() {
+
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(

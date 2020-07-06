@@ -82,5 +82,6 @@
             "cert": "/usr/local/apache/ssl/emprendimientoinnpulsa/STAR_emprendimientoinnpulsa_com.crt",
             "ca": "/usr/local/apache/ssl/emprendimientoinnpulsa/intermediate.crt"
         }
+
     ]
 }
