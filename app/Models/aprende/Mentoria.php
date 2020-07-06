@@ -407,7 +407,7 @@ class Mentoria extends Model {
 			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
-			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
+			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor")
 		);
 
 		// Mentor data
