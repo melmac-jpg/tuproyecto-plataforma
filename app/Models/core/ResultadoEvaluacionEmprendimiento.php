@@ -100,6 +100,10 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$registerPhase->save();
 				} else {
 					$register->codigo_estado = Estado::getState('finalized');
+					$register->visualizacion_usuario = true;
+					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
+					$register->notificacion_registro_fase_usuario = true;
+					$register->seg_codigo_usuario = 45352;
 					$register->save();
 
 					$data_user = self::getEntityOwner($register->codigo_usuario);

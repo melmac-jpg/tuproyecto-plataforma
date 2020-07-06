@@ -50,9 +50,9 @@ class Innpulsa
 
 	public static $evaluaction_empodera_2020 = 20;
 
+	public static $final_evaluation_empresarios = 113;
+
 	public static $evaluation_aldea_20 = 22;
-
-
 
 	/**
 	 * Custom actions send mail challenge.
@@ -2875,6 +2875,67 @@ class Innpulsa
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
         $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
         return $query->first()->total_evaluation;
-    }
+	}
+	
+	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {	
+
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 3728);
+		$query->where('respuesta_encuesta.codigo_usuario', '=', $userSurvey->codigo_usuario);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 5642);
+		$invest = $query->first();
+
+		$answer_invest = isset($invest->value) ? true : false;
+
+		if($answer_invest){
+
+			// Consultar registro_fase_usuario con el detalle voucher por medio del codigo de usuario
+
+			$detalle_voucher = DetalleVoucher::where('codigo_usuario',$userSurvey->codigo_usuario)->first();
+			$codigo_registro_fase_usuario = $detalle_voucher->codigo_registro_fase_usuario; // reto tres
+			$fase = RegistroFaseUsuario::find($codigo_registro_fase_usuario);
+			
+			$dataUser = Usuario::find($userSurvey->codigo_usuario);
+			// modificar la fase actual
+
+			$phase_4 = Fase::find( Fase::getIdPhase('four_challenge') );
+					
+			if($fase instanceof RegistroFaseUsuario){
+	
+				$register = new RegistroFaseUsuario;
+				$register->codigo_fase = $phase_4->codigo_fase;
+				$register->codigo_usuario = $fase->codigo_usuario;
+				$register->fecha_registro_fase_usuario = date('Y-m-d');
+				$register->hora_registro_fase_usuario = date('H:i:s');
+				$register->codigo_estado = Estado::getState('active');
+				$register->codigo_registro_convocatoria = $fase->codigo_registro_convocatoria;
+				$register->visualizacion_usuario = false;
+				$register->save();
+
+				$fase->codigo_estado = Estado::getState('finalized');
+				$fase->visualizacion_usuario = true;
+				$fase->notificacion_cambio_registro_fase = date('Y-m-d H:i:s');
+				$fase->notificacion_registro_fase_usuario = true;
+				$fase->seg_codigo_usuario = 45352;
+				$fase->save();
+
+				$data = [];
+				$data['_template'] = 'emails.program.reto4';
+				$data['_subject'] = '¡Levantemos Capital! - ALDEA';
+				$data['_to'] = $dataUser->correo_electronico;
+				$data['_to_name'] = ucwords(strtolower($dataUser->nombre_usuario));
+				$data['_inst'] = Institucion::getInstitution('innpulsa');
+				$data['url_action'] = sprintf('/encuesta/aplicar/aldea-reto4/%s?url_fase=%s', TuProyecto::encryptSrcParams([$fase->codigo_usuario]), $phase_4->url_fase);
+				SendEmail::notification($data);
+			}			
+		}else {
+			$answer_invest = 0;
+		}
+
+		return $answer_invest;
+	 }
 
 }
