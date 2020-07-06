@@ -102,7 +102,6 @@ app || (app = {});
         * @param String nameForm
         */
         swicthEditForm: function (nameForm) {
-
             nameForm || (nameForm = '');
 
             var _this = this;
