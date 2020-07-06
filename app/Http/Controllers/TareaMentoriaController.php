@@ -13,7 +13,7 @@ use Request, Response, DB, Log, Lang, Input, Auth, App;
 use App\Mentoria, App\Estado, App\TareaMentoria, App\RegistroSesion;
 
 class TareaMentoriaController extends Controller {
-   
+
     /**
      * Instantiate a new MentoriaController instance.
      */
@@ -36,7 +36,7 @@ class TareaMentoriaController extends Controller {
 				if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
 					App::abort(403);
 				}
-			
+
 				$taskMentoring = Mentoria::find($codigo_mentoria);
 				if(!$taskMentoring instanceof Mentoria) {
 		            App::abort(404);
@@ -69,7 +69,7 @@ class TareaMentoriaController extends Controller {
 		if (Request::ajax()) {
 
 			 $data = Input::all();
-			 
+
 		 	// Decrypt src-params
 			list($codigo_mentoria) = TuProyecto::decryptSrcParams(Input::get('codigo_mentoria'));
 			if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
@@ -88,12 +88,12 @@ class TareaMentoriaController extends Controller {
 					$taskMentoring->descripcion_tarea_mentoria = Input::get('descripcion_tarea_mentoria');
 					$taskMentoring->codigo_estado = Estado::getState('active');
 		   			$taskMentoring->save();
-					
+
 		   			// Prepare response
 					$response = TareaMentoria::buildTaskMentoring(TareaMentoria::find($taskMentoring->codigo_tarea_mentoria), $mentoring->seg_codigo_usuario);
 
 					$response->success = true;
-				
+
 
 					// Commit Transaction
 					DB::commit();
@@ -158,7 +158,7 @@ class TareaMentoriaController extends Controller {
 			if(!$mentoring instanceof Mentoria) {
 				App::abort(404);
 			}
-			if(Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario) 
+			if(Auth::user()->codigo_usuario == $mentoring->seg_codigo_usuario)
 			{
 				DB::beginTransaction();
 				try {
@@ -194,24 +194,24 @@ class TareaMentoriaController extends Controller {
 	        list($codigo_tarea_mentoria) = TuProyecto::decryptSrcParams(Input::get('codigo_tarea_mentoria'));
 	        if(!$codigo_tarea_mentoria || !is_numeric($codigo_tarea_mentoria)) {
 				$errormsg = "El codigo de tarea de mentoria es inválido" + $codigo_tarea_mentoria;
-				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
+				Log::error(sprintf('%s:%s', ' App\Http\ControllersTareaMentoriaController@destroy', $errormsg));
 				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 	        }
 			$taskMentoring = TareaMentoria::find($codigo_tarea_mentoria);
 			if(!$taskMentoring instanceof TareaMentoria) {
 				$errormsg = "No se encuentra tarea de mentoria de codigo " + $codigo_tarea_mentoria;
 				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception'))); 
-			}	
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
 			$mentoring = Mentoria::find($taskMentoring->codigo_mentoria);
 			if(!$mentoring instanceof Mentoria) {
 				$errormsg = "No se encuentra mentoria de codigo " + $taskMentoring->codigo_mentoria;
 				Log::error(sprintf('%s:%s', 'TareaMentoriaController destroy', $errormsg));
 				App::abort(404);
 			}
-			
+
 			$authorized = False;
-			
+
 			switch(Auth::user()->codigo_usuario){
 				case $mentoring->codigo_usuario:
 					$authorized = True;
@@ -226,9 +226,9 @@ class TareaMentoriaController extends Controller {
 			}
 
 			// Auth 45379  codigo_usuario 357190  seg_codigo_usuario = 45379
-		
-		
-			if($authorized) 
+
+
+			if($authorized)
 			{
 				DB::beginTransaction();
 				try {

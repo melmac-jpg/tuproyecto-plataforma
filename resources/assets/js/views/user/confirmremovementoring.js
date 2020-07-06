@@ -21,7 +21,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-        	
+
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -61,11 +61,11 @@ app || (app = {});
             //var item = new app.MentoringSessionModel();
             //item.idAtrribute = 'codigo_mentoria';
             //item.set({'codigo_mentoria': attributes['codigo_mentoria'] }, {'silent':true});
-          
+
             this.model.save(attributes, { wait: true, success: function(model, resp) {
                console.log('Refuse success');
             } });
-      
+
             // item.destroy({
             // 	processData: true,
             // 	wait: true,

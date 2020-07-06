@@ -1,5 +1,5 @@
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
+* Class ConfirmRemoveProcessMentoringView extends of Backbone View
 * @author TuProyecto || Desarrollador : @cindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,7 +9,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ConfirmRemoveMentoringView = Backbone.View.extend({
+    app.ConfirmRemoveProcessMentoringView = Backbone.View.extend({
 
         el: '#modal-base-confirm-tp',
         template: _.template( ($('#mentoring-confirm-remove-tpl').html() || '') ),
@@ -20,7 +20,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {	
+        initialize : function(opts) {
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -51,14 +51,14 @@ app || (app = {});
         * Mentoring Close Confirm
         */
         onConfirm: function (e) {
-
+            console.log('onConfirmDeleteProcessMentoring', this.model.toJSON());
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
             this.model.destroy({
             	processData: true,
             	wait: true,
             	data: {
-            		'_token': $('meta[name="csrf-token"]').attr('content') 
+            		'_token':$('meta[name="csrf-token"]').attr('content')
             	}
            	});
         }
