@@ -51,7 +51,6 @@ app || (app = {});
         * Mentoring Close Confirm
         */
         onConfirm: function (e) {
-            console.log('onConfirmDeleteProcessMentoring', this.model.toJSON());
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
             this.model.destroy({

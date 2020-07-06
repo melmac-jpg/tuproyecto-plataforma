@@ -49,16 +49,9 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            attributes = this.collection.toJSON();
-            console.log('SessionListParams', this.parameters);
-            console.log('SessionListData', attributes);
+            attributes = this.collection.toJSON(); d
             var _this = this;
               
-
-           // attributes.rol = this.parameters['rol'];
-       
-            ///this.$el.html(  );
-
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
             this.$wrapperBodySesion = this.$('.body-session-content');
@@ -75,7 +68,7 @@ app || (app = {});
         * @param Object MentoringEvaluationModel Model instance
         */
         addOne: function (mentoringModel) {
-            console.log("mentoringModel", mentoringModel);
+
             var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {
@@ -91,20 +84,6 @@ app || (app = {});
         addAll: function () {
             this.$('.body-session-content').html('');
             this.collection.forEach( this.addOne, this );
-        },
-
-        onModifySession: function(e) {
-            e.preventDefault(); 
-            console.log("onModifySession");                         
-           /// this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
-        },
-
-        onBackSession: function(e) {
-            e.preventDefault();
-            attributes = this.collection.toJSON();
-            //this.$('.body-session-content').html( this.template(attributes) );
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
         /**

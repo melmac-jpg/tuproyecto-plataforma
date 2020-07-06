@@ -34,7 +34,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
-            console.log("MentoringSessionListPageableCollection ON!");
+
         },
 
         /**

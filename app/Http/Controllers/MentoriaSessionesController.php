@@ -125,21 +125,21 @@ class MentoriaSessionesController extends Controller
                             ->where('codigo_institucion', RegistroSesion::getInstitution())
                             ->update(['codigo_estado' => Estado::getState('closed')]);
 
-                        $message = 'Mentoria finalizada correctamente';
+                        $message = 'Proceso de mentoría finalizado correctamente';
                     break;
                     case 'accept':
                         AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
 						->update(['codigo_estado' => Estado::getState('active')]);
 
-						$message = 'Sesión de mentoria aceptado correctamente';
+						$message = 'Proceso de mentoria aceptado correctamente';
                     break;
                     case 'refuse':
                         AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('rejected')]);
 
-                        $message = 'Sesión de mentoría rechazada correctamente';
+                        $message = 'Proceso de mentoría rechazado correctamente';
                     break;
                     case 'remove':
                         $mentoringInstitution->codigo_estado = Estado::getState('finalized');
@@ -147,7 +147,7 @@ class MentoriaSessionesController extends Controller
                         $mentoring->codigo_estado = Estado::getState('finalized');
                         $mentoring->save();
 
-                        $message = 'Mentoria eliminada correctamente' ;
+                        $message = 'Sesión de mentoria eliminada correctamente' ;
                     break;
                 }
 
@@ -188,7 +188,7 @@ class MentoriaSessionesController extends Controller
 					Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
-				dd($mentoring);
+				
 				$mentoringInstitution = MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 				if (!$mentoringInstitution instanceof MentoriaInstitucion) {
 					$errormsg = "No se encuentra para esta insitucion mentoria de codigo " + $codigo_mentoria;
@@ -196,16 +196,21 @@ class MentoriaSessionesController extends Controller
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
 
-				DB::beginTransaction();
-					$mentoringInstitution->codigo_estado =  Estado::getState('rejected');
-					$mentoringInstitution->save();
-					$message = 'Sesión de mentoría rechazada correctamente';
+				DB::beginTransaction();					
+					$mentoring->codigo_estado = Estado::getState('finalized');
+					$mentoring->save();
+
+					MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)
+                        ->where('codigo_institucion', RegistroSesion::getInstitution())
+						->update(['codigo_estado' => Estado::getState('finalized')]);
+
+					$message = 'Sesión de mentoria eliminada correctamente' ;
 				DB::commit();
 
 				return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => $message]);
 			} catch (\Exception $e) {
                 DB::rollback();
-                Log::error(sprintf('%s:%s', 'Delete Mentoring', $e->getMessage()));
+                Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $e->getMessage()));
                 return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 		}

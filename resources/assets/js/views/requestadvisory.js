@@ -119,7 +119,6 @@ app || (app = {});
             data.institucion = this.parameters['institucion'];
 
             this.model.save( data, {patch: true} );
-            console.log("OnREquestMentorSEssion", data);
             this.$formCreate.find(':submit').addClass('disabled');
         },
 

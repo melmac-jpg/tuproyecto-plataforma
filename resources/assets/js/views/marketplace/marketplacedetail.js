@@ -395,7 +395,6 @@ app || (app = {});
         * render info entity
         */
         renderInfoEntity: function (model, value, opts) {
-            console.log('renderInfoEntity', this.model.toJSON() );
             this.$('#product-infoentity-container').html( this.templateEntity(this.model.toJSON()) );
             this.ready();
         },

@@ -156,8 +156,6 @@ app || (app = {});
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
 
-                console.log(this.model);
-
                 this.acceptSendConfirm = new app.ConfirmWindow({
                     model: _this.model,
                     parameters: {

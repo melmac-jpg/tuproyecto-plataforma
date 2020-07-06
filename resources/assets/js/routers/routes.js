@@ -1450,7 +1450,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-            console.log("llego");
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {

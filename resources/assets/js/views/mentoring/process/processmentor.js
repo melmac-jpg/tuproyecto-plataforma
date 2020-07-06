@@ -328,9 +328,6 @@ app || (app = {});
 
 
         addOneSession: function (mentoringModel) {
-            console.log("addSession");
-
-            console.log("mentoringModel", mentoringModel);
 
             if ( view instanceof Backbone.View ){
                 view.stopListening();
@@ -394,14 +391,11 @@ app || (app = {});
             e.preventDefault();
             e.stopPropagation();
             var id = $(e.currentTarget).data('id') || null;
-            console.log('mentoringSessionList', this.mentoringSessionList.toJSON());
-            console.log('id', id);
             this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
 
             if(typeof this.mentoringSessionModel !== 'undefined' &&  this.mentoringSessionModel instanceof Backbone.Model )
             {
-                console.log("onCancel",  this.mentoringSessionModel.toJSON());
                 this.confirmRemove = new app.ConfirmRemoveProcessMentoringView({
                     model:   this.mentoringSessionModel ,
                     parameters: {
@@ -416,13 +410,9 @@ app || (app = {});
         onBackSession: function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
-            console.log("onBackSession");
             this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
-            console.log('beforeReset',this.mentoringSessionList.toJSON() );
             this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
-
-            console.log('afterReset',this.mentoringSessionList.toJSON() );
         },
 
         /**
@@ -441,7 +431,6 @@ app || (app = {});
          */
 
         addAllTask: function() {
-            console.log('addAllTask', this.mentoringTaskList);
             this.listTaskWrapper.html("");
             this.mentoringTaskList.forEach( this.addOneTask, this );
 
@@ -539,15 +528,11 @@ app || (app = {});
             e.stopImmediatePropagation();
             var id = $(e.currentTarget).data('id') || null;
             var li =   $(e.target).parents('li');
-            console.log('onRemoveTask', this.mentoringTaskList.toJSON());
 
             var taskModel = this.mentoringTaskList.findWhere({item: id});
 
-
-
             if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
             {
-                console.log("onRemoveTask",  taskModel.toJSON());
 
                 taskModel.destroy({
                     processData: true,
