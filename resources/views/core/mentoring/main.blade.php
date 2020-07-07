@@ -745,7 +745,9 @@
 									<section id="mentoring-session">
 										{{-- render sessions template --}}
 									</section>
-
+									<section class="content" id="mentoring-create">
+										{{-- render mentoring view create --}}
+									</section>
 								</div>
 							</div>
 						</div>

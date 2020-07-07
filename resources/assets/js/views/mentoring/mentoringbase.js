@@ -63,7 +63,7 @@ app || (app = {});
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-            this.listenTo(  this.userAuthModel, 'sync', this.render );
+            //this.listenTo(  this.userAuthModel, 'sync', this.render );
         },
 
         /*
@@ -74,6 +74,8 @@ app || (app = {});
             
             var attributes = this.userAuthModel.toJSON();
             attributes['tab'] = this.parameters['tab'];
+            attributes['owner'] = true;
+            attributes['mentor'] = false;
             console.log("BaseMentoringView", attributes);
             this.$el.html( this.template(attributes) );
             
