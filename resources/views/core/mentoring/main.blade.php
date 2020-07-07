@@ -692,8 +692,7 @@
                 </div>
             </div>
         </div>
-		
-		@if (isset($mentor) && !$mentor) 
+			<% if(typeof mentor != 'undefined' && !mentor && owner) { %>
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>
@@ -717,7 +716,7 @@
 					</div>
 				</div>
 			</div>
-		@endif
+		<% } %>
 
 
 

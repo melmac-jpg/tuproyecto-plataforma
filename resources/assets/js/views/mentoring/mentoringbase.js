@@ -24,7 +24,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender',
+                            'getCreateMentor');
 
             if( !_.isUndefined(opts) && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
@@ -51,21 +52,31 @@ app || (app = {});
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
 
+            this.userAuthModel = new app.UserModel();
+            this.userAuthModel.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.auth') );
+            };
+            
+
+            this.userAuthModel.fetch();
+
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+            this.listenTo(  this.userAuthModel, 'sync', this.render );
         },
 
         /*
         * Render View Element
         */
         render: function () {
+           
             
-            var attributes = {};
+            var attributes = this.userAuthModel.toJSON();
             attributes['tab'] = this.parameters['tab'];
-            
+            console.log("BaseMentoringView", attributes);
             this.$el.html( this.template(attributes) );
-            console.log(attributes);
+            
             this.referenceToSections();
 
             return this;

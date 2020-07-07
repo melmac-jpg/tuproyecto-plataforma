@@ -186,8 +186,6 @@ app || (app = {});
 
             this.$wrapperData.html('');
 
-            console.log('length', this.collection.length);
-
             if (this.collection.length > 0) {
                 this.collection.forEach( this.addOne, this );
             } else {
