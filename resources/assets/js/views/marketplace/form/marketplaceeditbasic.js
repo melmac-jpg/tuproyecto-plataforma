@@ -51,7 +51,6 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-
             this.model.save(data, {patch:true, wait:true});
         },
 

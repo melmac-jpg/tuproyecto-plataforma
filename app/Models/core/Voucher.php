@@ -28,7 +28,7 @@ class Voucher extends Model
 	public static function getUrlEncuestaGeneral()
 	{
 		$query = Voucher::query();
-		$query->select('encuesta.url_encuesta','voucher.*');
+		$query->select('encuesta.url_encuesta','voucher.codigo_estado','voucher.codigo_voucher','voucher.codigo_encuesta','voucher.fecha_voucher','detalle_voucher.codigo_usuario');
 
 		$query->join('core.detalle_voucher', function($join) {
 			$join->on('detalle_voucher.codigo_voucher', '=', 'voucher.codigo_voucher')
