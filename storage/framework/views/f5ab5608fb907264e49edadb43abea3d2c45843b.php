@@ -429,9 +429,7 @@
 								<li>
 									<div class="row">
 										<div class="large-5 columns">
-										
 										<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
-
 												<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> Solicitar Proceso de Mentoría </button>
 										<% }%>
 										</div>
@@ -694,7 +692,10 @@
                 </div>
             </div>
         </div>
-			<% if(typeof mentor != 'undefined' && !mentor && owner) { %>
+			<?php
+				$terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
+			?>
+			<?php if( Auth::check()  && Auth::user()->hasRole(['mentor']) === false && $terms): ?>
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
 				<br>
@@ -718,7 +719,7 @@
 					</div>
 				</div>
 			</div>
-		<% } %>
+		<?php endif; ?>
 
 
 
@@ -747,9 +748,9 @@
 									<section id="mentoring-session">
 										
 									</section>
-										<section class="content" id="mentoring-create">
-											
-										</section>
+									<section class="content" id="mentoring-create">
+										
+									</section>
 								</div>
 							</div>
 						</div>
@@ -772,6 +773,9 @@
 				<div class="row body-modal" style="padding:2rem 1rem;">
 					<div class="large-10 large-offset-1" from="codigo_entidad">
 						<p class="text-lg">Emprendimiento</p>
+						<?php if(isset($mentorUser) && $mentorUser ): ?>
+                           <input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario])); ?>">
+                       	<?php endif; ?>
 						<select name="codigo_entidad" id="codigo_entidad" style="display:block" required >
 							<option selected disabled>Elije tu emprendimiento</option>
 							<?php $__currentLoopData = App\Entidad::getEntitysList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>

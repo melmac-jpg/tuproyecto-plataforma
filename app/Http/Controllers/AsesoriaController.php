@@ -54,7 +54,7 @@ class AsesoriaController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-			
+			$data = Input::all();
 			// Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -80,9 +80,8 @@ class AsesoriaController extends Controller {
             $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
                 abort(404);
-            }
-
-			$data = Input::all();
+			}
+			
 			$asesoria = new Asesoria;
 			if ($asesoria->isValid($data)) {
 				DB::beginTransaction();

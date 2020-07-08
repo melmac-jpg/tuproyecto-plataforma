@@ -51,19 +51,11 @@ app || (app = {});
 
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
-
-            this.userAuthModel = new app.UserModel();
-            this.userAuthModel.url = function () {
-				return window.Misc.urlFull( Route.route('usuario.auth') );
-            };
             
-
-            this.userAuthModel.fetch();
-
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-            //this.listenTo(  this.userAuthModel, 'sync', this.render );
+
         },
 
         /*
@@ -73,9 +65,10 @@ app || (app = {});
            
             
             var attributes = this.userAuthModel.toJSON();
+            var attibutes =  {};
             attributes['tab'] = this.parameters['tab'];
-            attributes['owner'] = true;
-            attributes['mentor'] = false;
+            // attributes['owner'] = true;
+            // attributes['mentor'] = false;
             console.log("BaseMentoringView", attributes);
             this.$el.html( this.template(attributes) );
             

@@ -771,13 +771,6 @@ app || (app = {});
 				}
             });
 
-            // this.requestAdvisory = new app.RequestMentoringView({
-            //     model: this.model,
-            //     parameters: {
-            //        //
-            //     }
-            // });
-
 
            // this.$modalBase.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
             this.$modalAdvisory.find('.content-modal').html( this.requestAdvisory.render().el );

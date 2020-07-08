@@ -189,7 +189,7 @@ class Asesoria extends Model {
 	*/
 	public static function getPostsMentoring()
 	{
-
+		
 		$mentorings = [];
 		$query = Asesoria::query();
 		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'asesoria_institucion.codigo_estado',
@@ -239,6 +239,11 @@ class Asesoria extends Model {
       	});
 
 		  // Filter institution
+		//   $query->join('aprende.asesoria_institucion', function($join) {
+		// 	$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+		// 		->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+		// 		->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'),Estado::getState('pending') ]);
+		// });
 
 		if (!Input::has('state')) {
 			$query->join('aprende.asesoria_institucion', function($join) {
