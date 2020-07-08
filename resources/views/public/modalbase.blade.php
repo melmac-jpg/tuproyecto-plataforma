@@ -130,17 +130,22 @@
 	{{-- Title modal --}}
 	<div class="title-modal-top no-padding">
 		<div class="row gray-dark-bg"  style="padding:1rem;">
-			<div class="large-2 mobile-3 columns">
+			<div class="large-11 center-block">
+				<div class="row">
+					<div class="large-2 mobile-3 columns">
 
-				<img src="{{  Auth::user() ? Auth::user()->imagen_usuario : '' }}"  class="img-carduser size50 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						<img src="{{  Auth::user() ? Auth::user()->imagen_usuario : '' }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-10 mobile-9 columns">
+						<small class="text-md white-text">Solicitud de mentoria con </small><br>
+						@if(isset($mentorUser) && $mentorUser )
+							<small class="text-xlg white-text">{{ $mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona }}</small><br>
+							<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
+						@endif
+					</div>
+				</div>
 			</div>
-			<div class="large-10 mobile-9 columns">
-				<small class="text-md white-text">Solicitud de mentoria con </small><br>
-				@if(isset($mentorUser) && $mentorUser )
-					<small class="text-xlg white-text">{{ $mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona }}</small><br>
-					<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
-				@endif
-			</div>
+
 		</div>
 	</div>
 	{{-- Content modal --}}
