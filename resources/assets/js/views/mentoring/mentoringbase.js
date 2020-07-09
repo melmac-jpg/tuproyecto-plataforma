@@ -63,13 +63,8 @@ app || (app = {});
         */
         render: function () {
            
-            
-            var attributes = this.userAuthModel.toJSON();
-            var attibutes =  {};
+            var attributes =  {};
             attributes['tab'] = this.parameters['tab'];
-            // attributes['owner'] = true;
-            // attributes['mentor'] = false;
-            console.log("BaseMentoringView", attributes);
             this.$el.html( this.template(attributes) );
             
             this.referenceToSections();

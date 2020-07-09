@@ -57,6 +57,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoring($codigo_asesoria)
    	{
+		
         $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'fecha_asesoria', 'hora_asesoria', 'descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.biografia_usuario as descripcion_emprendimiento', 'emprendimiento.nickname_usuario as url_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
@@ -99,7 +100,7 @@ class Asesoria extends Model {
 		// Entrepreneurship
 		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
-		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
+		$query->leftjoin('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'emprendedor.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -159,7 +160,7 @@ class Asesoria extends Model {
 		// Entrepreneurship
 		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
-		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
+		$query->leftjoin('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 
       	// Filter institution
 		$query->join('aprende.asesoria_institucion', function($join) {
@@ -224,7 +225,7 @@ class Asesoria extends Model {
 
 
 
-		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
+		$query->leftjoin('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 
 		$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_mentor', function($join) {
        		$join->on('asesoria.codigo_asesoria', '=', 'evaluacion_mentor.codigo_asesoria')
@@ -238,12 +239,6 @@ class Asesoria extends Model {
 				->where('asesoria.codigo_usuario','=', Auth::user()->codigo_usuario);
       	});
 
-		  // Filter institution
-		//   $query->join('aprende.asesoria_institucion', function($join) {
-		// 	$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
-		// 		->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-		// 		->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'),Estado::getState('pending') ]);
-		// });
 
 		if (!Input::has('state')) {
 			$query->join('aprende.asesoria_institucion', function($join) {

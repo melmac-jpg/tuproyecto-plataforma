@@ -24,6 +24,15 @@
 					background-color: $white;
 				}
 			}
+      .conclude__Mentoring{
+        padding: 5px 10px;
+      }
+      #container-buttons{
+        margin-top:20px;
+        button{
+          padding: 5px 10px;
+        }
+      }
 		}
 
 		#content-mentoring-feedback {
@@ -38,4 +47,29 @@
 			}
 		}
 	}
+  #mentoring-feedback-form{
+    #container-sessions-proccess-list{
+      .panel{
+        .no-decoration{
+          text-decoration: none;
+          &:hover{
+            text-decoration: none;
+          }
+        }
+        .panel-header{
+          padding:15px;
+          margin:0;
+          border-bottom: 1px solid gray;
+          padding: 11px 20px 6px 20px;
+        }
+        .panel-body{
+          padding: 15px;
+        }
+      }
+    }
+  }
+  #mentoring-task-session-list{
+    margin:0;
+    list-style-type:none;
+  }
 }

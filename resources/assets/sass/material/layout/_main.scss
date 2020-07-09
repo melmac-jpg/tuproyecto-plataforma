@@ -146,6 +146,7 @@ body {
     @extend %mentoring-main !optional;
 
 		#mentoring-content {
+      @extend %mentoring-navigation-bar !optional;
       @extend %mentoring-questions !optional;
       @extend %mentoring-sessions !optional;
 			@extend %mentoring-mentor !optional;
