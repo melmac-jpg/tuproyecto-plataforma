@@ -219,7 +219,8 @@ app || (app = {});
                                 };
                                 _.extend( _this.configAlert, config );
 
-                                Backbone.history.loadUrl();
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }

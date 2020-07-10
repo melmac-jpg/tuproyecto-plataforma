@@ -81,7 +81,7 @@ class AsesoriaController extends Controller {
             if(!$entity instanceof Entidad) {
                 abort(404);
 			}
-			
+
 			$asesoria = new Asesoria;
 			if ($asesoria->isValid($data)) {
 				DB::beginTransaction();
@@ -207,7 +207,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-        
+
         // Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
@@ -227,7 +227,7 @@ class AsesoriaController extends Controller {
                 ->update(['codigo_estado' => Estado::getState('closed')]);
             }catch(\Exception $e){
                 DB::rollback();
-                Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
+                Log::error(sprintf('%s:%s', 'AsesoriaController update', $e->getMessage()));
                 return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 
@@ -314,18 +314,18 @@ class AsesoriaController extends Controller {
 	 */
 	public function aceptar($id)
 	{
-		
+
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
 			abort(403);
 		}
-		
+
 		$advice = Asesoria::getMentoring($codigo_asesoria);
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
-		
+
 		if($advice->mentor == Auth::user()->codigo_usuario){
 			if($advice->codigo_estado == Estado::getState('pending')){
 				DB::beginTransaction();
@@ -345,11 +345,11 @@ class AsesoriaController extends Controller {
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
 
-                    // Broadcasting event
+                    //Broadcasting event
                     // event(new Notification([
                     //     'title' => 'Solicitud de mentoría aceptada',
                     //     'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-                    //     'url' => route('mentoria.mentores.procesos.show', ['procesos' => sprintf("%s-%s", 'pregunta', $codigo_asesoria]),
+                    //     'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
                     //     'receivedBy' => $advice->emprendedor,
                     //     'module' => Modulo::getModule('mentoring'),
                     //     'resource' => $advice->codigo_asesoria
