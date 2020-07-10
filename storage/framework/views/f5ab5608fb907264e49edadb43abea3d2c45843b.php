@@ -2041,6 +2041,11 @@
 	</script>
 
 	
+	<script type="text/template" id="profile-mentor-tpl">
+		<?php echo $__env->make('core.mentoring.form.creatementor', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+	</script>
+
+	
 	<script type="text/template" id="main-image-profile-mentor-tpl">
 		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile rounded-img" onerror="if (this.src != '<?php echo e(config('tuproyecto.avatar_image')); ?>') this.src = '<?php echo e(config('tuproyecto.avatar_image')); ?>';">
 		<span class="circle-entrepreneurship mentor invert xsmall icon-24 circle-shadow">

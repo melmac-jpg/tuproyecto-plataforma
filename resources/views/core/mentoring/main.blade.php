@@ -2088,6 +2088,11 @@
 		{!! Form::close() !!}
 	</script>
 
+	{{-- Section Create Mentor --}}
+	<script type="text/template" id="profile-mentor-tpl">
+		@include('core.mentoring.form.creatementor')
+	</script>
+
 	{{-- Image Profile template --}}
 	<script type="text/template" id="main-image-profile-mentor-tpl">
 		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile rounded-img" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';">
