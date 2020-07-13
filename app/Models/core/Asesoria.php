@@ -57,7 +57,7 @@ class Asesoria extends Model {
 	*/
    	public static function getMentoring($codigo_asesoria)
    	{
-		
+
         $query = Asesoria::query();
 		$query->select('asesoria.codigo_asesoria', 'fecha_asesoria', 'hora_asesoria', 'descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.biografia_usuario as descripcion_emprendimiento', 'emprendimiento.nickname_usuario as url_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
@@ -190,7 +190,7 @@ class Asesoria extends Model {
 	*/
 	public static function getPostsMentoring()
 	{
-		
+
 		$mentorings = [];
 		$query = Asesoria::query();
 		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'asesoria_institucion.codigo_estado',

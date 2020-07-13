@@ -24,7 +24,7 @@ app || (app = {});
         */
         initialize: function () {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest',
-            'onRemoveMentoring', 'removeMentoring');
+            'onRemoveMentoring', 'removeEvent');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -54,7 +54,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.setRequest );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'destroy', this.removeEvent );
-            //this.listenTo( this.model, 'destroy', this.removeMentoring );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -230,12 +229,6 @@ app || (app = {});
             this.trigger('removeevent', this.calEvent.id );
             this.$('.on-remove-event').removeClass('disabled');
         },
-
-        removeMentoring: function (model, opts) {
-
-            this.trigger('schedule');
-        },
-
 
         onDate: function (e) {
             e.preventDefault();

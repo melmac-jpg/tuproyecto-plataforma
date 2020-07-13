@@ -111,7 +111,11 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-			this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.createEventView, 'addevent', this.createEvent );
+            this.listenTo( this.createEventView, 'editevent', this.editEvent );
+            this.listenTo( this.createEventView, 'removeevent', this.removeEvent );
+
 
 			// Change modal title
 			this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -712,9 +716,38 @@ app || (app = {});
         * listen when adviser was scheduled
         */
 	   setScheduleAdviser: function () {
-			this.$calendarMentoring.fullCalendar('removeEvents');
+            this.$calendarMentoring.fullCalendar('removeEvents');
 			this.$calendarMentoring.fullCalendar('refetchEvents');
-		},
+        },
+
+         /**
+        * create event on calendar
+        */
+       createEvent: function (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('renderEvent', calEvent, true);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * edit event on calendar
+        */
+        editEvent: function  (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('updateEvent', calEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * remove event on calendar
+        */
+        removeEvent: function (idEvent) {
+            this.$calendarMentoring.fullCalendar('removeEvents', idEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
 
 		/**
 		* Event request mentoring
