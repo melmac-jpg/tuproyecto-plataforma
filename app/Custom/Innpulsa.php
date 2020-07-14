@@ -44,6 +44,8 @@ class Innpulsa
 
 	public static $evaluation_challenge_empodera_1_2 = 18;
 
+	public static $program_challenge_empodera_2020 = 471;
+
 	public static $challenge_empodera_2020 = 124;
 
 	public static $challenge_innpulsa_20 = 126;
@@ -2153,7 +2155,7 @@ class Innpulsa
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
 						THEN 
-							-30			
+							-15			
 						ELSE 
 							0 
 					END) +
@@ -2173,7 +2175,33 @@ class Innpulsa
 		$scoring = $query->first()->total_evaluation;
 		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion + $scoring_periodo);
 		return $scoring;
-	 }
+	}
+
+	public static function validateAssignPhaseTwoEmpodera2020(UsuarioEncuesta $userSurvey){
+		
+		$score = $userSurvey->puntaje_total_encuesta;
+
+		if($score >= 0){
+
+			// Consultar registro_fase_usuario con el detalle voucher por medio del codigo de usuario
+			$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->where('codigo_convocatoria',Innpulsa::$program_challenge_empodera_2020)->first();
+			$fase = RegistroFaseUsuario::where('codigo_registro_convocatoria',$registro_convocatoria->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('empodera2020_register'))->first();
+
+			if($fase instanceof RegistroFaseUsuario){				
+
+				$juries = collect([352236,360448]);
+
+				// Insert Assignment
+				$assignment = new AsignacionJurado;				
+				$assignment->codigo_usuario =  $juries->random();				
+				$assignment->codigo_estado = Estado::getState('active');
+				$assignment->fecha_asignacion_jurado = date('Y-m-d');
+				$assignment->hora_asignacion_jurado = date('H:i:s');
+				$assignment->codigo_registro_fase_usuario = $fase->codigo_registro_fase_usuario;
+				$assignment->save();				
+			}
+		}		
+	}
 
 	/**
 	 * Custom scoring reto 1.2.
