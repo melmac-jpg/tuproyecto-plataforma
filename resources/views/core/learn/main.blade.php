@@ -743,7 +743,7 @@
 						<a href="#" ></a>
 					</li>
 				</ul>
-				<div class="tabs-content">3
+				<div class="tabs-content">
 					<div class="content active" id="side-course-themes">
 						<dl class="themes-course accordion-theme-alt ordering" data-accordion>
 							{{-- Render course themes list --}}

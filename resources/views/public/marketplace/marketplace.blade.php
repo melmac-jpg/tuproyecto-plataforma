@@ -24,7 +24,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label single bold-text inst-color-secondary">Vista previa</label>
-						<span class="text-xmd light-text">Tamaño real de la imagen (646px X 374px)</span>
+						<span class="text-xmd light-text">Tamaño real de la imagen (1180px X 320px)</span>
 					</div>
 				</div>
 				<div class="row">
@@ -140,7 +140,7 @@
 	<script type="text/template" id="purchase-confirm-offer-tpl">
 		<p>{{ transtp('marketplace.offer.seller.confirmation') }}</p>
     </script>
-    
+
 
 	{{-- section confirm offer product --}}
 	<script type="text/template" id="purchase-cancel-offer-tpl">
@@ -151,11 +151,11 @@
 	<script type="text/template" id="purchase-confirm-cancel-tpl">
 		<p>¿Desea cancelar la compra?</p>
     </script>
-    
+
     {{-- section confirm purchase store --}}
 	<script type="text/template" id="purchase-store-confirm-tpl">
         <p>{{ transtp('marketplace.purchase.store.confirmation') }}</p>
-        
+
 	</script>
 
 @stop
