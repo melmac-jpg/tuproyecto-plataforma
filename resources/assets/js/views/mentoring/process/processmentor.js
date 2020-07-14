@@ -159,7 +159,6 @@ app || (app = {});
                 }
             });
 
-            if (attributes.sessions.total_entries > 0) {
                 // Instance of Documents of Advice
                 this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
                     el: this.$wrapperRenderSession.find('#wrap-documents'),
@@ -170,9 +169,7 @@ app || (app = {});
                 });
 
                 this.mentoringQuestionDocuments.render();
-            } else {
-                this.noResultsAttached();
-            }
+
         },
 
         noResultsAttached: function() {

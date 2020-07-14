@@ -857,7 +857,6 @@
 			<div class="large-3 mobile-12 columns">
 				<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de sesión</p>
 				<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada
-				{{-- <h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4> --}}
 					</small>
 					<% if(emprendedor) { %>
 					<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
@@ -882,7 +881,13 @@
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 			</div>
 			<div class="large-4 columns">
-				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
+					<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>" title="" class="" area-title="¡Evaluar conversación!">
+						<h4 class="text-md gray-base-text"><%- descripcion_asesoria %>
+					</a>
+				<% } else { %>
+					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+				<% } %>
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
 			<div class="large-3 columns">
@@ -1212,6 +1217,22 @@
 					   </div>
 					</div>
 				 </div>
+				 <% } else if (estado === window._tp.getState['closed'] && mentor) { %>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 mobile-12 columns center">
+						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-6 mobile-12 columns">
+						<small class="text-xlg white-text"><%- nombre_usuario_emprendedor %></small><br>
+						<small class="text-md white-text">@<%- nickname_usuario_emprendedor %> - <small class="text-mb gray-light-text">Bogotá - Colombia</small></small><br>
+						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
+					</div>
+					<div class="large-5 columns">
+						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
+						<small class="text-sm gray-light-text">Proceso Finalizado</small>
+					</div>
+				 </div>
 				 <% } else if (estado === window._tp.getState['pending'] && emprendedor) {%>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 						<div class="large-1 mobile-12 columns">
@@ -1220,14 +1241,20 @@
 						<div class="large-6 mobile-12 columns">
 							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
 							<small class="text-lg white-text"><%- nombre_usuario_mentor %></small><br>
-							<small class="text-sm gray-light-text">Solicitud enviada</small>
+							<small class="text-sm gray-light-text">Proceso Finalizado</small>
 						</div>
-
-						<div class="large-5 columns">
-						<small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br><br>
-							<button class="full-width conclude__Mentoring btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-close"></i> Finalizar proceso de mentoria </button>
+					 </div>
+				<% } else if (estado === window._tp.getState['closed'] && emprendedor) {%>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+						<div class="large-1 mobile-12 columns">
+							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
-				 	</div>
+						<div class="large-6 mobile-12 columns">
+							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
+							<small class="text-sm gray-light-text">Proceso Finalizado</small>
+						</div>
+					</div>
 				 <% } %>
 			</div>
 		</section>
@@ -1243,6 +1270,8 @@
 								<div class="panel-header gray-light-alt-bg">
 									<h4 class="dark-text thin-text title-session"><!-- renderizar #title-session-tpl --></h4>
 								</div>
+								<% if(sessions.total_entries > 0) { %>
+
 								<div class="panel-body body-session-content">
 									<div class="row">
 										<div class="small-12 columns">
@@ -1251,6 +1280,29 @@
 									</div>
 									<!-- renderizar item de sesiones -->
 								</div>
+								<% } else { %>
+									<div class="panel-body">
+										<div class="row">
+											<div class="large-1 columns">
+												<span>
+													<i class="mdi mdi-check sky-blue mdi-24px"></i>
+												</span>
+											</div>
+											<div class="large-11 columns">
+													<% if (mentor) { %>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+													<% } else { %>
+														<% if(estado === window._tp.getState['pending']) { %>
+															<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+														<% } else if(estado === window._tp.getState['active']) { %>
+															<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+															<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+														<% } %>
+													<% } %>
+											</div>
+										</div>
+									</div>
+								<% } %>
 							</div>
 						</div>
 						<p class="label single gray-base-text right">Última actividad de <strong class="gray-dark-text"><%- short_name_emprendedor %></strong> hace <span class="bold-text gray-dark-text"><%- ultimo_ingreso_emprendedor_ago %></span></p>
@@ -1275,7 +1327,7 @@
 							</div>
 
 							<% } else { %>
-							<% if(sessions.total_entries > 0) { %>
+
 							<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 								@if(Auth::check())
 									<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) ){ %>
@@ -1288,28 +1340,12 @@
 									<input type="hidden" name="codigo_asesoria" value="<%= codigo_mentoria %>" />
 									{!! Form::close() !!}
 								@endif
-								<% } %>
 								@include('public.noresults', ['message' => 'No hay discusiones'])
 								<section id="discussion-posts-wrap" class="">
 									{{-- Render Tasks template --}}
 								</section>
-							</div>
-							<% } else { %>
-							<div class="panel radius z-depth-1">
-								<div class="row">
-									<div class="large-1 columns">
-												<span>
-													<i class="mdi mdi-check sky-blue mdi-24px"></i>
-												</span>
-									</div>
-									<div class="large-11 columns">
-										<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
-										<a class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
-									</div>
 								</div>
-								<br>
-							</div>
-							<% } %>
+								<% } %>
 							<% } %>
 						</div>
 					</div>
@@ -1318,22 +1354,19 @@
 							<div class="panel-header">
 								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>
 								<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) ){ %>
-								<section id="wrap-documents" class="">
-									{{-- Render Documents --}}
-								</section>
+									<section id="wrap-documents" class="">
+										{{-- Render Documents --}}
+									</section>
 								<% } else if(estado == window._tp.getState['active']) { %>
-								<div class="panel-body">
-									<div class="row">
-										<div class="large-1 columns">
-												<span>
-													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-												</span>
-										</div>
-										<div class="large-11 columns">
-											<p class="text-md gray-light-text">Acepta la solicitud de mentoria de Claudio para comenzar a chatear</p>
+									<div class="panel-body">
+										<div class="row">
+											<div class="large-1 columns">
+													<span>
+														<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+													</span>
+											</div>
 										</div>
 									</div>
-								</div>
 								<% } %>
 							</div>
 						</div>

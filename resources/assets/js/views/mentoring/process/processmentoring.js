@@ -160,7 +160,7 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            this.parameters.dataFilter.state = window._tp.getState['finalized'];
+            this.parameters.dataFilter.state = window._tp.getState['closed'];
 
             this.mentoringQuestionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.mentoringQuestionList.state.currentPage;
@@ -211,7 +211,7 @@ app || (app = {});
                 this.$wrapperMentoringPending.append( view.render().el );
             }
 
-            if (attributes.codigo_estado === window._tp.getState['finalized']) {
+            if (attributes.codigo_estado === window._tp.getState['closed']) {
                 var view = new app.MentoringQuestionItemView({
                     model: model,
                     parameters: {
