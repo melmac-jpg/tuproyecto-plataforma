@@ -26,7 +26,7 @@ app || (app = {});
         initialize: function () {
             // Init Attributes
 
-          
+
             this.configAlert = {
                 'wrapper': $('#modal-schedule-mentoring'),
                 'closeTime': 10000,
@@ -46,7 +46,6 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
-            console.log('attt',attributes);
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -64,7 +63,7 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onAddTarget: function (e) {
             var codeKey = e.keyCode || e.which;
@@ -88,7 +87,7 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onRemoveTarget: function (e) {
             e.preventDefault();
@@ -104,11 +103,10 @@ app || (app = {});
             var owner =  this.model.get('owner');
 
             var data = window.Misc.formToJson( e.target );
-                
+            if(typeof data.objetivos_mentoria === 'string'){
+                data.objetivos_mentoria = [ data.objetivos_mentoria ];
+            }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
-            console.log('onRequestScheduleDataAca', data);
-            console.log('onRequestScheduleModel', this.model.toJSON());
-
             this.model.save(data, {patch:true});
         },
 
@@ -124,11 +122,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 

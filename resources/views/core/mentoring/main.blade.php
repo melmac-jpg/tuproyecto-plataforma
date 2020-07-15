@@ -379,8 +379,9 @@
         </div>
 			@php
 				$terms = App\TerminosCondiciones::termsAndConditions(App\TerminosCondiciones::getTypeTerms('mentoring'));
+				$hasTerms = $terms instanceof App\TerminosCondiciones;
 			@endphp
-			@if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false && $terms)
+			@if( Auth::check() && App\Institucion::hasPermission('assign-mentor') && Auth::user()->hasRole(['mentor']) === false && $hasTerms)
 
 			<!-- conviertete en mentor -->
 			<div class="large-6 large-offset-3 columns show-for-small-up" id="notification-add">
@@ -457,9 +458,7 @@
 			<div class="large-11 center-block">
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')) !!}
 				<p class="text-lg">Emprendimientos</p>
-				@if(isset($mentorUser) && $mentorUser )
-					<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
-				@endif
+				<input type="hidden" name="codigo_usuario" id="mentor" value="<%- codigo_usuario %>">
 				<select name="codigo_entidad" id="codigo_entidad" style="display: block;" required >
 					<option selected disabled>Elije tu emprendimiento</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
@@ -2082,7 +2081,7 @@
 					<% } %>
 					<ul class="targets-schedule-mentoring list-data-aside">
 						<% _.each(objetivos_mentoria, function (target) { %>
-						<li><%- target.texto_tag %></li>
+						<li>  <%- typeof target.texto_tag !==  'undefined' ? target.texto_tag : target %></li>
 						<% }); %>
 					</ul>
 				</div>

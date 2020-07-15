@@ -58,28 +58,38 @@ class AsesoriaController extends Controller {
 			// Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                abort(403);
+                $errormsg = "El codigo de mentor es inválido: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 
             // Decrypt src-params
             list($user_entity) = TuProyecto::decryptSrcParams(Input::get('codigo_entidad'));
             if(!$user_entity || !is_numeric($user_entity)) {
-                abort(403);
+                $errormsg = "El mentor no se encuentra en esta institucion" + $user_entity;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 
             $user = Usuario::find($codigo_usuario);
             if(!$user instanceof Usuario) {
-                abort(404);
+                $errormsg = "No se encuentra el usuario del mentor de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 
             $user_mentoring = Usuario::find(Auth::user()->codigo_usuario);
             if(!$user_mentoring instanceof Usuario) {
-                abort(404);
+                $errormsg = "No se encuentra el usuario de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }
 
             $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
-                abort(404);
+                $errormsg = "No se encuentra el la entidad de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
 
 			$asesoria = new Asesoria;

@@ -786,10 +786,6 @@ app || (app = {});
             if( e !== undefined)
             e.preventDefault();
 
-            this.adviceModel = new app.AdviceModel();
-
-
-
             // Reference to view requestAdvisory
 			if ( this.requestAdvisory instanceof Backbone.View ){
 				this.requestAdvisory.stopListening();
@@ -798,7 +794,7 @@ app || (app = {});
 			}
 
 			this.requestAdvisory = new app.RequestAdvisoryView({
-				model: this.adviceModel,
+				model: this.model,
 				parameters: {
 				   //
 				}

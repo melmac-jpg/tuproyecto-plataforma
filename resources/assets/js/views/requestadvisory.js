@@ -32,6 +32,8 @@ app || (app = {});
                 _.extend(this.parameters, opts.parameters);
             }
 
+            this.adviceModel = new app.AdviceModel();
+
             //Init Attributes
             this.configAlert = {
                 'wrapper': '#modal-request-mentor-advisory',
@@ -53,8 +55,8 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, "request", this.loadSpinner );
-            this.listenTo( this.model, "sync", this.responseServer );
+            this.listenTo( this.adviceModel, "request", this.loadSpinner );
+            this.listenTo( this.adviceModel, "sync", this.responseServer );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -68,7 +70,6 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) );
 
             //Init Attributes
@@ -118,7 +119,7 @@ app || (app = {});
             data.type = this.parameters['type'];
             data.institucion = this.parameters['institucion'];
 
-            this.model.save( data, {patch: true} );
+            this.adviceModel.save( data, {patch: true} );
             this.$formCreate.find(':submit').addClass('disabled');
         },
 
