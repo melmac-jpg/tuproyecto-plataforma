@@ -26,9 +26,11 @@ app || (app = {});
         initialize: function () {
             // Init Attributes
 
+            _.bindAll(this, 'render', 'setRequest', 'onAddTarget', 'onRemoveTarget',
+            'onRequestSchedule','responseServer');
 
             this.configAlert = {
-                'wrapper': $('#modal-schedule-mentoring'),
+                'wrapper': $('#modal-schedule-adviser'),
                 'closeTime': 10000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -75,7 +77,10 @@ app || (app = {});
                 e.preventDefault();
             }
 
-            var targetMentoring = this.$fieldTargetMentoring.val().trim();
+            var targetMentoring = ''
+
+            if(typeof this.$fieldTargetMentoring != 'undefined')
+                targetMentoring = this.$fieldTargetMentoring.val().trim();
 
             if( targetMentoring.length ){
                 this.$targetsWrapper.append( this.templateItemTarget({'target_mentoring': targetMentoring}) );
@@ -107,7 +112,23 @@ app || (app = {});
                 data.objetivos_mentoria = [ data.objetivos_mentoria ];
             }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
-            this.model.save(data, {patch:true});
+
+             if(typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length ){
+                 this.model.save(data, {patch:true});
+            } else {
+                
+                var config = {
+                'text': 'debe agregar al menos un objetivo',
+                'type': 'alert'
+                };
+
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+
+                this.render();
+            }
+           
         },
 
         /**

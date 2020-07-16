@@ -71,7 +71,7 @@ class MentoriaSessionesController extends Controller
         if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
             abort(403);
         }
-
+		
         if($request->ajax()){
             return Response::json(Asesoria::buildAdvice($advice));
         }
