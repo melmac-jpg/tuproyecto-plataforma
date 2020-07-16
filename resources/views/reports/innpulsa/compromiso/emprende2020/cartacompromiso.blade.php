@@ -38,7 +38,7 @@
 	<li class="justify">Que luego de realizada la Etapa 1 definida en los términos de la invitación, LA EMPRESA ha sido seleccionada para la participación en la Etapa 2: Realización de diagnóstico de capacidades emprendedoras y desarrollo de Entrenamientos Experienciales Especializados. </li>
 	<li class="justify">Que INNPULSA COLOMBIA ha dispuesto un COSULTOR quien ejecutará la Etapa 2 y Etapa 3 del programa EMPODERA. </li>
 	<li class="justify">Que por la naturaleza y propósitos del programa EMPODERA, resulta crucial la participación activa y comprometida de LA EMPRESA como un actor clave alrededor del cual se desarrollarán gran parte las actividades del mismo.</li>
-	<li class="justify">Que LA EMPRESA firma la presente carta de compromiso para su vinculación y participación en la Etapa 2 y en caso de ser seleccionada para su participación en la Etapa 3 del programa EMPODERA. </li>
+	<li class="justify">Que LA EMPRESA firma la presente carta de compromiso para su vinculación y participación en la Etapa 2 y 3 del programa. Y en caso de ser seleccionada para su participación en la Etapa 4 del programa INNPULSA - Empodera.</li>
 </ol>
 	<p class="justify">Previas las anteriores consideraciones la presente carta de compromiso se regirá por las siguientes:</p><br>
 	<h3 class="text-center">CLÁUSULAS: </h3><br>
@@ -75,7 +75,7 @@
 	</p><br>
 
 	<p class="justify">
-		<b> QUINTA. - MERITO EJECUTIVO: </b> Para todos los efectos legales el presente instrumento presta merito ejecutivo. 
+		<b> QUINTA. - MERITO EJECUTIVO: </b> Para todos los efectos legales el presente instrumento presta merito ejecutivo.
 	</p><br>
 
 	<p class="justify"> Para constancia se acepta por parte de LA EMPRESA a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}. </p>
