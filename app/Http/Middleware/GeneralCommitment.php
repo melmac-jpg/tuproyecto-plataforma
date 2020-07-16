@@ -50,12 +50,10 @@ class GeneralCommitment
 	{
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax() && in_array(RegistroSesion::getInstitution(), [Institucion::getInstitution('innpulsa')]) && !Auth::user()->hasRole('seller'))
 		{
-			
-            $dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
+			$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
             if($dataCommitment instanceof CartaCompromisoCompra && in_array($dataCommitment->codigo_estado_fase, [Estado::getState('no_linked')])) {
                 return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->codigo_carta_compormiso_compra])]);
             }
-			
 		}
 		return $next($request);
 	}
