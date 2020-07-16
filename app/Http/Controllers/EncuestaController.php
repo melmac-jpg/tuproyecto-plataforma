@@ -527,6 +527,8 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
+						// DB::rollback();
+						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
 					
 					// DB::rollback();

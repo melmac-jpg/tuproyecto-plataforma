@@ -390,7 +390,7 @@ class Encuesta extends Model {
       
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
-		
+
 		// Set complete user survey
 		$userSurvey->codigo_version_encuesta = $this->codigo_version_encuesta;
 		$userSurvey->codigo_estado = Estado::getState('complete');
@@ -457,6 +457,14 @@ class Encuesta extends Model {
 	 */
 
 	public function afterApplyDiagnostic(Usuario $user, Request $request, UsuarioEncuesta $userSurvey) {
+
+		if(!$userSurvey instanceof UsuarioEncuesta) {
+			throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "No encontro usuario_encuesta en afterApplyDiagnostic"));
+		}
+
+		// Validate score survey
+		$this->validateScore($userSurvey);		
+
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria')) {
 
@@ -493,6 +501,7 @@ class Encuesta extends Model {
 				->log('activitylog.call.inscription');
 		}
 
+		return true;
 	}
 
    	/**
@@ -657,13 +666,20 @@ class Encuesta extends Model {
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
 			$score = Innpulsa::scoreChallengeEmpodera_1($userSurvey);
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
-			$score = Innpulsa::scoreEmpodera2020($userSurvey);
+			$score = Innpulsa::scoreEmpodera2020($userSurvey);			
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
-			$score = Innpulsa::scoringAldea20($userSurvey);
+			$score = Innpulsa::scoringAldea20($userSurvey);			
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
 		}
 		return $score;
+	}
+
+	public function validateScore(UsuarioEncuesta $userSurvey)
+	{		
+		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
+			Innpulsa::validateAssignPhaseTwoEmpodera2020($userSurvey);			
+		} 
 	}
 
    	/**
