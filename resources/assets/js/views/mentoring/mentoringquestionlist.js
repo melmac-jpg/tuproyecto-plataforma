@@ -85,7 +85,7 @@ app || (app = {});
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');
             this.$wrapSessionMentoring = this.$('#container-session-mentoring');
             this.$wrapMentoringPending = this.$('#container-mentoring-pending');
-            this.$wrapMentoringFinish = this.$('#container-mentoring-finish-proccess');
+            this.$wrapMentoringAll = this.$('#container-mentoring-all-proccess');
             
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
@@ -193,7 +193,7 @@ app || (app = {});
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
-
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
             this.parameters.fetching = 'mentoring_pending';
@@ -216,13 +216,12 @@ app || (app = {});
         getFirstDataMentoringActive: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
-
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
-            this.parameters.dataFilter.state = window._tp.getState['pending'];
+            this.parameters.dataFilter.state = window._tp.getState['active'];
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
@@ -279,7 +278,7 @@ app || (app = {});
         notResultMentoring: function() {
             if (this.parameters.fetching == "mentoring_active") {
                 this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
-            } else {
+            } else if (this.parameters.fetching == "mentoring_pending"){
                 this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
             }
         },

@@ -128,7 +128,6 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-			console.log('mentorDetails', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -282,7 +281,6 @@ app || (app = {});
 		 * @param {} mentoringModel
 		 */
 		addOneSession: function (mentoringModel) {
-			console.log('addOneSession', mentoringModel.toJSON() );
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
 
             // // refresh plugins

@@ -241,13 +241,12 @@ class Asesoria extends Model {
 				->where('evaluacion_emprendedor.tipo_evaluacion_asesoria', '=', Asesoria::getTypeUser('entrepreneur'))
 				->where('asesoria.codigo_usuario','=', Auth::user()->codigo_usuario);
       	});
-
-
+			  
 		if (!Input::has('state')) {
 			$query->join('aprende.asesoria_institucion', function($join) {
 				$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
 					->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-					->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active')]);
+					->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('closed'), Estado::getState('rejected') ]);
 			});
 		} else {
 			switch (Input::get('state')) {
@@ -258,6 +257,13 @@ class Asesoria extends Model {
 							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('pending')]);
 					});
 				break;
+				case Estado::getState('active'):
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active')]);
+					});
+				break;
 				case Estado::getState('closed'):
 					$query->join('aprende.asesoria_institucion', function($join) {
 						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
@@ -265,6 +271,19 @@ class Asesoria extends Model {
 							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('closed')]);
 					});
 				break;
+				case Estado::getState('rejected'):
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('rejected')]);
+					});
+				break;
+				default:
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('closed') , Estado::getState('rejected')]);
+					});
 			}
 		}
 
@@ -302,9 +321,9 @@ class Asesoria extends Model {
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		//$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
-
+		$data = $query->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
@@ -315,6 +334,7 @@ class Asesoria extends Model {
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $mentorings;
+		
    		return $response;
 	}
 

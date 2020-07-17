@@ -589,7 +589,7 @@
 
 				<h4 class="text-lg gray-base-text title-main">Mentorías</h4>
 				<!-- mentorias -->
-				<div id="container-mentoring-finish-proccess" class="row no-padding z-depth-1">
+				<div id="container-mentoring-all-proccess" class="row no-padding z-depth-1">
 					<!-- Render template-->
 				</div>
 			</div>
@@ -824,6 +824,55 @@
 					<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
 				<% } %>
 			</div>
+			<div class="large-1 columns">
+				<span  data-tooltip aria-haspopup="true" title="Mentoría activa">
+					<i class="mdi mdi-24px mdi-check gray-base-text"></i>
+				</span>
+			</div>
+		</div>
+	</script>
+
+	{{-- Rejected mentoring template --}}
+	<script type="text/template" id="rejected-mentoring-tpl">
+		<div class="large-12 columns container-targets">
+			<div class="large-1 mobile-3 columns">
+				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+			</div>
+			<div class="large-4 mobile-9 columns">
+				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+			</div>
+			<div class="large-3 columns hide-for-mobile-only">
+				<% if(emprendedor) { %>
+					<h5 class="text-sm gray-base-text">
+						<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+							<i class="mdi mdi-lightbulb white-text"></i>
+						</span>
+						&nbsp;Tu rol es emprendedor
+					</h5>
+				<% } else { %>
+					<h5 class="text-sm gray-base-text">
+						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+							<i class="mdi mdi-tie white-text"></i>
+						</span>
+						&nbsp;Tu rol es mentor
+					</h5>
+				<% } %>
+			</div>
+			<div class="large-3 mobile-12 columns">
+				<% if(emprendedor) { %>
+					<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
+					<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+				<% } else { %>
+					<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
+					<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+				<% } %>
+			</div>
+			<div class="large-1 columns">
+				<span  data-tooltip aria-haspopup="true" title="Mentoría Rechazada">
+					<i class="mdi mdi-24px mdi-close gray-base-text"></i>
+				</span>
+			</div>
 		</div>
 	</script>
 
@@ -855,8 +904,9 @@
 			</div>
 			<div class="large-3 mobile-12 columns">
 				<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de sesión</p>
-				<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada
-					</small>
+				<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada</small>
+			</div>
+			<div class="large-1 columns">		
 					<% if(emprendedor) { %>
 					<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-18px mdi-clock gray-base-text"></i>
@@ -866,11 +916,8 @@
 							<i class="mdi mdi-18px mdi-human-greeting sky-blue-text"></i>
 						</span>
 					<% } %>
-
 				</h4>
-
 			</div>
-
 		</div>
 	</script>
 
@@ -885,7 +932,7 @@
 						<h4 class="text-md gray-base-text"><%- descripcion_asesoria %>
 					</a>
 				<% } else { %>
-					<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
 				<% } %>
 				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
 			</div>
@@ -908,13 +955,18 @@
 			</div>
 			<div class="large-3 columns">
 				<p class="text-sm gray-base-text">Ultima actividad</p>
-				<h4 class="text-md gray-base-text"> No hay actividad registrada </h4>
-				{{-- <h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - Ayer</small></h4> --}}
+				<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
 			</div>
 			<div class="large-1 columns">
-				<span  data-tooltip aria-haspopup="true" title="Solicitud de mentoría pendiente">
-					<i class="mdi mdi-24px mdi-check gray-base-text"></i>
-				</span>
+				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
+					<span  data-tooltip aria-haspopup="true" title="Evaluación Pendiente">
+						<i class="mdi mdi-24px mdi-check-all sky-blue-text"><small class="text-sm tiny-text">Evaluación Pendiente</small></i>
+					</span>
+				<% } else { %>
+					<span  data-tooltip aria-haspopup="true" title="Proceso Finalizado">
+						<i class="mdi mdi-24px mdi-check-all gray-base-text"><small class="text-sm tiny-text">Finalizado</small></i>
+					</span>
+				<% } %>	
 			</div>
 		</div>
 	</script>
@@ -946,11 +998,12 @@
 						<% } %>
 					</div>
 					<div class="large-3 mobile-12 column">
+					
 						<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de sesión</p>
 						<h4 class="text-md gray-base-text">
 							<small class="text-sm tiny-text gray-light-text"> No hay actividad registrada
-						{{-- <h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4> --}}
-							</small>
+					</div>
+					<div class="large-1 columns">
 							<% if(emprendedor) { %>
 							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-18px mdi-clock gray-base-text"></i>

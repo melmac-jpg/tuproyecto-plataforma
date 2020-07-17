@@ -118,38 +118,6 @@ app || (app = {});
                     }, this.parameters['dataFilter'])
                 }
             });
-
-            // Reference to view mentoring sessions
-            // if ( this.mentoringSessions instanceof Backbone.View ){
-            //     this.mentoringSessions.stopListening();
-            //     this.mentoringSessions.undelegateEvents();
-            //     this.mentoringSessions.remove();
-            // }
-            // this.mentoringSessions = new app.MentoringSessionPageListView({
-            //     collection: this.mentoringSessionList,
-            //     parameters: {
-            //         rol: this.parameters['rol'],
-            //         dataFilter: _.extend({
-            //             'rol': this.parameters['rol']
-            //         }, this.parameters['dataFilter'])
-            //     }
-            // });
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
         },
 
         /**
@@ -357,8 +325,7 @@ app || (app = {});
 
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
-            this.mentoringProccessView.trigger('getDataMentoringPending');
-            this.mentoringProccessView.trigger('getDataMentoringFinish');
+            this.mentoringProccessView.trigger('getDataMentoringAll');
         }
 
     });
