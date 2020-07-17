@@ -1,4 +1,4 @@
-<section id="sja-teachers">
+<section id="tureto-teachers">
 	<div class="rows no-padding">
 		<div class="large-12 columns title-secondary">
 			<h2 class="text-center">¿QUE MÁS ENCUENTRO EN LA PLATAFORMA?</h2><br>

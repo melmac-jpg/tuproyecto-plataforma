@@ -1,5 +1,5 @@
 <!-- BANNER PERSONALIZADO -->
-<section id="sja-banner">
+<section id="tureto-banner">
 	<div id="contenedor-banner1">
 		<div class="row" id="espaciador-banner-1">
 			<div class="large-10 tablet-10 tablet-offset-1 large-offset-1">
