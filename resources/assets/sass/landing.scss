@@ -445,18 +445,17 @@
   @import "landing/layout/sections/sja/sja-teachers";
   @import "landing/layout/sections/sja/sja-footer";
 
+//tureto
+
+  @import "landing/layout/sections/tureto/tureto-header";
+  @import "landing/layout/sections/tureto/tureto-banner";
+  @import "landing/layout/sections/tureto/tureto-campus";
+  @import "landing/layout/sections/tureto/tureto-teachers";
+  @import "landing/layout/sections/tureto/tureto-footer";
+
 //serviu
 
   @import "landing/layout/sections/serviu/serviu-home";
-
-//bwee
-
-@import "landing/layout/sections/bwee/bwee-header";
-@import "landing/layout/sections/bwee/bwee-banner";
-@import "landing/layout/sections/bwee/bwee-section1";
-@import "landing/layout/sections/bwee/bwee-section2";
-@import "landing/layout/sections/bwee/bwee-footer";
-
 
 // states
 // -----------------------------
@@ -558,6 +557,6 @@
 
 @import "landing/themes/serviu/serviu-main";
 
-// bwee
+//
 
-@import "landing/themes/bwee/bwee-main";
+@import "landing/themes/tureto/tureto-main";
