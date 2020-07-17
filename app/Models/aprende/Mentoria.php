@@ -62,9 +62,17 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
 
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
 
 		// Evaluation
 		$query->leftJoin('aprende.evaluacion_mentoria', 'mentoria.codigo_mentoria', '=', 'evaluacion_mentoria.codigo_mentoria');
@@ -167,6 +175,10 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
 
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
@@ -339,29 +351,39 @@ class Mentoria extends Model {
 		$query = Mentoria::query();
 		$query->select(
 			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
-			'mentoria_institucion.codigo_estado',
+			'mentoria.codigo_estado',
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"),
 			DB::raw("mentor.nombre_usuario as short_name_mentor"),
+			DB::raw("imentor.ultimo_ingreso_usuario as ultimo_ingreso_mentor"),
 
 			// Entrepreneur data
 			DB::raw('emprendedor.codigo_usuario as emprendedor'),
 			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
-			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor")
+			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
+			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor"),
 		);
 
 		// Mentor data
 		$query->join('seguridad.usuario as mentor', 'mentor.codigo_usuario', '=', 'mentoria.seg_codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'pmentor.codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
 
 		// Entrepreneur data
 		$query->join('seguridad.usuario as emprendedor', 'emprendedor.codigo_usuario', '=', 'mentoria.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'pemprendedor.codigo_usuario', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
 
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
@@ -413,11 +435,18 @@ class Mentoria extends Model {
 		// Mentor data
 		$query->join('seguridad.usuario as mentor', 'mentor.codigo_usuario', '=', 'mentoria.seg_codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'pmentor.codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+	   	});
 
-		// Entrepreneur data
+		   // Entrepreneur data
 		$query->join('seguridad.usuario as emprendedor', 'emprendedor.codigo_usuario', '=', 'mentoria.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'pemprendedor.codigo_usuario', 'emprendedor.codigo_usuario');
-
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+	   	});
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
 				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());

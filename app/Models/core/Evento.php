@@ -562,7 +562,7 @@ class Evento extends Model {
 			$event->save();
 
    			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
-			$mentoring->codigo_estado = Estado::getState('active');
+			$mentoring->codigo_estado = Estado::getState('pending');
 			$mentoring->descripcion_mentoria = Input::get('descripcion_mentoria');
    			$mentoring->fecha_mentoria = date('Y-m-d');
    			$mentoring->hora_mentoria = date('H:i:s');
@@ -607,6 +607,8 @@ class Evento extends Model {
    	{
    		$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);
 		if($mentoring instanceof Mentoria) {
+			$mentoring->codigo_estado = Estado::getState('active');
+			$mentoring->save();
 			$event->codigo_estado = Estado::getState('confirmed');
 			$event->save();
 
