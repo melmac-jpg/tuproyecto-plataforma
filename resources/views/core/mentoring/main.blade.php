@@ -1733,9 +1733,9 @@
 					</div>
 					<div class="large-3 mobile-12 columns">
 						<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
-						<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada
-								{{-- <h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4> --}}
-							</small>
+						<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada</small></h4>		
+					</div>
+					<div class="large-1 mobile-12 columns">		
 							<% if(emprendedor) { %>
 							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-18px mdi-clock gray-base-text"></i>
@@ -1745,9 +1745,6 @@
 							<i class="mdi mdi-18px mdi-human-greeting sky-blue-text"></i>
 						</span>
 							<% } %>
-
-						</h4>
-
 					</div>
 
 				</div>
@@ -1778,9 +1775,9 @@
 					</div>
 					<div class="large-3 mobile-12 columns">
 						<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de sesión</p>
-						<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada
-								{{-- <h4 class="text-md gray-base-text">Tu<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4> --}}
-							</small>
+						<h4><small class="text-sm tiny-text gray-light-text"> No hay actividad registrada</small></h4>
+					</div>
+					<div class="large-1 mobile-12 columns">			
 							<% if(emprendedor) { %>
 							<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
 							<i class="mdi mdi-18px mdi-clock gray-base-text"></i>
@@ -1790,9 +1787,6 @@
 							<i class="mdi mdi-18px mdi-human-greeting sky-blue-text"></i>
 						</span>
 							<% } %>
-
-						</h4>
-
 					</div>
 
 				</div>

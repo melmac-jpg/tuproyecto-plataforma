@@ -113,7 +113,7 @@ app || (app = {});
             }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
 
-             if(typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length ){
+             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
                  this.model.save(data, {patch:true});
             } else {
                 

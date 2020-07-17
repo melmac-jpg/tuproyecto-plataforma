@@ -340,11 +340,6 @@ app || (app = {});
                 }
             });
             this.$('.body-session-content').append( view.render().el );
-
-           // this.$wrapperData.append( view.render().el );
-
-            // // refresh plugins
-            // this.ready();
         },
 
         addOneTask: function (taskModel) {

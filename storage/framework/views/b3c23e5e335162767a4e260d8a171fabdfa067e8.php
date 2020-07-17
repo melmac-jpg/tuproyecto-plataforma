@@ -825,7 +825,7 @@
 				</div>
 				<% } %>
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Solicitar" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Agendar" type="submit">
 				</div>
 			</div>
 		<?php echo Form::close(); ?>

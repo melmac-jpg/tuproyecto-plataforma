@@ -379,8 +379,6 @@ app || (app = {});
 					return eventClasses == 'available' || eventClasses == 'confirm' || eventClasses == 'confirmed' || eventClasses == 'unregistered';
 				})
 			};
-            console.log("onEventClick@attrsSchedule", attrsSchedule);
-            console.log("onEventClick@calEvent", calEvent);
 
 		if( calEvent.className.indexOf('available') !== -1 && calEvent.className.indexOf('disabled') === -1  && typeof(calEvent.owner) !== 'undefined' && calEvent.owner && calEvent.clase_tipo_evento == window._tp.getClassTypeEvent['user']){
 			_.extend(attrsSchedule, {
@@ -410,8 +408,6 @@ app || (app = {});
 	renderEventEdit: function (attrsEvent, calEvent) {
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
-		console.log("attrsEventRenderEventEdit", attrsEvent);
-		console.log("calEventRenderEventEdit", calEvent);
 		this.createEventView.attrsEvent = attrsEvent;
 		this.createEventView.calEvent = calEvent;
 		this.eventCalendarModel.resetAttrs({silent:true});
@@ -421,7 +417,6 @@ app || (app = {});
 			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
 			this.createEventView.render();
 		}else{
-			console.log("FALSE");
 			this.createEventView.render();
 		}
 
@@ -444,8 +439,6 @@ app || (app = {});
 	renderEventScheduleAdviser: function (attrsSchedule, calEvent) {
 		attrsSchedule || (attrsSchedule = {});
 		calEvent || (calEvent = {});
-		console.log("attrsScheduleAdviser",attrsSchedule);
-		console.log("renderEventScheduleAdviser", calEvent);
 		var type = 'encrypt';
 		this.scheduleAdviser.attrsSchedule = attrsSchedule;
 		this.scheduleAdviser.calEvent = calEvent;

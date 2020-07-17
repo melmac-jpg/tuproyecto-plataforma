@@ -11461,7 +11461,6 @@ app || (app = {});
         getFirstDataMentoringActive: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
-            console.log('getFirstDataMentoringActive');
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
             }else{
@@ -13266,7 +13265,7 @@ app || (app = {});
             }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
 
-             if(typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length ){
+             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
                  this.model.save(data, {patch:true});
             } else {
                 
@@ -16783,7 +16782,6 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-			console.log('mentorDetails', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
@@ -16937,7 +16935,6 @@ app || (app = {});
 		 * @param {} mentoringModel
 		 */
 		addOneSession: function (mentoringModel) {
-			console.log('addOneSession', mentoringModel.toJSON() );
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
 
             // // refresh plugins
@@ -19023,11 +19020,6 @@ app || (app = {});
                 }
             });
             this.$('.body-session-content').append( view.render().el );
-
-           // this.$wrapperData.append( view.render().el );
-
-            // // refresh plugins
-            // this.ready();
         },
 
         addOneTask: function (taskModel) {
