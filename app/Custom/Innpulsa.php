@@ -1690,23 +1690,19 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 
-		return $query->first()->texto_respuesta_encuesta;
+		return $query->first();
 	}
 
 	public static function getScoring__4336__Aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
-		$query->select('respuesta_encuesta.texto_respuesta_encuesta');
+		$query->select('respuesta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4336);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7146, 7147]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
-		$data = $query->get();
+		$query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 100000000');
 
-		$total = 0;
-		foreach($data as $item){
-			$total = $total + (int)$item->texto_respuesta_encuesta;
-		}
-
-		return $total;
+		return $query->first();
 	}
 
 	public static function getScoring__4342__Aldea20($usuario) {
@@ -1714,15 +1710,20 @@ class Innpulsa
 		$query->select('respuesta_encuesta.texto_respuesta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4342);
+		$query->where('respuesta_encuesta.cor_codigo_opcion_encuesta', '=', 7174);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
-		$data = $query->get();
 
-		$total = 0;
-		foreach($data as $item){
-			$total = $total + (int)$item->texto_respuesta_encuesta;
+		$total__score = 0;
+		$expected__response = 0;
+		if (self::getScoring__4336__Aldea20($usuario) != null) {
+			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta + 100000000;
+
+			if((int)$query->first()->texto_respuesta_encuesta >= $expected__response) {
+				$total__score = 10;
+			}
 		}
 
-		return $total;
+		return $total__score;
 	}
 
 	public static function getScoring__4373__Aldea20($usuario) {
@@ -1739,29 +1740,43 @@ class Innpulsa
 		return $data;
 	}
 
+	public static function getScoring__4392__Aldea20($usuario) {
+		$query = RespuestaEncuesta::query();
+		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_respuesta_encuesta) as value'));
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7323);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+
+		return $query->first();
+	}
+
 	public static function scoringAldea20(UsuarioEncuesta $userSurvey) {
 		$scoring_date = 0;
 		$scoring_total_4336 = 0;
-		$scoring_total_4342 = 0;
 		$scoring_total_4373 = 0;
+		$scoring_total_4392 = 0;
 		$scoring__4336 = self::getScoring__4336__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4342 = self::getScoring__4342__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4373 = self::getScoring__4373__Aldea20($userSurvey->codigo_usuario_encuesta);
+		$scoring__4392 = self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$date__4283 = self::date__4283_aldea20($userSurvey->codigo_usuario_encuesta);
-		$date_response = new DateTime($date__4283);
-		$today = new DateTime();
-		$diff__years = $today->diff($date_response);
-		if ($diff__years->y > 1 || $diff__years->y < 7) {
-			$scoring_date = 10;
+		if ($date__4283 != null) {
+			$date_response = new DateTime($date__4283->texto_respuesta_encuesta);
+			$today = new DateTime();
+			$diff__years = $today->diff($date_response);
+			if ($diff__years->y > 1 || $diff__years->y < 7) {
+				$scoring_date = 10;
+			}
 		}
-		if ($scoring__4336 >= 100000000) {
+		if ($scoring__4336 != null) {
 			$scoring_total_4336 = 10;
-		}
-		if ($scoring__4342 >= 100000000) {
-			$scoring_total_4342 = 10;
 		}
 		if ($scoring__4373 != null) {
 			$scoring_total_4373 = 10;
+		}
+		if ($scoring__4392->value > 0) {
+			$scoring_total_4392 = 10;
 		}
 		$query = RespuestaEncuesta::query();
 		$query->select(DB::raw('
@@ -1780,10 +1795,6 @@ class Innpulsa
 				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4372 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 2
 				THEN 10
 				ELSE 0
-				END ) +
-				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4392 AND respuesta_encuesta.codigo_opcion_encuesta != 7323
-				THEN 10
-				ELSE 0
 				END )
 			) as total_scoring
 		'));
@@ -1792,7 +1803,7 @@ class Innpulsa
 		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_scoring;
-		return $scoring += ($scoring_date + $scoring_total_4336 + $scoring_total_4342 + $scoring_total_4373);
+		return $scoring += ($scoring_date + $scoring_total_4336 + $scoring__4342 + $scoring_total_4373 + $scoring_total_4392);
 	 }
 
 	/**
