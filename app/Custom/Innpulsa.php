@@ -1744,7 +1744,7 @@ class Innpulsa
 		$query = RespuestaEncuesta::query();
 		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_respuesta_encuesta) as value'));
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4392);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 7323);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 
