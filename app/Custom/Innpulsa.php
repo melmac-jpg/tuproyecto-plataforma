@@ -1745,7 +1745,7 @@ class Innpulsa
 		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_respuesta_encuesta) as value'));
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
-		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7323);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 7323);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 
 		return $query->first();
@@ -1861,7 +1861,7 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4218);
 		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
-		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);		
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);
 		$ventas = $query->get();
 		$total = 0;
 		foreach($ventas as $venta){
@@ -1882,7 +1882,7 @@ class Innpulsa
 		return $query->first();
 	 }
 
-	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
+	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {
 
 		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -30 : 0;
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
