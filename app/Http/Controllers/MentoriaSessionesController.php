@@ -71,7 +71,7 @@ class MentoriaSessionesController extends Controller
         if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
             abort(403);
         }
-		
+
         if($request->ajax()){
             return Response::json(Asesoria::buildAdvice($advice));
         }
@@ -134,12 +134,29 @@ class MentoriaSessionesController extends Controller
 
 						$message = 'Proceso de mentoria aceptado correctamente';
                     break;
-                    case 'refuse':
+					case 'refuse':
+					
+					if($advice->mentor == Auth::user()->codigo_usuario){
+							$advice->codigo_estado = Estado::getState('rejected');
+							$advice->save();
+
                         AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('rejected')]);
+						
+					$message = 'Proceso de mentoría rechazado correctamente';
+					} elseif($advice->emprendedor == Auth::user()->codigo_usuario){	
 
-                        $message = 'Proceso de mentoría rechazado correctamente';
+						$advice->codigo_estado = Estado::getState('finalized');
+						$advice->save();
+
+						AsesoriaInstitucion::where('codigo_asesoria', $codigo_asesoria)
+                        ->where('codigo_institucion', RegistroSesion::getInstitution())
+                        ->update(['codigo_estado' => Estado::getState('finalized')]);
+						
+						$message = 'Sesión de mentoria eliminada correctamente' ;
+					
+					}	
                     break;
                     case 'remove':
                         $mentoringInstitution->codigo_estado = Estado::getState('finalized');
@@ -171,32 +188,34 @@ class MentoriaSessionesController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-
+		
 		if($request->ajax()) {
+			$data = $request->all();
+			
+			list($codigo_mentoria) = TuProyecto::decryptSrcParams($id);
+		
+			if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+				$errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+				Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+			
+			$mentoring = Mentoria::find($codigo_mentoria);
+			if (!$mentoring instanceof Mentoria) {
+				$errormsg = "No se encuentra mentoria de codigo " . $codigo_mentoria;
+				Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+		
+			$mentoringInstitution = MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+			if (!$mentoringInstitution instanceof MentoriaInstitucion) {
+				$errormsg = "No se encuentra para esta insitucion mentoria de codigo " . $codigo_mentoria;
+				Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
+				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
 			try {
-				list($codigo_mentoria) = TuProyecto::decryptSrcParams($id);
-	
-				if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
-					$errormsg = "El codigo de mentoria es inválido" + $codigo_mentoria;
-					Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
-				 
-				$mentoring = Mentoria::find($codigo_mentoria);
-				if (!$mentoring instanceof Mentoria) {
-					$errormsg = "No se encuentra mentoria de codigo " + $codigo_tarea_mentoria;
-					Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
-				
-				$mentoringInstitution = MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-				if (!$mentoringInstitution instanceof MentoriaInstitucion) {
-					$errormsg = "No se encuentra para esta insitucion mentoria de codigo " + $codigo_mentoria;
-					Log::error(sprintf('%s:%s', 'MentoriaSessionesController@destroy', $errormsg));
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
-				}
 
-				DB::beginTransaction();					
+				DB::beginTransaction();
 					$mentoring->codigo_estado = Estado::getState('removed');
 					$mentoring->save();
 

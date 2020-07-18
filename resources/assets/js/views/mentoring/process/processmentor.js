@@ -26,6 +26,7 @@ app || (app = {});
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
             'click .refuse__Mentoring': 'onRefuse',
+            'click .cancel__Mentoring': 'onRefuse',
             'click .add-mentoring-task-session': 'onAddTask',
             'keypress #mentoring-task-session': 'onAddTask',
             'click .remove-mentoring-task-session': 'onRemoveTask',
@@ -216,8 +217,7 @@ app || (app = {});
                                 };
                                 _.extend( _this.configAlert, config );
 
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                    user: model.get('codigo_asesoria') } ), { trigger:true });
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.index'));
                             }
                         });
                     }
@@ -323,7 +323,53 @@ app || (app = {});
             this.acceptSendConfirm.render();
         },
 
+        onCancel: function(e) {
+            e.preventDefault();
 
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
+
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.index') );
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
+        },
 
         addOneSession: function (mentoringModel) {
 

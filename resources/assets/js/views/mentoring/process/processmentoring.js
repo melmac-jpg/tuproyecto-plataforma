@@ -235,6 +235,17 @@ app || (app = {});
                 this.$wrapperMentoringAll.append( view.render().el );
             }
 
+            if (attributes.codigo_estado === window._tp.getState['finished']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: 'templateMentoringFinish'
+                    }
+                });
+
+                this.$wrapperMentoringAll.append( view.render().el );
+            }
+
            if (attributes.codigo_estado === window._tp.getState['rejected']) {
                 var view = new app.MentoringQuestionItemView({
                     model: model,

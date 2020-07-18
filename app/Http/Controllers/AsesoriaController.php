@@ -303,7 +303,7 @@ class AsesoriaController extends Controller {
 
 					// Commit Transaction
 					DB::commit();
-					return redirect('/mentoria');
+					return redirect('/mentoria/preguntas');
 
 				}catch(\Exception $e){
 					DB::rollback();
@@ -311,6 +311,9 @@ class AsesoriaController extends Controller {
 					abort(500);
 				}
 			}
+			return redirect('/mentoria/preguntas');
+		} else if($advice->emprendedor == Auth::user()->codigo_usuario){
+			
 			return redirect('/mentoria/preguntas');
 		}
 		abort(403);

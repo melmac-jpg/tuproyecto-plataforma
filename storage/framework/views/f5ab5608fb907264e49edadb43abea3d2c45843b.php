@@ -949,9 +949,9 @@
 			<% } %>
 			<div class="large-1 columns">
 				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
-					<span  data-tooltip aria-haspopup="true" title="Evaluación Pendiente">
+					<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>"   data-tooltip aria-haspopup="true" title="Evaluación Pendiente">
 						<i class="mdi mdi-24px mdi-check-all sky-blue-text"><small class="text-sm tiny-text">Evaluación Pendiente</small></i>
-					</span>
+					</a>	
 				<% } else { %>
 					<span  data-tooltip aria-haspopup="true" title="Proceso Finalizado">
 						<i class="mdi mdi-24px mdi-check-all gray-base-text"><small class="text-sm tiny-text">Finalizado</small></i>
@@ -1289,6 +1289,22 @@
 						<small class="text-sm gray-light-text">Proceso Finalizado</small>
 					</div>
 				 </div>
+				 <% } else if (estado === window._tp.getState['finalized'] && mentor) { %>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+					<div class="large-1 mobile-12 columns center">
+						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					</div>
+					<div class="large-6 mobile-12 columns">
+						<small class="text-xlg white-text"><%- nombre_usuario_emprendedor %></small><br>
+						<small class="text-md white-text">@<%- nickname_usuario_emprendedor %> - <small class="text-mb gray-light-text">Bogotá - Colombia</small></small><br>
+						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
+					</div>
+					<div class="large-5 columns">
+						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
+						<small class="text-sm gray-light-text">Proceso Finalizado</small>
+					</div>
+				 </div>
 				 <% } else if (estado === window._tp.getState['rejected'] && mentor) { %>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 					<div class="large-1 mobile-12 columns center">
@@ -1318,11 +1334,22 @@
 
 						<div class="large-5 columns">
 						<small class="text-md white-text right"><i class="mdi mdi-clock gray-light-text"></i> &nbsp; Has solicitado este proceso de mentoria a  <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br><br>
-							<button class="full-width conclude__Mentoring btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-close"></i> Cancelar solicitud de mentoria </button>
+							<button class="full-width cancel__Mentoring btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-close"></i> Cancelar solicitud de mentoria </button>
 						</div>
 					</div>
 
 				<% } else if (estado === window._tp.getState['closed'] && emprendedor) { %>
+					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
+						<div class="large-1 mobile-12 columns">
+							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+						</div>
+						<div class="large-6 mobile-12 columns">
+							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
+							<small class="text-sm gray-light-text">Proceso Finalizado</small>
+						</div>
+					</div>
+				<% } else if (estado === window._tp.getState['finalized'] && emprendedor) { %>
 					<div class="rows panel rounded z-depth-1 columns gray-dark-bg">
 						<div class="large-1 mobile-12 columns">
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
@@ -1410,7 +1437,7 @@
 									</div>
 								</div>
 							</div>
-							<% } else if(estado == window._tp.getState['closed'] ){ %>
+							<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
 								<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 									<div class="row">
 										<div class="large-1 mobile-2 columns">
@@ -1446,7 +1473,7 @@
 
 							<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 								<?php if(Auth::check()): ?>
-									<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) ){ %>
+									<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) && (estado != window._tp.getState['finalized'])  ){ %>
 									<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ); ?>
 
 									<div class="textarea-post-discussion clearfix">
@@ -1505,7 +1532,7 @@
 											</div>
 										</div>
 									</div>
-									<% } else if(estado == window._tp.getState['closed'] ){ %>
+									<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
 										<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 										<div class="row">
 												<div class="large-1 mobile-2 columns">
@@ -1692,11 +1719,11 @@
 			</div>
 		<% } else { %>
 			<div class="large-1 mobile-2 columns">
-				<% if (typeof(estado)  !== 'undefined' && estado == window._tp.getState['pending'] ) { %>
+				<% if (typeof estado !== 'undefined' && estado == window._tp.getState['pending'] ) { %>
 					<span>
 						<i class="mdi mdi-clock sky-blue mdi-24px"></i>
 					</span>
-					<% } else { %>
+				<% } else { %>
 						<span>
 							<i class="mdi mdi-check sky-blue mdi-24px"></i>
 						</span>

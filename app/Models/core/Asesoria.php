@@ -257,7 +257,7 @@ class Asesoria extends Model {
 			$query->join('aprende.asesoria_institucion', function($join) {
 				$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
 					->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-					->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('closed'), Estado::getState('rejected') ]);
+					->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('finalized'), Estado::getState('closed'), Estado::getState('rejected') ]);
 			});
 		} else {
 			switch (Input::get('state')) {
@@ -282,6 +282,13 @@ class Asesoria extends Model {
 							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('closed')]);
 					});
 				break;
+				case Estado::getState('finalized'):
+					$query->join('aprende.asesoria_institucion', function($join) {
+						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('finalized')]);
+					});
+				break;
 				case Estado::getState('rejected'):
 					$query->join('aprende.asesoria_institucion', function($join) {
 						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
@@ -293,7 +300,7 @@ class Asesoria extends Model {
 					$query->join('aprende.asesoria_institucion', function($join) {
 						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
 							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('pending'), Estado::getState('closed') , Estado::getState('rejected')]);
+							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('finalized'), Estado::getState('pending'), Estado::getState('closed') , Estado::getState('rejected')]);
 					});
 			}
 		}
