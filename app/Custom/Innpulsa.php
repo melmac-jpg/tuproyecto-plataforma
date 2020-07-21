@@ -44,6 +44,8 @@ class Innpulsa
 
 	public static $evaluation_challenge_empodera_1_2 = 18;
 
+	public static $program_challenge_empodera_2020 = 471;
+
 	public static $challenge_empodera_2020 = 124;
 
 	public static $challenge_innpulsa_20 = 126;
@@ -1681,330 +1683,127 @@ class Innpulsa
 	 * Custom scoring Aldea 20
 	 */
 
-	 public static function date__4284_aldea20($usuario) {
+	public static function date__4283_aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
 		$query->select('texto_respuesta_encuesta');
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4284);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4283);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 
-		return $query->first()->texto_respuesta_encuesta;
-	 }
+		return $query->first();
+	}
 
-	 public static function getScoring__4392__Aldea20($usuario) {
+	public static function getScoring__4336__Aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
-		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
-		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->select('respuesta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4336);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7146, 7147]);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+		$query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 100000000');
+
+		return $query->first();
+	}
+
+	public static function getScoring__4342__Aldea20($usuario) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.texto_respuesta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4342);
+		$query->where('respuesta_encuesta.cor_codigo_opcion_encuesta', '=', 7174);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+
+		$total__score = 0;
+		$expected__response = 0;
+		if (self::getScoring__4336__Aldea20($usuario) != null) {
+			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta + 100000000;
+
+			if((int)$query->first()->texto_respuesta_encuesta >= $expected__response) {
+				$total__score = 10;
+			}
+		}
+
+		return $total__score;
+	}
+
+	public static function getScoring__4373__Aldea20($usuario) {
+		$query = RespuestaEncuesta::query();
+		$query->select('respuesta_encuesta.texto_respuesta_encuesta');
+		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7262);
+		$query->where('respuesta_encuesta.cor_codigo_opcion_encuesta', '=', 7269);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+		$query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta IN (102::varchar(255), 105::varchar(255))');
+		$data = $query->first();
+
+		return $data;
+	}
+
+	public static function getScoring__4392__Aldea20($usuario) {
+		$query = RespuestaEncuesta::query();
+		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_respuesta_encuesta) as value'));
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4392);
-		$query->where('respuesta_encuesta.codigo_usuario', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '!=', 7323);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+
 		return $query->first();
-	 }
+	}
 
-	 public static function getProfiles__4373__Aldea20(UsuarioEncuesta $userSurvey) {
-		$query = RespuestaEncuesta::query();
-		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_pregunta_encuesta) as total'));
-		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
-		$query->where('respuesta_encuesta.codigo_usuario', '=', $userSurvey->codigo_usuario);
-		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
-		$query->whereIn('respuesta_encuesta.texto_respuesta_encuesta', ['108', '112', '116']);
-
-		return $query->first()->total;
-	 }
-
-	 public static function getWomen__4373__Aldea20(UsuarioEncuesta $userSurvey) {
-		$query = RespuestaEncuesta::query();
-		$query->select(DB::raw('COUNT(respuesta_encuesta.codigo_pregunta_encuesta) as total'));
-		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
-		$query->where('respuesta_encuesta.codigo_usuario', '=', $userSurvey->codigo_usuario);
-		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
-		$query->where('respuesta_encuesta.texto_respuesta_encuesta', '=', '86');
-
-		return $query->first()->total;
-	 }
-
-	 public static function scoringAldea20(UsuarioEncuesta $userSurvey) {
-		$scoring__4373__profile = 0;
-		$scoring_4373__women = 0;
-		$scoring__4392 = isset(self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta)->value) ? 0 : -50;
+	public static function scoringAldea20(UsuarioEncuesta $userSurvey) {
 		$scoring_date = 0;
-		$date__4284 = self::date__4284_aldea20($userSurvey->codigo_usuario_encuesta);
-		$date_response = new DateTime($date__4284);
-		$today = new DateTime();
-		$diff__years = $today->diff($date_response);
-		if ($diff__years->y < 1 || $diff__years->y > 7) {
-			$scoring_date = -50;
+		$scoring_total_4336 = 0;
+		$scoring_total_4373 = 0;
+		$scoring_total_4392 = 0;
+		$scoring__4336 = self::getScoring__4336__Aldea20($userSurvey->codigo_usuario_encuesta);
+		$scoring__4342 = self::getScoring__4342__Aldea20($userSurvey->codigo_usuario_encuesta);
+		$scoring__4373 = self::getScoring__4373__Aldea20($userSurvey->codigo_usuario_encuesta);
+		$scoring__4392 = self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta);
+		$date__4283 = self::date__4283_aldea20($userSurvey->codigo_usuario_encuesta);
+		if ($date__4283 != null) {
+			$date_response = new DateTime($date__4283->texto_respuesta_encuesta);
+			$today = new DateTime();
+			$diff__years = $today->diff($date_response);
+			if ($diff__years->y > 1 || $diff__years->y < 7) {
+				$scoring_date = 10;
+			}
 		}
-
-		if(self::getProfiles__4373__Aldea20($userSurvey) === 3) {
-			$scoring__4373__profile = 10;
-		} else if(self::getProfiles__4373__Aldea20($userSurvey) === 2) {
-			$scoring__4373__profile = 6;
-		} else {
-			$scoring__4373__profile = -50;
+		if ($scoring__4336 != null) {
+			$scoring_total_4336 = 10;
 		}
-
-		if (self::getWomen__4373__Aldea20($userSurvey) > 0 && self::getWomen__4373__Aldea20($userSurvey) < 3) {
-			$scoring_4373__women = 10;
-		} else {
-			$scoring_4373__women = 0;
+		if ($scoring__4373 != null) {
+			$scoring_total_4373 = 10;
 		}
-
+		if ($scoring__4392->value > 0) {
+			$scoring_total_4392 = 10;
+		}
 		$query = RespuestaEncuesta::query();
 		$query->select(DB::raw('
 			SUM(
 				COALESCE(puntaje_respuesta_encuesta, 0) +
-				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4263 AND respuesta_encuesta.codigo_opcion_encuesta != 7015
-				THEN
-					-50
-				ELSE
-					0
-				END) +
-				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4282 AND respuesta_encuesta.codigo_opcion_encuesta != 7045
-				THEN
-					-50
-				ELSE
-					0
-				END
-				) +
-				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4298
-				THEN
-					( CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7069 OR respuesta_encuesta.codigo_opcion_encuesta = 7070
-					THEN
-						0
-					ELSE
-						-50
-					END
-					)
-				ELSE
-					0
-				END
-				) +
-				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4372 AND texto_respuesta_encuesta::INTEGER < 2
-				THEN
-					-50
-				ELSE
-					0
-				END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4374 AND respuesta_encuesta.cor_codigo_opcion_encuesta = 7269 AND respuesta_encuesta.codigo_opcion_encuesta = 7637
-					THEN
-						CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 7 THEN 10
-						ELSE
-							CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 3 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER <= 6
-							THEN
-							5
-							ELSE
-							0
-							END
-						END
-					ELSE
-					0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4373 AND respuesta_encuesta.cor_codigo_opcion_encuesta = 7269 AND respuesta_encuesta.codigo_opcion_encuesta = 7262
-					THEN
-						( CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 107
-						THEN
-							-50
-						ELSE
-							0
-						END
-						)
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4373 AND respuesta_encuesta.cor_codigo_opcion_encuesta IN (7270, 7271, 7272) AND respuesta_encuesta.codigo_opcion_encuesta = 7264 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER > 3
-					THEN
-						10
-					ELSE
-						0
-					END
-				) +
-				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4289 AND respuesta_encuesta.codigo_opcion_encuesta != 7034
+				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4263 AND respuesta_encuesta.codigo_opcion_encuesta = 7015
 				THEN
 					10
 				ELSE
 					0
-				END
-				) +
-				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta NOT IN ( 7137, 7138 )
-				THEN (
-						CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7139 THEN 4
-						ELSE
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7140 THEN 6
-							ELSE
-								CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7141 THEN 8
-								ELSE
-									CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7142 THEN 10
-									ELSE
-									0
-									END
-								END
-							END
-						END
-					)
-				ELSE
-					0
-				END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 4330 AND respuesta_encuesta.codigo_opcion_encuesta != 7133
-					THEN
-						(
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7134 THEN 3
-							ELSE
-								CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7135 THEN 7
-								ELSE
-									CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7136 THEN 10
-									ELSE
-									0
-									END
-								END
-							END
-						)
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4338 AND respuesta_encuesta.codigo_opcion_encuesta NOT IN ( 7154, 7155, 7161 )
-					THEN
-						(
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN (7156, 7158, 7160) THEN 5
-							ELSE
-								CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN (7159, 7157) THEN 10
-								ELSE
-								0
-								END
-							END
-						)
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4339 AND respuesta_encuesta.codigo_opcion_encuesta != 7163
-					THEN
-						10
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4351 AND respuesta_encuesta.codigo_opcion_encuesta NOT IN ( 7198, 7197 )
-					THEN
-						CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7199 THEN 5
-						ELSE
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN ( 7200, 7201, 7202 ) THEN 10
-							ELSE
-							0
-							END
-						END
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4357 AND respuesta_encuesta.codigo_opcion_encuesta != 7208
-					THEN
-						10
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4367
-					THEN
-						(
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN ( 7215, 7218 ) THEN 2
-							ELSE
-								CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN ( 7216, 7217, 7219  ) THEN 10
-								ELSE
-								0
-								END
-							END
-						)
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4368 AND respuesta_encuesta.codigo_opcion_encuesta != 7220
-					THEN
-						CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7221 THEN 5
-						ELSE
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN ( 7222, 7223, 7224 ) THEN 10
-							ELSE
-							0
-							END
-						END
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4389 AND respuesta_encuesta.codigo_opcion_encuesta NOT IN ( 7318, 7319, 7320 )
-					THEN
-						CASE WHEN respuesta_encuesta.codigo_opcion_encuesta IN ( 7315, 7317 ) THEN 2
-						ELSE
-							CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7314 THEN 5
-							ELSE
-								CASE WHEN respuesta_encuesta.codigo_opcion_encuesta = 7316 THEN 10
-								ELSE
-								0
-								END
-							END
-						END
-					ELSE
-						0
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4381 AND respuesta_encuesta.codigo_opcion_encuesta = 7302
-					THEN
-						0
-					ELSE
-						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4383 AND respuesta_encuesta.codigo_opcion_encuesta = 7304
-						THEN
-							2
-						ELSE
-							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4384 AND respuesta_encuesta.codigo_opcion_encuesta = 7306
-							THEN
-								5
-							ELSE
-								( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4385 AND respuesta_encuesta.codigo_opcion_encuesta = 7308
-								THEN
-									8
-								ELSE
-									( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4387 AND ( respuesta_encuesta.codigo_opcion_encuesta = 7310 OR respuesta_encuesta.codigo_opcion_encuesta = 7311 )
-									THEN
-										10
-									ELSE
-										0
-									END
-									)
-								END
-								)
-							END
-							)
-						END
-						)
-					END
-				) + (
-					CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4373 AND respuesta_encuesta.codigo_opcion_encuesta = 7267 AND respuesta_encuesta.cor_codigo_opcion_encuesta IN (7270, 7271, 7272)
-					THEN
-						(
-							CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 123 OR  respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 124 OR respuesta_encuesta.texto_respuesta_encuesta::INTEGER = 125
-							THEN
-								10
-							ELSE
-								0
-							END
-						)
-					ELSE
-						0
-					END
-				)
+				END ) +
+				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4282 AND respuesta_encuesta.codigo_opcion_encuesta = 7045
+				THEN 10
+				ELSE 0
+				END ) +
+				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4372 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER >= 2
+				THEN 10
+				ELSE 0
+				END )
 			) as total_scoring
 		'));
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4298, 4372, 4392]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_scoring;
-		return $scoring += ($scoring_date + $scoring__4392 + $scoring__4373__profile + $scoring_4373__women);
+		return $scoring += ($scoring_date + $scoring_total_4336 + $scoring__4342 + $scoring_total_4373 + $scoring_total_4392);
 	 }
 
 	/**
@@ -2062,7 +1861,7 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4218);
 		$query->where('respuesta_encuesta.codigo_usuario', '=', $user);
-		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);		
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 6922);
 		$ventas = $query->get();
 		$total = 0;
 		foreach($ventas as $venta){
@@ -2083,7 +1882,7 @@ class Innpulsa
 		return $query->first();
 	 }
 
-	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {	
+	 public static function scoreEmpodera2020(UsuarioEncuesta $userSurvey) {
 
 		$scoring_periodo = isset(Innpulsa::getScoringPeriodoVentasEmpodera2020($userSurvey->codigo_usuario)->value) ? -30 : 0;
 		$scoring_4252 = isset(Innpulsa::getScoring__4252__Empodera2020($userSurvey->codigo_usuario)->value) ? 5 : 0;
@@ -2153,7 +1952,7 @@ class Innpulsa
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
 						THEN 
-							-30			
+							-15			
 						ELSE 
 							0 
 					END) +
@@ -2173,7 +1972,33 @@ class Innpulsa
 		$scoring = $query->first()->total_evaluation;
 		$scoring += ( $scoring_4252 + $scoring_4251 + $scoring_women + $scoring_sales + $scoring_fecha_constitucion + $scoring_periodo);
 		return $scoring;
-	 }
+	}
+
+	public static function validateAssignPhaseTwoEmpodera2020(UsuarioEncuesta $userSurvey){
+		
+		$score = $userSurvey->puntaje_total_encuesta;
+
+		if($score >= 0){
+
+			// Consultar registro_fase_usuario con el detalle voucher por medio del codigo de usuario
+			$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->where('codigo_convocatoria',Innpulsa::$program_challenge_empodera_2020)->first();
+			$fase = RegistroFaseUsuario::where('codigo_registro_convocatoria',$registro_convocatoria->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('empodera2020_register'))->first();
+
+			if($fase instanceof RegistroFaseUsuario){				
+
+				$juries = collect([352236,360448]);
+
+				// Insert Assignment
+				$assignment = new AsignacionJurado;				
+				$assignment->codigo_usuario =  $juries->random();				
+				$assignment->codigo_estado = Estado::getState('active');
+				$assignment->fecha_asignacion_jurado = date('Y-m-d');
+				$assignment->hora_asignacion_jurado = date('H:i:s');
+				$assignment->codigo_registro_fase_usuario = $fase->codigo_registro_fase_usuario;
+				$assignment->save();				
+			}
+		}		
+	}
 
 	/**
 	 * Custom scoring reto 1.2.

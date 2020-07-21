@@ -507,7 +507,7 @@ class EncuestaController extends Controller
 					// custom actions after insert survey
 
 					if ($request->has('ended')) {
-						$survey->callback($user, $request, $userSurvey);						
+						$survey->callback($user, $request, $userSurvey);
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
@@ -527,6 +527,8 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
+						// DB::rollback();
+						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
 					
 					// DB::rollback();

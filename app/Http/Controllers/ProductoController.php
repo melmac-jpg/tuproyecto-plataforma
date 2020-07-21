@@ -35,11 +35,11 @@ class ProductoController extends Controller {
 	 */
 	public function index()
 	{
-		if(Request::ajax()){	
-			if(Request::has('user')){				
+		if(Request::ajax()){
+			if(Request::has('user')){
 				return Response::json(Producto::productsByUser());
 			}
-			if(Request::has('list') || Request::has('dataId')){			
+			if(Request::has('list') || Request::has('dataId')){
 				return Response::json(Producto::productsList());
 			}
 
@@ -177,7 +177,7 @@ class ProductoController extends Controller {
 
 		if (Request::ajax()) {
             $response = Producto::buildProduct($product);
-            $response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
+			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
             return Response::json($response);
         }
 
@@ -233,10 +233,15 @@ class ProductoController extends Controller {
 
 			// Validate users update product
 			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
-
 				DB::beginTransaction();
 	        	try {
-		            $product->fill($data);
+					$product->fill($data);
+
+					// seg_codigo_usuario
+					if(isset($data['seg_codigo_usuario'])) {
+						$product->seg_codigo_usuario = $data['seg_codigo_usuario'];
+					}
+
 					// Domicile
 					$product->domicilio_producto = false;
 					if(Input::has('domicilio_producto')) {
