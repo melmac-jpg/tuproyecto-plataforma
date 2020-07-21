@@ -91,7 +91,7 @@ class Promocion extends Model
 		});
 
 		if(!isset($filters['type'])){
-            $query->where('detalle_promocion.codigo_estado', Estado::getState('active'));
+			$query->whereRaw('detalle_promocion.codigo_estado = '.Estado::getState('active').' OR promocion.codigo_estado = '.Estado::getState('active'));
 		}
 
 		if(isset($filters['type']) && $filters['type'] == 'owner'){
