@@ -41933,7 +41933,6 @@ app || (app = {});
 		* get results of marketplace promotions
 		*/
 		getPromotions: function () {
-
 			if( this.marketplacePromotionsListView instanceof Backbone.View ) {
 				this.marketplacePromotionsListView.stopListening();
 				this.marketplacePromotionsListView.undelegateEvents();
