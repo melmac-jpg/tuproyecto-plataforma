@@ -235,7 +235,7 @@ app || (app = {});
                 this.$wrapperMentoringAll.append( view.render().el );
             }
 
-            if (attributes.codigo_estado === window._tp.getState['finished']) {
+            if (attributes.codigo_estado === window._tp.getState['finalized']) {
                 var view = new app.MentoringQuestionItemView({
                     model: model,
                     parameters: {
