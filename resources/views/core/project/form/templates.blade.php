@@ -300,7 +300,7 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns">
-				<textarea name="biografia_usuario" rows="4" placeholder="Ingresa un resumen" class="edit-field-text materialize-textarea" required data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea name="biografia_usuario" rows="4" placeholder="Ingresa un resumen" class="edit-field-text materialize-textarea" required data-abide-validator="maxWords" data-maxlen="200"><%- typeof biografia_usuario != 'undefined' ? biografia_usuario : '' %></textarea>
 			</div>
 			<div class="mobile-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -628,7 +628,7 @@
 	<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> {!! isset($biografia) ? $biografia : '' !!}  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(biografia_usuario) && biografia_usuario.length ? biografia_usuario : '' %>  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>

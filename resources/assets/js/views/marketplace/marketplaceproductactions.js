@@ -154,11 +154,12 @@ app || (app = {});
             e.preventDefault();
 
             var data = {
-                'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'),
                 'add_request': true,
                 '_token': $('meta[name="csrf-token"]').attr('content')
             };
+
+            _.extend(data, this.model.toJSON());
+
 
             this.model.save( data, {patch: true, wait:true} );
         },

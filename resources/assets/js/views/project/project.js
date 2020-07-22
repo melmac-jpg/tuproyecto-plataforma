@@ -645,7 +645,7 @@ app || (app = {});
 		},
 
 		onGetPrograms: function (e) {
-			
+
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'convocatorias'}), {trigger: false, replace: true} );
@@ -824,8 +824,9 @@ app || (app = {});
 		*/
 		renderInfoSummary: function (model, value, opts) {
 		    var attributes = this.model.toJSON();
-		    var biografia = attributes.biografia_usuario.replace(/<\/?[^>]+(>|$)/g, "");
-            attributes.biografia_usuario = biografia;
+            var biografia = attributes.biografia_usuario || '' ;
+
+            attributes.biografia_usuario = biografia.replace(/<\/?[^>]+(>|$)/g, "");
 			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary( this.model.toJSON() ) );
 			this.ready();
 		},
@@ -880,7 +881,7 @@ app || (app = {});
 		onBack: function(e){
 		    e.preventDefault();
 		},
-		
+
 		onUserVote: function(e) {
 			e.preventDefault();
 
