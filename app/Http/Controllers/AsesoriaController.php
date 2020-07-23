@@ -323,18 +323,19 @@ class AsesoriaController extends Controller {
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
+
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
-
-		if($advice->mentor == Auth::user()->codigo_usuario){
-			if($advice->codigo_estado == Estado::getState('pending')){
+		
+		if($advice->mentor == Auth::user()->codigo_usuario){			
+			if($advice->codigo_estado == Estado::getState('pending')){				
 				DB::beginTransaction();
-				try {
+				try {					
 					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
 					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
-					    ->update(['codigo_estado' => Estado::getState('active')]);
-
+					    ->update(['codigo_estado' => Estado::getState('active')]);					
+					
 					// Send notification
 					$data = [];
 					$data['_template'] = 'emails.mentoring.acceptadvice';
@@ -345,7 +346,7 @@ class AsesoriaController extends Controller {
 					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
-
+					
                     // Broadcasting event
                     event(new Notification([
                         'title' => 'Solicitud de mentoría aceptada',
@@ -354,8 +355,8 @@ class AsesoriaController extends Controller {
                         'receivedBy' => $advice->emprendedor,
                         'module' => Modulo::getModule('mentoring'),
                         'resource' => $advice->codigo_asesoria
-                    ]));
-
+					]));
+				
 					// Commit Transaction
 					DB::commit();
 					return redirect()->route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
