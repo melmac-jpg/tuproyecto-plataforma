@@ -951,7 +951,7 @@
 				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
 					<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>"   data-tooltip aria-haspopup="true" title="Evaluación Pendiente">
 						<i class="mdi mdi-24px mdi-check-all sky-blue-text"><small class="text-sm tiny-text">Evaluación Pendiente</small></i>
-					</a>	
+					</a>
 				<% } else { %>
 					<span  data-tooltip aria-haspopup="true" title="Proceso Finalizado">
 						<i class="mdi mdi-24px mdi-check-all gray-base-text"><small class="text-sm tiny-text">Finalizado</small></i>
@@ -1415,6 +1415,64 @@
 									</div>
 								<% } %>
 							</div>
+							<div class="panel z-depth-1">
+								<div class="panel-header">
+									<h3 class="thin-header inst-color-secondary"> Documentos adjuntos</h3>
+									<% if( estado == window._tp.getState['pending'] ){ %>
+									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
+										<div class="row">
+											<div class="large-1 mobile-2 columns">
+												<span>
+													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
+												</span>
+											</div>
+											<div class="large-11 mobile-10 columns">
+												<% if (mentor) { %>
+												<p class="text-md gray-light-text">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
+												<% } else { %>
+												<p class="text-md gray-light-text">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
+												<% } %>
+											</div>
+										</div>
+									</div>
+									<% } else if(estado == window._tp.getState['rejected'] ){ %>
+									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
+										<div class="row">
+											<div class="large-1 mobile-2 columns">
+												<span>
+													<i class="mdi mdi-close gray-light-text mdi-24px"></i>
+												</span>
+											</div>
+											<div class="large-11 mobile-10 columns">
+												<% if (mentor) { %>
+												<p class="text-md gray-light-text">Rechazaste la solicitud de mentoria de <%- short_name_emprendedor %> </p>
+												<% } else { %>
+												<p class="text-md gray-light-text">La mentoría fue rechazada por <%- short_name_mentor %>  </p>
+												<% } %>
+											</div>
+										</div>
+									</div>
+									<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
+									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
+										<div class="row">
+											<div class="large-1 mobile-2 columns">
+													<span>
+														<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
+													</span>
+											</div>
+											<div class="large-11 mobile-10 columns">
+												<p class="text-md gray-light-text">El proceso de mentoría finalizó</p>
+											</div>
+										</div>
+									</div>
+									<% } else { %>
+									<section id="wrap-documents" class="">
+										
+									</section>
+									<% } %>
+
+								</div>
+							</div>
 						</div>
 						<p class="label single gray-base-text right">Última actividad de <strong class="gray-dark-text"><%- short_name_emprendedor %></strong> hace <span class="bold-text gray-dark-text"><%- ultimo_ingreso_emprendedor_ago %></span></p>
 						<div class="large-6 columns">
@@ -1494,65 +1552,7 @@
 							<% } %>
 						</div>
 					</div>
-					<div class="large-6 left columns">
-						<div class="panel z-depth-1">
-							<div class="panel-header">
-								<h3 class="thin-header inst-color-secondary"> Documentos adjuntos</h3>
-								<% if( estado == window._tp.getState['pending'] ){ %>
-									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
-										<div class="row">
-											<div class="large-1 mobile-2 columns">
-												<span>
-													<i class="mdi mdi-clock gray-light-text mdi-24px"></i>
-												</span>
-											</div>
-											<div class="large-11 mobile-10 columns">
-												<% if (mentor) { %>
-												<p class="text-md gray-light-text">Acepta la solicitud de mentoria de <%- short_name_emprendedor %> para comenzar a chatear</p>
-												<% } else { %>
-												<p class="text-md gray-light-text">Esperando aceptación de mentoria de <%- short_name_mentor %> para comenzar a chatear</p>
-												<% } %>
-											</div>
-										</div>
-									</div>
-								<% } else if(estado == window._tp.getState['rejected'] ){ %>
-									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
-										<div class="row">
-											<div class="large-1 mobile-2 columns">
-												<span>
-													<i class="mdi mdi-close gray-light-text mdi-24px"></i>
-												</span>
-											</div>
-											<div class="large-11 mobile-10 columns">
-												<% if (mentor) { %>
-												<p class="text-md gray-light-text">Rechazaste la solicitud de mentoria de <%- short_name_emprendedor %> </p>
-												<% } else { %>
-												<p class="text-md gray-light-text">La mentoría fue rechazada por <%- short_name_mentor %>  </p>
-												<% } %>
-											</div>
-										</div>
-									</div>
-									<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
-										<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
-										<div class="row">
-												<div class="large-1 mobile-2 columns">
-													<span>
-														<i class="mdi mdi-check-all gray-light-text mdi-24px"></i>
-													</span>
-												</div>
-												<div class="large-11 mobile-10 columns">
-													<p class="text-md gray-light-text">El proceso de mentoría finalizó</p>
-												</div>
-											</div>
-										</div>
-									<% } else { %>
-										<section id="wrap-documents" class="">
-											
-										</section>
-									<% } %>
 
-							</div>
-						</div>
 					</div>
 				</div>
 
