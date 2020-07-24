@@ -61,7 +61,8 @@
 							<i class="mdi mdi-lock prefix"></i>
 							{!! Form::password('password', [
 								'class' => 'validate',
-								'required' => 'required'
+								'required' => 'required', 
+								'autocomplete' => 'off'
 							])
 							!!}
 							<label for="password" data-error="Campo obligatorio.">Contraseña</label>
