@@ -2,7 +2,7 @@
 
 return [
 	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
-	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.
 	<br><br>
 	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
     'register' => [
@@ -158,7 +158,7 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'	
+			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
         'btn-close-mentoring-question'=>'Finalizar Mentoría',
@@ -358,6 +358,17 @@ return [
 		'inscription' => 'Inscribirme a este curso',
 		'filter'=> [
 			'title' => 'Cursos'
+		],
+		'sidecourse'=> [
+			'discussion' => [
+				'title' => 'CONVERSACIONES'
+			],
+			'students' => [
+				'title' => 'ESTUDIANTES'
+			],
+			'developer' => [
+				'title' => 'DESARROLLADORES'
+			]
 		]
     ]
 ];

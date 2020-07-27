@@ -12,9 +12,20 @@ return [
 		],
 		'payment' => 'De pago',
 		'free' => 'Gratis',
-		'inscription' => 'Inscribirme a este curso',
+		'inscription' => 'Ingrese al modulo',
 		'filter'=> [
 			'title' => 'Cursos'
+		],
+		'sidecourse'=> [
+			'discussion' => [
+				'title' => 'COMENTARIOS'
+			],
+			'students' => [
+				'title' => 'PARTICIPANTES'
+			],
+			'developer' => [
+				'title' => 'DOCENTES'
+			]
 		]
     ]
 ];
