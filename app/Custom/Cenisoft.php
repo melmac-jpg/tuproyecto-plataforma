@@ -431,4 +431,26 @@ class Cenisoft
 			return $response;
 		}
 	}
+
+		/**
+	 * Custom evaluate subscription.
+	 */
+	public static function subscription($request, Usuario $user) {
+		$response = new \stdClass();
+		$response->success = false;
+
+		if(in_array($request->segment(1), ['aprende'])) {
+			$course = Curso::getCourseUrl($request->segment(4));
+			if($course->curso_gratis) {
+				$response->success = true;
+				return $response;
+			}
+		}
+
+		if( $user->hasRole('asociado') ){
+			$response->success = true;
+		}
+		
+		return $response;
+	}
 }
