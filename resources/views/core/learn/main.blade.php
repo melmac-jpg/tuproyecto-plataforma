@@ -441,7 +441,7 @@
 									<% if(curso_gratis) { %>
 										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue radius xmedium register-course">{{ transtp('learn.inscription') }}</a>
 									<% }else{ %>
-										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium {{ Auth::check() && Auth::user()->hasRole('asociado') ? 'register-course' : '' }}">Inscribirme a este curso</a>
+										<a href="<%- window.Misc.urlFull( Route.route('aprende.contenido', { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) ) %>" class="button sky-blue expand radius xmedium {{ Auth::check() && Auth::user()->hasRole('asociado') ? 'register-course' : '' }}">{{ transtp('learn.inscription') }}</a>
 									<% } %>
 								@endif
 							<% } %>
@@ -558,13 +558,13 @@
 					<div class="course-interactive-nav radius with-title">
 						<ul class="nav-interactive title-panel" data-tab>
 							<li class="tab-title active text-center">
-								<a href="#wrapper-course-discussion">CONVERSACIONES</a>
+								<a href="#wrapper-course-discussion">{{ transtp('learn.sidecourse.discussion.title')}}</a>
 							</li>
 							<li class="tab-title text-center">
-								<a href="#side-course-students">ESTUDIANTES</a>
+								<a href="#side-course-students">{{ transtp('learn.sidecourse.students.title')}}</a>
 							</li>
 							<li class="tab-title text-center">
-								<a href="#side-course-developer">DESARROLLADORES</a>
+								<a href="#side-course-developer">{{ transtp('learn.sidecourse.developer.title')}}</a>
 							</li>
 							<li class="tab-title spacing show-only-for-medium-up">
 							</li>
