@@ -13,7 +13,7 @@ use App\RegistroSesion;
 use App\RespuestaEncuesta;
 use App\Usuario;
 use App\UsuarioEncuesta;
-use App\VerPregEncuesta;
+use App\VerPregEncuesta, App\Curso;
 use Illuminate\Support\Collection;
 use TuProyecto;
 use Auth, Log, DB, URL, App, AWS;
@@ -440,7 +440,7 @@ class Cenisoft
 		$response->success = false;
 
 		if(in_array($request->segment(1), ['aprende'])) {
-			$course = Curso::getCourseUrl($request->segment(4));
+			$course = Curso::getCourseUrl($request->segment(3));
 			if($course->curso_gratis) {
 				$response->success = true;
 				return $response;

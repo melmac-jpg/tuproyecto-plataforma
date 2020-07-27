@@ -306,7 +306,7 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
 
-		//Prefix Curso
+		//Prefix tema
 		Route::group(['prefix' => 'tema', 'as' => 'tema.'], function()
 		{
 			Route::resource('adjunto', 'AdjuntoTemaController', ['only' => ['index', 'update']]);
