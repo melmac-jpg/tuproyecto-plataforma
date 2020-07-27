@@ -359,6 +359,7 @@ return [
 		'filter'=> [
 			'title' => 'Cursos'
 		],
+		'relevantcourses'=> 'Cursos Destacados',
 		'sidecourse'=> [
 			'discussion' => [
 				'title' => 'CONVERSACIONES'

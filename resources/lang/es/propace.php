@@ -4,18 +4,19 @@ return [
 	// Aprende
     'learn' => [
         'type' => [
-            'courses' => 'Programa de formación',
-            'webinars'=> 'Capacitaciones',
-            'conferences'=>'Conferencias',
+            'courses' => 'Programa de formación a cuidadores',
+            'webinars'=> 'Plan de capacitaciones',
+            'conferences'=>'Capacítese con nuestros aliados',
             'certificates'=>'Certificados',
 			'mycontent'=>'Mi contenido'
 		],
-		'payment' => 'De pago',
-		'free' => 'Gratis',
+		'payment' => 'Formales',
+		'free' => 'No formales',
 		'inscription' => 'Ingrese al modulo',
 		'filter'=> [
-			'title' => 'Cursos'
+			'title' => 'Cuidadores'
 		],
+		'relevantcourses'=> 'Módulos Recientes',
 		'sidecourse'=> [
 			'discussion' => [
 				'title' => 'COMENTARIOS'
