@@ -10,12 +10,13 @@ return [
             'certificates'=>'Certificados',
 			'mycontent'=>'Mi contenido'
 		],
-		'payment' => 'De pago',
-		'free' => 'Gratis',
+		'payment' => 'Formales',
+		'free' => 'No formales',
 		'inscription' => 'Ingrese al modulo',
 		'filter'=> [
-			'title' => 'Cursos'
+			'title' => 'Cuidadores'
 		],
+		'relevantcourses'=> 'Módulos Recientes',
 		'sidecourse'=> [
 			'discussion' => [
 				'title' => 'COMENTARIOS'
