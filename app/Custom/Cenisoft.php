@@ -403,4 +403,32 @@ class Cenisoft
 		$result->total_grupos = $totalGroups;
 		return $result;
 	}
+
+	/**
+	 * Verify account.
+	 */
+	public static function verifyaccount(Usuario $user)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+		$response->message = null;
+		$response->button = null;
+		$response->link = null;
+
+		try {
+			// Evaluate status
+			$response->message = "¡Te damos nuevamente una cordial bienvenida!<br><br>Afíliate a FEDESOFT para acceder a este y otros beneficios de nuestra red. Déjanos tus datos y te contactaremos para ayudarte.";
+			$response->link = "https://afiliaciones.fedesoft.org/";
+			$response->text = "Registrate Aquí";
+
+		}catch(\Exception $e) {
+			Log::error(sprintf('%s:%s', 'Cenisoft verifyaccount', $e->getMessage()));
+
+			$response->success = false;
+			$response->button = "INTERTARLO DE NUEVO";
+			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la Coomeva, puedes intentarlo de nuevo.";
+		} finally {
+			return $response;
+		}
+	}
 }
