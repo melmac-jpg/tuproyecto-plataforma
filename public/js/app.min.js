@@ -63312,12 +63312,9 @@ var app = app || {};
                     infinite: false,
                     speed: 350,
                     cssEase: 'ease',
-                    arrows: true,
-                    centerPadding: '0px',
+                    arrows: false,
                     adaptiveHeight: true,
-                    verticalSwiping: false,
-                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-                    nextArrow: '<button type="button" class="slick-next">Next</button>'
+                    verticalSwiping: false
                     // pauseOnDotsHover: true
                 },
                 '.slick-browse-events': {
@@ -63737,7 +63734,7 @@ var app = app || {};
                     var $el = $(el),
                         defaults = {},
                         settings = {};
-                    
+
                     // set limit scroll
                     if( $el.is('[data-limitscroll]') ){
                         defaults['bottomSpacing'] = $el.data('limitscroll');
