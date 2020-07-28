@@ -23,7 +23,7 @@ class PagoCompraController extends Controller
         $this->middleware('ability:super-admin,view,marketplace');
         $this->middleware('ability:super-admin,purchase,marketplace');
         $this->middleware('pasos_compra');
-        $this->middleware('subscription');
+        //$this->middleware('subscription');
     }
 
     /**

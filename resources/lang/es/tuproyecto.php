@@ -2,7 +2,7 @@
 
 return [
 	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
-	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.
 	<br><br>
 	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
     'register' => [
@@ -360,6 +360,18 @@ return [
 		'inscription' => 'Inscribirme a este curso',
 		'filter'=> [
 			'title' => 'Cursos'
+		],
+		'relevantcourses'=> 'Cursos Destacados',
+		'sidecourse'=> [
+			'discussion' => [
+				'title' => 'CONVERSACIONES'
+			],
+			'students' => [
+				'title' => 'ESTUDIANTES'
+			],
+			'developer' => [
+				'title' => 'DESARROLLADORES'
+			]
 		]
     ]
 ];

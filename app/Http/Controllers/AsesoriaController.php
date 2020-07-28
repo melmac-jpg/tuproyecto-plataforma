@@ -313,7 +313,7 @@ class AsesoriaController extends Controller {
 			}
 			return redirect('/mentoria/preguntas');
 		} else if($advice->emprendedor == Auth::user()->codigo_usuario){
-			
+
 			return redirect('/mentoria/preguntas');
 		}
 		abort(403);
@@ -335,6 +335,7 @@ class AsesoriaController extends Controller {
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
+
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
@@ -358,7 +359,7 @@ class AsesoriaController extends Controller {
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
 
-                    //Broadcasting event
+                    // Broadcasting event
                     event(new Notification([
                         'title' => 'Solicitud de mentoría aceptada',
                         'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
@@ -366,7 +367,7 @@ class AsesoriaController extends Controller {
                         'receivedBy' => $advice->emprendedor,
                         'module' => Modulo::getModule('mentoring'),
                         'resource' => $advice->codigo_asesoria
-                    ]));
+					]));
 
 					// Commit Transaction
 					DB::commit();

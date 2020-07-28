@@ -33,6 +33,24 @@ class Subscription
 					            }
 								return redirect()->route('precios');
 		    				}
+						break;
+						case Institucion::getInstitution('compensar'):
+		    				$response = RedCoomeva::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
+						break;
+						case Institucion::getInstitution('cenisoft'):
+		    				$response = RedCoomeva::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
 	    				break;
 
 	    				default:

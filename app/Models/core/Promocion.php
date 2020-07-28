@@ -107,7 +107,7 @@ class Promocion extends Model
 
 		// Get posts
     	$query->skip($filters['offset'])->take($filters['limit']);
-		$query->orderBy('promocion.codigo_promocion', 'desc');
+		$query->orderBy('promocion.codigo_promocion', 'asc');
 		$data = $query->get();
 
 		if(count($data) > 0) {

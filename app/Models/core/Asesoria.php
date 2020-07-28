@@ -301,7 +301,7 @@ class Asesoria extends Model {
 						$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
 							->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 							->whereIn('asesoria_institucion.codigo_estado',[Estado::getState('active'), Estado::getState('finalized'), Estado::getState('pending'), Estado::getState('closed') , Estado::getState('rejected')]);
-						
+
 						});
 			}
 		}
