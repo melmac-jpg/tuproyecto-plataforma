@@ -65,7 +65,7 @@ class CartaCompromisoController extends Controller
 			Log::error(sprintf('%s:%s: %s', 'App\Http\Controllers\CartaCompromisoController@store',$errormsg, $codigo_carta_compromiso));
 			abort(500);
 		}
-		
+
 		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
 		if(!$registrofase instanceof RegistroFaseUsuario) {
 			$errormsg = "Error recuperando el registro de fase de usuario de codigo";
@@ -86,14 +86,14 @@ class CartaCompromisoController extends Controller
 			$commitment->save();
 			$registrofase->codigo_estado = Estado::getState('linked');
 			$registrofase->save();
-			
+
 			switch ($registrofase->codigo_fase) {
-				case Fase::getIdPhase('three_challenge'): 
+				case Fase::getIdPhase('three_challenge'):
 					$llave_deacceso = DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
 						->where('codigo_registro_fase_usuario', '=', $registrofase->codigo_registro_fase_usuario)
 						->where('codigo_estado', '=', Estado::getState('pending'))
 						->first();
-	
+
 					if(!$llave_deacceso instanceof DetalleVoucher) {
 						throw new \Exception("Error recuperando llave de acceso");
 					}
@@ -109,12 +109,12 @@ class CartaCompromisoController extends Controller
 					break;
 
 			}
-	
-			
+
+
 			// Commit Transaction
 			DB::commit();
 			switch ($registrofase->codigo_fase) {
-				case Fase::getIdPhase('three_challenge'): 
+				case Fase::getIdPhase('three_challenge'):
 					return redirect()->route('marketplace.index');
 				break;
 			}
@@ -136,7 +136,8 @@ class CartaCompromisoController extends Controller
 	public function show($id)
 	{
 		//Decrypt src-params
-		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
+		//list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
+		$codigo_carta_compromiso = $id;
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
 		}
@@ -144,74 +145,74 @@ class CartaCompromisoController extends Controller
 		$dataCommitment = CartaCompromisoCompra::getDataCommitment($codigo_carta_compromiso);
 		if($dataCommitment instanceof RegistroFaseUsuario)
 		{
-			//dd($dataCommitment); 
+			//dd($dataCommitment);
 
 			switch ($dataCommitment->codigo_fase) {
-				case Fase::getIdPhase('three_challenge'): 
-				case Fase::getIdPhase('four_challenge'): 	
+				case Fase::getIdPhase('three_challenge'):
+				case Fase::getIdPhase('four_challenge'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement', ['module'  => '/marketplace']) )
 					{
 						$data = [];
 						$data['data'] = $dataCommitment;
 						$data['title'] = "Carta de compromiso";
-		
+
 						// Date of aceptation
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
 						//dd($dataCommitment);
 						// Get Register phase two for the categories
 						$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
-						
-						
-						
+
+
+
 						$data['categories'] = CategoriaProducto::getCategoriesListPdf($oldRegister->codigo_registro_fase_usuario);
 						$data['valor_llave_acceso'] = $dataCommitment->valor_asignacion_rfu;
 						$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($dataCommitment->valor_asignacion_rfu, 'PESOS M/CTE');
-		
+
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
-		
+						//dd($data);
 						switch ($dataCommitment->codigo_clase_emprendimiento) {
 							case ClaseEmprendimiento::getTypeClass('project'):
 								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());
 							break;
-		
+
 							case ClaseEmprendimiento::getTypeClass('company'):
 								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
 							break;
 						}
-		
+
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
 					break;
-				case Fase::getIdPhase('empodera2020_two'): 	
+				case Fase::getIdPhase('empodera2020_two'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement') )
 					{
 						$data = [];
 						$data['data'] = $dataCommitment;
 						$data['title'] = "Carta de compromiso";
-		
+
 						// Date of aceptation
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
 						 //       s dd($data);
 						// Get Register phase two for the categories
-						
-						
-		
+
+
+
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
 						$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
-		
+
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
 					break;
-						
-				
+
+
 				default:
 					abort(403);
 					break;
-			
+
 
 			}
 			abort(403);
