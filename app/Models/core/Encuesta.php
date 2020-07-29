@@ -387,7 +387,6 @@ class Encuesta extends Model {
 			}
 		}
 
-      
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
 
@@ -397,7 +396,7 @@ class Encuesta extends Model {
         $userSurvey->puntaje_total_encuesta = $total_score;
         $userSurvey->fecha_fin_usuario_encuesta = date('Y-m-d H:i:s');
 		$userSurvey->save();
-        
+
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
 		{
@@ -448,7 +447,7 @@ class Encuesta extends Model {
         if (in_array($this->codigo_encuesta, [Bolivar::$survey_emprende_2020])) {
         	Bolivar::sendMailEndApplication($user);
         }
-         
+
         return true;
    	}
 
@@ -463,7 +462,7 @@ class Encuesta extends Model {
 		}
 
 		// Validate score survey
-		$this->validateScore($userSurvey);		
+		$this->validateScore($userSurvey);
 
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria')) {
