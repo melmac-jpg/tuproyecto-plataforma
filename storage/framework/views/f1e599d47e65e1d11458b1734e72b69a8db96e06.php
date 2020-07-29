@@ -548,7 +548,7 @@
 									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 								</div>
 							</li>
-						</ul>   
+						</ul>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">

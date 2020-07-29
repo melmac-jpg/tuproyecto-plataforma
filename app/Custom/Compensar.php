@@ -2,7 +2,7 @@
 
 namespace App\Custom;
 
-use App\UsuarioEncuesta, App\Estado, App\Encuesta, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\Usuario, App\RespuestaEncuesta, App\VerPregEncuesta;
+use App\UsuarioEncuesta, App\Estado, App\Encuesta, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\Usuario, App\RespuestaEncuesta, App\VerPregEncuesta, App\Curso;
 use JpGraph\JpGraph, RadarGraph, RadarPlot, DB, TuProyecto, App, GuzzleHttp\Client, Log, AWS, SendEmail;
 use Illuminate\Support\Collection;
 
@@ -303,16 +303,15 @@ class Compensar
 		}
 	}
 
-		/**
+	/**
 	 * Custom evaluate subscription.
 	 */
 	public static function subscription($request, Usuario $user) {
 		$response = new \stdClass();
 		$response->success = false;
-
-		if(in_array($request->segment(1), ['aprende'])) {
-			$course = Curso::getCourseUrl($request->segment(4));
-			if($course->curso_gratis) {
+		if(in_array($request->segment(1), ['aprende'])) {			
+			$course = Curso::getCourseUrl($request->segment(3));
+			if($course->curso_gratis) {				
 				$response->success = true;
 				return $response;
 			}
