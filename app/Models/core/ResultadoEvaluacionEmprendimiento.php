@@ -90,6 +90,13 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_aldea_20:
 				$score = Innpulsa::scoreEvaluationAldea20($register);
 				if ($score > 0) {
+					$register->codigo_estado = Estado::getState('returned');
+					$register->visualizacion_usuario = true;
+					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
+					$register->notificacion_registro_fase_usuario = true;
+					$register->seg_codigo_usuario = 45352;
+					$register->save();
+
 					$registerPhase = new RegistroFaseUsuario();
 					$registerPhase->codigo_fase = Fase::getIdPhase('moment_3__Aldea20');
 					$registerPhase->codigo_estado = Estado::getState('active');
@@ -97,9 +104,11 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$registerPhase->fecha_registro_fase_usuario = date('Y-m-d');
 					$registerPhase->hora_registro_fase_usuario = date('H:i:s');
 					$registerPhase->codigo_registro_convocatoria = $register->codigo_registro_convocatoria;
+					$registerPhase->notificacion_registro_fase_usuario = false;
+					$registerPhase->visualizacion_usuario = false;
 					$registerPhase->save();
 				} else {
-					$register->codigo_estado = Estado::getState('finalized');
+					$register->codigo_estado = Estado::getState('returned');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -113,7 +122,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$data['_subject'] = 'Resultados de evaluación';
 					$data['_to'] = $data_user->correo_electronico;
 					$data['_emprendimiento'] = $data_user->emprendimiento;
-					$data['_fecha_aplicacion'] = date("d-m-Y",strtotime($data_user->fecha_registro_convocatoria."+ 12 month"));
+					$data['_fecha_aplicacion'] = date("Y-m-d",strtotime($data_user->fecha_registro_convocatoria."+ 180 days"));
 					$data['_to_name'] = ucwords(strtolower($data_user->nombre_usuario));
 					SendEmail::notification($data);
 				}
