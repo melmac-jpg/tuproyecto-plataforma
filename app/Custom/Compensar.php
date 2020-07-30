@@ -2,9 +2,10 @@
 
 namespace App\Custom;
 
-use App\UsuarioEncuesta, App\Estado, App\Encuesta, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\Usuario, App\RespuestaEncuesta, App\VerPregEncuesta, App\Curso;
+use App\UsuarioEncuesta, App\Estado, App\Encuesta, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\Usuario, App\RespuestaEncuesta, App\VerPregEncuesta, App\Curso, App\Entidad;
 use JpGraph\JpGraph, RadarGraph, RadarPlot, DB, TuProyecto, App, GuzzleHttp\Client, Log, AWS, SendEmail;
 use Illuminate\Support\Collection;
+use Auth;
 
 class Compensar
 {
@@ -315,6 +316,17 @@ class Compensar
 				$response->success = true;
 				return $response;
 			}
+		}
+
+		if(in_array($request->segment(1), ['proyecto'])) {
+			if($request->segment(2)!="create" && $request->segment(2)!=""){
+				$proyecto = Entidad::getEntityUrl($request->segment(2));
+				if($proyecto->seg_codigo_usuario == Auth::user()->codigo_usuario){
+					if( $user->hasRole('seller') ){
+						$response->success = true;
+					}
+				}
+			}			
 		}
 
 		if( $user->hasRole('asociado') ){
