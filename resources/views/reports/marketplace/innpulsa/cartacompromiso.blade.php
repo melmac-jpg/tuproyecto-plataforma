@@ -25,16 +25,16 @@
 	<p class="justify"> <b> OCTAVA: </b> Qué en cumplimiento de sus objetivos, INNPULSA COLOMBIA busca por medio de ALDEA fortalecer el emprendimiento innovador (también denominado de alto impacto) en Colombia. En su proceso, los emprendedores participantes encuentran feedback personalizado, apoyo de expertos, asesores, consultores de servicios especializados, y, también, tienen la posibilidad de acceder a la comunidad de emprendedores innovadores (denominada ATÍPICOS) donde pueden acceder a conexiones de crecimiento (capital social) y colaboración con otros emprendedores para que alcancen el máximo potencial de sus empresas, aprovechando oportunidades y superando sus obstáculos para crecer</p>
 	<p class="justify"> <b> NOVENA: </b> Que luego de realizados y superados el primer y segundo reto del programa ALDEA definidos en los términos de invitación, EL EMPRENDEDOR ha pasado a desarrollar el tercer reto ¡Conéctate con tus asesores!, de acuerdo con la identificación y priorización de sus necesidades empresariales, por lo anterior, ha sido acreedor(a) de la(s) llave(s) de acceso por valor de {{ strtoupper($valor_llave_acceso_letras) }} ( ${{ $valor_llave_acceso }} ) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por INNPULSA COLOMBIA.</p>
 	<p class="justify">Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas de acuerdo con el resultado del reto 2 ¡Conversa con Expertos!: </p>
-	@foreach($categories as $category)
-		<ol>
+	<ul>
+		@foreach($categories as $category)
 			<li>{{ $category->nombre_cat_padre_producto }}</li>
-		</ol>
-	@endforeach
+		@endforeach
+	</ul>
 	<br>
-	<p class="justify"> <b> DÉCIMA: </b> INNPULSA COLOMBIA a través de convocatoria pública ha seleccionado al grupo de asesores que se encuentran habilitados para prestar los servicios especializados en cada una de las temáticas mencionadas anteriormente.  </p><br>
-	<p class="justify"> <b> DÉCIMA PRIMERA: </b> INNPULSA COLOMBIA suministrará a EL EMPRENDEDOR toda la información de los asesores que se encuentran habilitados para la prestación de los servicios especializados en cada una de las temáticas en las que EL EMPRENDEDOR deba redimir sus llaves de acceso, eso se hará a través del Marketplace del programa ALDEA o en el medio que INNPULSA COLOMBIA disponga para ello, así mismo, entregará la información de la descripción del servicio, alcance, precio máximo, equipo de trabajo, entre otra información presentada previamente por el ASESOR, para facilitar la selección del ASESOR por parte de EL EMPRENDEDOR. </p><br>
+	<p class="justify"> <b> DÉCIMA:  INNPULSA COLOMBIA</b> a través de convocatoria pública ha seleccionado al grupo de asesores que se encuentran habilitados para prestar los servicios especializados en cada una de las temáticas mencionadas anteriormente.  </p><br>
+	<p class="justify"> <b> DÉCIMA PRIMERA: INNPULSA COLOMBIA </b> suministrará a EL EMPRENDEDOR toda la información de los asesores que se encuentran habilitados para la prestación de los servicios especializados en cada una de las temáticas en las que EL EMPRENDEDOR deba redimir sus llaves de acceso, eso se hará a través del Marketplace del programa ALDEA o en el medio que INNPULSA COLOMBIA disponga para ello, así mismo, entregará la información de la descripción del servicio, alcance, precio máximo, equipo de trabajo, entre otra información presentada previamente por el ASESOR, para facilitar la selección del ASESOR por parte de EL EMPRENDEDOR. </p><br>
 	<p class="justify"> <b> DÉCIMA SEGUNDA: </b>  EL EMPRENDEDOR a partir de las temáticas de servicio en las que debe redimir su llave de acceso y el valor de la misma, deberá escoger, contactar y negociar con aquellos asesores que le resulten más atractivos a partir de la información publicada en el Marketplace del programa ALDEA o en el medio que INNPULSA COLOMBIA disponga para ello. </p><br>
-	<p class="justify"> <b> DÉCIMA TERCERA: </b> Que por la naturaleza y propósitos del programa ALDEA,  EL EMPRENDEDOR se compromete a participar de forma activa en el programa como un actor clave alrededor del cual se desarrollarán gran parte las actividades del mismo. </p><br>
+	<p class="justify"> <b> DÉCIMA TERCERA: </b> Que por la naturaleza y propósitos del programa ALDEA,  EL EMPRENDEDOR se compromete a participar de forma activa en el programa como un actor clave alrededor del cual se desarrollarán gran parte las actividades de este. </p><br>
 	<p class="justify"> <b> DÉCIMA CUARTA: </b> De acuerdo con lo anterior,  EL EMPRENDEDOR suscribe la presente carta de compromiso para su vinculación y participación en el tercer reto ¡Conéctate con tus Asesores! del programa ALDEA. </p>
 	<p class="justify">Previas las anteriores consideraciones la presente carta de compromiso se regirá por las siguientes:</p><br>
 	<h3 class="text-center">CLÁUSULAS: </h3><br>
@@ -46,14 +46,14 @@
 			emprendimiento, quien fue la que surtió los retos anteriores del programa ALDEA. En ningún caso EL EMPRENDEDOR podrá hacer uso de los servicios especializados para fortalecer otras personas diferente a ella misma o a su emprendimiento</li>
 		<li class="justify">INNPULSA COLOMBIA podrá solicitarle al ASESOR información de la evolución de EL EMPRENDEDOR en cualquier
 			momento, así como información necesaria para conocer los resultados y el impacto de cara a los servicios recibidos.</li>
-		<li class="justify">. Una vez tenga acceso al Marketplace, deberá seleccionar del listado de Asesores de Servicios Especializados habilitados por INNPULSA COLOMBIA, el/los que considere más adecuado(s) para resolver sus necesidades y detonar el crecimiento de su negocio, de acuerdo con las categorías priorizadas por los Expertos en el Segundo Reto</li>
+		<li class="justify">Una vez tenga acceso al Marketplace, deberá seleccionar del listado de Asesores de Servicios Especializados habilitados por INNPULSA COLOMBIA, el/los que considere más adecuado(s) para resolver sus necesidades y detonar el crecimiento de su negocio, de acuerdo con las categorías priorizadas por los Expertos en el Segundo Reto</li>
 		<li class="justify">EL EMPRENDEDOR contará con <b>treinta (30) días calendario </b>, desde la habilitación del acceso al Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, para surtir el proceso de selección de servicios, negociación y cierre de acuerdos correspondientes con los asesores, por tanto, INNPULSA COLOMBIA solo reconocerá los acuerdos de negociación suscritos en este plazo. <b> En caso de que el empresario no haya seleccionado servicios en el plazo establecido, INNPULSA COLOMBIA no reconocerá la totalidad del valor de la llave de acceso otorgada al emprendedor y éste perderá su beneficio y/o remanente de la llave de acceso ALDEA.</b></li>
 		<li class="justify">EL EMPRENDEDOR deberá seleccionar el/los asesores que más se ajuste a su necesidad, a partir de la información contenida en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, por lo tanto, deberá tener en cuenta:
 		<p class="justify">
-			<ul>
+			<ol>
 				<li class="justify">No debe seleccionar servicios similares o con el mismo alcance. </li>
 				<li class="justify">Es responsabilidad de EL EMPRENDEDOR elegir el asesor y el servicio que se ajuste a sus necesidades. En este proceso puede: aumentar los beneficios ofrecidos, definir las fechas oportunas para la ejecución, disminuir el valor del servicio sin perder el alcance</li>
-			</ul></li>
+			</ol></li>
 		</p>
 		<p class="justify"><b>Nota:</b> En ningún caso podrá superar el monto establecido en la oferta publicada. </p>
 		<li class="justify">EL EMPRENDEDOR una vez decida adquirir un servicio a través de la opción de compra u oferta (sí es aceptada), el asesor generará un acuerdo de negociación, el cual deberá contener como mínimo, el alcance, las actividades, equipo de trabajo, responsabilidades de las partes, es decir de EL EMPRENDEDOR y del asesor, número de sesiones de trabajo, número de horas de trabajo por sesión, modalidad del servicio, es decir presencial o semipresencial, entregable, resultados, duración fecha de inicio y fin del acompañamiento, precio y forma de pago. </li>
