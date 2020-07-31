@@ -75,18 +75,18 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            
+
             var _this = this,
                 attributes = {};
 
-            attributes.dataFilter = this.parameters['dataFilter'];            
+            attributes.dataFilter = this.parameters['dataFilter'];
 
             this.$el.html( this.template(attributes) );
             this.$wrapActiveMentoring = this.$('#container-active-mentoring');
             this.$wrapSessionMentoring = this.$('#container-session-mentoring');
             this.$wrapMentoringPending = this.$('#container-mentoring-pending');
             this.$wrapMentoringAll = this.$('#container-mentoring-all-proccess');
-            
+
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
                                 this.$('#mentoring-questions-data > tbody');
@@ -235,7 +235,7 @@ app || (app = {});
         addOne: function (questionModel) {
 
             var attributes = questionModel.toJSON();
-            
+
             if (attributes.codigo_estado === window._tp.getState['pending']) {
                 var view = new app.MentoringQuestionItemView({
                     model: questionModel,
@@ -276,15 +276,15 @@ app || (app = {});
         },
 
         notResultMentoring: function() {
-            if (this.parameters.fetching == "mentoring_active") {
-                this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
-            } else if (this.parameters.fetching == "mentoring_pending"){
-                this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
-            }
+            // if (this.parameters.fetching == "mentoring_active") {
+            //     this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
+            // } else if (this.parameters.fetching == "mentoring_pending"){
+            //     this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
+            // }
         },
 
         addOneSession: function (mentoringModel) {
-            
+
             var view = new app.MentoringItemSessionList({
                 model: mentoringModel,
                 parameters: {
@@ -373,7 +373,7 @@ app || (app = {});
 
         onRedirectMentoring: function(e) {
             e.preventDefault();
-            
+
             var mentoring = $(e.currentTarget).data('mentoring');
 
             // Redirect to Mentoring Content

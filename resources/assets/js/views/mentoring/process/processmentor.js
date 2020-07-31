@@ -181,7 +181,7 @@ app || (app = {});
 
         onConclude: function(e) {
             e.preventDefault();
-
+            console.log("onConclude");
             var _this = this,
                 data = {
                     action: 'conclude'
@@ -217,7 +217,8 @@ app || (app = {});
                                 };
                                 _.extend( _this.configAlert, config );
 
-                                Backbone.history.navigate(Route.route('mentoria.preguntas.index'));
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: model.get('codigo_asesoria') } ), { trigger:true });
                             }
                         });
                     }
