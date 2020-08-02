@@ -345,13 +345,13 @@ class Mentoria extends Model {
 	    $job->delete();
 	  }
 
-	  public static function getMentors() {
+	  public static function getMentors(array $filter = null) {
 
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(
 			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
-			'mentoria.codigo_estado',
+			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
@@ -392,11 +392,23 @@ class Mentoria extends Model {
 		});
 
 		$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		$query->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
+		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
+		
+		//filter state
+
+		if(isset($filter['state']) && !empty($filter['state']) ){
+			$state = (int) $filter['state'];
+			$query->where('mentoria.codigo_estado', $state);
+		}
+
+		if(isset($filter['limit']) && !empty($filter['limit']) ){
+			$query->limit($filter['limit']);
+		}
+
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
-
+		dd($data);
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
 				$mentorings[] = Mentoria::buildMentoringSession($mentoring);

@@ -18392,7 +18392,7 @@ app || (app = {});
 
         	// Init Attributes
 
-            this.listenTo( this.collection, 'reset', this.onReset );
+            this.listenTo( this.collection, 'reset', this.onReset ); // collectionSessions
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
@@ -18400,11 +18400,11 @@ app || (app = {});
             this.listenTo( this.mentoringQuestionList, 'reset', this.onResetMentoring );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
 
-            this.on('getData', this.getFirstData);
-            this.on('getDataSessions', this.getFirstDataSessions);
+            this.on('getData', this.getFirstData); // getDataSessions
+            
             this.on('getDataMentoringAll', this.getFirstDataMentoringAll);
 
-            this.mentoringSessionList.trigger('getDataSessions');
+          
 
         },
 
@@ -18465,23 +18465,9 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            this.parameters.dataFilter.state = window._tp.getState['active'];
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
-        },
-
-        getFirstDataSessions: function(dataFilter, replace) {
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
-
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
-            this.parameters.dataFilter.state = window._tp.getState['active'];
-            this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-            this.pageOld = this.mentoringSessionList.state.currentPage;
         },
 
         getFirstDataMentoringPending: function(dataFilter, replace) {

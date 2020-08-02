@@ -23,9 +23,9 @@ class MentoriaSessionesController extends Controller
     public function index(Request $request)
     {
         $data = $request->all();
-
+       
         if ($request->ajax()) {
-            return Response::json(Mentoria::getMentors());
+            return Response::json(Mentoria::getMentors($data));
         }
     }
 
