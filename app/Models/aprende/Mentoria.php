@@ -401,14 +401,12 @@ class Mentoria extends Model {
 			$query->where('mentoria.codigo_estado', $state);
 		}
 
-		if(isset($filter['limit']) && !empty($filter['limit']) ){
-			$query->limit($filter['limit']);
-		}
+
 
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
-		dd($data);
+
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
 				$mentorings[] = Mentoria::buildMentoringSession($mentoring);
@@ -537,6 +535,7 @@ class Mentoria extends Model {
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
+	
 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;

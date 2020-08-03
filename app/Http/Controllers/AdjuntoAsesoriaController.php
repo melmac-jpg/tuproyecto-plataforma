@@ -115,7 +115,7 @@ class AdjuntoAsesoriaController extends Controller
 							$data['_subject'] = 'Notificación adjunto';
 							$data['_to'] = $receiver->correo_electronico;
 							$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
-							$data['url_discusion'] = route('mentoria.mentores.procesos.show', ['procesos' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria])]);
+							$data['url_discusion'] = route('mentoria.mentores.procesos.show', ['procesos' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria])]  );
                             
                             SendEmail::notification($data);
 
