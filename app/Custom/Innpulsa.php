@@ -3106,7 +3106,7 @@ class Innpulsa
 	public static function getSectorExprerienceAldea20__three__moment__equipo($register) {
 		$query = RespuestaEncuesta::query();
 		$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
-			DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'));
+			DB::raw('respuesta_encuesta.texto_respuesta_encuesta::varchar(255)'));
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
@@ -3120,7 +3120,7 @@ class Innpulsa
 		foreach($data as $item) {
 			$response['texto_pregunta_encuesta'] = $item->texto_pregunta_encuesta;
 			$response['texto_opcion_encuesta'] = $item->texto_opcion_encuesta;
-			$response['texto_respuesta_encuesta'] = $item->texto_respuesta_encuesta;
+			$response['texto_respuesta_encuesta'] = (int)$item->texto_respuesta_encuesta;
 
 			if ($item->texto_respuesta_encuesta > 3) {
 				$data = '1.00';
