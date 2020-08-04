@@ -77,12 +77,12 @@
 
 		{{-- content tabs --}}
 
-		<div class="tabs-content" id="container-info-tabs">
+		<div class="tabs-content" style="margin-top: 30px;">
 			<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 719px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Aldea-Desafio-inversion%402x.png);background-position: left;background-repeat: no-repeat;width: 796px;background-size: 850px;">
+					<div class="small-7 columns" style="height: 727px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+2.png);background-repeat: no-repeat;background-size: 100%;">
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 37px 50px;">
+					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea-blanco%402x.png" alt="">
 						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
 							ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
@@ -113,16 +113,14 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-2">
 				<div class="rows">
-					<div class="small-5 columns" style="background: #DD2E37;padding: 37px 50px;">
-						<div style="height:200px;padding:50px 30px;">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
-						</div>
+					<div class="small-7 columns" style="height: 583px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+3.png);background-repeat: no-repeat;background-size: 100%;">
+					</div>
+					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
 						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
 							Es el programa que busca acelerar el crecimiento de emprendimientos
 							innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
 						</h2>
-					</div>
-					<div class="small-7 columns" style="height: 630px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/region.png);background-position: right;background-repeat: no-repeat;width: 796px;background-size: cover;">
 					</div>
 					<div class="row">
 						<div class="small-6 columns">
@@ -156,14 +154,16 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-3">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 592px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/empodera.png);background-position: center;background-repeat: no-repeat;width: 796px;background-size: 801px;">
+
+					<div class="small-7 columns" style="height: 550px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+4.png);background-repeat: no-repeat;background-size: 100%;">
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 37px 50px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-empodera%402x.png" alt="">
+					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
 						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
 							ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
 						</h2>
 					</div>
+
 					<div class="row">
 						<div class="small-6 columns">
 							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
@@ -192,10 +192,10 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-4">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 560px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/atipicos.png);background-position: center;background-repeat: no-repeat;width: 796px;background-size: 801px;">
+					<div class="small-7 columns" style="height: 516px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+5.png);background-repeat: no-repeat;background-size: 100%;">
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 37px 50px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-atipicos%402x.png" alt="">
+					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
 						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
 							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
 						</h2>
@@ -248,36 +248,6 @@
 			{{-- Sitemap footer --}}
 			@include('public.landing.sitemap')
 			{{-- Social and copyright footer --}}
-			<div class="copyright-social-footer">
-				<div class="row valign-middle">
-					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
-						<span class="inst-copyright">Todo el contenido &copy; {{ $institution->nombre_institucion }} {{ date('Y') }}</span>
-					</div>
-					<div class="mobile-12 tablet-4 columns text-center">
-						{!! HTML::image((isset($parameters['imagen_footer']) ? $parameters['imagen_footer'] : Config::get('tuproyecto.logo')), 'Logo', array('id' => 'logo-bottom-inst')) !!}
-					</div>
-					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
-						<ul class="list-social-footer text-small-right text-mobile-center">
-							<li>
-								<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
-									<i class="mdi mdi-facebook"></i>
-								</a>
-							</li>
-							<li>
-								<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
-									<i class="mdi mdi-twitter"></i>
-								</a>
-							</li>
-							<li>
-								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
-									<i class="mdi mdi-youtube"></i>
-								</a>
-							</li>
-						</ul>
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/mintic-logo.png" alt="Mintic logo">
-					</div>
-				</div>
-			</div>
-		</footer>
+	 	</footer>
 	</div>
 @stop

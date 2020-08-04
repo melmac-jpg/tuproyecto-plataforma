@@ -20,6 +20,7 @@
 					</li>
 					<li class="innpulsa-menu">
 						<ul class="innpulsa-menu-list inline-list-grid no-spacing clearfix">
+							<!--
 							<li class="item-list" data-magellan-arrival="innpulsa-team">
 								<a href="#innpulsa-team">Equipo de trabajo</a>
 							</li>
@@ -27,16 +28,16 @@
 								<a href="#innpulsa-about">¿Qué es Aldea?</a>
 							</li>
 							<li class="item-list" data-magellan-arrival="retos-aldea">
-								<a href="<?php echo e(route('pagina.programas')); ?>">Conoce los retos</a>
+								<a href="#retos-aldea">Conoce los retos</a>
 							</li>
 							<li class="item-list" data-magellan-arrival="innpulsa-stats">
 								<a href="#innpulsa-stats">Impacto</a>
-							</li>
+							</li> -->
 							<li class="item-list" data-magellan-arrival="innpulsa-successful-projects">
-								<a href="#innpulsa-successful-projects">Casos de éxito</a>
+								<a href="https://emprendimientoinnpulsa.com/pagina/programas" style="color:#FFD535;">¿Cómo lo hacemos?</a>
 							</li>
 							<li class="item-list login">
-								<a href="<?php echo e(route('login')); ?>">Iniciar Sesión</a>
+								<a style="color:#FFD535 !important;" href="<?php echo e(route('login')); ?>">Iniciar Sesión</a>
 							</li>
 						</ul>
 					</li>
