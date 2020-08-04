@@ -1,0 +1,51 @@
+%innpulsa-page2{
+  #header-new-design2{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Hero-PROGRAMAS-Innpulsa-AGO.jpg);
+    background-size: 100%;
+    background-position: center;
+    #gradient-header-new-design2{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+    }
+  }
+  #text-how-do{
+    font-family: 'Montserrat Medium';
+    color: #002E5B;
+    font-weight: bold;
+    font-size: 50px;
+    margin: 40px 0px 0px 0px;
+  }
+  #container-tabs{
+    ul {
+      li {
+        .container-items{
+          height:200px;
+          padding:30px;
+        }
+        .container-items2{
+          height:200px;
+          padding: 50px 30px;
+        }
+        p{
+          font-family:'Montserrat Medium';
+          font-size:18px;
+          height:110px;
+        }
+        a{
+          background-color: #DC2E38 !important;
+          width: 126px;padding: 10px;
+          font-family: 'Montserrat Regular';
+          color: white;font-weight: bold;
+          font-size: 13px;
+          &:focus{
+          background-color: #0D2467 !important;
+         }
+        }
+      }
+    }
+  }
+  #container-info-tabs{
+    margin-top: 40px;
+  }
+}

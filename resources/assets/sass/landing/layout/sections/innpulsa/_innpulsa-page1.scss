@@ -1,0 +1,72 @@
+%innpulsa-page1{
+  #header-new-design{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Hero-PORTADA-Innpulsa-AGO.jpg);
+    background-size: 100%;
+    background-position: center;
+    #gradient-header-new-design{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+    }
+  }
+  #section1-new-design{
+    transform: translateY(-40px);
+    .circle-new-design{
+      width: 80px;
+      height: 80px;
+      background: #7EC458;
+      padding: 18px 23px;
+      border-radius: 50px;
+    }
+    .text-icon{
+      font-family:'Montserrat Medium';
+      font-size:13px;
+      color:#0D2467;
+      margin-top:15px;
+    }
+  }
+  #section2-new-design{
+    background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/IMAGEN.png');
+    height: 600px;
+    background-size: cover;
+    padding: 50px 0px;
+    margin-top:-45px;
+    .title-red-new-design{
+      color: #F00;letter-spacing: -1px;font-weight: bold;font-family:'Montserrat Medium';font-size: 32px;
+    }
+    #container-section2{
+      padding: 65px 0px;
+      #title1-section2{
+        color: #0D2467;
+        font-size: 75px;
+        letter-spacing: -3px;
+        font-weight: bold;
+        font-family: 'Montserrat Medium';
+        #title2-section2{
+          color: #0D2467;
+          font-size: 65px;
+          letter-spacing: -1px;
+          font-weight: bold;
+          margin-top: -35px;
+          font-family: 'Montserrat Medium'
+        }
+      }
+      p{
+        color:#0D2467;
+        font-weight:bold;
+        letter-spacing: -1px;
+        line-height: 30px;
+        margin: 40px 1px;
+        font-size:25px;
+        font-family: 'Montserrat Medium';
+      }
+      button{
+        color: #FFD535;
+        font-weight: bold;
+        border-radius: 15px;
+        padding: 15px 21px;
+        font-family: 'Montserrat Medium';
+      }
+    }
+  }
+}
