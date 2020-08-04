@@ -12,7 +12,9 @@ class PuntajeRegistroFase extends Model
 	 *
 	 * @var string
 	 */
-    protected $table = 'core.puntaje_registro_fase';
+	protected $table = 'core.puntaje_registro_fase';
+
+	protected $primaryKey = 'codigo_puntaje_registro_fase';
 
 	public $timestamps = false;
 

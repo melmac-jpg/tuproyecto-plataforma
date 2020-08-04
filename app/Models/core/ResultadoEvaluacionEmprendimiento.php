@@ -90,7 +90,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_aldea_20:
 				$score = Innpulsa::scoreEvaluationAldea20($register);
 				if ($score > 0) {
-					$register->codigo_estado = Estado::getState('returned');
+					$register->codigo_estado = Estado::getState('forward');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -108,7 +108,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$registerPhase->visualizacion_usuario = false;
 					$registerPhase->save();
 				} else {
-					$register->codigo_estado = Estado::getState('returned');
+					$register->codigo_estado = Estado::getState('rejected');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -139,11 +139,11 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$scoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
 					$scoreRegisterPhase->save();
 				} else {
-					$scoreRegisterPhase = new PuntajeRegistroFase();
-					$scoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$scoreRegisterPhase->codigo_estado = Estado::getState('active');
-					$scoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
-					$scoreRegisterPhase->save();
+					$newScoreRegisterPhase = new PuntajeRegistroFase();
+					$newScoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newScoreRegisterPhase->codigo_estado = Estado::getState('active');
+					$newScoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
+					$newScoreRegisterPhase->save();
 				}
 			break;
 			default:
