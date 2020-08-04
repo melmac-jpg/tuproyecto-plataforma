@@ -1,0 +1,44 @@
+%innpulsa-page2{
+  #header-new-design2{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/fondo-innpulsa2.png);
+    height: 550px;
+    background-size: contain;
+    #gradient-header-new-design2{
+      background: linear-gradient(to bottom, #0D2467, #fff);
+      opacity: 1;
+      height: 400px;
+    }
+  }
+  #text-how-do{
+    font-family: 'Montserrat Medium';
+    color: #002E5B;
+    font-weight: bold;
+    font-size: 50px;
+    margin: 40px 0px 0px 0px;
+  }
+  #container-tabs{
+    ul {
+      li {
+        .container-items{
+          height:200px;
+          padding:30px;
+        }
+        p{
+          font-family:'Montserrat Medium';
+          font-size:18px;
+          height:110px;
+        }
+        a{
+          background-color: #DC2E38 !important;
+          width: 126px;padding: 10px;
+          font-family: 'Montserrat Regular';
+          color: white;font-weight: bold;
+          font-size: 13px;
+          &:active{
+          background-color: #0D2467 !important;
+         }
+        }
+      }
+    }
+  }
+}
