@@ -27,7 +27,7 @@
 								<a href="#innpulsa-about">¿Qué es Aldea?</a>
 							</li>
 							<li class="item-list" data-magellan-arrival="retos-aldea">
-								<a href="#retos-aldea">Conoce los retos</a>
+								<a href="<?php echo e(route('pagina.programas')); ?>">Conoce los retos</a>
 							</li>
 							<li class="item-list" data-magellan-arrival="innpulsa-stats">
 								<a href="#innpulsa-stats">Impacto</a>
