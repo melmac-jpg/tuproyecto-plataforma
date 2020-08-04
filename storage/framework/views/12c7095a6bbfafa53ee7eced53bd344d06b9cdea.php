@@ -46,7 +46,7 @@
 				<div class="small-6 push-3 columns text-center " id="container-section2">
 					<h1 id="title1-section2">EMPRENDEDOR</h1> <br><h2 id="title2-section2"> DE ALTO IMPACTO<h2>
 					<p>Si quieres participar</p>
-					<button>Aplicación Aldea</button>
+							<button style="font-weight: bold;border-radius: 15px;padding: 15px 21px;font-family: 'Montserrat Medium';"><a href="https://emprendimientoinnpulsa.com/convocatoria/aldea-20" style="color: #FFD535;">Aplicación Aldea</a></button>
 				</div>
 			</div>
 
