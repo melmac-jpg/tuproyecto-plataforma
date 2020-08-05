@@ -3,7 +3,7 @@
 namespace App;
 
 use App\Custom\Compensar;
-use App\Usuario;
+use App\Usuario, App\PuntajeRegistroFase;
 use Illuminate\Database\Eloquent\Model;
 
 use Validator, SendEmail;
@@ -90,7 +90,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_aldea_20:
 				$score = Innpulsa::scoreEvaluationAldea20($register);
 				if ($score > 0) {
-					$register->codigo_estado = Estado::getState('returned');
+					$register->codigo_estado = Estado::getState('forward');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -108,7 +108,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$registerPhase->visualizacion_usuario = false;
 					$registerPhase->save();
 				} else {
-					$register->codigo_estado = Estado::getState('returned');
+					$register->codigo_estado = Estado::getState('rejected');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -127,10 +127,28 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					SendEmail::notification($data);
 				}
 
-				break;
+			break;
+			case Innpulsa::$evaluation_aldea_20_moment_3:
+				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
+				$total_score = Innpulsa::getScoring__Aldea20__Moment__Three($register);
+
+				$scoreRegisterPhase = PuntajeRegistroFase::where('codigo_registro_fase_usuario', '=', $register->codigo_registro_fase_usuario)->first();
+				if($scoreRegisterPhase instanceof PuntajeRegistroFase) {
+					$scoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$scoreRegisterPhase->codigo_estado = Estado::getState('active');
+					$scoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
+					$scoreRegisterPhase->save();
+				} else {
+					$newScoreRegisterPhase = new PuntajeRegistroFase();
+					$newScoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newScoreRegisterPhase->codigo_estado = Estado::getState('active');
+					$newScoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
+					$newScoreRegisterPhase->save();
+				}
+			break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
-				break;
+			break;
 		}
 		return $score;
 	}
