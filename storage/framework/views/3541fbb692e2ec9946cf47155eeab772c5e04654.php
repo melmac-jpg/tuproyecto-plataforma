@@ -11,7 +11,6 @@
 		
 		<?php echo $__env->make('public.landing.institutions.innpulsa.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
-
 		
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 			
@@ -43,10 +42,10 @@
 			
 			<div id="section2-new-design" class="small-12">
 				<h2 class="text-center title-red-new-design">Si la respuesta es si, entonces eres un:</h2>
-				<div class="small-6 push-3 columns text-center " id="container-section2">
+				<div class="small-6 small-offset-3 columns text-center" id="container-section2">
 					<h1 id="title1-section2">EMPRENDEDOR</h1> <br><h2 id="title2-section2"> DE ALTO IMPACTO<h2>
 					<p>Si quieres participar</p>
-							<button style="font-weight: bold;border-radius: 15px;padding: 15px 21px;font-family: 'Montserrat Medium';"><a href="https://emprendimientoinnpulsa.com/convocatoria/aldea-20" style="color: #FFD535;">Aplicación Aldea</a></button>
+					<button style="font-weight: bold;border-radius: 15px;padding: 15px 21px;font-family: 'Montserrat Medium';"><a href="https://emprendimientoinnpulsa.com/convocatoria/aldea-20" style="color: #FFD535;">Aplicación Aldea</a></button>
 				</div>
 			</div>
 
