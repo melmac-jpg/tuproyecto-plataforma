@@ -98,6 +98,10 @@ class Promocion extends Model
 			$query->where('promocion.codigo_estado',Estado::getState('active'));
 		}
 
+		$query->where(function ($query) {
+			$query->where('producto.codigo_estado', '=', Estado::getState('active'))
+				  ->orWhere('producto.codigo_estado', '=', NULL);
+		});
 
         if(isset($filters['view']) && !empty($filters['view']) && $filters['view']){
 			$query->whereDate('promocion.fecha_fin_promocion', '>=', date("Y-m-d"));
