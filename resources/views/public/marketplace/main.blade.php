@@ -124,10 +124,12 @@
                             @if( Auth::check() )
                                 <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
-                                </li>
+								</li>
+								@if(Auth::user()->hasRole(['seller', 'super-admin']))
                                 <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
-                                </li>
+								</li>
+								@endif
                                 <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
                                 </li>
