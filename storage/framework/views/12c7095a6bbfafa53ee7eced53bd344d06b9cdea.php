@@ -55,8 +55,7 @@
 		<footer class="footer" id="footer-land">
 			
 			<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-			
-			
+						
 		</footer>
 	</div>
 <?php $__env->stopSection(); ?>
