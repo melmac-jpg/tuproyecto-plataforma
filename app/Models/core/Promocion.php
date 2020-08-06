@@ -84,9 +84,11 @@ class Promocion extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		$query->leftjoin('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
-		$query->leftjoin('core.producto', function($join){
+		$query->join('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
+
+		$query->join('core.producto', function($join){
 			$join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
+				->where('producto.codigo_estado','=' ,Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
@@ -95,6 +97,7 @@ class Promocion extends Model
         } else {
 			$query->where('promocion.codigo_estado',Estado::getState('active'));
 		}
+
 
         if(isset($filters['view']) && !empty($filters['view']) && $filters['view']){
 			$query->whereDate('promocion.fecha_fin_promocion', '>=', date("Y-m-d"));
