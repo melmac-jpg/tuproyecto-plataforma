@@ -28,7 +28,7 @@
 
 		<div class="row" id="container-tabs">
 
-			<ul class="tabs slick-slider-cenisoft-events" data-tab role="tablist">
+			<ul class="tabs slick-slider-innpulsa-2020" data-tab role="tablist">
 				<li class="tab-title active small-3 columns" role="presentation">
 					<div class="container-items">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea%402x.png" alt="">
