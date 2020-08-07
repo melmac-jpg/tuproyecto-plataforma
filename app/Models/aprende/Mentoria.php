@@ -391,16 +391,20 @@ class Mentoria extends Model {
 				->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
 		});
 
-		$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->where(function($query){
+			$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		});
+
 		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
-		
+
 		//filter state
 
 		if(isset($filter['state']) && !empty($filter['state']) ){
 			$state = (int) $filter['state'];
+
 			$query->where('mentoria.codigo_estado', $state);
 		}
-
 
 
 		// Get total posts
@@ -408,8 +412,8 @@ class Mentoria extends Model {
 		$data = $query->get();
 
 		if(count($data) > 0) {
-			foreach ($data as $mentoring) {
-				$mentorings[] = Mentoria::buildMentoringSession($mentoring);
+			foreach ($data as $itemMentoring) {
+				$mentorings[] = Mentoria::buildMentoringSession($itemMentoring);
 			}
 		}
 
@@ -535,7 +539,7 @@ class Mentoria extends Model {
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
-	
+
 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;
