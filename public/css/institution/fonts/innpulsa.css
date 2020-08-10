@@ -33,3 +33,28 @@
 	url('../../../build/css/fonts/FuturaStd-Heavy.ttf')  format('truetype'),
 	url('../../../build/css/fonts/FuturaStd-Heavy.svg#svgFontName') format('svg');
 }
+@font-face {
+ font-family: 'Montserrat Light';
+ font-style: normal;
+ font-weight: normal;
+ src: local('Montserrat Light'), url('../../../build/css/fonts/Montserrat-Light.woff') format('woff');
+}
+ 
+@font-face {
+ font-family: 'Montserrat Regular';
+ font-style: normal;
+ font-weight: normal;
+ src: local('Montserrat Regular'), url('../../../build/css/fonts/Montserrat-Regular.woff') format('woff');
+}
+@font-face {
+ font-family: 'Montserrat Medium';
+ font-style: normal;
+ font-weight: normal;
+ src: local('Montserrat Medium'), url('../../../build/css/fonts/Montserrat-Medium.woff') format('woff');
+}
+@font-face {
+ font-family: 'Montserrat Bold';
+ font-style: normal;
+ font-weight: normal;
+ src: local('Montserrat Bold'), url('../../../build/css/fonts/Montserrat-Bold.woff') format('woff');
+}

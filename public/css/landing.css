@@ -51424,7 +51424,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51434,7 +51434,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51444,7 +51444,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51454,7 +51454,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56165,7 +56165,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -65654,29 +65654,37 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   width: 100%;
   height: 70px; }
   /* line 8, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
-  #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .pdleft {
-    padding-left: 45px; }
+  #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 {
+    padding: 0px 140px;
+    position: absolute;
+    display: block; }
     /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
-    #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .pdleft .mdi-power {
-      color: white;
-      font-size: 20px; }
-    /* line 14, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
-    #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .pdleft .mdi-help-circle-outline {
-      color: white;
-      font-size: 20px; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
-    #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .pdleft .radius {
-      z-index: 1000;
-      background: transparent;
-      padding: 8px 18px;
-      margin: 16px 0px; }
-      /* line 23, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
-      #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .pdleft .radius a {
+    #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft {
+      padding-left: 45px; }
+      /* line 12, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .mdi-power {
         color: white;
-        font-family: 'Montserrat Medium';
-        font-weight: bold;
-        font-size: 10px; }
-  /* line 31, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+        font-size: 20px; }
+      /* line 16, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .mdi-help-circle-outline {
+        color: white;
+        font-size: 20px; }
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .radius {
+        z-index: 1000;
+        background: transparent;
+        padding: 8px 18px;
+        margin: 16px 0px; }
+        /* line 25, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+        #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .radius a {
+          color: white;
+          font-family: 'Montserrat Medium';
+          font-weight: bold;
+          font-size: 10px; }
+      /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft #container-icons {
+        padding-top: 20px; }
+  /* line 37, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
   #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .btn-postulate {
     z-index: 1000;
     background: #FFD535;
@@ -65686,13 +65694,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     font-family: 'Montserrat Medium';
     font-weight: bold;
     font-size: 10px; }
-/* line 42, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+/* line 48, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
 #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar {
   background: #0D2467; }
-  /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+  /* line 50, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
   #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .nav2 {
     padding: 0px 320px; }
-    /* line 46, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
     #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .nav2 #finalComercio {
       width: 160px;
       margin-top: 15px;
