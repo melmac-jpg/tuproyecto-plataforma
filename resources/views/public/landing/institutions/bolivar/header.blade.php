@@ -7,9 +7,6 @@
 				<li class="name">
 					<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 						@if(Auth::guest())
-							{{-- <li>
-								<a href="{{ URL::route('register') }}" class="button xtiny radius button-inst-secondary">{{ transtp('register.principalbutton') }}</a>
-							</li> --}}
 							<li>
 								<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="small icon-login-land">
 									<i class="mdi mdi-24 mdi-account-key"></i>
@@ -25,31 +22,7 @@
 								</ul>
 							</li>
 							<li class="content-opt-avatar-land">
-								<div id="drop-avatar-land" class="drop-options-md">
-									<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
-						    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
-									</a>
-									<ul id="drop-opt-avatar-land" class="drop-opt-md" data-dropdown-content aria-hidden="true">
-										<li>
-											<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
-												<label class="label radius">{{ Lang::get('app.profile') }}</label>
-												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account"></i></span>
-											</a>
-										</li>
-										<li>
-											<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
-												<label class="label radius">{{ Lang::get('user.search') }}</label>
-												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
-											</a>
-										</li>
-										<li>
-											<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
-												<label class="label radius">{{ Lang::get('app.logout') }}</label>
-												<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-logout"></i></span>
-											</a>
-										</li>
-									</ul>
-								</div>
+
 							</li>
 						@endif
 						<li>

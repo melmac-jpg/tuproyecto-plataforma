@@ -1,73 +1,90 @@
 <header id="innpulsa-header" class="fixed header" data-magellan-expedition>
-	<div class="contain-top-bar sticky-top-menu">
-		<nav class="top-bar" data-topbar role="navigation">
-			<ul class="title-area">
-				<li class="name">
-					<h1 class="hide-for-medium-up">
-						<a class="innpulsa-inst-logo" href="{{ App\RegistroSesion::getCommunityRoot() }}">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" alt="">
-						</a>
-					</h1>
-				</li>
-				<li class="toggle-topbar menu-icon"><a href="#"><span></span></a></li>
-			</ul>
-			<section class="left top-bar-section">
-				<ul class="inline-list-grid no-spacing clearfix">
-					<li class="innpulsa-inst-logo">
-						<a href="{{ App\RegistroSesion::getCommunityRoot() }}">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" alt="">
-						</a>
-					</li>
-					<li class="innpulsa-menu">
-						<ul class="innpulsa-menu-list inline-list-grid no-spacing clearfix">
-							<!--
-							<li class="item-list" data-magellan-arrival="innpulsa-team">
-								<a href="#innpulsa-team">Equipo de trabajo</a>
-							</li>
-							<li class="item-list" data-magellan-arrival="innpulsa-about">
-								<a href="#innpulsa-about">¿Qué es Aldea?</a>
-							</li>
-							<li class="item-list" data-magellan-arrival="retos-aldea">
-								<a href="#retos-aldea">Conoce los retos</a>
-							</li>
-							<li class="item-list" data-magellan-arrival="innpulsa-stats">
-								<a href="#innpulsa-stats">Impacto</a>
-							</li> -->
-							<li class="item-list" data-magellan-arrival="innpulsa-successful-projects">
-								<a href="https://emprendimientoinnpulsa.com/pagina/programas" style="color:#FFD535;">¿Cómo lo hacemos?</a>
-							</li>
-							<li class="item-list login">
-								<a style="color:#FFD535 !important;" href="{{ route('login') }}">Iniciar Sesión</a>
-							</li>
-						</ul>
-					</li>
-					<li class="right">
-						<ul class="right singin-buttons-top-menu show-for-medium-up inline-list-grid valign-center">
-							@if (Auth::check())
-								<li class="no-warp">
-									<a href="{{ route('convocatoria.index') }}">Programas</a>
-								</li>
-								<li>
-						    		<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
-										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
-									</a>
-						    	</li>
-							@else
-								<li class="no-warp login">
-									<a href="{{ route('login') }}">Iniciar Sesión</a>
-								</li>
+	<div class="contain-top-bar">
+		<div id="nav-initial">
+			<div id="container-nav1">
+				<div class="row full-width" style="padding: 0px 320px;position:absolute;display: block;">
+					<div class="small-6 columns pdleft">
+						<i class="mdi mdi-help-circle-outline"><a href="http://ayuda.aldeainnpulsa.com/support/home"></a></i>
+						@if(Auth::guest())
+							<button class="radius">
+								<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="small icon-login-land">
+									INICIAR SESIÓN
+								</a>
+							</button>
+						@else
+							<ul class="notifications-items inline-list-items right">
+								{{-- Notification dropdowns --}}
+								@if (Auth::check())
+									@include('layout.notifydrops')
+								@endif
+							</ul>
+							<div id="drop-avatar-land" class="drop-options-md">
+								<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
+									<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
+								</a>
+								<ul id="drop-opt-avatar-land" class="drop-opt-md" data-dropdown-content aria-hidden="true">
+									<li>
+										<a href="{{ url(Auth::user()->getProfileUrl()) }}" title="{{ Lang::get('app.profile') }}">
+											<label class="label radius">{{ Lang::get('app.profile') }}</label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account"></i></span>
+										</a>
+									</li>
+									<li>
+										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
+											<label class="label radius">{{ Lang::get('user.search') }}</label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
+										</a>
+									</li>
+									<li>
+										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
+											<label class="label radius">{{ Lang::get('app.logout') }}</label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-power"></i></span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						@endif
 
-								<li class="no-warp help">
-									<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
-										<span class=""><i class="mdi mdi-help-circle"></i></span>
-									</a>
+					</div>
+					<div class="small-6 columns">
+						<button class="right radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
+					</div>
+				</div>
+			</div>
+			<nav class="top-bar" data-topbar role="navigation">
+				<div class="row" style="padding: 0px 320px;position:absolute;">
+					<div class="small-4 large-4 columns">
+						<a href="{{ App\RegistroSesion::getCommunityRoot() }}">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" style=" width: 126px;margin-left: 30px;" alt="">
+						</a>
+					</div>
+					<div class="small-4 large-4 columns">
+						<section class="top-bar-section center-block" style="width: 60px;">
+							<!-- Right Nav Section -->
+							<ul>
+								<li class="has-dropdown">
+									<a href="#" id="hamburger"><i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i></a>
+									<ul class="dropdown center-block" style="background: transparent;">
+										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 320px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'programas']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¿Cómo lo hacemos?</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Locos por el emprendimiento!</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">De pequeñas plantas a ¡Grandes árboles!</a></li>
+											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'inspirate']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Inspírate!</a></li> -->
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'impacto']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
+											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'dosisemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li> -->
+										</div>
+									</ul>
 								</li>
-							@endif
-						</ul>
-					</li>
-				</ul>
-			</section>
-		</nav>
+							</ul>
+							<!-- Left Nav Section -->
+						</section>
+					</div>
+					<div class="small-4 large-4 columns no-padding">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/final_mincomercio%402x.png" class="right" style="width: 160px;margin-top: 15px;margin-right: 30px;" alt="">
+					</div>
+				</div>
+			</nav>
+		</div>
 	</div>
 </header>
 <!-- ANUNCIO
