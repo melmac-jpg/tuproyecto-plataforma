@@ -77,37 +77,9 @@
 
 			
 			<footer class="footer" id="footer-land">
-			<div class="copyright-social-footer">
-			<div class="row valign-middle">
-				<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-left">
-					<span class="inst-copyright">Todo el contenido © COPO Software 2017</span>
-				</div>
-				<div class="mobile-12 tablet-4 columns text-center">
-					<a href="#">
-	      				<img id="logo-bottom-inst" class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/emprendimientos/copo-emprendimientos-footer-logo.svg" alt="">
-	      			</a>
-				</div>
-				<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
-					<ul class="list-social-footer text-small-right text-mobile-center">
-						<li>
-							<a href="https://www.facebook.com/redestuproyecto/" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-								<i class="mdi mdi-facebook"></i>
-							</a>
-						</li>
-						<li>
-							<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-								<i class="mdi mdi-twitter"></i>
-							</a>
-						</li>
-						<li>
-							<a href="https://www.youtube.com/channel/UCfXNix2U_XyG9fZZUIBOhAg" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-								<i class="mdi mdi-youtube"></i>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
+				
+				<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				
 			</footer>
 		</div>
 <?php $__env->stopSection(); ?>
