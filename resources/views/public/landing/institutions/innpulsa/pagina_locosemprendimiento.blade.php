@@ -15,7 +15,8 @@
 		</div>
 
 		{{-- Header --}}
-
+		@include('public.landing.institutions.innpulsa.header')
+		
 		{{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
