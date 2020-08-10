@@ -30,19 +30,19 @@
 				<div class="row" id="numers-page5">
 					<div class="small-3 large-3 columns">
 						<h2 class="text-center text1-page5">28</h2>
-						<h4 class="text-center text2-page5">Emprendimientos atendidos</h4>
-					</div>
-					<div class="small-3 large-3 columns">
-						<h2 class="text-center text1-page5">800+</h2>
 						<h4 class="text-center text2-page5">Departamentos cubiertos</h4>
 					</div>
 					<div class="small-3 large-3 columns">
+						<h2 class="text-center text1-page5">800+</h2>
+						<h4 class="text-center text2-page5">Emprendimientos atendidos</h4>
+					</div>
+					<div class="small-3 large-3 columns">
 						<h2 class="text-center text1-page5">+30.000</h2>
-						<h4 class="text-center text2-page5">Millones invertidos en emprendimientos aliados</h4>
+						<h4 class="text-center text2-page5">Millones invertidos en emprendimientos y aliados</h4>
 					</div>
 					<div class="small-3 large-3 columns">
 						<h2 class="text-center text1-page5">+5.000</h2>
-						<h4 class="text-center text2-page5">Millones otorgados en plan semilla</h4>
+						<h4 class="text-center text2-page5">Millones otorgados en capital semilla</h4>
 					</div>
 				</div>
 
@@ -63,11 +63,11 @@
 							<p class="text-percentage-page5 right text-right">11%</p>
 						</div>
 						<div class="small-6 large-6 columns">
-							<small class="title-percentage">CRECIMIENTO EN EMPLEOS</small>
+						<small class="title-percentage">CRECIMIENTO EN EMPLEOS</small>
 							<div class="progress radius">
-								<span class="meter meter3"></span>
+								<span class="meter meter2"></span>
 							</div>
-							<p class="text-percentage-page5 right text-right">20%</p>
+							<p class="text-percentage-page5 right text-right">20%</p>							
 						</div>
 					</div>
 				</div>

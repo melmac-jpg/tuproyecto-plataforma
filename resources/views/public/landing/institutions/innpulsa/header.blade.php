@@ -80,7 +80,7 @@
 						</section>
 					</div>
 					<div class="small-4 large-4 columns no-padding">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/final_mincomercio%402x.png" class="right" style="width: 160px;margin-top: 15px;margin-right: 30px;" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/mincomercio.jpg" class="right" style="width: 160px;margin-top: 15px;margin-right: 30px;" alt="">
 					</div>
 				</div>
 			</nav>
