@@ -45,10 +45,10 @@
 			{{-- seccion2  --}}
 			<div id="section2-new-design" class="small-12">
 				<h2 class="text-center title-red-new-design">Si la respuesta es si, entonces eres un:</h2>
-				<div class="small-6 push-3 columns text-center " id="container-section2">
+				<div class="small-6 small-offset-3 columns text-center " id="container-section2">
 					<h1 id="title1-section2">EMPRENDEDOR</h1> <br><h2 id="title2-section2"> DE ALTO IMPACTO<h2>
 					<p>Si quieres saber más sobre <br> nosotros, déjanos tus datos</p>
-					<button>Contacto</button>
+					<button><a href="convocatoria/aldea-20"></a> Aplicación Aldea</button>
 				</div>
 			</div>
 

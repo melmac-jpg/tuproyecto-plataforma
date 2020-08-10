@@ -1,47 +1,89 @@
 <header id="innpulsa-header" class="fixed header" data-magellan-expedition>
 	<div class="contain-top-bar">
 		<div id="nav-initial">
-			<div style="background: #0D2467; opacity: 0.8; width: 100%;height: 70px;">
-				<div class="small-6 small-offset-3">
-					<div class="small-6 columns" style="padding-left: 45px;">
-						<i class="mdi mdi-power" style="color: white;font-size: 20px;"></i>
-						<i class="mdi mdi-help-circle-outline" style="color: white;font-size: 20px;"></i>
-						<button class="radius" style="z-index: 1000;background: transparent;padding: 8px 18px;margin: 16px 0px;">
-							<a href=" " style="color: white;font-family: 'Montserrat Medium';font-weight: bold;font-size: 10px;">
-								INICIAR SESIÓN
-							</a>
-						</button>
+			<div id="container-nav1">
+				<div class="row full-width" style="padding: 0px 320px;position:absolute;display: block;">
+					<div class="small-6 columns pdleft">
+						<i class="mdi mdi-help-circle-outline"><a href="http://ayuda.aldeainnpulsa.com/support/home"></a></i>
+						<?php if(Auth::guest()): ?>
+							<button class="radius">
+								<a href="<?php echo e(URL::route('login')); ?>" title="Iniciar sesión" class="small icon-login-land">
+									INICIAR SESIÓN
+								</a>
+							</button>
+						<?php else: ?>
+							<ul class="notifications-items inline-list-items right">
+								
+								<?php if(Auth::check()): ?>
+									<?php echo $__env->make('layout.notifydrops', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+								<?php endif; ?>
+							</ul>
+							<div id="drop-avatar-land" class="drop-options-md">
+								<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
+									<img src="<?php echo e(Auth::user()->imagen_usuario); ?>" alt="<?php echo e(Auth::user()->nombre_usuario); ?>" onerror="imageDefault(this, '<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+								</a>
+								<ul id="drop-opt-avatar-land" class="drop-opt-md" data-dropdown-content aria-hidden="true">
+									<li>
+										<a href="<?php echo e(url(Auth::user()->getProfileUrl())); ?>" title="<?php echo e(Lang::get('app.profile')); ?>">
+											<label class="label radius"><?php echo e(Lang::get('app.profile')); ?></label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account"></i></span>
+										</a>
+									</li>
+									<li>
+										<a href="<?php echo e(URL::route('usuario.index')); ?>" title="<?php echo e(Lang::get('user.search')); ?>">
+											<label class="label radius"><?php echo e(Lang::get('user.search')); ?></label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-account-search"></i></span>
+										</a>
+									</li>
+									<li>
+										<a href="<?php echo e(URL::route('logout')); ?>" title="<?php echo e(Lang::get('app.logout')); ?>">
+											<label class="label radius"><?php echo e(Lang::get('app.logout')); ?></label>
+											<span class="icon-drop icon-circle-o circle-shadow white landing-color-secondary"><i class="mdi mdi-power"></i></span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						<?php endif; ?>
+
 					</div>
-					<div class="small-6 column">
-						<button class="right radius" style="z-index: 1000;background: #FFD535;padding: 8px 18px;margin: 16px;"><a href=" " style="color: #0D2467;font-family: 'Montserrat Medium';font-weight: bold;font-size: 10px;">!POSTÚLATE AHORA!</a></button>
+					<div class="small-6 columns">
+						<button class="right radius btn-postulate"><a href="convocatoria">!POSTÚLATE AHORA!</a></button>
 					</div>
 				</div>
 			</div>
-			<div style="background: #0D2467;margin: 0;width: 100%;height: 45px;overflow: hidden;">
-				<div class="small-6 small-offset-3">
-					<div class="small-5 columns">
-						<a class="innpulsa-inst-logo" href="<?php echo e(App\RegistroSesion::getCommunityRoot()); ?>">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" style="width: 126px;margin-left: 30px;" alt="">
+			<nav class="top-bar" data-topbar role="navigation">
+				<div class="row" style="padding: 0px 320px;position:absolute;">
+					<div class="small-4 large-4 columns">
+						<a href="<?php echo e(App\RegistroSesion::getCommunityRoot()); ?>">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" style=" width: 126px;margin-left: 30px;" alt="">
 						</a>
 					</div>
-					<div class="small-2 columns text-center">
-						<i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i>
+					<div class="small-4 large-4 columns">
+						<section class="top-bar-section center-block" style="width: 60px;">
+							<!-- Right Nav Section -->
+							<ul>
+								<li class="has-dropdown">
+									<a href="#" id="hamburger"><i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i></a>
+									<ul class="dropdown center-block" style="background: transparent;">
+										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 320px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/programas" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¿Cómo lo hacemos?</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/locosemprendimiento" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Locos por el emprendimiento!</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/grandesarboles" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">De pequeñas plantas a ¡Grandes árboles!</a></li>
+											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/inspirate" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Inspírate!</a></li> -->
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/impacto" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
+											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="pagina/dosisemprendimiento" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li> -->
+										</div>
+									</ul>
+								</li>
+							</ul>
+							<!-- Left Nav Section -->
+						</section>
 					</div>
-					<div class="small-5 columns no-padding">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/final_mincomercio%402x.png" class="right" style="width: 160px;margin-top: 6px;margin-right: 30px;" alt="">
+					<div class="small-4 large-4 columns no-padding">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/final_mincomercio%402x.png" class="right" style="width: 160px;margin-top: 15px;margin-right: 30px;" alt="">
 					</div>
 				</div>
-			</div>
-			<div style="width: 200px;background: red;display: block;margin: auto;height: 331px;z-index: 1000;background: #0D2467; opacity: 0.8;">
-				<ul>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¿Cómo lo hacemos?</a></li>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Locos por el emprendimiento!</a></li>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">De pequeñas plantas a ¡Grandes árboles!</a></li>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Inspírate!</a></li>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
-					<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li>
-				</ul>
-			</div>
+			</nav>
 		</div>
 	</div>
 </header>
