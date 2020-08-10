@@ -85,9 +85,9 @@
 						<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'impacto']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
 					<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'dosisemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li> -->
 						@if(Auth::guest())
-						<li class="text-center" style="list-style: none;padding: 10px;"><a href="login" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">INICIAR SESION <i class="mdi mdi-login"></i> </a></li>
+						<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ URL::route('login') }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">INICIAR SESION <i class="mdi mdi-login"></i> </a></li>
 						@else
-						<li class="text-center" style="list-style: none;padding: 10px;"><a href="logout" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">SALIR <i class="mdi mdi-logout"></i> </a></li>
+						<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ URL::route('logout') }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">SALIR <i class="mdi mdi-logout"></i> </a></li>
 						@endif
 					</ul>
 				</section>

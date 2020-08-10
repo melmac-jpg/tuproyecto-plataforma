@@ -65649,42 +65649,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
 #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 {
-  background: #0D2467;
-  opacity: 0.5;
+  background: #0d246736;
   width: 100%;
   height: 70px; }
-  /* line 8, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
   #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 {
     padding: 0px 140px;
     position: absolute;
     display: block; }
-    /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+    /* line 9, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
     #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft {
       padding-left: 45px; }
-      /* line 12, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      /* line 11, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .mdi-power {
         color: white;
         font-size: 20px; }
-      /* line 16, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .mdi-help-circle-outline {
         color: white;
         font-size: 20px; }
-      /* line 20, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      /* line 19, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .radius {
         z-index: 1000;
         background: transparent;
         padding: 8px 18px;
         margin: 16px 0px; }
-        /* line 25, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+        /* line 24, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
         #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft .radius a {
           color: white;
           font-family: 'Montserrat Medium';
           font-weight: bold;
           font-size: 10px; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+      /* line 31, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
       #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 #container-responsive-1 .pdleft #container-icons {
         padding-top: 20px; }
-  /* line 37, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+  /* line 36, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
   #wrapper-land.wrapper-innpulsa #innpulsa-header #container-nav1 .btn-postulate {
     z-index: 1000;
     background: #FFD535;
@@ -65694,13 +65693,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     font-family: 'Montserrat Medium';
     font-weight: bold;
     font-size: 10px; }
-/* line 48, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+/* line 47, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
 #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar {
   background: #0D2467; }
-  /* line 50, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+  /* line 49, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
   #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .nav2 {
     padding: 0px 320px; }
-    /* line 52, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+    /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
     #wrapper-land.wrapper-innpulsa #innpulsa-header .top-bar .nav2 #finalComercio {
       width: 160px;
       margin-top: 15px;
