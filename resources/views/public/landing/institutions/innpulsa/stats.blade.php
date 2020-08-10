@@ -1,4 +1,5 @@
 <section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5" data-magellan-destination="innpulsa-stats">
+	{{--
 	<div class="text-center">
 		<h2 class="section-title white-text">Impacto aldea</h2>
 	</div>
@@ -40,7 +41,7 @@
             </div>
         </div>
     </div>
-
+	-}}
 	{{-- map --}}
 	<div id="innpulsa-achievements" class="section-land block-vpadding-both">
 		<div class="row ">

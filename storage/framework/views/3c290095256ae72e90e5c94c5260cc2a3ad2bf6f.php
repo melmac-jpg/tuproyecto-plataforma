@@ -26,10 +26,10 @@
 
 		<div class="row" id="container-tabs">
 
-			<ul class="tabs" data-tab role="tablist">
+			<ul class="tabs slick-slider-cenisoft-events" data-tab role="tablist" style="overflow: hidden;">
 				<li class="tab-title active small-3 columns" role="presentation">
-					<div class="container-items">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea%402x.png" alt="">
+					<div class="container-items tablet-5 medium-12 center-block">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea%402x.png" style="width: 80%;" class="center-block" alt="">
 					</div>
 					<p class="text-center">
 						Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.
@@ -37,7 +37,7 @@
 					<a class="text-center center-block" href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4"">Conoce más</a>
 				</li>
 				<li class="tab-title small-3 columns" role="presentation">
-					<div class="container-items2">
+					<div class="container-items2 tablet-5 medium-12 center-block">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
 					</div>
 					<p class="text-center">
@@ -46,7 +46,7 @@
 					<a class="text-center center-block" href="#panel2-2" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
 				</li>
 				<li class="tab-title small-3 columns" role="presentation">
-					<div class="container-items2">
+					<div class="container-items2 tablet-5 medium-12 center-block">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-empodera%402x.png" alt="">
 					</div>
 					<p class="text-center">
@@ -55,7 +55,7 @@
 					<a class="text-center center-block" href="#panel2-3" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
 				</li>
 				<li class="tab-title small-3 columns" role="presentation">
-					<div class="container-items2">
+					<div class="container-items2 tablet-5 medium-12 center-block">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-atipicos%402x.png" alt="">
 					</div>
 					<p class="text-center">
@@ -71,31 +71,37 @@
 
 		
 
-		<div class="tabs-content" style="margin-top: 30px;">
-			<section role="tabpanel" aria-hidden="false" class="content active" id="panel2-1">
+		<div class="tabs-content" id="container-info-tabs">
+			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-1">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 727px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+2.png);background-repeat: no-repeat;background-size: 100%;">
+					
+					<div id="container-img1-page2" class="small-7 columns">
+
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
+					
+					<div class="small-5 columns container-img-info-page2">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea-blanco%402x.png" alt="">
-						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
+						<h2 class="white-text text-info-page2">
 							ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
 						</h2>
 					</div>
-					<div class="row">
+
+					
+
+					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
-							<p style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 80px;">
-								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>  ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br>✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br> ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
+							<p class="text-infofull1-page2">
+								Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Beneficios del programa
 							</h2>
-							<p   style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 60px 0px 100px;">
+							<p class="text-infofull2-page2">
 								<strong>Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>Identificar Obstáculos:</strong> Que impiden el crecimiento.
 								<br><br> <strong>Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
 								<br><br> <strong>Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
@@ -107,34 +113,35 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-2">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 583px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+3.png);background-repeat: no-repeat;background-size: 100%;">
+					<div id="container-img2-page2" class="small-7 columns">
+
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
-						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
+					<div class="small-5 columns container-img-info-page2">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
+						<h2 class="white-text text-info-page2">
 							Es el programa que busca acelerar el crecimiento de emprendimientos
 							innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
 						</h2>
 					</div>
-					<div class="row">
+					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
-							<p style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 80px;">
-								✔ Persona natural o jurídica <br><br>
-								✔ Emprendimientos con un máximo de 5 años de
+							<p class="text-infofull1-page2">
+								Persona natural o jurídica <br><br>
+								Emprendimientos con un máximo de 5 años de
 								operación< br><br>
-								✔ Ventas de $5M hasta $400M anuales <br><br>
-								✔ Deben estar ubicados en una de las regiones
+								Ventas de $5M hasta $400M anuales <br><br>
+								Deben estar ubicados en una de las regiones
 								definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Beneficios del programa
 							</h2>
-							<p   style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 60px 0px 100px;">
+							<p class="text-infofull2-page2">
 								Alistamiento financiero
 								<br><br>Asesoría estratégica en Modelo de negocio
 								<br><br> Entrenamiento comercial – Marketing digital
@@ -148,33 +155,33 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-3">
 				<div class="rows">
+					<div id="container-img3-page2" class="small-7 columns">
 
-					<div class="small-7 columns" style="height: 550px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+4.png);background-repeat: no-repeat;background-size: 100%;">
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
-						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
-							ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
+					<div class="small-5 columns container-img-info-page2">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
+						<h2 class="white-text text-info-page2">
+							Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
 						</h2>
 					</div>
 
-					<div class="row">
+					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
-							<p style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 80px;">
-								✔ Diferencial en el mercado: Emprendimientos innovadores.
-								<br><br>✔ Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
-								<br><br>✔ Tracción Comercial: Tener ventas al momento de postularse.
-								<br><br>✔ Tiempo Operación: Máximo 7 años
+							<p class="text-infofull1-page2">
+								Diferencial en el mercado: Emprendimientos innovadores.
+								<br><br>Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
+								<br><br>Tracción Comercial: Tener ventas al momento de postularse.
+								<br><br>Tiempo Operación: Máximo 7 años
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Beneficios del programa
 							</h2>
-							<p   style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 60px 0px 100px;">
+							<p   class="text-infofull2-page2">
 								Potencializar el liderazgo de equipos directivos donde participan mujeres.
 								<br><br> conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
 								<br><br> Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
@@ -186,20 +193,20 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-4">
 				<div class="rows">
-					<div class="small-7 columns" style="height: 516px;background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+5.png);background-repeat: no-repeat;background-size: 100%;">
+					<div class="small-7 columns" id="container-img4-page2">
 					</div>
-					<div class="small-5 columns" style="background: #DD2E37;padding: 22px 50px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
-						<h2 class="white-text" style="    font-family: 'Montserrat Medium';font-size: 28px;font-weight: bold;line-height: 34px;letter-spacing: 0px;margin-top: 75px;">
+					<div class="small-5 columns container-img-info-page2">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
+						<h2 class="white-text text-info-page2">
 							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
 						</h2>
 					</div>
-					<div class="row">
+					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
-							<p style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 80px;">
+							<p class="text-infofull1-page2">
 								Emprendedores ya beneficiados de los programas de la Vicepresidencia de Aceleración de iNNpulsa Colombia con productos y servicios innovadores con diferencial en el mercado.
 								<br> <br>
 
@@ -211,10 +218,10 @@
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 style="color: #FF0000;font-family: 'Montserrat Medium';font-size: 30px;margin: 40px 0px;" class="text-center">
+							<h2 class="text-center title-infofull1-page2">
 								Beneficios del programa
 							</h2>
-							<p   style="font-family: 'Montserrat Medium';color: #0D2467;font-size: 19px;padding: 0px 60px 0px 100px;">
+							<p   class="text-infofull2-page2">
 								Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
 
 								Tener direccionamiento estratégico de expertos <br><br>
@@ -242,7 +249,7 @@
 			
 			<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			
-					</footer>
+	 	</footer>
 	</div>
 <?php $__env->stopSection(); ?>
 
