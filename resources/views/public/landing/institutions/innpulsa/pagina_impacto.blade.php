@@ -80,7 +80,7 @@
 			@include('public.landing.institutions.innpulsa.stats')
 
 
-
+			</div>
 			{{-- Footer --}}
 			<footer class="footer" id="footer-land">
 				{{-- Sitemap footer --}}

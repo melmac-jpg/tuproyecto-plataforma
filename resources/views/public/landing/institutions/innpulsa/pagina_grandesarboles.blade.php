@@ -44,7 +44,7 @@
 				<p id="text-section3-page3">Potenciamos emprendedores y sus emprendimientos, a través de programas de aceleración empresarial para que logren alcanzar un crecimiento extraordinario.   Fortalecemos los ecosistemas de emprendimiento regionales, para que los emprendedores tengan un entorno favorable y encuentren el apoyo que necesitan para crecer.</p>
 				<button class="center-block"><a>Volver</a> </button>
 			</div>
-
+			</div>
 			{{-- Footer --}}
 			<footer class="footer" id="footer-land">
 				{{-- Sitemap footer --}}

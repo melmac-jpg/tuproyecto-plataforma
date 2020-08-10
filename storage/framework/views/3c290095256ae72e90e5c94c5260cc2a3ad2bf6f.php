@@ -243,7 +243,7 @@
 			</section>
 		</div>
 
-
+		</div>
 		
 		<footer class="footer" id="footer-land">
 			

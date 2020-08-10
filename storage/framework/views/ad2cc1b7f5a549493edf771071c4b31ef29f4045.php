@@ -74,7 +74,7 @@
 			<?php echo $__env->make('public.landing.institutions.innpulsa.stats', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 
-
+			</div>
 			
 			<footer class="footer" id="footer-land">
 				
