@@ -94,7 +94,7 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
+								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> ✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -102,10 +102,10 @@
 								Beneficios del programa
 							</h2>
 							<p class="text-infofull2-page2">
-								<strong>Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>Identificar Obstáculos:</strong> Que impiden el crecimiento.
-								<br><br> <strong>Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
-								<br><br> <strong>Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
-								<br><br> <strong>Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
+								<strong>✔ Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>✔ Identificar Obstáculos:</strong> Que impiden el crecimiento.
+								<br><br> <strong>✔ Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
+								<br><br> <strong>✔ Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
+								<br><br> <strong>✔ Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>✔ Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
 							</p>
 						</div>
 					</div>
@@ -116,7 +116,7 @@
 					<div id="container-img2-page2" class="small-7 columns">
 
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #96D23A !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Es el programa que busca acelerar el crecimiento de emprendimientos
@@ -129,12 +129,10 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Persona natural o jurídica <br><br>
-								Emprendimientos con un máximo de 5 años de
-								operación< br><br>
-								Ventas de $5M hasta $400M anuales <br><br>
-								Deben estar ubicados en una de las regiones
-								definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
+							✔ Persona natural o jurídica <br><br>
+							✔ Emprendimientos con un máximo de 5 años de operación<br><br>
+							✔ Ventas de $5M hasta $400M anuales <br><br>
+							✔ Deben estar ubicados en una de las regiones definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -142,12 +140,11 @@
 								Beneficios del programa
 							</h2>
 							<p class="text-infofull2-page2">
-								Alistamiento financiero
-								<br><br>Asesoría estratégica en Modelo de negocio
-								<br><br> Entrenamiento comercial – Marketing digital
-								<br><br> Bootcamps de Prototipado y validación de
-								productos y servicios
-								<br><br> Entrenamiento: Valientes Liderazgo extremo
+								✔ Alistamiento financiero
+								<br><br> ✔ Asesoría estratégica en Modelo de negocio
+								<br><br> ✔ Entrenamiento comercial – Marketing digital
+								<br><br> ✔ Bootcamps de Prototipado y validación de productos y servicios
+								<br><br> ✔ Entrenamiento: Valientes Liderazgo extremo
 							</p>
 						</div>
 					</div>
@@ -158,7 +155,7 @@
 					<div id="container-img3-page2" class="small-7 columns">
 
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #49B5C9 !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
@@ -171,10 +168,10 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Diferencial en el mercado: Emprendimientos innovadores.
-								<br><br>Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
-								<br><br>Tracción Comercial: Tener ventas al momento de postularse.
-								<br><br>Tiempo Operación: Máximo 7 años
+								✔ Diferencial en el mercado: Emprendimientos innovadores.
+								<br><br>✔ Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
+								<br><br>✔ Tracción Comercial: Tener ventas al momento de postularse.
+								<br><br>✔ Tiempo Operación: Máximo 7 años
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -182,10 +179,10 @@
 								Beneficios del programa
 							</h2>
 							<p   class="text-infofull2-page2">
-								Potencializar el liderazgo de equipos directivos donde participan mujeres.
-								<br><br> conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
-								<br><br> Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
-								<br><br> Aportamos en el fortalecimiento empresarial, financiero y comercial.
+								✔ Potencializar el liderazgo de equipos directivos donde participan mujeres.
+								<br><br>✔ conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
+								<br><br>✔ Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
+								<br><br>✔ Aportamos en el fortalecimiento empresarial, financiero y comercial.
 							</p>
 						</div>
 					</div>
@@ -195,7 +192,7 @@
 				<div class="rows">
 					<div class="small-7 columns" id="container-img4-page2">
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #F5E130 !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
@@ -207,13 +204,13 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Emprendedores ya beneficiados de los programas de la Vicepresidencia de Aceleración de iNNpulsa Colombia con productos y servicios innovadores con diferencial en el mercado.
+								✔ Emprendedores ya beneficiados de los programas de la Vicepresidencia de Aceleración de iNNpulsa Colombia con productos y servicios innovadores con diferencial en el mercado.
 								<br> <br>
 
-								Visión emprendedora: proyectan un crecimiento sostenido y en aumento para la conquista de mercados nacionales e internacionales.
+								✔ Visión emprendedora: proyectan un crecimiento sostenido y en aumento para la conquista de mercados nacionales e internacionales.
 								<br> <br>
 
-								ADN Emprendedor ATÍPICO: energía, optimismo, colaboración, pasión, confianza, creatividad, ambición y hacer que las cosas sucedan.
+								✔ ADN Emprendedor ATÍPICO: energía, optimismo, colaboración, pasión, confianza, creatividad, ambición y hacer que las cosas sucedan.
 								<br> <br>
 							</p>
 						</div>
@@ -222,19 +219,13 @@
 								Beneficios del programa
 							</h2>
 							<p   class="text-infofull2-page2">
-								Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
-
-								Tener direccionamiento estratégico de expertos <br><br>
-
-								Conectar y colaborar con otros emprendedores y explorar oportunidades de negocio. <br><br>
-
-								Ser parte del portafolio de emprendedores de alto impacto de iNNpulsa Colombia. <br><br>
-
-								Convertirse en un emprendedor líder en la comunidad <br><br>
-
-								Recibir formación es aspectos claves para crecer. <br><br>
-
-								Acceder a conexiones de crecimiento para que alcanzar el máximo potencial de sus emprendimientos.
+								✔ Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
+								✔ Tener direccionamiento estratégico de expertos <br><br>
+								✔ Conectar y colaborar con otros emprendedores y explorar oportunidades de negocio. <br><br>
+								✔ Ser parte del portafolio de emprendedores de alto impacto de iNNpulsa Colombia. <br><br>
+								✔ Convertirse en un emprendedor líder en la comunidad <br><br>
+								✔ Recibir formación es aspectos claves para crecer. <br><br>
+								✔ Acceder a conexiones de crecimiento para que alcanzar el máximo potencial de sus emprendimientos.
 								<br><br>
 							</p>
 						</div>
