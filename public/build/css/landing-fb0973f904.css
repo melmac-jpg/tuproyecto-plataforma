@@ -67281,7 +67281,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats {
-  background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.png");
   padding-top: 5rem;
   background-color: #3E4792;
   overflow: hidden;
@@ -67301,7 +67300,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       width: 110%;
       position: absolute;
       bottom: -4px;
-      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-city-bottom-bg.png");
       left: -10px; } }
   @media only screen and (min-width: 40.0625em) and (min-width: 0em) and (max-width: 30em), only screen and (min-width: 40.0625em) and (max-width: 40em) {
     /* line 18, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
