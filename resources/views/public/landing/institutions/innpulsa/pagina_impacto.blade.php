@@ -1,7 +1,3 @@
-
-
-
-
 @extends('layout.landing.layout')
 
 @section('content')
@@ -81,6 +77,12 @@
 
 
 			</div>
-			
+			{{-- Footer --}}
+			<footer class="footer" id="footer-land">
+				{{-- Sitemap footer --}}
+				@include('public.landing.sitemap')
+				{{-- Social and copyright footer --}}
+			</footer>
+			}}
 		</div>
 @stop
