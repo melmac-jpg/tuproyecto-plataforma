@@ -117,7 +117,7 @@
 
 					</div>
 					<div class="small-5 columns container-img-info-page2" style="background: #96D23A !important;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/logos+solidos/logo-acelera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Es el programa que busca acelerar el crecimiento de emprendimientos
 							innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
@@ -156,7 +156,7 @@
 
 					</div>
 					<div class="small-5 columns container-img-info-page2" style="background: #49B5C9 !important;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/logos+solidos/logo-empodera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
 						</h2>
@@ -193,7 +193,7 @@
 					<div class="small-7 columns" id="container-img4-page2">
 					</div>
 					<div class="small-5 columns container-img-info-page2" style="background: #F5E130 !important;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/logos+solidos/logo-atipicos.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
 						</h2>
