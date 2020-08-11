@@ -83,6 +83,5 @@
 				@include('public.landing.sitemap')
 				{{-- Social and copyright footer --}}
 			</footer>
-			}}
 		</div>
 @stop
