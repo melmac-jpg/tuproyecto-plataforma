@@ -94,7 +94,7 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
+								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> ✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -102,10 +102,10 @@
 								Beneficios del programa
 							</h2>
 							<p class="text-infofull2-page2">
-								<strong>Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>Identificar Obstáculos:</strong> Que impiden el crecimiento.
-								<br><br> <strong>Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
-								<br><br> <strong>Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
-								<br><br> <strong>Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
+								<strong>✔ Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>✔ Identificar Obstáculos:</strong> Que impiden el crecimiento.
+								<br><br> <strong>✔ Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
+								<br><br> <strong>✔ Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
+								<br><br> <strong>✔ Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>✔ Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
 							</p>
 						</div>
 					</div>
@@ -116,7 +116,7 @@
 					<div id="container-img2-page2" class="small-7 columns">
 
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #96D23A !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Es el programa que busca acelerar el crecimiento de emprendimientos
@@ -158,7 +158,7 @@
 					<div id="container-img3-page2" class="small-7 columns">
 
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #49B5C9 !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
@@ -195,7 +195,7 @@
 				<div class="rows">
 					<div class="small-7 columns" id="container-img4-page2">
 					</div>
-					<div class="small-5 columns container-img-info-page2">
+					<div class="small-5 columns container-img-info-page2" style="background: #F5E130 !important;">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
 						<h2 class="white-text text-info-page2">
 							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.

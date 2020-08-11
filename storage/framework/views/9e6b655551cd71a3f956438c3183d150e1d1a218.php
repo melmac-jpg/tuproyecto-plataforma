@@ -85,9 +85,9 @@
 						<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'impacto'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
 					<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'dosisemprendimiento'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li> -->
 						<?php if(Auth::guest()): ?>
-						<li class="text-center" style="list-style: none;padding: 10px;"><a href="login" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">INICIAR SESION <i class="mdi mdi-login"></i> </a></li>
+						<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(URL::route('login')); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">INICIAR SESION <i class="mdi mdi-login"></i> </a></li>
 						<?php else: ?>
-						<li class="text-center" style="list-style: none;padding: 10px;"><a href="logout" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">SALIR <i class="mdi mdi-logout"></i> </a></li>
+						<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(URL::route('logout')); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">SALIR <i class="mdi mdi-logout"></i> </a></li>
 						<?php endif; ?>
 					</ul>
 				</section>
