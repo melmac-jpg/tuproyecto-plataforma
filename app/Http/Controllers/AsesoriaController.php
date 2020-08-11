@@ -66,7 +66,7 @@ class AsesoriaController extends Controller {
             // Decrypt src-params
             list($user_entity) = TuProyecto::decryptSrcParams(Input::get('codigo_entidad'));
             if(!$user_entity || !is_numeric($user_entity)) {
-                $errormsg = "El mentor no se encuentra en esta institucion" + $user_entity;
+                $errormsg = "El mentor no se encuentra en esta institucion" . $user_entity;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
 				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
             }

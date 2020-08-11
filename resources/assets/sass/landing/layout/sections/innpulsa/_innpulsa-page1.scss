@@ -18,7 +18,7 @@
       @media #{$medium-only}{
         height: 410px;
       }
-      @media #{$xlarge-only}{
+      @media #{$large-only}{
         height: 550px;
       }
       @media #{$xxlarge-only}{
@@ -112,6 +112,12 @@
         margin: 40px 1px;
         font-size:25px;
         font-family: 'Montserrat Medium';
+      }
+      button{
+        font-family: 'Montserrat Medium';
+        font-weight: bold;
+        color: #FFD535;
+        border-radius: 20px;
       }
     }
   }

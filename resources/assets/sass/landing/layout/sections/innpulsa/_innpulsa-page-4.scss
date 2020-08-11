@@ -1,0 +1,85 @@
+%innpulsa-page4{
+  #header-new-design4{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/alto-impacto/fondo-innpulsa.png);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    @media #{$mobile-only},#{$tablet-only}{
+      background-size: inherit;
+    }
+    #gradient-header-new-design4{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+      @media #{$tablet-only},#{$medium-only} {
+        padding: 150px 140px;
+        height: 410px;
+      }
+      .container-text-banner-page4{
+        display: block;
+        width: 700px;
+        height: 100px;
+        position: relative;
+        top: 400px;
+        background: #0D2467;
+        opacity: .7;
+        padding: 15px;
+        @media #{$mobile-only},#{$tablet-only}{
+          display: none !important;
+        }
+        @media #{$medium-only}{
+          top: 160px;
+        }
+        h1{
+          z-index: 1000;
+          color: white;
+          font-family: 'Montserrat Medium';
+          font-size: 30px;
+        }
+      }
+    }
+  }
+  #container-section1-page4{
+    padding: 75px 250px;
+    @media #{$mobile-only}{
+      padding: 25px 20px;
+    }
+    @media #{$tablet-only},#{$medium-only}{
+      padding: 75px 50px;
+    }
+    .text1-page4{
+      font-family: 'Montserrat Medium';
+      font-weight:bold;
+      color: #FF0000;
+      @media #{$mobile-only}{
+        margin: 20px 0px;
+        font-size: 20px;
+      }
+      @media #{$tablet-only}{
+        margin: 0px 0px;
+        font-size: 28px;
+      }
+
+    }
+    .text2-page4{
+      font-family: 'Montserrat Regular';
+      color: #0D2467;
+      font-size: 15px;
+      @media #{$mobile-only}{
+        margin-bottom: 25px;
+        font-size: 16px;
+      }
+    }
+    button{
+      background: #C60E14;
+      font-family: 'Montserrat Medium';
+      font-size: 16px;
+      padding: 8px 9px;
+      text-transform: capitalize;
+      border-radius: 3px;
+      a{
+        color: white;
+      }
+    }
+  }
+}

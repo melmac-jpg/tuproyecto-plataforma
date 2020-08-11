@@ -115,8 +115,8 @@ class AdjuntoAsesoriaController extends Controller
 							$data['_subject'] = 'Notificación adjunto';
 							$data['_to'] = $receiver->correo_electronico;
 							$data['_to_name'] = ucwords(strtolower($receiver->nombre_usuario));
-							$data['url_discusion'] = route('mentoria.mentores.procesos.show', ['procesos' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria])]  );
-                            
+							$data['url_discusion'] = route('mentoria.mentores.procesos.show', ['procesos' => TuProyecto::encryptSrcParams([$attachedAdvice->codigo_asesoria])]  );
+
                             SendEmail::notification($data);
 
                             // Prepare response
@@ -211,7 +211,7 @@ class AdjuntoAsesoriaController extends Controller
                     }
 
                     if($attachedAdvice->codigo_usuario != Auth::user()->codigo_usuario){
-                        abort(403);              
+                        abort(403);
                     }
 
                     // Set removed state
