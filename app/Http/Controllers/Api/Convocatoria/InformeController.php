@@ -57,7 +57,9 @@ class InformeController extends Controller
         list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($id);
         if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
             abort(403);
-        }
+		}
+
+		//$codigo_usuario_encuesta = 26752;
 
         $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
         if(!$userSurvey instanceof UsuarioEncuesta){
