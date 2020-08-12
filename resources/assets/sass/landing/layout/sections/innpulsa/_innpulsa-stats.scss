@@ -1,8 +1,8 @@
 %innpulsa-stats {
   #innpulsa-stats {
-    background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.png');
+    // background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.png');
     padding-top: rem-calc(80);
-    background-color: $innpulsa-dark-blue-color;
+    background-color: $innpulsa-background-green-color-stats;
     overflow: hidden;
     position: relative;
 
@@ -20,7 +20,7 @@
         width: 110%;
         position: absolute;
         bottom: -4px;
-        content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-city-bottom-bg.png');
+        // content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-city-bottom-bg.png');
         left: -10px;
 
         @media #{$mobile-only}, #{$small-only} {
