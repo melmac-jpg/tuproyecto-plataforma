@@ -106,7 +106,7 @@ class CartaCompromisoController extends Controller
 					$userInstitution->validacion_terminos_marketplace = true;
 					$userInstitution->save();
 
-					break;
+				break;
 
 			}
 
@@ -185,7 +185,7 @@ class CartaCompromisoController extends Controller
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
 					break;
-				case Fase::getIdPhase('empodera2020_two'):
+				case Fase::getIdPhase('empodera2020_1_2'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement') )
 					{
