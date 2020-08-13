@@ -47,7 +47,7 @@ class CartaCompromisoCompra extends Model
 		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		$query->where('registro_fase_usuario.codigo_estado',  Estado::getState('no_linked') );
-		$query->whereIn('registro_fase_usuario.codigo_fase', [Fase::getIdPhase('empodera2020_two')]);
+		$query->whereIn('registro_fase_usuario.codigo_fase', [Fase::getIdPhase('empodera2020_1_2')]);
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
 		return $query->first();
