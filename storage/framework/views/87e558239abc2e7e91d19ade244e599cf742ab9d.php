@@ -136,12 +136,10 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								✔ Persona natural o jurídica <br><br>
-								✔ Emprendimientos con un máximo de 5 años de
-								operación< br><br>
-								✔ Ventas de $5M hasta $400M anuales <br><br>
-								Deben estar ubicados en una de las regiones
-								definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
+							✔ Persona natural o jurídica <br><br>
+							✔ Emprendimientos con un máximo de 5 años de operación<br><br>
+							✔ Ventas de $5M hasta $400M anuales <br><br>
+							✔ Deben estar ubicados en una de las regiones definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -150,10 +148,9 @@
 							</h2>
 							<p class="text-infofull2-page2">
 								✔ Alistamiento financiero
-								<br><br>✔ Asesoría estratégica en Modelo de negocio
+								<br><br> ✔ Asesoría estratégica en Modelo de negocio
 								<br><br> ✔ Entrenamiento comercial – Marketing digital
-								<br><br> ✔ Bootcamps de Prototipado y validación de
-								productos y servicios
+								<br><br> ✔ Bootcamps de Prototipado y validación de productos y servicios
 								<br><br> ✔ Entrenamiento: Valientes Liderazgo extremo
 							</p>
 						</div>
@@ -191,9 +188,9 @@
 							</h2>
 							<p   class="text-infofull2-page2">
 								✔ Potencializar el liderazgo de equipos directivos donde participan mujeres.
-								<br><br> ✔ conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
-								<br><br> ✔ Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
-								<br><br> ✔ Aportamos en el fortalecimiento empresarial, financiero y comercial.
+								<br><br>✔ conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
+								<br><br>✔ Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
+								<br><br>✔ Aportamos en el fortalecimiento empresarial, financiero y comercial.
 							</p>
 						</div>
 					</div>
@@ -238,18 +235,11 @@
 
 								✔ Conectar y colaborar con otros emprendedores y explorar oportunidades de negocio. <br><br>
 
-								✔ Ser parte del portafolio de emprendedores de alto impacto de iNNpulsa Colombia. <br><br>
-
-								✔ Convertirse en un emprendedor líder en la comunidad <br><br>
-
-								✔ Recibir formación es aspectos claves para crecer. <br><br>
-
 								✔ Acceder a conexiones de crecimiento para que alcanzar el máximo potencial de sus emprendimientos.
 								<br><br>
 							</p>
 						</div>
 					</div>
-				</div>
 			</section>
 		</div>
 
