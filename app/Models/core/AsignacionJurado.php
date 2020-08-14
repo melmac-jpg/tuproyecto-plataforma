@@ -283,6 +283,37 @@ class AsignacionJurado extends Model
 
 				// Total
 				$object->promedio_total_acumulado = sprintf('%s %s', round($promedio_total_acumulado), '%');
+			} else if($evaluation->codigo_evaluacion_emprendimiento == 24){
+				$promedio_total_acumulado = 0;
+				foreach ($groups as $group) {
+					$item = new \stdClass();
+					$item->nombre_item = $group->nombre_grupo_item_eval;
+					if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('innovation_component')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroupAldea2020($register), '%');
+						// $promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register) / 100) * 32);
+						$promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register)));
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market_2020')])) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroupAldea2020($register), '%');
+						// $promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register) / 100) * 33);
+						$promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register)));
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team_2020')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroupAldea2020($register), '%');
+						// $promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register) / 100) * 15);
+						$promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register)));
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('objetives')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroupAldea2020($register), '%');
+						// $promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register) / 100) * 12);
+						$promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register)));
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('recomendations')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroupAldea2020($register), '%');
+						// $promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register) / 100) * 8);
+						$promedio_total_acumulado += ( ($group->generalAverageGroupAldea2020($register)));
+					}
+					$object->promedio_acumulado[] = $item;
+				}
+
+				// Total
+				$object->promedio_total_acumulado = sprintf('%s %s', round($promedio_total_acumulado), '%');
 			}
 		}
 		

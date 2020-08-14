@@ -1,4 +1,5 @@
 <section id="innpulsa-stats" class="section-land" data-stellar-background-ratio="0.5" data-magellan-destination="innpulsa-stats">
+	{{--
 	<div class="text-center">
 		<h2 class="section-title white-text">Impacto aldea</h2>
 	</div>
@@ -40,7 +41,7 @@
             </div>
         </div>
     </div>
-
+	-}}
 	{{-- map --}}
 	<div id="innpulsa-achievements" class="section-land block-vpadding-both">
 		<div class="row ">
@@ -78,7 +79,7 @@
 				<h5 class="benefited-companies-number"><%- benefitedCompanies %></h5>
 			</li>
 			<li>
-				<p class="benefited-companies-text">Empresas beneficiadas con llave</p>
+				<p class="benefited-companies-text">Empresas beneficiadas</p>
 			</li>
 		</ul>
 
@@ -88,7 +89,7 @@
 			</li>
 			<li>
 				<h5 class="benefited-projects-number"><%- benefitedProjects %></h5>
-				<p class="benefited-projects-text">Recursos entregados con llave</p>
+				<p class="benefited-projects-text">Recursos invertidos</p>
 			</li>
 		</ul>
 	</script>

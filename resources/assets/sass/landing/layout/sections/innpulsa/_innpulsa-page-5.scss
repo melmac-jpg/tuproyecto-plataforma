@@ -1,0 +1,84 @@
+%innpulsa-page5{
+  #header-new-design5{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/alto-impacto/fondo-innpulsa-1.png);
+    background-size: cover;
+    background-repear: no-repeat;
+    background-position: center;
+    #gradient-header-new-design5{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+    }
+  }
+  #container-section1-page5{
+    background:#0D2467;
+    width:100%;
+    padding: 87px 50px;
+    #title1-page5{
+      font-family:'Montserrat Medium';
+      color:#FFD535;
+      font-size: 50px;
+      font-weight: bold;
+    }
+    #numers-page5{
+      margin-top: 50px;
+      .text1-page5{
+        font-family:'Montserrat Medium';
+        color:#FF0000;
+        font-weight: bold;
+        font-size: 65px;
+        @media #{$tablet-only},#{$medium-only}{
+          font-size: 35px;
+        }
+      }
+      .text2-page5{
+        font-family:'Montserrat Medium';
+        color:#FFF;
+        @media #{$tablet-only}{
+          font-size: 15px;
+          font-family: 'Montserrat Regular';
+        }
+      }
+    }
+    #container-percentage{
+      margin-top: 50px;
+      .title-percentage{
+        font-family:'Montserrat Medium';
+        color:#FFF;
+      }
+      .progress{
+        background: #ffffff3b;
+        border: none;
+        padding: 0px;
+        height: 10px;
+        width: 85%;
+        display: inline-block;
+        .meter{
+          background: #0081FF;
+        }
+        .meter1{
+          width: 76%
+        }
+        .meter2{
+          width: 11%
+        }
+        .meter2{
+          width: 20%
+        }
+      }
+      .text-percentage-page5{
+        font-family:'Montserrat Medium';
+        color:#FFF;
+        width: 15%;
+        display: inline-block;
+        font-size: 11px;
+        margin-top: 3px;
+      }
+    }
+  }
+  #yellow-bar{
+    background:#FFD535;
+    width:100%;
+    height: 40px;
+  }
+}

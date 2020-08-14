@@ -1,0 +1,124 @@
+%innpulsa-page1{
+  #header-new-design{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Hero-PORTADA-Innpulsa-AGO.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    @media #{$mobile-only}{
+      background-position: center;
+      background-size: inherit;
+    }
+
+    #gradient-header-new-design{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+      @media #{$tablet-only}{
+        height: 310px;
+      }
+      @media #{$medium-only}{
+        height: 410px;
+      }
+      @media #{$large-only}{
+        height: 550px;
+      }
+      @media #{$xxlarge-only}{
+        height: 780px;
+      }
+    }
+  }
+  #section1-new-design{
+    transform: translateY(-40px);
+    .circle-new-design{
+      width: 80px;
+      height: 80px;
+      background: #7EC458;
+      padding: 18px 23px;
+      border-radius: 50px;
+    }
+    .text-icon{
+      font-family:'Montserrat Medium';
+      font-size:13px;
+      color:#0D2467;
+      margin-top:15px;
+      @media #{$tablet-only},#{$medium-only}{
+        font-size:11px;
+      }
+    }
+  }
+  #section2-new-design{
+    background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/IMAGEN.png');
+    height: 600px;
+    background-size: cover;
+    padding: 50px 0px;
+    margin-top:-45px;
+    @media #{$tablet-only}{
+      background-repeat: no-repeat;
+    }
+    @media #{$medium-only}{
+      height: 410px;
+      background-size: 100%;
+    }
+    .title-red-new-design{
+      color: #F00;
+      letter-spacing: -1px;
+      font-weight: bold;
+      font-family:'Montserrat Medium';
+      font-size: 32px;
+      @media #{$mobile-only}{
+        font-size: 18px;
+      }
+      @media #{$tablet-only}{
+        font-size: 25px;
+      }
+      @media #{$medium-only}{
+        font-size: 25px;
+        line-height: 8px;
+      }
+    }
+    #container-section2{
+      padding: 65px 0px;
+      @media #{$mobile-only},#{$tablet-only}{
+        padding: 90px 0px;
+      }
+      @media #{$medium-only}{
+        padding: 30px 0px;
+      }
+      #title1-section2{
+        color: #0D2467;
+        font-size: 75px;
+        letter-spacing: -3px;
+        font-weight: bold;
+        font-family: 'Montserrat Medium';
+        @media #{$mobile-only},#{$tablet-only},#{$medium-only}{
+          font-size: 40px;
+        }
+      }
+      #title2-section2{
+        color: #0D2467;
+        font-size: 65px;
+        letter-spacing: -1px;
+        font-weight: bold;
+        margin-top: -35px;
+        font-family: 'Montserrat Medium';
+        @media #{$mobile-only},#{$tablet-only},#{$medium-only}{
+          font-size: 33.5px;
+        }
+      }
+      p{
+        color:#0D2467;
+        font-weight:bold;
+        letter-spacing: -1px;
+        line-height: 30px;
+        margin: 40px 1px;
+        font-size:25px;
+        font-family: 'Montserrat Medium';
+      }
+      button{
+        font-family: 'Montserrat Medium';
+        font-weight: bold;
+        color: #FFD535;
+        border-radius: 20px;
+      }
+    }
+  }
+}
