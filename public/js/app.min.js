@@ -59820,7 +59820,7 @@ app || (app = {});
 
 			var _this = this,
 			attributes = this.model.toJSON();
-			console.log('Attributes Template', attributes);
+			console.log('Attributes Templatesss', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements

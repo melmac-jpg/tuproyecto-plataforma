@@ -278,9 +278,11 @@
 								<li class="tab-title active">
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
 								</li>
+								<% if( visibilidad_aplicacion ) { %>
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="<?php echo e(transtp('evaluations.titlesurvey')); ?>" aria-controls="evaluation-project-program-review"><?php echo e(transtp('evaluations.titlesurvey')); ?></a>
 								</li>
+								<% } %>
 								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
 									<li class="tab-title">
 										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
