@@ -33,7 +33,7 @@
 				</div>
 			</div>
 		</div>
-		<div id="container-slider-2">
+		<div id="container-slider-2" style="display: none; ">
 			<div class="large-4 tablet-6 mobile-12 columns" id="contenedor-imagen-2">
 				<div class="position-bottom">
 					<strong>Por Alice Trow</strong>
@@ -59,6 +59,8 @@
 				</div>
 			</div>
 		</div>
+
+
 
 
 </section>
