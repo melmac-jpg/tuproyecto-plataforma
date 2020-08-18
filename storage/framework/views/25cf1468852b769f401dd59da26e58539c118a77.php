@@ -3,14 +3,13 @@
 		<tbody>
 		<tr>
 			<th class="center titleespecial">
-				CARTA DE COMPROMISO SUSCRITA POR <?php echo e(strtoupper($data->nombre_empresa)); ?> A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL - INNPULSA COLOMBIA
+				CARTA DE COMPROMISO SUSCRITA POR <?php echo e(strtoupper($data->nombre_empresa)); ?> A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DEL PATRIMONIO AUTÓNOMO INNPULSA COLOMBIA DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015
 			</th>
 		</tr>
 		</tbody>
 	</table>
-	<br><br>
-	<p class="justify">El suscrito <?php echo e($data->nombre_representante_legal); ?> <?php echo e($data->apellidos_representante_legal); ?>, identificado con la cédula de ciudadanía número <?php echo e($data->identificacion_rep_legal); ?> expedida en <?php echo e($data->ciudad_rep_legal); ?>, quien actúa en nombre y representación legal de <?php echo e(strtoupper($data->nombre_empresa)); ?>. sociedad domiciliada en la ciudad de <?php echo e($data->ciudad_empresa); ?>, identificada con NIT. <?php echo e($data->nit_empresa); ?>, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta <b>CARTA DE COMPROMISO</b> se denominará <b>LA EMPRESA</b>, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera del Patrimonio Autónomo <b>INNPULSA COLOMBIA</b>, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará <b>INNPULSA COLOMBIA</b>, en los términos que se indican a continuación, previas las siguientes: </p>
 	<br>
+	<p class="justify">El suscrito <?php echo e($data->nombre_representante_legal); ?> <?php echo e($data->apellidos_representante_legal); ?>, identificado con la cédula de ciudadanía número <?php echo e($data->identificacion_rep_legal); ?> expedida en <?php echo e($data->ciudad_rep_legal); ?>, quien actúa en nombre y representación legal de <?php echo e(strtoupper($data->nombre_empresa)); ?>. sociedad domiciliada en la ciudad de <?php echo e($data->ciudad_empresa); ?>, identificada con NIT. <?php echo e($data->nit_empresa); ?>, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta <b>CARTA DE COMPROMISO</b> se denominará <b>LA EMPRESA</b>, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera del Patrimonio Autónomo <b>INNPULSA COLOMBIA</b>, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará <b>INNPULSA COLOMBIA</b>, en los términos que se indican a continuación, previas las siguientes: </p>
 	<h3 class="justify">CONSIDERACIONES: </h3><br>
 	<ol>
 	<li class="justify">Que la Ley 1753 de 2015 (Plan Nacional de Desarrollo 2014-2018) en su artículo 13 ordenó la unificación del Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y de la Unidad de Desarrollo e Innovación en los siguientes términos:
@@ -75,8 +74,7 @@
 
 	<p class="justify">
 		<b> QUINTA. - MERITO EJECUTIVO: </b> Para todos los efectos legales el presente instrumento presta merito ejecutivo.
-	</p><br>
-
+	</p>
 	<p class="justify"> Para constancia se acepta por parte de LA EMPRESA a los <?php echo e($dia); ?> días del mes de <?php echo e(trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG)))); ?> de <?php echo e($ano); ?>. </p>
 	<br>
 	<p><?php echo e(strtoupper($data->nombre_empresa)); ?></p>
@@ -84,10 +82,6 @@
 	<br>
 	<p>	<?php echo e($data->nombre_representante_legal); ?> <?php echo e($data->apellidos_representante_legal); ?> </p>
 	<p>	C.C <?php echo e($data->identificacion_rep_legal); ?></p><br>
-	<p><b>
-	CARTA DE COMPROMISO SUSCRITA POR <?php echo e(strtoupper($data->nombre_empresa)); ?> A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DEL PATRIMONIO AUTÓNOMO INNPULSA COLOMBIA DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015
-	</b></p>
-
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('reports.layout', ['title' => $title, 'type' => 'PDF'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
