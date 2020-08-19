@@ -193,6 +193,11 @@
 				<thead>
 					<tr>
 						<td class="center">
+						{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}
+						</td>
+					</tr>
+					<tr>
+						<td class="center">
 							<img src="{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}">
 						</td>
 					</tr>
