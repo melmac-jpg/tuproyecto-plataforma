@@ -193,14 +193,10 @@ class CartaCompromisoController extends Controller
 						$data['data'] = $dataCommitment;
 						$data['title'] = "Carta de compromiso";
 
-						$data['header'] = "http://static.tuproyecto.com/images/institutions/innpulsa/innpulsa-mincomercio-gobiernocolombia-logos.png";
-
 						// Date of aceptation
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
 						 //       s dd($data);
 						// Get Register phase two for the categories
-
-
 
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
