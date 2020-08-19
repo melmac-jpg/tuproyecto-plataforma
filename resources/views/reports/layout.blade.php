@@ -194,7 +194,7 @@
 					<tr>
 						<td class="center">
 						@if(isset($header) && trim($header) != '')
-						{{ $header }}<img src='{{ $header }}'>
+						{{ $header }}
 						@else
 							<img src='{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}'>
 						@endif
