@@ -203,8 +203,7 @@ class CartaCompromisoController extends Controller
 
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
-						$pdf->setOptions('isHtml5ParserEnabled', true);
-    					$pdf->setOptions('isRemoteEnabled', true);
+						$pdf->setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true]);
 						$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
 
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
