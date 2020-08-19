@@ -194,7 +194,7 @@
 					<tr>
 						<td class="center">
 						@if(isset($header) && trim($header) != '')							
-							<img src="{{ url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/innpulsa-mincomercio-gobiernocolombia-logos.png') }}"/>
+							<img src="{{ url($header) }}"/>
 						@else
 							<img src="{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}">
 						@endif
