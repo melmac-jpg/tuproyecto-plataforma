@@ -198,7 +198,7 @@
 					</tr>
 					<tr>
 						<td class="center">
-							<img src="{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}">
+							<img src="">
 						</td>
 					</tr>
 				</thead>
