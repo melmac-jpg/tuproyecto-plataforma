@@ -193,7 +193,11 @@
 				<thead>
 					<tr>
 						<td class="center">
+						@if(isset($header) && trim($header) != '')
+							<img src='{{ $header }}'>
+						@else
 							<img src='{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}'>
+						@endif
 						</td>
 					</tr>
 				</thead>

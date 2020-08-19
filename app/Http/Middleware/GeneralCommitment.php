@@ -25,8 +25,7 @@ class GeneralCommitment
 	 */
 	protected $except = [
         'step/compromiso',
-		'step/compromiso/*',
-		'/'
+		'step/compromiso/*'
 	];
 
 	/**

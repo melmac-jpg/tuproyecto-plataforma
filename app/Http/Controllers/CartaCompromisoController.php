@@ -192,6 +192,7 @@ class CartaCompromisoController extends Controller
 						$data = [];
 						$data['data'] = $dataCommitment;
 						$data['title'] = "Carta de compromiso";
+						$data['header'] = "https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/innpulsa-mincomercio-gobiernocolombia-logos.png";
 
 						// Date of aceptation
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
