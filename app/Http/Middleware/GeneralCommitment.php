@@ -24,8 +24,7 @@ class GeneralCommitment
 	 * @var array
 	 */
 	protected $except = [
-        'step/compromiso',
-        'step/compromiso/*'
+		'step/compromiso'
 	];
 
 	/**
