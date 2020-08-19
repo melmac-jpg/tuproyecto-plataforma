@@ -192,7 +192,7 @@ class CartaCompromisoController extends Controller
 						$data = [];
 						$data['data'] = $dataCommitment;
 						$data['title'] = "Carta de compromiso";
-						$data['header'] = "https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/img/mailing/articulo-procesos-epmresa.jpg";
+						$data['header'] = "https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/innpulsa-mincomercio-gobiernocolombia-logos.png";
 
 						// Date of aceptation
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
@@ -203,11 +203,9 @@ class CartaCompromisoController extends Controller
 
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
-						// $pdf->setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true, 'debugPng'=>true]);
 						$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
 
-						// return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
-						return @$pdf->setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])->stream(sprintf('%s.pdf', 'Carta Compromiso'));
+						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
 					break;
 
