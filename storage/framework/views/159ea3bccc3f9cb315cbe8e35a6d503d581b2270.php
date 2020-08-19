@@ -323,8 +323,8 @@
 												<div class="small-12 columns">
 													<h6 class="dark-text bold-header clean-header"><?php echo e(transtp('evaluations.titlecomment')); ?></h6>
 													<div class="input-field">
-														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
-														<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+														<textarea placeholder="Comenta aquí" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
+														<label for="comentario_resultado_evaluacion"></label>
 													</div>
 												</div>
 											</div>
@@ -533,7 +533,7 @@
 									} %>
 								<% } %>
 
-								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
+								<p class="lighter-text text-md gray-dark-text bold-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
 								<% } %>
