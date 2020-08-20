@@ -138,11 +138,11 @@ class EvaluacionEmprendimientoController extends Controller
 				abort(404);
 			}
 
-			// if($evaluacion_emprendimieto->comentario_obligatorio_evaluacion){
-			// 	if(trim($request->input('comentario_resultado_evaluacion'))==""){
-			// 		return response()->json(['success' => false, 'errors' => "El comentario en la evaluación es obligatorio"]);
-			// 	} 			
-			// }
+			if($evaluacion_emprendimieto->comentario_obligatorio_evaluacion){
+				if(trim($request->input('comentario_resultado_evaluacion'))==""){
+					return response()->json(['success' => false, 'errors' => "El comentario en la evaluación es obligatorio"]);
+				} 			
+			}
 
 			// Evaluation
             $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $assignment->codigo_asignacion_jurado)->first();

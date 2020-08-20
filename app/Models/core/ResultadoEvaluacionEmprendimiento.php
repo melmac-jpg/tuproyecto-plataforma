@@ -28,7 +28,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 	public function isValid($data)
 	{
 		$rules = array(
-			'comentario_resultado_evaluacion' => 'required|string'
+			// 'comentario_resultado_evaluacion' => 'required|string'
 		);
 
 		$validator = Validator::make($data, $rules);
