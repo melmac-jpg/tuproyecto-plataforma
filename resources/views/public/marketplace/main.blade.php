@@ -1760,7 +1760,7 @@
 																			<% if(tab === 'compras') { %>
 																				<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
 																			<% } %>
-																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text">  Archivo unificado de entregables (haga un solo pdf con todos los entregables) </label>
 																		</td>
 																		<td>
 																			<ul class="no-bullet inline-list-grid align-center">
@@ -1821,7 +1821,7 @@
 														<tbody>
 															<tr>
 																<td class="text-md dark-text">
-																	<label for="check_deliverable-" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																	<label for="check_deliverable-" class="dark-text">  Archivo unificado de entregables (haga un solo pdf con todos los entregables) </label>
 																</td>
 																<td>
 																	<div class="uploader-certificate-attachments">
