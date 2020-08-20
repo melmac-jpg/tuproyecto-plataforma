@@ -198,8 +198,6 @@ class CartaCompromisoController extends Controller
 						 //       s dd($data);
 						// Get Register phase two for the categories
 
-
-
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');
 						$pdf->loadHTML(view('reports.innpulsa.compromiso.emprende2020.cartacompromiso', $data)->render());
