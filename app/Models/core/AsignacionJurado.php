@@ -374,8 +374,7 @@ class AsignacionJurado extends Model
 								// Options questions closed, unique or mulplique answer (y-axis)
 								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 									// Choices closed questions
-									$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
-
+									$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();																	
 									if($arChoicesy->count() > 0) {
 										foreach ($arChoicesy as $choice) {
 											$choiceItem = new \stdClass();

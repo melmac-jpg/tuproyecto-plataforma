@@ -50,7 +50,18 @@ class RespuestaEncuesta extends Model
 				$answers = [];
 				$filter = $arAnswers->where('codigo_pregunta_encuesta', $codigo_pregunta);
 				foreach ($filter as $answer) {
-					$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
+					$respuesta_item = "";
+					$opcion = OpcionPreguntaEncuesta::find($answer->codigo_opcion_encuesta);
+					if($opcion->tipo_campo_opcion == 15){
+						$campo_respuesta = ItemOpcionEncuesta::where('codigo_item_opcion_encuesta',(int)$answer->texto_respuesta_encuesta)->first();
+						if($campo_respuesta instanceof ItemOpcionEncuesta){
+							$respuesta_item = $campo_respuesta->nombre_item_opcion_encuesta;
+						}
+					}
+					else{
+						$respuesta_item = $answer->texto_respuesta_encuesta;
+					}
+					$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $respuesta_item;
 				}
 				$respuesta = $answers;
 			break;
