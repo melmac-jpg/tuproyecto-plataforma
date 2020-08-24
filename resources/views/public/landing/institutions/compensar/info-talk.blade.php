@@ -58,6 +58,18 @@
 						</li>
 					</ul>
                 </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>viernes, 28 de agosto de 2020</h5>
+							<p class="talk-time">3:30 pm a 05:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
