@@ -1847,7 +1847,7 @@ class Innpulsa
 			$date_response = new DateTime($date__4284->texto_respuesta_encuesta);
 			$today = new DateTime();
 			$diff__years = $today->diff($date_response);
-			if ($diff__years->y > 1 || $diff__years->y < 7) {
+			if ($diff__years->y >= 1 && $diff__years->y <= 7) {
 				$scoring_date = 10;
 			}
 		}
