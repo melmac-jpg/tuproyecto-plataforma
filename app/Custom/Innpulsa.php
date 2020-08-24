@@ -1765,10 +1765,10 @@ class Innpulsa
 	 * Custom scoring Aldea 20
 	 */
 
-	public static function date__4283_aldea20($usuario) {
+	public static function date__4284_aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
 		$query->select('texto_respuesta_encuesta');
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4283);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4284);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 
@@ -1842,9 +1842,9 @@ class Innpulsa
 		$scoring__4342 = self::getScoring__4342__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4373 = self::getScoring__4373__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4392 = self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta);
-		$date__4283 = self::date__4283_aldea20($userSurvey->codigo_usuario_encuesta);
-		if ($date__4283 != null) {
-			$date_response = new DateTime($date__4283->texto_respuesta_encuesta);
+		$date__4284 = self::date__4284_aldea20($userSurvey->codigo_usuario_encuesta);
+		if ($date__4284 != null) {
+			$date_response = new DateTime($date__4284->texto_respuesta_encuesta);
 			$today = new DateTime();
 			$diff__years = $today->diff($date_response);
 			if ($diff__years->y > 1 || $diff__years->y < 7) {
