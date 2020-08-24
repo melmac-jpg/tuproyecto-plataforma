@@ -52,7 +52,7 @@ class RespuestaEncuesta extends Model
 				foreach ($filter as $answer) {
 					$respuesta_item = "";
 					$opcion = OpcionPreguntaEncuesta::find($answer->codigo_opcion_encuesta);
-					if($opcion->tipo_campo_opcion == 15){
+					if($opcion->tipo_campo_opcion == TipoCampoPregunta::getTypeQuestion('select')){
 						$campo_respuesta = ItemOpcionEncuesta::where('codigo_item_opcion_encuesta',(int)$answer->texto_respuesta_encuesta)->first();
 						if($campo_respuesta instanceof ItemOpcionEncuesta){
 							$respuesta_item = $campo_respuesta->nombre_item_opcion_encuesta;
