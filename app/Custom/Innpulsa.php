@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -57,6 +57,8 @@ class Innpulsa
 	public static $evaluation_aldea_20 = 22;
 
 	public static $evaluation_aldea_20_moment_3 = 23;
+
+	public static $evaluation_aldea_20_moment_4 = 24;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -3400,6 +3402,119 @@ class Innpulsa
 			return $total_score_res;
 		} catch (\Exception $e) {
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public static function getScoring__Aldea20__Moment__Four($result) {
+		// Get Items Evatualition
+		$query = ItemEvaluacionEmprendimiento::query();
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
+		$arItems = $query->get();
+
+		// Groups Item Evaluation
+		$query = GrupoItemEval::query();
+		$query->select('texto_comentario_documentador','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
+		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
+
+		$query->leftjoin('core.comen_documentador', function($join) use($result){
+			$join->on('comen_documentador.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval')
+				->where('comen_documentador.codigo_estado', '=', Estado::getState('active'))
+				->where('comen_documentador.codigo_registro_fase_usuario', '=', $result->codigo_registro_fase_usuario);
+        });
+
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval','texto_comentario_documentador');
+		$groups = $query->get();
+
+		$query = EvaluacionItemEmprendimiento::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', 'valor_evaluacion_item', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'));
+		$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
+		$query->leftJoin('core.opc_eval_pregunta', 'evaluacion_item_emprendimiento.valor_evaluacion_item', '=', 'opc_eval_pregunta.codigo_opc_eval_pregunta');
+        $query->join('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('core.registro_convocatoria', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('registro_convocatoria.codigo_registro_convocatoria', $result->codigo_registro_convocatoria);
+		$califications = $query->get();
+
+		// Experts
+		$query = AsignacionJurado::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'usuario.nombre_usuario', 'fecha_resultado_evaluacion', 'hora_resultado_evaluacion');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado', '=', 'asignacion_jurado.codigo_asignacion_jurado');
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario',  $result->codigo_registro_fase_usuario);
+		$query->where('asignacion_jurado.codigo_estado', '!=',  Estado::getState('removed'));
+		$experts = $query->get();
+
+		$total = 0;
+		foreach ($groups as $group) {
+			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+			if($itemsEval->count() > 0) {
+				foreach ($itemsEval as $itemeval) {
+					// Porcentajes
+					foreach ($experts as $expert) {
+						unset($calification);
+
+						$itemx = new \stdClass();
+						$itemx->codigo_usuario = $expert->codigo_usuario;
+						$calification = $califications->where('codigo_usuario', $expert->codigo_usuario)->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval)->first();
+						$valor_experto = 0;
+
+						if($calification instanceof EvaluacionItemEmprendimiento) {
+
+							if ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('innovation_component')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.32) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market_2020')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.11) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team_2020')]) ) {
+								switch ($calification->codigo_item_evaluacion) {
+									case 182:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.10) * 10), 2);
+									break;
+									case 183:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.05) * 10), 2);
+									break;
+								}
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('objetives')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.12) * 100) / 12), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('recomendations')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.08) * 100) / 8), 2);
+								$total += $valor_experto;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		$total = $total / 3;
+		$score_total = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $result->codigo_registro_fase_usuario);
+		if($score_total instanceof PuntajeRegistroFase) {
+			$score_total->valor_puntaje_registro_fase = $total;
+			$score_total->save();
+		} else {
+			$score_total_new = new PuntajeRegistroFase();
+			$score_total_new->codigo_registro_fase_usuario = $result->codigo_registro_fase_usuario;
+			$score_total_new->codigo_estado = Estado::getState('active');
+			$score_total_new->valor_puntaje_registro_fase = $total;
+			$score_total_new->save();
 		}
 	}
 }

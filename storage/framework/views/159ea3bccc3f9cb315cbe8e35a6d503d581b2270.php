@@ -583,7 +583,7 @@
 
 												<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
 
-													<td class="text-right" style="width:20%"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex])) %></td>
+													<td class="text-right" style="width:20%"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex]), { style: "percent", round: 'round' }) %></td>
 
 												<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
 

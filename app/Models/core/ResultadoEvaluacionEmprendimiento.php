@@ -146,6 +146,10 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newScoreRegisterPhase->save();
 				}
 			break;
+			case Innpulsa::$evaluation_aldea_20_moment_4:
+				$register = RegistroFaseUsuario::getRegisterPhase($register->codigo_registro_fase_usuario);
+				$scoring = Innpulsa::getScoring__Aldea20__Moment__Four($register);
+			break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
 			break;

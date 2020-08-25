@@ -141,7 +141,7 @@ class EvaluacionEmprendimientoController extends Controller
 			if($evaluacion_emprendimieto->comentario_obligatorio_evaluacion){
 				if(trim($request->input('comentario_resultado_evaluacion'))==""){
 					return response()->json(['success' => false, 'errors' => "El comentario en la evaluación es obligatorio"]);
-				} 			
+				}
 			}
 
 			// Evaluation
