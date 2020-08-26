@@ -809,20 +809,7 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto">
-				<source type="video/vimeo" src="<%- src %>" />
-				<object class="" type="application/x-shockwave-flash"
-					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
-					<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
-					<param name="allowfullscreen" value="true" />
-					<param name="allowScriptAccess" value="always">
-					<param name="allowNetworking" value="all">
-					<param name="wmode" value="opaque">
-					<param name="bgcolor" value="#000000">
-					<param name="flashvars" value="" />
-					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
-				</object>
-			</video>
+			<iframe src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
 		<% } %>
 	</script>
 	{{-- Item course theme class list --}}
