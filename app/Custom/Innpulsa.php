@@ -3505,15 +3505,15 @@ class Innpulsa
 		}
 
 		$total = $total / 3;
-		$score_total = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $result->codigo_registro_fase_usuario);
+		$score_total = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $result->codigo_registro_fase_usuario)->first();
 		if($score_total instanceof PuntajeRegistroFase) {
-			$score_total->valor_puntaje_registro_fase = $total;
+			$score_total->valor_puntaje_registro_fase = round($total, 2);
 			$score_total->save();
 		} else {
 			$score_total_new = new PuntajeRegistroFase();
 			$score_total_new->codigo_registro_fase_usuario = $result->codigo_registro_fase_usuario;
 			$score_total_new->codigo_estado = Estado::getState('active');
-			$score_total_new->valor_puntaje_registro_fase = $total;
+			$score_total_new->valor_puntaje_registro_fase = round($total, 2);
 			$score_total_new->save();
 		}
 	}
