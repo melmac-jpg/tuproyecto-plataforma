@@ -1640,8 +1640,8 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('innovation_component'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 32) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) * 0.32) * 10);
+				// return round($query->sum('valor_opc_eval_pregunta') );
 		    break;
 
 		    case GrupoItemEval::getGroup('market_2020'):
@@ -1654,8 +1654,8 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market_2020'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 33) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) * 0.33) * 10);
+				return round((($query->sum('valor_opc_eval_pregunta')/3 )*0.11)*10);
 		    break;
 
 		    case GrupoItemEval::getGroup('enterprising_team_2020'):
@@ -1668,8 +1668,8 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team_2020'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 15) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( ($query->sum('valor_opc_eval_pregunta') /3)));
+				// return round($query->sum('valor_opc_eval_pregunta') );
 		    break;
 
 		    case GrupoItemEval::getGroup('objetives'):
@@ -1682,8 +1682,8 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('objetives'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 12) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.12) * 100)/12);
+				// return round($query->sum('valor_opc_eval_pregunta') );
 		    break;
 
 			case GrupoItemEval::getGroup('recomendations'):
@@ -1696,8 +1696,8 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('recomendations'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 8) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.08) * 100)/8);
+				// return round($query->sum('valor_opc_eval_pregunta') );
 			break;
 			
 			default:

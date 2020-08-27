@@ -172,6 +172,7 @@ return [
 		App\Providers\ValidationServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
+		Jenssegers\Mongodb\MongodbServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
 		Lord\Laroute\LarouteServiceProvider::class,
 		Aws\Laravel\AwsServiceProvider::class,
