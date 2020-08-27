@@ -173,6 +173,8 @@ class ResultadoEvaluacionEmprendimiento extends Model
 		$keys = 0;
 		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
 			$keys = Innpulsa::keysChallenge_2($register);
+		} else if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_aldea_20_moment_4])) {
+			$keys = Innpulsa::keysMomentFour__Aldea20($register);
 		}
 		return $keys;
 	}

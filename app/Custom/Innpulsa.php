@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\Entidad,  App\Ciudad, App\RespuestaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -59,6 +59,20 @@ class Innpulsa
 	public static $evaluation_aldea_20_moment_3 = 23;
 
 	public static $evaluation_aldea_20_moment_4 = 24;
+
+	public static function getRegion__Moment_Four__Aldea20($type) {
+		switch($type) {
+			case 'bajo':
+				return 3;
+			break;
+			case 'medioBajo':
+				return 2;
+			break;
+			case 'medio':
+				return 1;
+			break;
+		}
+	}
 
 	/**
 	 * Custom actions send mail challenge.
@@ -2305,6 +2319,92 @@ class Innpulsa
 		}
 
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
+	}
+
+		/**
+	 * Custom keys moment 4.
+	 */
+	public static function keysMomentFour__Aldea20(RegistroFaseUsuario $register)
+	{
+		$register_moment_3 = RegistroFaseUsuario::where('codigo_registro_convocatoria', $register->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('moment_3__Aldea20'))->first();
+		$score_moment_3 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register_moment_3->codigo_registro_fase_usuario)->first();
+		$total_moment_3 = $score_moment_3 instanceof PuntajeRegistroFase ? round(($score_moment_3->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$score_moment_4 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+		$total_moment_4 = $score_moment_4 instanceof PuntajeRegistroFase ? round(($score_moment_4->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$getCity = Innpulsa::getCityOfEntrepreneurship($register->codigo_usuario);
+		$scoreCity = $getCity instanceof RespuestaEncuesta ? Innpulsa::getScore__4287__aldea20($getCity->texto_respuesta_encuesta) : 0;
+		$getCIIU = Innpulsa::getCIIU($register->codigo_usuario);
+
+		$total = 0;
+		$score = 0;
+		$total = round(($total_moment_3 + $total_moment_4 + $scoreCity + $getCIIU), 2);
+
+		if($total >= 70 && $total <= 75) {
+			$score = doubleval('20000000');
+		}
+
+		if($total >= 75 && $total <= 79) {
+			$score = doubleval('40000000');
+		}
+
+		if($total >= 80 && $total <= 100) {
+			$score = doubleval('60000000');
+		}
+
+		return $score;
+	}
+
+	public static function getCIIU($user) {
+		$entidad = Entidad::select('sector_interes.codigo_sector_interes', 'nombre_sector_interes')->where('codigo_usuario', $user)->join('core.sector_interes', 'sector_interes.codigo_sector_interes', '=', 'entidad.codigo_sector_interes')->first();
+		$query = $entidad instanceof Entidad ? SectorInteres::find($entidad->codigo_sector_interes) : null;
+
+		$score = 0;
+		if ($query instanceof SectorInteres) {
+			if($query->ciiu_economia_naranja) {
+				$score = 3;
+			}
+		}
+
+		return $score;
+	}
+
+	public static function getCityOfEntrepreneurship($user) {
+		$userSurvey = UsuarioEncuesta::where('codigo_usuario', $user)->where('codigo_encuesta', 126)->first();
+		if(!$userSurvey instanceof UsuarioEncuesta) {
+			abort(404);
+		}
+
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.texto_pregunta_encuesta', DB::raw("CONCAT(ciudad.nombre_ciudad, ' - ', ciudad.distrito_ciudad) as respuesta"), 'respuesta_encuesta.texto_respuesta_encuesta');
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.ciudad', 'ciudad.codigo_ciudad', '=', DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4287);
+		$data = $query->first();
+
+		return $data;
+	}
+
+	public static function getScore__4287__aldea20($city) {
+		$city = Ciudad::find((int)$city);
+
+		$score = 0;
+		switch ($city->indice_innovacion) {
+			case Innpulsa::getRegion__Moment_Four__Aldea20('bajo'):
+				$score = 5;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medioBajo'):
+				$score = 3;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medio'):
+				$score = 2;
+			break;
+			default:
+				$score = 0;
+			break;
+		}
+
+		return $score;
 	}
 
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
