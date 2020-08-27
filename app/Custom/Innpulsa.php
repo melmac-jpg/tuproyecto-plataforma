@@ -3515,4 +3515,102 @@ class Innpulsa
 			$score_total_new->save();
 		}
 	}
+
+	public static function validFirstChallengeAldea(UsuarioEncuesta $userSurvey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+		
+		// Validacion inconsistencia empresa
+		if(isset($request['current_page']) && $request['current_page'] == 1) {
+			if($user->codigo_clase_empre_insti == 1) {
+				// Numero contacto
+				if(isset($request['pregunta_4263_opcion']) && (trim($request['pregunta_4263_opcion']) == '')) {
+					$response->success = false;
+					$response->data = "Debe seleccionar el tipo de emprendimiento que quieres postular";
+					return $response;
+				}
+				else{
+					if($request['pregunta_4263_opcion'] == 7015){
+						$response->success = false;
+						$response->data = "Seleccionaste un proyecto para aplicar, pero en el formulario estas indicando que eres una empresa. Por favor valida en el paso anterior ".$request['pregunta_4263_opcion'];
+						return $response;						
+					}
+				}
+			}
+		}
+
+		// Validadación equipo
+		if(isset($request['current_page']) && $request['current_page'] == 5) {
+			$lider = trim($request['pregunta_4373_opcion_7251_campo_7269']);
+			$integrante1 = trim($request['pregunta_4373_opcion_7251_campo_7270']);
+			$integrante2 = trim($request['pregunta_4373_opcion_7251_campo_7271']);
+			$integrante3 = trim($request['pregunta_4373_opcion_7251_campo_7272']);
+			
+			if($lider != ""){
+				$columna_lider = 7251;
+				while($columna_lider <= 7268){
+					$columna_lider++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) && (trim($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$lider;
+						return $response;
+					}
+				}
+			}
+			else{
+				$response->success = false;
+				$response->data = "Se debe diligenciar por lo menos la información completa de quien lidera";
+				return $response;	
+			}
+			if($integrante1 != ""){
+				$columna_integrante1 = 7251;
+				while($columna_integrante1 <= 7268){
+					$columna_integrante1++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante1;
+						return $response;
+					}
+				}
+			}
+			if($integrante2 != ""){
+				$columna_integrante2 = 7251;
+				while($columna_integrante2 <= 7268){
+					$columna_integrante2++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante2;
+						return $response;
+					}
+				}
+			}
+			if($integrante3 != ""){
+				$columna_integrante3 = 7251;
+				while($columna_integrante3 <= 7268){
+					$columna_integrante3++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante3;
+						return $response;
+					}
+				}
+			}
+		}
+	
+		return $response;
+	}
 }

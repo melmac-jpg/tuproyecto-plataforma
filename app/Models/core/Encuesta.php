@@ -520,6 +520,14 @@ class Encuesta extends Model {
 				return $response;
 			}
 
+		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
+			// Aldea valid apply first challenge aldea 20
+			$valid = Innpulsa::validFirstChallengeAldea($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
 			// Aldea valid apply first challenge empodera
 			$valid = Innpulsa::validFirstChallengeEmpodera($userSurvey, $request);
