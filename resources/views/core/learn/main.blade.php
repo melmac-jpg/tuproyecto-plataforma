@@ -809,7 +809,7 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<iframe src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
+		<div style="padding:56.25% 0 0 0;position:relative;"><iframe src=""<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 		<% } %>
 	</script>
 	{{-- Item course theme class list --}}
