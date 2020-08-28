@@ -106,7 +106,7 @@ class CartaCompromisoController extends Controller
 					$userInstitution->validacion_terminos_marketplace = true;
 					$userInstitution->save();
 
-					break;
+				break;
 
 			}
 
@@ -185,7 +185,7 @@ class CartaCompromisoController extends Controller
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
 					break;
-				case Fase::getIdPhase('empodera2020_two'):
+				case Fase::getIdPhase('empodera2020_1_2'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement') )
 					{
@@ -197,8 +197,6 @@ class CartaCompromisoController extends Controller
 						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
 						 //       s dd($data);
 						// Get Register phase two for the categories
-
-
 
 						// Export pdf
 						$pdf = App::make('dompdf.wrapper');

@@ -241,7 +241,7 @@
 					</div>
 				</section>
 			</div>
-
+			</div>
 
 			{{-- Footer --}}
 			<footer class="footer" id="footer-land">

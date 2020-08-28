@@ -278,9 +278,11 @@
 								<li class="tab-title active">
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
 								</li>
+								<% if( visibilidad_aplicacion ) { %>
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
+								<% } %>
 								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
 									<li class="tab-title">
 										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
@@ -320,8 +322,8 @@
 												<div class="small-12 columns">
 													<h6 class="dark-text bold-header clean-header">{{ transtp('evaluations.titlecomment') }}</h6>
 													<div class="input-field">
-														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
-														<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+														<textarea placeholder="Comenta aquí" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
+														<label for="comentario_resultado_evaluacion"></label>
 													</div>
 												</div>
 											</div>
@@ -398,18 +400,19 @@
 			<li>
 				<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
 				<div class="info-inner-evaluation">
-					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>
-					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-						<span class="gray-base-text thin-text text-sm">
-							<i class="mdi mdi-map-marker-radius mdi-16"></i>
-							<%- nombre_ciudad %>, <%- nombre_pais %>
-						</span>
-					<% } %>
+					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>					
 				</div>
 			</li>
+			<% if( visibilidad_aplicacion ) { %>
 			<li>
 				<div class="info-inner-evaluation">
 				 	<ul class="list-info-inner-evaluation">
+						<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+						<li>
+							<label class="label single text-sm gray-base-text">Ciudad</label>
+							<p class="text-sm dark-text"><%- nombre_ciudad %>, <%- nombre_pais %></p>
+						</li>							
+						<% } %>					 	
 				 		<li>
 				 			<label class="label single text-sm gray-base-text">Industria</label>
 							<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
@@ -456,6 +459,7 @@
 				 	</ul>
 				</div>
 			</li>
+			<% } %>
 		</ul>
 	</script>
 
@@ -526,7 +530,7 @@
 									} %>
 								<% } %>
 
-								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
+								<p class="lighter-text text-md gray-dark-text bold-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
 								<% } %>

@@ -4,6 +4,7 @@
 * @link http://TuProyecto.com
 */
 
+
 //Global App Backbone
 app || (app = {});
 
@@ -165,6 +166,7 @@ app || (app = {});
                 'callback': (function (conf, re) {
                     return function () {
                         if(!_.isUndefined(re.success)) {
+
                             if( !re.success ){
                                 window.Misc.showAlertBox( conf );
                             }
@@ -251,6 +253,7 @@ app || (app = {});
                 showConfirm: function (message) {
                     var promise = new qq.Promise();
                     alertify.confirm(message, function(result) {
+
                         if (result) {
                             return promise.success(result);
                         } else {
@@ -263,6 +266,7 @@ app || (app = {});
                     var promise = new qq.Promise();
 
                     alertify.prompt(message, function(result, inStr) {
+
                         if (result) {
                             return promise.success(inStr);
                         } else {
@@ -315,17 +319,22 @@ app || (app = {});
         * @param Object resp
         */
         onCompleteLoadFile: function (id, name, resp) {
-
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
 
 			// Evaluate message success documents
             if( !_.isUndefined(resp.msg) && !_.isNull(resp.msg) ) {
-	            var config = {
-	                'text': resp.msg,
-	                'type': 'success'
-	            };
+
+                var success = !_.isUndefined(resp.success) ? resp.success : true;
+                var text = resp.msg,
+                type = success ? 'success' : 'alert';
+
+                var config = {
+                    'text': text,
+                    'type': type
+                };
+
 	            _.extend( this.configAlert, config );
 	            window.Misc.showAlertBox( this.configAlert );
 	        }
@@ -361,7 +370,11 @@ app || (app = {});
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-            if(!this.model.get('owner')){
+            if(!this.model.get('owner') ){
+                $itemFile.find(".qq-upload-delete").css('display', 'none');
+            }
+
+            if(fileObj.documento_unico){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
 

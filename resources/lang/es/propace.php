@@ -16,6 +16,7 @@ return [
 		'filter'=> [
 			'title' => 'Cuidadores'
 		],
+		'freecourse' => 'Programa para cuidadores no formales',
 		'relevantcourses'=> 'Módulos Recientes',
 		'sidecourse'=> [
 			'discussion' => [

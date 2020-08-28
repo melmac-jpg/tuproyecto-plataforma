@@ -54,10 +54,17 @@ class AdjuntoUsuario extends Model {
 
    		$attachedUser = [];
 		$query = AdjuntoUsuario::query();
-		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento', 'usuario.codigo_usuario', DB::raw('(CASE WHEN entidad.codigo_usuario IS NOT NULL THEN true ELSE false END) AS entity'));
+		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento',
+		'usuario.codigo_usuario', 'institucion_documento.documento_unico',
+		 DB::raw('(CASE WHEN entidad.codigo_usuario IS NOT NULL THEN true ELSE false END) AS entity'));
     	$query->join('core.adjunto', 'adjunto_usuario.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
     	$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
-    	$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+		$query->join('param.institucion_documento', function($join) {
+			$join->on('institucion_documento.codigo_documento', '=', 'documento.codigo_documento')
+			 ->where('institucion_documento.codigo_institucion', '=', RegistroSesion::getInstitution())
+			 ->where('institucion_documento.codigo_estado', '=', Estado::getState('active'));
+	   });
+		$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
     	$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
     	$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
@@ -99,6 +106,7 @@ class AdjuntoUsuario extends Model {
 		$object->codigo_documento = $attached->codigo_documento;
 		$object->label_documento = $attached->nombre_documento;
 		$object->direccion_adjunto = $attached->direccion_adjunto;
+		$object->documento_unico = $attached->documento_unico;
 		$object->name = $attached->nombre_adjunto;
 
 		$object->owner = Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario ? true : false;

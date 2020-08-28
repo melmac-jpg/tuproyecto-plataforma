@@ -9,6 +9,7 @@ use Request, Response, Auth, Input, App, DB, Log, Lang;
 use TuProyecto, SendEmail;
 
 use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion, App\Documento, App\Institucion, App\RegistroFaseUsuario, Custom\Innpulsa;
+use stdClass;
 
 class AdjuntoUsuarioController extends Controller {
 
@@ -69,7 +70,36 @@ class AdjuntoUsuarioController extends Controller {
 			if ($attachedUser->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-	        		$attached = null;
+
+					$codigo_documento = (int) $data['codigo_documento'];
+
+				// Evaluate if unique file already exists
+				$query = Documento::query();
+				$query->select('documento.codigo_documento', DB::raw('(CASE WHEN adjunto_usuario.codigo_adjunto IS NULL THEN false ELSE true END) as file'));
+				$query->join('param.institucion_documento', 'institucion_documento.codigo_documento', '=', 'documento.codigo_documento');
+				$query->leftJoin('core.adjunto_usuario', function($join) use($user) {
+					$join->on('adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento')
+						->on('adjunto_usuario.codigo_institucion', '=', 'institucion_documento.codigo_institucion')
+						->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario)
+						->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
+				});
+				$query->where('institucion_documento.codigo_institucion',  RegistroSesion::getInstitution() );
+				$query->where('institucion_documento.codigo_estado', Estado::getState('active'));
+				$query->where('documento.codigo_documento', $codigo_documento );
+				$query->where('institucion_documento.documento_unico', true);
+				$document = $query->get();
+
+				if( $document->count() > 0 &&  $document->where('file', true)->count() > 0 ) {
+							$response = new stdClass();
+							DB::rollback();
+							$errmsg = "No se puede volver a cargar este documento";
+							Log::error(sprintf('%s:%s', 'AdjuntoUsuarioController:store', $errmsg ));
+							return Response::json(['success' => false, 'msg' =>  $errmsg,'errors' => $errmsg]);
+
+				}
+
+				$attached = null;
+
 
 	        		if(Request::has('codigo_tipo_adjunto') && Request::get('codigo_tipo_adjunto') == TipoAdjunto::getTypeAttached('gallery')) {
 
@@ -80,7 +110,7 @@ class AdjuntoUsuarioController extends Controller {
 						$attached->codigo_privacidad_contenido =  Input::get('codigo_privacidad_contenido');
                         $attached->fecha_adjunto = date('Y-m-d H:i:s');
 						$attached->save();
-					
+
 	        		}elseif (Request::hasFile('file')) {
 						$file = Input::file('file');
 						$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
@@ -95,10 +125,10 @@ class AdjuntoUsuarioController extends Controller {
 						}
 					}
 
-					
+
 
 					if($attached instanceof Adjunto) {
-						
+
 						// Adjunto Usuario
 						$attachedUser->fill($data);
 						$attachedUser->codigo_adjunto = $attached->codigo_adjunto;
@@ -139,7 +169,7 @@ class AdjuntoUsuarioController extends Controller {
 								break;
 							}
 						}
-                        
+
 						// Commit Transaction
 						DB::commit();
 						return Response::json($response);

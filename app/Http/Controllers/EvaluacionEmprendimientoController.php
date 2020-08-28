@@ -12,7 +12,7 @@ use Custom\Innpulsa;
 
 use TuProyecto, SendEmail, Auth, DB, Log, Lang, App;
 
-use App\ResultadoEvaluacionEmprendimiento, App\RegistroSesion, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
+use App\EvaluacionEmprendimiento, App\ResultadoEvaluacionEmprendimiento, App\RegistroSesion, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -102,7 +102,7 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function update(Request $request, $id)
-	{
+	{		
         if ($request->ajax()) {
     		 // Decrypt url
 			list($url, $codigo_asignacion_jurado) = explode('-', $id);
@@ -131,6 +131,18 @@ class EvaluacionEmprendimientoController extends Controller
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
 				abort(403);
 			}
+			
+			$evaluacion_emprendimieto = EvaluacionEmprendimiento::find($assignment->codigo_evaluacion_emprendimiento);
+
+			if(!$evaluacion_emprendimieto instanceof EvaluacionEmprendimiento){
+				abort(404);
+			}
+
+			if($evaluacion_emprendimieto->comentario_obligatorio_evaluacion){
+				if(trim($request->input('comentario_resultado_evaluacion'))==""){
+					return response()->json(['success' => false, 'errors' => "El comentario en la evaluación es obligatorio"]);
+				} 			
+			}
 
 			// Evaluation
             $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $assignment->codigo_asignacion_jurado)->first();
@@ -154,8 +166,9 @@ class EvaluacionEmprendimientoController extends Controller
                 DB::beginTransaction();
                 try {
                     $evalEntrepreneurship->fecha_resultado_evaluacion = date('Y-m-d');
-                    $evalEntrepreneurship->hora_resultado_evaluacion = date('H:i:s');
-	                $evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
+					$evalEntrepreneurship->hora_resultado_evaluacion = date('H:i:s');
+					if(trim($request->input('comentario_resultado_evaluacion'))!="")
+	                	$evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
 					$evalEntrepreneurship->save();
 
                     foreach ($items as $item)

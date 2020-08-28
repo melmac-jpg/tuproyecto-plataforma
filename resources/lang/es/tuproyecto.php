@@ -361,6 +361,7 @@ return [
 		'filter'=> [
 			'title' => 'Cursos'
 		],
+		'freecourse' => 'Gratis',
 		'relevantcourses'=> 'Cursos Destacados',
 		'sidecourse'=> [
 			'discussion' => [

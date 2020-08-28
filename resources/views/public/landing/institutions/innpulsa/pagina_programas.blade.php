@@ -14,6 +14,10 @@
 
 		{{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+		
+		<div id="espaciador" class="hide-for-mobile-only">
+
+		</div>
 
 		<div id="header-new-design2" class="rows">
 			<div id="gradient-header-new-design2">
@@ -75,18 +79,19 @@
 		<div class="tabs-content" id="container-info-tabs">
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-1">
 				<div class="rows">
-					{{-- Contenedor de imagen 1  ---}}
-					<div id="container-img1-page2" class="small-7 columns">
+					<div id="contain-img1">	
+						{{-- Contenedor de imagen 1  ---}}
+						<div id="container-img1-page2" class="small-7 columns">
 
+						</div>
+						{{-- Contenedor de la informacion 1  ---}}
+						<div class="small-5 columns container-img-info-page2">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea-blanco%402x.png" class="center-block" alt="">
+							<h2 class="white-text text-info-page2">
+								ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
+							</h2>
+						</div>
 					</div>
-					{{-- Contenedor de la informacion 1  ---}}
-					<div class="small-5 columns container-img-info-page2">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea-blanco%402x.png" alt="">
-						<h2 class="white-text text-info-page2">
-							ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
-						</h2>
-					</div>
-
 					{{-- Contenedor de la informacion 2  ---}}
 
 					<div class="row container-infoextra-page2">
@@ -95,7 +100,7 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
+								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> ✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -103,10 +108,10 @@
 								Beneficios del programa
 							</h2>
 							<p class="text-infofull2-page2">
-								<strong>Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>Identificar Obstáculos:</strong> Que impiden el crecimiento.
-								<br><br> <strong>Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
-								<br><br> <strong>Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
-								<br><br> <strong>Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
+								<strong>✔ Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>✔ Identificar Obstáculos:</strong> Que impiden el crecimiento.
+								<br><br> <strong>✔ Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
+								<br><br> <strong>✔ Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
+								<br><br> <strong>✔ Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>✔ Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
 							</p>
 						</div>
 					</div>
@@ -114,15 +119,17 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-2">
 				<div class="rows">
-					<div id="container-img2-page2" class="small-7 columns">
+					<div id="contain-img2">	
+						<div id="container-img2-page2" class="small-7 columns">
 
-					</div>
-					<div class="small-5 columns container-img-info-page2">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
-						<h2 class="white-text text-info-page2">
-							Es el programa que busca acelerar el crecimiento de emprendimientos
-							innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
-						</h2>
+						</div>
+						<div class="small-5 columns container-img-info-page2" style="background: #96D23A !important;">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" class="center-block" alt="">
+							<h2 class="white-text text-info-page2">
+								Es el programa que busca acelerar el crecimiento de emprendimientos
+								innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
+							</h2>
+						</div>
 					</div>
 					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
@@ -130,12 +137,10 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Persona natural o jurídica <br><br>
-								Emprendimientos con un máximo de 5 años de
-								operación< br><br>
-								Ventas de $5M hasta $400M anuales <br><br>
-								Deben estar ubicados en una de las regiones
-								definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
+							✔ Persona natural o jurídica <br><br>
+							✔ Emprendimientos con un máximo de 5 años de operación<br><br>
+							✔ Ventas de $5M hasta $400M anuales <br><br>
+							✔ Deben estar ubicados en una de las regiones definidas Quindío, Santander, Bolívar, Tolima, Caldas, Huila, San Andrés-Providencia y Santa Catalina y Valle del Cauca
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -143,12 +148,11 @@
 								Beneficios del programa
 							</h2>
 							<p class="text-infofull2-page2">
-								Alistamiento financiero
-								<br><br>Asesoría estratégica en Modelo de negocio
-								<br><br> Entrenamiento comercial – Marketing digital
-								<br><br> Bootcamps de Prototipado y validación de
-								productos y servicios
-								<br><br> Entrenamiento: Valientes Liderazgo extremo
+								✔ Alistamiento financiero
+								<br><br> ✔ Asesoría estratégica en Modelo de negocio
+								<br><br> ✔ Entrenamiento comercial – Marketing digital
+								<br><br> ✔ Bootcamps de Prototipado y validación de productos y servicios
+								<br><br> ✔ Entrenamiento: Valientes Liderazgo extremo
 							</p>
 						</div>
 					</div>
@@ -156,26 +160,27 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-3">
 				<div class="rows">
-					<div id="container-img3-page2" class="small-7 columns">
+					<div id="contain-img3">	
+						<div id="container-img3-page2" class="small-7 columns">
 
+						</div>
+						<div class="small-5 columns container-img-info-page2" style="background: #49B5C9 !important;">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" class="center-block" alt="">
+							<h2 class="white-text text-info-page2">
+								Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
+							</h2>
+						</div>
 					</div>
-					<div class="small-5 columns container-img-info-page2">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
-						<h2 class="white-text text-info-page2">
-							Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
-						</h2>
-					</div>
-
 					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Diferencial en el mercado: Emprendimientos innovadores.
-								<br><br>Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
-								<br><br>Tracción Comercial: Tener ventas al momento de postularse.
-								<br><br>Tiempo Operación: Máximo 7 años
+								✔ Diferencial en el mercado: Emprendimientos innovadores.
+								<br><br>✔ Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
+								<br><br>✔ Tracción Comercial: Tener ventas al momento de postularse.
+								<br><br>✔ Tiempo Operación: Máximo 7 años
 							</p>
 						</div>
 						<div class="small-6 columns">
@@ -183,10 +188,10 @@
 								Beneficios del programa
 							</h2>
 							<p   class="text-infofull2-page2">
-								Potencializar el liderazgo de equipos directivos donde participan mujeres.
-								<br><br> conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
-								<br><br> Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
-								<br><br> Aportamos en el fortalecimiento empresarial, financiero y comercial.
+								✔ Potencializar el liderazgo de equipos directivos donde participan mujeres.
+								<br><br>✔ conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
+								<br><br>✔ Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
+								<br><br>✔ Aportamos en el fortalecimiento empresarial, financiero y comercial.
 							</p>
 						</div>
 					</div>
@@ -194,13 +199,15 @@
 			</section>
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-4">
 				<div class="rows">
-					<div class="small-7 columns" id="container-img4-page2">
-					</div>
-					<div class="small-5 columns container-img-info-page2">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
-						<h2 class="white-text text-info-page2">
-							Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
-						</h2>
+					<div id="contain-img4">	
+						<div class="small-7 columns" id="container-img4-page2">
+						</div>
+						<div class="small-5 columns container-img-info-page2" style="background: #F5E130 !important;">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" class="center-block" alt="">
+							<h2 class="white-text text-info-page2">
+								Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
+							</h2>
+						</div>
 					</div>
 					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
@@ -208,13 +215,13 @@
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								Emprendedores ya beneficiados de los programas de la Vicepresidencia de Aceleración de iNNpulsa Colombia con productos y servicios innovadores con diferencial en el mercado.
+								✔ Emprendedores ya beneficiados de los programas de la Vicepresidencia de Aceleración de iNNpulsa Colombia con productos y servicios innovadores con diferencial en el mercado.
 								<br> <br>
 
-								Visión emprendedora: proyectan un crecimiento sostenido y en aumento para la conquista de mercados nacionales e internacionales.
+								✔ Visión emprendedora: proyectan un crecimiento sostenido y en aumento para la conquista de mercados nacionales e internacionales.
 								<br> <br>
 
-								ADN Emprendedor ATÍPICO: energía, optimismo, colaboración, pasión, confianza, creatividad, ambición y hacer que las cosas sucedan.
+								✔ ADN Emprendedor ATÍPICO: energía, optimismo, colaboración, pasión, confianza, creatividad, ambición y hacer que las cosas sucedan.
 								<br> <br>
 							</p>
 						</div>
@@ -223,28 +230,21 @@
 								Beneficios del programa
 							</h2>
 							<p   class="text-infofull2-page2">
-								Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
+								✔ Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
 
-								Tener direccionamiento estratégico de expertos <br><br>
+								✔ Tener direccionamiento estratégico de expertos <br><br>
 
-								Conectar y colaborar con otros emprendedores y explorar oportunidades de negocio. <br><br>
+								✔ Conectar y colaborar con otros emprendedores y explorar oportunidades de negocio. <br><br>
 
-								Ser parte del portafolio de emprendedores de alto impacto de iNNpulsa Colombia. <br><br>
-
-								Convertirse en un emprendedor líder en la comunidad <br><br>
-
-								Recibir formación es aspectos claves para crecer. <br><br>
-
-								Acceder a conexiones de crecimiento para que alcanzar el máximo potencial de sus emprendimientos.
+								✔ Acceder a conexiones de crecimiento para que alcanzar el máximo potencial de sus emprendimientos.
 								<br><br>
 							</p>
 						</div>
 					</div>
-				</div>
 			</section>
 		</div>
 
-
+		</div>
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- Sitemap footer --}}
