@@ -146,6 +146,10 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newScoreRegisterPhase->save();
 				}
 			break;
+			case Innpulsa::$evaluation_aldea_20_moment_4:
+				$register = RegistroFaseUsuario::getRegisterPhase($register->codigo_registro_fase_usuario);
+				$scoring = Innpulsa::getScoring__Aldea20__Moment__Four($register);
+			break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
 			break;
@@ -169,6 +173,8 @@ class ResultadoEvaluacionEmprendimiento extends Model
 		$keys = 0;
 		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
 			$keys = Innpulsa::keysChallenge_2($register);
+		} else if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_aldea_20_moment_4])) {
+			$keys = Innpulsa::keysMomentFour__Aldea20($register);
 		}
 		return $keys;
 	}

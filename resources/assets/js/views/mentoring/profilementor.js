@@ -776,6 +776,7 @@ app || (app = {});
 
             if( e !== undefined)
             e.preventDefault();
+            e.stopImmediatePropagation();
 
             // Reference to view requestAdvisory
 			if ( this.requestAdvisory instanceof Backbone.View ){

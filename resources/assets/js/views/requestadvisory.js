@@ -113,14 +113,27 @@ app || (app = {});
         onStore: function (e) {
 
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var data = window.Misc.formToJson( e.target );
-
+            console.log(data);
             data.type = this.parameters['type'];
             data.institucion = this.parameters['institucion'];
 
-            this.adviceModel.save( data, {patch: true} );
-            this.$formCreate.find(':submit').addClass('disabled');
+            if(typeof data['codigo_entidad'] != 'undefined' && !_.isNull(data['codigo_entidad']) )
+            {
+                this.adviceModel.save( data, {patch: true} );
+                this.$formCreate.find(':submit').addClass('disabled');
+            } else {
+                var config = {
+                    'text': 'Debes elegir un emprendimiento',
+                    'type': 'alert'
+                };
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox(this.configAlert );
+            }
+
+
         },
 
         /**

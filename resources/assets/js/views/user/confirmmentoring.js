@@ -81,7 +81,7 @@ app || (app = {});
         onConfirmSchedule: function (e) {
 
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var attributes = this.model.toJSON();
 
             var data = {'url_mentoria' : attributes.url_mentoria, '_token': $('meta[name="csrf-token"]').attr('content')};
@@ -94,8 +94,8 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
-
             e.preventDefault();
+            e.stopImmediatePropagation();
             this.confirmRemove.render();
         },
 

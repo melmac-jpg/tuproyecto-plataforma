@@ -47,7 +47,7 @@
 
             absolute: false,
             rootUrl: 'http://localhost',
-            routes : [{"host":null,"methods":["GET","HEAD"],"uri":"login","name":"login","action":"App\Http\Controllers\Auth\LoginController@showLoginForm"},{"host":null,"methods":["POST"],"uri":"login","name":null,"action":"App\Http\Controllers\Auth\LoginController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"logout","name":"logout","action":"App\Http\Controllers\Auth\LoginController@logout"},{"host":null,"methods":["GET","HEAD"],"uri":"register","name":"register","action":"App\Http\Controllers\Auth\RegisterController@showRegistrationForm"},{"host":null,"methods":["POST"],"uri":"register","name":null,"action":"App\Http\Controllers\Auth\RegisterController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/email","name":"password.request","action":"App\Http\Controllers\Auth\ForgotPasswordController@showLinkRequestForm"},{"host":null,"methods":["POST"],"uri":"password\/email","name":"password.email","action":"App\Http\Controllers\Auth\ForgotPasswordController@sendResetLinkEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/reset\/{token}","name":"password.reset","action":"App\Http\Controllers\Auth\ResetPasswordController@showResetForm"},{"host":null,"methods":["POST"],"uri":"password\/reset","name":null,"action":"App\Http\Controllers\Auth\ResetPasswordController@reset"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/{provider}","name":"auth.provider","action":"App\Http\Controllers\Auth\LoginController@redirectToProvider"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/{provider}\/callback","name":"auth.provider.callback","action":"App\Http\Controllers\Auth\LoginController@handleProviderCallback"},{"host":null,"methods":["GET","HEAD"],"uri":"\/","name":"home","action":"App\Http\Controllers\HomeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"chat","name":"chat.index","action":"App\Http\Controllers\Chat\ChatController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/canalusuario","name":"comunidad.canalusuario.index","action":"App\Http\Controllers\CanalUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"comunidad\/canalusuario","name":"comunidad.canalusuario.store","action":"App\Http\Controllers\CanalUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"comunidad\/canalusuario\/{canalusuario}","name":"comunidad.canalusuario.update","action":"App\Http\Controllers\CanalUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/{canal}\/create","name":"comunidad.create","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad","name":"comunidad.index","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["POST"],"uri":"comunidad","name":"comunidad.store","action":"App\Http\Controllers\MuroController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/{comunidad}","name":"comunidad.show","action":"App\Http\Controllers\MuroController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"comunidad\/{comunidad}","name":"comunidad.update","action":"App\Http\Controllers\MuroController@update"},{"host":null,"methods":["DELETE"],"uri":"comunidad\/{comunidad}","name":"comunidad.destroy","action":"App\Http\Controllers\MuroController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/rechazar\/{asesoria}","name":"mentoria.preguntas.rechazar","action":"App\Http\Controllers\AsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/aceptar\/{asesoria}","name":"mentoria.preguntas.aceptar","action":"App\Http\Controllers\AsesoriaController@aceptar"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}","name":"mentoria.preguntas.evaluacion.mentor.create","action":"App\Http\Controllers\EvaluacionAsesoriaController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.index","action":"App\Http\Controllers\EvaluacionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.store","action":"App\Http\Controllers\EvaluacionAsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/procesos","name":"mentoria.mentores.procesos.index","action":"App\Http\Controllers\ProcesoMentoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/procesos\/{procesos}","name":"mentoria.mentores.procesos.show","action":"App\Http\Controllers\ProcesoMentoriaController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.index","action":"App\Http\Controllers\AsesoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/create","name":"mentoria.preguntas.create","action":"App\Http\Controllers\AsesoriaController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.store","action":"App\Http\Controllers\AsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.show","action":"App\Http\Controllers\AsesoriaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.update","action":"App\Http\Controllers\AsesoriaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores","name":"mentoria.mentores.index","action":"App\Http\Controllers\MentorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/create","name":"mentoria.mentores.create","action":"App\Http\Controllers\MentorController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/mentores","name":"mentoria.mentores.store","action":"App\Http\Controllers\MentorController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.show","action":"App\Http\Controllers\MentorController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.update","action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones","name":"mentoria.sessiones.index","action":"App\Http\Controllers\MentoriaSessionesController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones\/create","name":"mentoria.sessiones.create","action":"App\Http\Controllers\MentoriaSessionesController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/sessiones","name":"mentoria.sessiones.store","action":"App\Http\Controllers\MentoriaSessionesController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones\/{sessiones}","name":"mentoria.sessiones.show","action":"App\Http\Controllers\MentoriaSessionesController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/sessiones\/{sessiones}","name":"mentoria.sessiones.update","action":"App\Http\Controllers\MentoriaSessionesController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria","name":"mentoria.index","action":"App\Http\Controllers\MentoriaController@index"},{"host":null,"methods":["POST"],"uri":"file\/temp","name":"file.temp","action":"App\Http\Controllers\FileController@temp"},{"host":null,"methods":["POST"],"uri":"file\/crop","name":"file.crop","action":"App\Http\Controllers\FileController@crop"},{"host":null,"methods":["POST"],"uri":"file\/upload","name":"file.upload","action":"App\Http\Controllers\FileController@upload"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/identificacion","name":"usuario.identificacion.index","action":"App\Http\Controllers\TipoIdentificacionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos\/selectorlist","name":"usuario.economicos.selector.list","action":"App\Http\Controllers\SectorEconomicoPersonaController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos","name":"usuario.economicos.index","action":"App\Http\Controllers\SectorEconomicoPersonaController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.update","action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.destroy","action":"App\Http\Controllers\SectorEconomicoPersonaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/razones","name":"usuario.razones.index","action":"App\Http\Controllers\RazonRegistroUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.update","action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.destroy","action":"App\Http\Controllers\RazonRegistroUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades\/selectorlist","name":"usuario.especialidades.selector.list","action":"App\Http\Controllers\EspecialidadUsuarioController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades","name":"usuario.especialidades.index","action":"App\Http\Controllers\EspecialidadUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.update","action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.destroy","action":"App\Http\Controllers\EspecialidadUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/intereses","name":"usuario.intereses.index","action":"App\Http\Controllers\SectorInteresUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.update","action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.destroy","action":"App\Http\Controllers\SectorInteresUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/educaciones","name":"usuario.educaciones.index","action":"App\Http\Controllers\NivelEducacionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/educaciones","name":"usuario.educaciones.store","action":"App\Http\Controllers\NivelEducacionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/educaciones\/{educaciones}","name":"usuario.educaciones.destroy","action":"App\Http\Controllers\NivelEducacionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/conceptos","name":"usuario.conceptos.index","action":"App\Http\Controllers\ConceptoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/convocatorias","name":"usuario.convocatorias.index","action":"App\Http\Controllers\RegistroFaseUsuarioController@index"},{"host":null,"methods":["PATCH"],"uri":"usuario\/socialnetworks\/{usuario}","name":"usuario.socialnetworks","action":"App\Http\Controllers\UsuarioController@socialNetworks"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/auth","name":"usuario.auth","action":"App\Http\Controllers\UsuarioController@auth"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmdeactivation","name":"usuario.confirmdeactivation","action":"App\Http\Controllers\UsuarioController@confirmdeactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/usernameavailable","name":"usuario.usernameavailable","action":"App\Http\Controllers\UsuarioController@usernameAvailable"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/valid","name":"usuario.valid.email","action":"App\Http\Controllers\UsuarioController@verifyEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/confirmar","name":"usuario.redusuario.confirmar","action":"App\Http\Controllers\RedUsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario","name":"usuario.redusuario.index","action":"App\Http\Controllers\RedUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/redusuario","name":"usuario.redusuario.store","action":"App\Http\Controllers\RedUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.show","action":"App\Http\Controllers\RedUsuarioController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.update","action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/{email}","name":"usuario.confirmacion.confirmar","action":"App\Http\Controllers\UsuarioController@confirmAccount"},{"host":null,"methods":["POST"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion.email","action":"App\Http\Controllers\UsuarioController@sendMailConfirmation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/confirmar","name":"usuario.equipo.confirmar","action":"App\Http\Controllers\GrupoUsuarioController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo","name":"usuario.equipo.index","action":"App\Http\Controllers\GrupoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/equipo","name":"usuario.equipo.store","action":"App\Http\Controllers\GrupoUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.show","action":"App\Http\Controllers\GrupoUsuarioController@show"},{"host":null,"methods":["DELETE"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.destroy","action":"App\Http\Controllers\GrupoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}","name":"usuario.nickname","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}\/{tab?}","name":"usuario.nickname.tab","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario","name":"usuario.index","action":"App\Http\Controllers\UsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario","name":"usuario.store","action":"App\Http\Controllers\UsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/{usuario}","name":"usuario.update","action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/{usuario}","name":"usuario.destroy","action":"App\Http\Controllers\UsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"deactivation","name":"deactivation","action":"App\Http\Controllers\UsuarioController@deactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"verifyaccount\/{user}","name":"verify.account.mail","action":"App\Http\Controllers\UsuarioController@verifyaccountmail"},{"host":null,"methods":["GET","HEAD"],"uri":"verifyaccount","name":"verify.account","action":"App\Http\Controllers\UsuarioController@verifyaccount"},{"host":null,"methods":["GET","HEAD"],"uri":"ciudades","name":"ciudades.index","action":"App\Http\Controllers\CiudadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"profesiones","name":"profesiones.index","action":"App\Http\Controllers\ProfesionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"ocupaciones","name":"ocupaciones.index","action":"App\Http\Controllers\OcupacionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"like","name":"like.index","action":"App\Http\Controllers\LikeController@index"},{"host":null,"methods":["POST"],"uri":"like","name":"like.store","action":"App\Http\Controllers\LikeController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"like\/{like}","name":"like.show","action":"App\Http\Controllers\LikeController@show"},{"host":null,"methods":["DELETE"],"uri":"like\/{like}","name":"like.destroy","action":"App\Http\Controllers\LikeController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"fav","name":"fav.index","action":"App\Http\Controllers\FavController@index"},{"host":null,"methods":["POST"],"uri":"fav","name":"fav.store","action":"App\Http\Controllers\FavController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"fav\/{fav}","name":"fav.update","action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"tag","name":"tag.index","action":"App\Http\Controllers\TagController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro","name":"foro.index","action":"App\Http\Controllers\ForoController@index"},{"host":null,"methods":["POST"],"uri":"foro","name":"foro.store","action":"App\Http\Controllers\ForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{foro}","name":"foro.show","action":"App\Http\Controllers\ForoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"foro\/{foro}","name":"foro.update","action":"App\Http\Controllers\ForoController@update"},{"host":null,"methods":["DELETE"],"uri":"foro\/{foro}","name":"foro.destroy","action":"App\Http\Controllers\ForoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}\/{theme}","name":"foro.categoria.tema","action":"App\Http\Controllers\ForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto","name":"proyecto.index","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/create","name":"proyecto.create","action":"App\Http\Controllers\ProyectoController@create"},{"host":null,"methods":["POST"],"uri":"proyecto","name":"proyecto.store","action":"App\Http\Controllers\ProyectoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/{proyecto}","name":"proyecto.update","action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/{proyecto}","name":"proyecto.destroy","action":"App\Http\Controllers\ProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/etapa","name":"proyecto.etapa.index","action":"App\Http\Controllers\EtapaProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/intereses","name":"proyecto.intereses.index","action":"App\Http\Controllers\SectorInteresProyectoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.update","action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.destroy","action":"App\Http\Controllers\SectorInteresProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/patrocinador","name":"proyecto.patrocinador.index","action":"App\Http\Controllers\PatrocinadorEntidadController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.update","action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.destroy","action":"App\Http\Controllers\PatrocinadorEntidadController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/categoriaclase\/{categoriaclase}","name":"proyecto.categoriaclase.show","action":"App\Http\Controllers\CategoriaClaseEspacioController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/modelodenegocio","name":"proyecto.modelodenegocio.index","action":"App\Http\Controllers\ModeloNegocioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento\/confirmar","name":"proyecto.mentoremprendimiento.confirmar","action":"App\Http\Controllers\MentorEmprendimientoController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.index","action":"App\Http\Controllers\MentorEmprendimientoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.store","action":"App\Http\Controllers\MentorEmprendimientoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{type}","name":"proyecto.tipo","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}","name":"proyecto.proyecto","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{tab?}","name":"proyecto.proyecto.tab","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{privadetab?}","name":"proyecto.proyecto.privadetab","action":"App\Http\Controllers\ProyectoController@showPrivadeUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/equipo","name":"grupo.equipo.index","action":"App\Http\Controllers\GrupoEquipoController@index"},{"host":null,"methods":["POST"],"uri":"grupo\/equipo","name":"grupo.equipo.store","action":"App\Http\Controllers\GrupoEquipoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"grupo\/equipo\/{equipo}","name":"grupo.equipo.update","action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/cluster","name":"grupo.cluster.index","action":"App\Http\Controllers\AgrupacionProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}","name":"grupo.grupo","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}\/{tab?}","name":"grupo.grupo.tab","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo","name":"grupo.index","action":"App\Http\Controllers\GrupoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"grupo\/{grupo}","name":"grupo.update","action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/selectorlist","name":"convocatoria.selector.list","action":"App\Http\Controllers\ConvocatoriaController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/aplicar\/validacion","name":"convocatoria.aplicar.validacion","action":"App\Http\Controllers\ConvocatoriaController@validApply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}\/aplicar\/{step}","name":"convocatoria.aplicar","action":"App\Http\Controllers\ConvocatoriaController@apply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/fase\/adjunto","name":"convocatoria.fase.adjunto.index","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"convocatoria\/fase\/adjunto","name":"convocatoria.fase.adjunto.store","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"convocatoria\/fase\/adjunto\/{adjunto}","name":"convocatoria.fase.adjunto.update","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/fase","name":"convocatoria.fase.index","action":"App\Http\Controllers\FaseController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"convocatoria\/fase\/{fase}","name":"convocatoria.fase.update","action":"App\Http\Controllers\FaseController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/usuario","name":"convocatoria.usuario.index","action":"App\Http\Controllers\FaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}","name":"convocatoria.convocatoria","action":"App\Http\Controllers\ConvocatoriaController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria","name":"convocatoria.index","action":"App\Http\Controllers\ConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}","name":"aprende.curso.tema.clase","action":"App\Http\Controllers\AprendeController@showCourseThemeClass"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/formulario\/{survey}","name":"aprende.curso.tema.formulario","action":"App\Http\Controllers\AprendeController@showCourseThemeSurvey"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido","name":"aprende.contenido","action":"App\Http\Controllers\AprendeController@showContentCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}","name":"aprende.categoria.curso","action":"App\Http\Controllers\AprendeController@showCategoryCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}","name":"aprende.categoria","action":"App\Http\Controllers\AprendeController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}","name":"aprende.tipo","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.index","action":"App\Http\Controllers\InscripcionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.store","action":"App\Http\Controllers\InscripcionCursoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.update","action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.destroy","action":"App\Http\Controllers\InscripcionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/adjunto","name":"aprende.curso.adjunto.index","action":"App\Http\Controllers\AdjuntoCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.index","action":"App\Http\Controllers\NotaUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.store","action":"App\Http\Controllers\NotaUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/notausuario\/{notausuario}","name":"aprende.curso.notausuario.destroy","action":"App\Http\Controllers\NotaUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema\/adjunto","name":"aprende.curso.tema.adjunto.index","action":"App\Http\Controllers\AdjuntoTemaController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":"aprende.curso.tema.adjunto.update","action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema","name":"aprende.curso.tema.index","action":"App\Http\Controllers\TemaCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso","name":"aprende.curso.index","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.update","action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso","action":"App\Http\Controllers\CursoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende","name":"aprende.index","action":"App\Http\Controllers\AprendeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/participantes","name":"discusion.participantes.index","action":"App\Http\Controllers\ParticipanteDiscusionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/comentario","name":"discusion.comentario.index","action":"App\Http\Controllers\ComentarioDiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion\/comentario","name":"discusion.comentario.store","action":"App\Http\Controllers\ComentarioDiscusionController@store"},{"host":null,"methods":["DELETE"],"uri":"discusion\/comentario\/{comentario}","name":"discusion.comentario.destroy","action":"App\Http\Controllers\ComentarioDiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion","name":"discusion.index","action":"App\Http\Controllers\DiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion","name":"discusion.store","action":"App\Http\Controllers\DiscusionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/{discusion}","name":"discusion.show","action":"App\Http\Controllers\DiscusionController@show"},{"host":null,"methods":["DELETE"],"uri":"discusion\/{discusion}","name":"discusion.destroy","action":"App\Http\Controllers\DiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog","name":"blog.index","action":"App\Http\Controllers\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/create","name":"blog.create","action":"App\Http\Controllers\BlogController@create"},{"host":null,"methods":["POST"],"uri":"blog","name":"blog.store","action":"App\Http\Controllers\BlogController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"blog\/{blog}","name":"blog.update","action":"App\Http\Controllers\BlogController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}","name":"blog.categoria","action":"App\Http\Controllers\BlogController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}\/{article}","name":"blog.categoria.articulo","action":"App\Http\Controllers\BlogController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/participar","name":"calendario.evento.participar.index","action":"App\Http\Controllers\UsuarioEventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento\/participar","name":"calendario.evento.participar.store","action":"App\Http\Controllers\UsuarioEventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/participar\/{participar}","name":"calendario.evento.participar.show","action":"App\Http\Controllers\UsuarioEventoController@show"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/participar\/{participar}","name":"calendario.evento.participar.destroy","action":"App\Http\Controllers\UsuarioEventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento","name":"calendario.evento.index","action":"App\Http\Controllers\EventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento","name":"calendario.evento.store","action":"App\Http\Controllers\EventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.show","action":"App\Http\Controllers\EventoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.update","action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.destroy","action":"App\Http\Controllers\EventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario","name":"calendario.index","action":"App\Http\Controllers\CalendarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.index","action":"App\Http\Controllers\EvaluacionCompraController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.store","action":"App\Http\Controllers\EvaluacionCompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/voucher","name":"marketplace.voucher.index","action":"App\Http\Controllers\VoucherController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/categoriaproducto","name":"marketplace.categoriaproducto.index","action":"App\Http\Controllers\CategoriaProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/evaluacion\/{purchase}","name":"marketplace.evaluacion.purchase","action":"App\Http\Controllers\EvaluacionCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/evaluaciongeneral","name":"marketplace.evaluaciongeneral","action":"App\Http\Controllers\EvaluacionGeneralCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/providerlist","name":"marketplace.provider.index","action":"App\Http\Controllers\UsuarioController@listProviders"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/entregables\/{purchase}","name":"marketplace.entregables.purchase","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.index","action":"App\Http\Controllers\PromocionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/create","name":"marketplace.ventas.promocion.create","action":"App\Http\Controllers\PromocionController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.store","action":"App\Http\Controllers\PromocionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.show","action":"App\Http\Controllers\PromocionController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}\/edit","name":"marketplace.ventas.promocion.edit","action":"App\Http\Controllers\PromocionController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.update","action":"App\Http\Controllers\PromocionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.index","action":"App\Http\Controllers\AdjuntoAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.store","action":"App\Http\Controllers\AdjuntoAcuerdoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.update","action":"App\Http\Controllers\AdjuntoAcuerdoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.destroy","action":"App\Http\Controllers\AdjuntoAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{purchase}\/create","name":"marketplace.compras.offer.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/categoria\/{entity}","name":"evaluacion.categoria","action":"App\Http\Controllers\EvaluacionEmprendimientoController@entity"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/terminos\/{assignment}","name":"evaluacion.terminos","action":"App\Http\Controllers\EvaluacionEmprendimientoController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.index","action":"App\Http\Controllers\AdjuntoEvaluacionController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.store","action":"App\Http\Controllers\AdjuntoEvaluacionController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/evaluacion\/{evaluacion}","name":"adjunto.evaluacion.update","action":"App\Http\Controllers\AdjuntoEvaluacionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/aplicar\/{encuesta}\/{usuario?}","name":"encuesta.aplicar","action":"App\Http\Controllers\EncuestaController@aplicar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/responder\/{encuesta}","name":"encuesta.responder","action":"App\Http\Controllers\EncuestaController@responder"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"messaging","name":"messaging.index","action":"App\Http\Controllers\MessagingController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"precios","name":"precios","action":"App\Http\Controllers\PaymentsController@pricing"},{"host":null,"methods":["GET","HEAD"],"uri":"comprar","name":"comprar.index","action":"App\Http\Controllers\PaymentsController@index"},{"host":null,"methods":["POST"],"uri":"comprar","name":"comprar.store","action":"App\Http\Controllers\PaymentsController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/verify\/{vote}","name":"voto.verify","action":"App\Http\Controllers\VotoController@verify"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas","name":"caracteristicas.index","action":"App\Http\Controllers\CaracteristicasController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas\/{caracteristicas}","name":"caracteristicas.show","action":"App\Http\Controllers\CaracteristicasController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politicaventas","name":"politicaventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"entidad","name":"entidad.index","action":"App\Http\Controllers\EntidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/perfil","name":"step.perfil","action":"App\Http\Controllers\UsuarioController@confirmprofile"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/canales","name":"step.canales","action":"App\Http\Controllers\UsuarioController@channelschoice"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/entidad","name":"step.entidad","action":"App\Http\Controllers\UsuarioController@createentity"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/politicaventas","name":"step.politicaventas.index","action":"App\Http\Controllers\PoliticaVentasController@index"},{"host":null,"methods":["POST"],"uri":"step\/politicaventas","name":"step.politicaventas.store","action":"App\Http\Controllers\PoliticaVentasController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"ayuda","name":"ayuda.index","action":"App\Http\Controllers\AyudaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"{category}\/{slug}","name":"landingpage","action":"App\Http\Controllers\HomeController@landing"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\HomeController@show"},{"host":null,"methods":["POST"],"uri":"api\/login","name":"api.","action":"App\Http\Controllers\Api\Security\AuthController@authenticate"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/convocatoria\/informe\/{informe}","name":"api.convocatoria.informe.show","action":"App\Http\Controllers\Api\Convocatoria\InformeController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto\/verifycode","name":"api.voto.verifycode","action":"App\Http\Controllers\Api\Voto\VotoController@verifycode"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/comunidad","name":"api.comunidad.index","action":"App\Http\Controllers\Api\ComunidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/curso","name":"api.curso.index","action":"App\Http\Controllers\Api\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/blog","name":"api.blog.index","action":"App\Http\Controllers\Api\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/evento","name":"api.evento.index","action":"App\Http\Controllers\Api\EventoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro","name":"api.foro.index","action":"App\Http\Controllers\Api\ForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro\/{foro}","name":"api.foro.show","action":"App\Http\Controllers\Api\ForoController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto","name":"api.voto.store","action":"App\Http\Controllers\Api\Voto\VotoController@store"},{"host":null,"methods":["POST"],"uri":"api\/user","name":"api.user.store","action":"App\Http\Controllers\Api\User\UserController@store"}],
+            routes : [{"host":null,"methods":["GET","HEAD"],"uri":"login","name":"login","action":"App\Http\Controllers\Auth\LoginController@showLoginForm"},{"host":null,"methods":["POST"],"uri":"login","name":null,"action":"App\Http\Controllers\Auth\LoginController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"logout","name":"logout","action":"App\Http\Controllers\Auth\LoginController@logout"},{"host":null,"methods":["GET","HEAD"],"uri":"register","name":"register","action":"App\Http\Controllers\Auth\RegisterController@showRegistrationForm"},{"host":null,"methods":["POST"],"uri":"register","name":null,"action":"App\Http\Controllers\Auth\RegisterController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/email","name":"password.request","action":"App\Http\Controllers\Auth\ForgotPasswordController@showLinkRequestForm"},{"host":null,"methods":["POST"],"uri":"password\/email","name":"password.email","action":"App\Http\Controllers\Auth\ForgotPasswordController@sendResetLinkEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/reset\/{token}","name":"password.reset","action":"App\Http\Controllers\Auth\ResetPasswordController@showResetForm"},{"host":null,"methods":["POST"],"uri":"password\/reset","name":null,"action":"App\Http\Controllers\Auth\ResetPasswordController@reset"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/{provider}","name":"auth.provider","action":"App\Http\Controllers\Auth\LoginController@redirectToProvider"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/{provider}\/callback","name":"auth.provider.callback","action":"App\Http\Controllers\Auth\LoginController@handleProviderCallback"},{"host":null,"methods":["GET","HEAD"],"uri":"\/","name":"home","action":"App\Http\Controllers\HomeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"chat","name":"chat.index","action":"App\Http\Controllers\Chat\ChatController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/canalusuario","name":"comunidad.canalusuario.index","action":"App\Http\Controllers\CanalUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"comunidad\/canalusuario","name":"comunidad.canalusuario.store","action":"App\Http\Controllers\CanalUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"comunidad\/canalusuario\/{canalusuario}","name":"comunidad.canalusuario.update","action":"App\Http\Controllers\CanalUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/{canal}\/create","name":"comunidad.create","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad","name":"comunidad.index","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["POST"],"uri":"comunidad","name":"comunidad.store","action":"App\Http\Controllers\MuroController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"comunidad\/{comunidad}","name":"comunidad.show","action":"App\Http\Controllers\MuroController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"comunidad\/{comunidad}","name":"comunidad.update","action":"App\Http\Controllers\MuroController@update"},{"host":null,"methods":["DELETE"],"uri":"comunidad\/{comunidad}","name":"comunidad.destroy","action":"App\Http\Controllers\MuroController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/rechazar\/{asesoria}","name":"mentoria.preguntas.rechazar","action":"App\Http\Controllers\AsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/aceptar\/{asesoria}","name":"mentoria.preguntas.aceptar","action":"App\Http\Controllers\AsesoriaController@aceptar"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}","name":"mentoria.preguntas.evaluacion.mentor.create","action":"App\Http\Controllers\EvaluacionAsesoriaController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.index","action":"App\Http\Controllers\EvaluacionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.store","action":"App\Http\Controllers\EvaluacionAsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/procesos","name":"mentoria.mentores.procesos.index","action":"App\Http\Controllers\ProcesoMentoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/procesos\/{procesos}","name":"mentoria.mentores.procesos.show","action":"App\Http\Controllers\ProcesoMentoriaController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.index","action":"App\Http\Controllers\AsesoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/create","name":"mentoria.preguntas.create","action":"App\Http\Controllers\AsesoriaController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.store","action":"App\Http\Controllers\AsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.show","action":"App\Http\Controllers\AsesoriaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.update","action":"App\Http\Controllers\AsesoriaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores","name":"mentoria.mentores.index","action":"App\Http\Controllers\MentorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/create","name":"mentoria.mentores.create","action":"App\Http\Controllers\MentorController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/mentores","name":"mentoria.mentores.store","action":"App\Http\Controllers\MentorController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.show","action":"App\Http\Controllers\MentorController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.update","action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sesiones\/tarea","name":"mentoria.sesiones.tarea.index","action":"App\Http\Controllers\TareaMentoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/sesiones\/tarea","name":"mentoria.sesiones.tarea.store","action":"App\Http\Controllers\TareaMentoriaController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/sesiones\/tarea\/{tarea}","name":"mentoria.sesiones.tarea.update","action":"App\Http\Controllers\TareaMentoriaController@update"},{"host":null,"methods":["DELETE"],"uri":"mentoria\/sesiones\/tarea\/{tarea}","name":"mentoria.sesiones.tarea.destroy","action":"App\Http\Controllers\TareaMentoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones","name":"mentoria.sessiones.index","action":"App\Http\Controllers\MentoriaSessionesController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones\/create","name":"mentoria.sessiones.create","action":"App\Http\Controllers\MentoriaSessionesController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/sessiones","name":"mentoria.sessiones.store","action":"App\Http\Controllers\MentoriaSessionesController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/sessiones\/{sessiones}","name":"mentoria.sessiones.show","action":"App\Http\Controllers\MentoriaSessionesController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"mentoria\/sessiones\/{sessiones}","name":"mentoria.sessiones.update","action":"App\Http\Controllers\MentoriaSessionesController@update"},{"host":null,"methods":["DELETE"],"uri":"mentoria\/sessiones\/{sessiones}","name":"mentoria.sessiones.destroy","action":"App\Http\Controllers\MentoriaSessionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria","name":"mentoria.index","action":"App\Http\Controllers\MentoriaController@index"},{"host":null,"methods":["POST"],"uri":"file\/temp","name":"file.temp","action":"App\Http\Controllers\FileController@temp"},{"host":null,"methods":["POST"],"uri":"file\/crop","name":"file.crop","action":"App\Http\Controllers\FileController@crop"},{"host":null,"methods":["POST"],"uri":"file\/upload","name":"file.upload","action":"App\Http\Controllers\FileController@upload"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/identificacion","name":"usuario.identificacion.index","action":"App\Http\Controllers\TipoIdentificacionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos\/selectorlist","name":"usuario.economicos.selector.list","action":"App\Http\Controllers\SectorEconomicoPersonaController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos","name":"usuario.economicos.index","action":"App\Http\Controllers\SectorEconomicoPersonaController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.update","action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.destroy","action":"App\Http\Controllers\SectorEconomicoPersonaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/razones","name":"usuario.razones.index","action":"App\Http\Controllers\RazonRegistroUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.update","action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.destroy","action":"App\Http\Controllers\RazonRegistroUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades\/selectorlist","name":"usuario.especialidades.selector.list","action":"App\Http\Controllers\EspecialidadUsuarioController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades","name":"usuario.especialidades.index","action":"App\Http\Controllers\EspecialidadUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.update","action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.destroy","action":"App\Http\Controllers\EspecialidadUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/intereses","name":"usuario.intereses.index","action":"App\Http\Controllers\SectorInteresUsuarioController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.update","action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.destroy","action":"App\Http\Controllers\SectorInteresUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/educaciones","name":"usuario.educaciones.index","action":"App\Http\Controllers\NivelEducacionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/educaciones","name":"usuario.educaciones.store","action":"App\Http\Controllers\NivelEducacionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/educaciones\/{educaciones}","name":"usuario.educaciones.destroy","action":"App\Http\Controllers\NivelEducacionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/conceptos","name":"usuario.conceptos.index","action":"App\Http\Controllers\ConceptoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/convocatorias","name":"usuario.convocatorias.index","action":"App\Http\Controllers\RegistroFaseUsuarioController@index"},{"host":null,"methods":["PATCH"],"uri":"usuario\/socialnetworks\/{usuario}","name":"usuario.socialnetworks","action":"App\Http\Controllers\UsuarioController@socialNetworks"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/auth","name":"usuario.auth","action":"App\Http\Controllers\UsuarioController@auth"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmdeactivation","name":"usuario.confirmdeactivation","action":"App\Http\Controllers\UsuarioController@confirmdeactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/usernameavailable","name":"usuario.usernameavailable","action":"App\Http\Controllers\UsuarioController@usernameAvailable"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/valid","name":"usuario.valid.email","action":"App\Http\Controllers\UsuarioController@verifyEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/confirmar","name":"usuario.redusuario.confirmar","action":"App\Http\Controllers\RedUsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario","name":"usuario.redusuario.index","action":"App\Http\Controllers\RedUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/redusuario","name":"usuario.redusuario.store","action":"App\Http\Controllers\RedUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.show","action":"App\Http\Controllers\RedUsuarioController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.update","action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/{email}","name":"usuario.confirmacion.confirmar","action":"App\Http\Controllers\UsuarioController@confirmAccount"},{"host":null,"methods":["POST"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion.email","action":"App\Http\Controllers\UsuarioController@sendMailConfirmation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/confirmar","name":"usuario.equipo.confirmar","action":"App\Http\Controllers\GrupoUsuarioController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo","name":"usuario.equipo.index","action":"App\Http\Controllers\GrupoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/equipo","name":"usuario.equipo.store","action":"App\Http\Controllers\GrupoUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.show","action":"App\Http\Controllers\GrupoUsuarioController@show"},{"host":null,"methods":["DELETE"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.destroy","action":"App\Http\Controllers\GrupoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}","name":"usuario.nickname","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}\/{tab?}","name":"usuario.nickname.tab","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario","name":"usuario.index","action":"App\Http\Controllers\UsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario","name":"usuario.store","action":"App\Http\Controllers\UsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"usuario\/{usuario}","name":"usuario.update","action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/{usuario}","name":"usuario.destroy","action":"App\Http\Controllers\UsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"deactivation","name":"deactivation","action":"App\Http\Controllers\UsuarioController@deactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"verifyaccount\/{user}","name":"verify.account.mail","action":"App\Http\Controllers\UsuarioController@verifyaccountmail"},{"host":null,"methods":["GET","HEAD"],"uri":"verifyaccount","name":"verify.account","action":"App\Http\Controllers\UsuarioController@verifyaccount"},{"host":null,"methods":["GET","HEAD"],"uri":"ciudades","name":"ciudades.index","action":"App\Http\Controllers\CiudadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"profesiones","name":"profesiones.index","action":"App\Http\Controllers\ProfesionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"ocupaciones","name":"ocupaciones.index","action":"App\Http\Controllers\OcupacionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"like","name":"like.index","action":"App\Http\Controllers\LikeController@index"},{"host":null,"methods":["POST"],"uri":"like","name":"like.store","action":"App\Http\Controllers\LikeController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"like\/{like}","name":"like.show","action":"App\Http\Controllers\LikeController@show"},{"host":null,"methods":["DELETE"],"uri":"like\/{like}","name":"like.destroy","action":"App\Http\Controllers\LikeController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"fav","name":"fav.index","action":"App\Http\Controllers\FavController@index"},{"host":null,"methods":["POST"],"uri":"fav","name":"fav.store","action":"App\Http\Controllers\FavController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"fav\/{fav}","name":"fav.update","action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"tag","name":"tag.index","action":"App\Http\Controllers\TagController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro","name":"foro.index","action":"App\Http\Controllers\ForoController@index"},{"host":null,"methods":["POST"],"uri":"foro","name":"foro.store","action":"App\Http\Controllers\ForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{foro}","name":"foro.show","action":"App\Http\Controllers\ForoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"foro\/{foro}","name":"foro.update","action":"App\Http\Controllers\ForoController@update"},{"host":null,"methods":["DELETE"],"uri":"foro\/{foro}","name":"foro.destroy","action":"App\Http\Controllers\ForoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}\/{theme}","name":"foro.categoria.tema","action":"App\Http\Controllers\ForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto","name":"proyecto.index","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/create","name":"proyecto.create","action":"App\Http\Controllers\ProyectoController@create"},{"host":null,"methods":["POST"],"uri":"proyecto","name":"proyecto.store","action":"App\Http\Controllers\ProyectoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/{proyecto}","name":"proyecto.update","action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/{proyecto}","name":"proyecto.destroy","action":"App\Http\Controllers\ProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/etapa","name":"proyecto.etapa.index","action":"App\Http\Controllers\EtapaProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/intereses","name":"proyecto.intereses.index","action":"App\Http\Controllers\SectorInteresProyectoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.update","action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.destroy","action":"App\Http\Controllers\SectorInteresProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/patrocinador","name":"proyecto.patrocinador.index","action":"App\Http\Controllers\PatrocinadorEntidadController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.update","action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.destroy","action":"App\Http\Controllers\PatrocinadorEntidadController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/categoriaclase\/{categoriaclase}","name":"proyecto.categoriaclase.show","action":"App\Http\Controllers\CategoriaClaseEspacioController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/modelodenegocio","name":"proyecto.modelodenegocio.index","action":"App\Http\Controllers\ModeloNegocioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento\/confirmar","name":"proyecto.mentoremprendimiento.confirmar","action":"App\Http\Controllers\MentorEmprendimientoController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.index","action":"App\Http\Controllers\MentorEmprendimientoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.store","action":"App\Http\Controllers\MentorEmprendimientoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{type}","name":"proyecto.tipo","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}","name":"proyecto.proyecto","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{tab?}","name":"proyecto.proyecto.tab","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{privadetab?}","name":"proyecto.proyecto.privadetab","action":"App\Http\Controllers\ProyectoController@showPrivadeUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/equipo","name":"grupo.equipo.index","action":"App\Http\Controllers\GrupoEquipoController@index"},{"host":null,"methods":["POST"],"uri":"grupo\/equipo","name":"grupo.equipo.store","action":"App\Http\Controllers\GrupoEquipoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"grupo\/equipo\/{equipo}","name":"grupo.equipo.update","action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/cluster","name":"grupo.cluster.index","action":"App\Http\Controllers\AgrupacionProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}","name":"grupo.grupo","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}\/{tab?}","name":"grupo.grupo.tab","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo","name":"grupo.index","action":"App\Http\Controllers\GrupoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"grupo\/{grupo}","name":"grupo.update","action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/selectorlist","name":"convocatoria.selector.list","action":"App\Http\Controllers\ConvocatoriaController@selectorlist"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/aplicar\/validacion","name":"convocatoria.aplicar.validacion","action":"App\Http\Controllers\ConvocatoriaController@validApply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}\/aplicar\/{step}","name":"convocatoria.aplicar","action":"App\Http\Controllers\ConvocatoriaController@apply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/fase\/adjunto","name":"convocatoria.fase.adjunto.index","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"convocatoria\/fase\/adjunto","name":"convocatoria.fase.adjunto.store","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"convocatoria\/fase\/adjunto\/{adjunto}","name":"convocatoria.fase.adjunto.update","action":"App\Http\Controllers\AdjuntoFaseUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/fase","name":"convocatoria.fase.index","action":"App\Http\Controllers\FaseController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"convocatoria\/fase\/{fase}","name":"convocatoria.fase.update","action":"App\Http\Controllers\FaseController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/usuario","name":"convocatoria.usuario.index","action":"App\Http\Controllers\FaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}","name":"convocatoria.convocatoria","action":"App\Http\Controllers\ConvocatoriaController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria","name":"convocatoria.index","action":"App\Http\Controllers\ConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}","name":"aprende.curso.tema.clase","action":"App\Http\Controllers\AprendeController@showCourseThemeClass"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/formulario\/{survey}","name":"aprende.curso.tema.formulario","action":"App\Http\Controllers\AprendeController@showCourseThemeSurvey"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido","name":"aprende.contenido","action":"App\Http\Controllers\AprendeController@showContentCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}","name":"aprende.categoria.curso","action":"App\Http\Controllers\AprendeController@showCategoryCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}","name":"aprende.categoria","action":"App\Http\Controllers\AprendeController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}","name":"aprende.tipo","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.index","action":"App\Http\Controllers\InscripcionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.store","action":"App\Http\Controllers\InscripcionCursoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.update","action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.destroy","action":"App\Http\Controllers\InscripcionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/adjunto","name":"aprende.curso.adjunto.index","action":"App\Http\Controllers\AdjuntoCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.index","action":"App\Http\Controllers\NotaUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.store","action":"App\Http\Controllers\NotaUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/notausuario\/{notausuario}","name":"aprende.curso.notausuario.destroy","action":"App\Http\Controllers\NotaUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema\/adjunto","name":"aprende.curso.tema.adjunto.index","action":"App\Http\Controllers\AdjuntoTemaController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":"aprende.curso.tema.adjunto.update","action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema","name":"aprende.curso.tema.index","action":"App\Http\Controllers\TemaCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso","name":"aprende.curso.index","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.update","action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso","action":"App\Http\Controllers\CursoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende","name":"aprende.index","action":"App\Http\Controllers\AprendeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/participantes","name":"discusion.participantes.index","action":"App\Http\Controllers\ParticipanteDiscusionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/comentario","name":"discusion.comentario.index","action":"App\Http\Controllers\ComentarioDiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion\/comentario","name":"discusion.comentario.store","action":"App\Http\Controllers\ComentarioDiscusionController@store"},{"host":null,"methods":["DELETE"],"uri":"discusion\/comentario\/{comentario}","name":"discusion.comentario.destroy","action":"App\Http\Controllers\ComentarioDiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion","name":"discusion.index","action":"App\Http\Controllers\DiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion","name":"discusion.store","action":"App\Http\Controllers\DiscusionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/{discusion}","name":"discusion.show","action":"App\Http\Controllers\DiscusionController@show"},{"host":null,"methods":["DELETE"],"uri":"discusion\/{discusion}","name":"discusion.destroy","action":"App\Http\Controllers\DiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog","name":"blog.index","action":"App\Http\Controllers\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/create","name":"blog.create","action":"App\Http\Controllers\BlogController@create"},{"host":null,"methods":["POST"],"uri":"blog","name":"blog.store","action":"App\Http\Controllers\BlogController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"blog\/{blog}","name":"blog.update","action":"App\Http\Controllers\BlogController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}","name":"blog.categoria","action":"App\Http\Controllers\BlogController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}\/{article}","name":"blog.categoria.articulo","action":"App\Http\Controllers\BlogController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/participar","name":"calendario.evento.participar.index","action":"App\Http\Controllers\UsuarioEventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento\/participar","name":"calendario.evento.participar.store","action":"App\Http\Controllers\UsuarioEventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/participar\/{participar}","name":"calendario.evento.participar.show","action":"App\Http\Controllers\UsuarioEventoController@show"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/participar\/{participar}","name":"calendario.evento.participar.destroy","action":"App\Http\Controllers\UsuarioEventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento","name":"calendario.evento.index","action":"App\Http\Controllers\EventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento","name":"calendario.evento.store","action":"App\Http\Controllers\EventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.show","action":"App\Http\Controllers\EventoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.update","action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.destroy","action":"App\Http\Controllers\EventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario","name":"calendario.index","action":"App\Http\Controllers\CalendarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.index","action":"App\Http\Controllers\EvaluacionCompraController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.store","action":"App\Http\Controllers\EvaluacionCompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/voucher","name":"marketplace.voucher.index","action":"App\Http\Controllers\VoucherController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/categoriaproducto","name":"marketplace.categoriaproducto.index","action":"App\Http\Controllers\CategoriaProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/evaluacion\/{purchase}","name":"marketplace.evaluacion.purchase","action":"App\Http\Controllers\EvaluacionCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/evaluaciongeneral","name":"marketplace.evaluaciongeneral","action":"App\Http\Controllers\EvaluacionGeneralCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/providerlist","name":"marketplace.provider.index","action":"App\Http\Controllers\UsuarioController@listProviders"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/entregables\/{purchase}","name":"marketplace.entregables.purchase","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deliberable"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.index","action":"App\Http\Controllers\PromocionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/create","name":"marketplace.ventas.promocion.create","action":"App\Http\Controllers\PromocionController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.store","action":"App\Http\Controllers\PromocionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.show","action":"App\Http\Controllers\PromocionController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}\/edit","name":"marketplace.ventas.promocion.edit","action":"App\Http\Controllers\PromocionController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.update","action":"App\Http\Controllers\PromocionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.index","action":"App\Http\Controllers\AdjuntoAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.store","action":"App\Http\Controllers\AdjuntoAcuerdoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.update","action":"App\Http\Controllers\AdjuntoAcuerdoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.destroy","action":"App\Http\Controllers\AdjuntoAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{purchase}\/create","name":"marketplace.compras.offer.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/categoria\/{entity}","name":"evaluacion.categoria","action":"App\Http\Controllers\EvaluacionEmprendimientoController@entity"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/terminos\/{assignment}","name":"evaluacion.terminos","action":"App\Http\Controllers\EvaluacionEmprendimientoController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.index","action":"App\Http\Controllers\AdjuntoEvaluacionController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.store","action":"App\Http\Controllers\AdjuntoEvaluacionController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/evaluacion\/{evaluacion}","name":"adjunto.evaluacion.update","action":"App\Http\Controllers\AdjuntoEvaluacionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/aplicar\/{encuesta}\/{usuario?}","name":"encuesta.aplicar","action":"App\Http\Controllers\EncuestaController@aplicar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/responder\/{encuesta}","name":"encuesta.responder","action":"App\Http\Controllers\EncuestaController@responder"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"messaging","name":"messaging.index","action":"App\Http\Controllers\MessagingController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"precios","name":"precios","action":"App\Http\Controllers\PaymentsController@pricing"},{"host":null,"methods":["GET","HEAD"],"uri":"comprar","name":"comprar.index","action":"App\Http\Controllers\PaymentsController@index"},{"host":null,"methods":["POST"],"uri":"comprar","name":"comprar.store","action":"App\Http\Controllers\PaymentsController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/verify\/{vote}","name":"voto.verify","action":"App\Http\Controllers\VotoController@verify"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas","name":"caracteristicas.index","action":"App\Http\Controllers\CaracteristicasController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas\/{caracteristicas}","name":"caracteristicas.show","action":"App\Http\Controllers\CaracteristicasController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politicaventas","name":"politicaventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"entidad","name":"entidad.index","action":"App\Http\Controllers\EntidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/perfil","name":"step.perfil","action":"App\Http\Controllers\UsuarioController@confirmprofile"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/canales","name":"step.canales","action":"App\Http\Controllers\UsuarioController@channelschoice"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/entidad","name":"step.entidad","action":"App\Http\Controllers\UsuarioController@createentity"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/politicaventas","name":"step.politicaventas.index","action":"App\Http\Controllers\PoliticaVentasController@index"},{"host":null,"methods":["POST"],"uri":"step\/politicaventas","name":"step.politicaventas.store","action":"App\Http\Controllers\PoliticaVentasController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"ayuda","name":"ayuda.index","action":"App\Http\Controllers\AyudaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"{category}\/{slug}","name":"landingpage","action":"App\Http\Controllers\HomeController@landing"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\HomeController@show"},{"host":null,"methods":["POST"],"uri":"api\/login","name":"api.","action":"App\Http\Controllers\Api\Security\AuthController@authenticate"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/convocatoria\/informe\/{informe}","name":"api.convocatoria.informe.show","action":"App\Http\Controllers\Api\Convocatoria\InformeController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto\/verifycode","name":"api.voto.verifycode","action":"App\Http\Controllers\Api\Voto\VotoController@verifycode"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/comunidad","name":"api.comunidad.index","action":"App\Http\Controllers\Api\ComunidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/curso","name":"api.curso.index","action":"App\Http\Controllers\Api\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/blog","name":"api.blog.index","action":"App\Http\Controllers\Api\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/evento","name":"api.evento.index","action":"App\Http\Controllers\Api\EventoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro","name":"api.foro.index","action":"App\Http\Controllers\Api\ForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro\/{foro}","name":"api.foro.show","action":"App\Http\Controllers\Api\ForoController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto","name":"api.voto.store","action":"App\Http\Controllers\Api\Voto\VotoController@store"},{"host":null,"methods":["POST"],"uri":"api\/user","name":"api.user.store","action":"App\Http\Controllers\Api\User\UserController@store"}],
             prefix: '',
 
             route : function (name, parameters, route) {
@@ -4008,7 +4008,7 @@ app || (app = {});
             'titulo_asesoria': '',
             'descripcion_asesoria': '',
             'propuesta_asesoria': '',
-            'codigo_tipo_asesoria': 0,
+            'codigo_tipo_asesoria': null,
             'nickname_usuario': '',
             'imagen_usuario': '',
             'nombre_usuario': '',
@@ -4041,7 +4041,6 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            // console.log( attrs );
         },
 
         /**
@@ -5377,7 +5376,21 @@ app || (app = {});
                 err.message = "No hay items.";
                 return err;
             }
-        }
+        },
+
+         /**
+        * reset attributes in default
+        */
+       resetAttrs: function (opts) {
+        opts || (opts = {});
+        
+        var setAttrs = {};
+        setAttrs[this.idAttribute] = null;
+
+        this.clear({silent:true});
+        _.extend(setAttrs, this.defaults);
+        this.set( setAttrs, opts );
+    }
     });
 
 })(this, this.document);
@@ -5398,10 +5411,10 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
         },
-        idAttribute: '',
+        idAttribute: 'codigo_mentoria',
         defaults: {
             owner: false
-        },    
+        },
 
         /**
         * Constructor Method
@@ -7966,9 +7979,9 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('mentoria.sesiones.index') );
+           return window.Misc.urlFull( Route.route('mentoria.sessiones.index') );
         },
-        model: app.MentoringModel,
+        model: app.MentoringSessionModel,
 
         state: {
             firstPage: 0,
@@ -7987,6 +8000,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(){
+
         },
 
         /**
@@ -10689,7 +10703,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender',
+                            'getCreateMentor');
 
             if( !_.isUndefined(opts) && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
@@ -10715,22 +10730,22 @@ app || (app = {});
 
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
-
+            
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            
-            var attributes = {};
+           
+            var attributes =  {};
             attributes['tab'] = this.parameters['tab'];
-            
             this.$el.html( this.template(attributes) );
-
+            
             this.referenceToSections();
 
             return this;
@@ -10782,38 +10797,6 @@ app || (app = {});
                     }, this.parameters['dataFilter'])
                 }
             });
-
-            // Reference to view mentoring sessions
-            // if ( this.mentoringSessions instanceof Backbone.View ){
-            //     this.mentoringSessions.stopListening();
-            //     this.mentoringSessions.undelegateEvents();
-            //     this.mentoringSessions.remove();
-            // }
-            // this.mentoringSessions = new app.MentoringSessionPageListView({
-            //     collection: this.mentoringSessionList,
-            //     parameters: {
-            //         rol: this.parameters['rol'],
-            //         dataFilter: _.extend({
-            //             'rol': this.parameters['rol']
-            //         }, this.parameters['dataFilter'])
-            //     }
-            // });
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
         },
 
         /**
@@ -11021,8 +11004,7 @@ app || (app = {});
 
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
-            this.mentoringProccessView.trigger('getDataMentoringPending');
-            this.mentoringProccessView.trigger('getDataMentoringFinish');
+            this.mentoringProccessView.trigger('getDataMentoringAll');
         }
 
     });
@@ -11040,9 +11022,10 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.MentoringQuestionItemView = Backbone.View.extend({
-
-        tagName: 'tr',
-        template: _.template( ($('#mentoring-question-tpl').html() || '') ),
+        template: _.template( ($('#active-mentoring-tpl').html() || '') ),
+        templateMentoringPending: _.template( ($('#mentoring-pending-tpl').html() || '') ),
+        templateMentoringFinish: _.template( ($('#mentoring-finished-tpl').html() || '') ),
+        templateMentoringRejected: _.template( ($('#rejected-mentoring-tpl').html() || '') ),
         events: {
             'click .tp_link-title': 'onValidateTitle',
             'click #opt-close-mentoring-question': 'onCloseMentoringQuestion'
@@ -11076,10 +11059,9 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
             var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
-
+            this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
+            
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -11090,23 +11072,7 @@ app || (app = {});
         onValidateTitle: function (e) {
             e.preventDefault();
 
-            if(this.model.get('codigo_estado') == window._tp.getState['pending']){
-                var conf = {
-                    text: 'La solicitud de asesoría no se ha aprobado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else if(this.model.get('codigo_estado') == window._tp.getState['closed']){
-                var conf = {
-                    text: 'El proceso de asesoría se encuentra cerrado.',
-                    type: 'alert'
-                };
-                confAlert = $.extend({}, this.configAlert, conf);
-                window.Misc.showAlertBox( confAlert );
-            }else{
-                app.AppRouter.navigate( Route.route('mentoria.preguntas.show', {'preguntas': this.model.get('url_asesoria') }), {trigger: true} );
-            }
+            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true} );
         },
 
         onCloseMentoringQuestion: function (e) {
@@ -11146,9 +11112,7 @@ app || (app = {});
                         }
                     }
                 });
-
-        }
-
+        },
     });
 
 })(jQuery, this, this.document);
@@ -11215,7 +11179,6 @@ app || (app = {});
         onCloseMentoringQuestion: function (e) {
             e.preventDefault();
 
-                console.log(this.model.toJSON());
                 var data = {};
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
@@ -11294,8 +11257,10 @@ app || (app = {});
 
         el: '#mentoring-questions',
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
+        templateNotResultMentoring: _.template( ($('#not-result-mentoring-tpl').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-tpl').html() || '') ),
         events: {
-            //
+            'click .redirect___Mentoring': 'onRedirectMentoring',
         },
         parameters: {
             dataFilter: {}
@@ -11323,13 +11288,21 @@ app || (app = {});
                 return _this;
             });
 
+            // Initialize
+            this.mentoringSessionList = new app.MentoringSessionList();
+
             // Events Listener
             this.listenTo( this.collection, 'change', this.render );
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
+
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+
             this.on('getData', this.getFirstData);
+            this.on('getDataSessions', this.getFirstDataSessions);
+            this.on('getDataMentoringActive', this.getFirstDataMentoringActive)
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
@@ -11353,53 +11326,59 @@ app || (app = {});
             attributes.dataFilter = this.parameters['dataFilter'];
 
             this.$el.html( this.template(attributes) );
-
-            //Init Attributes
-            this.$wrapPagination = this.$('.wrap-pagination');
-            this.$blockFilters = this.$('.block-filters-choice');
+            this.$wrapActiveMentoring = this.$('#container-active-mentoring');
+            this.$wrapSessionMentoring = this.$('#container-session-mentoring');
+            this.$wrapMentoringPending = this.$('#container-mentoring-pending');
+            this.$wrapMentoringAll = this.$('#container-mentoring-all-proccess');
 
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
                                 this.$('#mentoring-questions-data > tbody');
 
+            /* Old pagination */
 
-            this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
-                                $('<div>').attr('id','spinner-load-questions') :
-                                this.$wrapperData;
+            //Init Attributes
+            // this.$wrapPagination = this.$('.wrap-pagination');
+            // this.$blockFilters = this.$('.block-filters-choice');
 
-            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {
-                // set paginations
-                this.$wrapPagination.each(function(index, el) {
 
-                    var pagination = new app.Paginator({
-                        className: 'right pagination inner-title-section',
-                        collection: _this.collection,
-                        parameters: {
-                            'nameForm': '#form-filter-questions',
-                            data: _this.parameters.dataFilter
-                        }
-                    });
+            // this.$spinnerEvents = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
+            //                     $('<div>').attr('id','spinner-load-questions') :
+            //                     this.$wrapperData;
 
-                    $(el).html( pagination.render().el );
-                });
-            }
+            // if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'list') {
+            //     // set paginations
+            //     this.$wrapPagination.each(function(index, el) {
 
-            // set block filter
-            this.$blockFilters.each(function(index, el) {
-                var blockFilter = new app.FilterData({
-                    el: el,
-                    collection: _this.collection,
-                    parameters: {
-                        'nameForm': '#form-filter-questions',
-                        'callBackFilter': function (newDataFilter) {
-                            app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
-                            _this.trigger('getData', newDataFilter, true);
-                        },
-                        'dataFilter': _.extend({
-                        }, _this.parameters.dataFilter)
-                    }
-                });
-            });
+            //         var pagination = new app.Paginator({
+            //             className: 'right pagination inner-title-section',
+            //             collection: _this.collection,
+            //             parameters: {
+            //                 'nameForm': '#form-filter-questions',
+            //                 data: _this.parameters.dataFilter
+            //             }
+            //         });
+
+            //         $(el).html( pagination.render().el );
+            //     });
+            // }
+
+            // // set block filter
+            // this.$blockFilters.each(function(index, el) {
+            //     var blockFilter = new app.FilterData({
+            //         el: el,
+            //         collection: _this.collection,
+            //         parameters: {
+            //             'nameForm': '#form-filter-questions',
+            //             'callBackFilter': function (newDataFilter) {
+            //                 app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
+            //                 _this.trigger('getData', newDataFilter, true);
+            //             },
+            //             'dataFilter': _.extend({
+            //             }, _this.parameters.dataFilter)
+            //         }
+            //     });
+            // });
 
             return this;
         },
@@ -11458,9 +11437,39 @@ app || (app = {});
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
+            this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.collection.state.currentPage;
+            this.parameters.fetching = 'mentoring_pending';
+        },
+
+        getFirstDataSessions: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+
+            this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+            this.pageOld = this.mentoringSessionList.state.currentPage;
+        },
+
+        getFirstDataMentoringActive: function(dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
+            if(replace) {
+                this.parameters.dataFilter = dataFilter;
+            }else{
+                _.extend( this.parameters.dataFilter, dataFilter );
+            }
+            this.parameters.dataFilter.state = window._tp.getState['active'];
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
+            this.parameters.fetching = 'mentoring_active';
         },
 
         /**
@@ -11469,22 +11478,30 @@ app || (app = {});
         */
         addOne: function (questionModel) {
 
-            var nameViewClass = 'MentoringQuestionItemView';
+            var attributes = questionModel.toJSON();
 
-            if( this.parameters.dataFilter.v !== undefined ){
+            if (attributes.codigo_estado === window._tp.getState['pending']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                      template: 'templateMentoringPending'
+                    }
+                });
 
-                if( this.parameters.dataFilter.v == 'grid'){
-                    nameViewClass = 'MentoringQuestionItemGridView';
-                }
+                this.$wrapMentoringPending.append( view.render().el );
             }
 
-            var view = new app[nameViewClass]({
-                model: questionModel,
-                parameters: {
-                    //
-                }
-            });
-            this.$wrapperData.append( view.render().el );
+            if (attributes.codigo_estado === window._tp.getState['active']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: questionModel,
+                    parameters: {
+                        template: ''
+                    }
+                });
+
+                this.$wrapActiveMentoring.append( view.render().el );
+            }
+
 
             // refresh plugins
             this.ready();
@@ -11494,24 +11511,70 @@ app || (app = {});
         * Render all view theme of the collection
         */
         addAll: function () {
+            this.$wrapperData.html('');
+            if (this.collection.length > 0) {
+                this.collection.forEach( this.addOne, this );
+            } else {
+                this.notResultMentoring();
+            }
+        },
+
+        notResultMentoring: function() {
+            // if (this.parameters.fetching == "mentoring_active") {
+            //     this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
+            // } else if (this.parameters.fetching == "mentoring_pending"){
+            //     this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
+            // }
+        },
+
+        addOneSession: function (mentoringModel) {
+
+            var view = new app.MentoringItemSessionList({
+                model: mentoringModel,
+                parameters: {
+                    //
+                }
+            });
+
+            this.$wrapSessionMentoring.append( view.render().el );
+
+            // refresh plugins
+            this.ready();
+        },
+
+        /**
+         * Render all view of Sessions
+         */
+
+        addAllSession: function() {
 
             this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+
+            if (this.mentoringSessionList.length > 0) {
+                this.mentoringSessionList.forEach( this.addOneSession, this );
+            } else {
+                this.notResultSessions();
+            }
+
+        },
+
+        notResultSessions: function() {
+            this.$wrapSessionMentoring.html(this.templateNotResultSessions());
         },
 
         /**
         * Load spinner on the request
         */
         loadSpinner: function (target, xhr, opts) {
+            // if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
+            //     if( target instanceof Backbone.Collection ) {
+            //         this.$spinnerEvents.appendTo( this.$('.content-data-list') );
+            //     }else{
+            //         this.$spinnerEvents.prependTo( this.$('.content-data-list') );
+            //     }
+            // }
 
-            if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
-                if( target instanceof Backbone.Collection ) {
-                    this.$spinnerEvents.appendTo( this.$('.content-data-list') );
-                }else{
-                    this.$spinnerEvents.prependTo( this.$('.content-data-list') );
-                }
-            }
-            window.Misc.setSpinner( this.$spinnerEvents );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -11550,6 +11613,16 @@ app || (app = {});
                     });
                 }
             }
+        },
+
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
         }
     });
 
@@ -11600,7 +11673,7 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            console.log('SessionList', this.collection);
+          
             var _this = this,
                 attributes = {};
 
@@ -11717,7 +11790,7 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-/**
+  /**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -11732,6 +11805,10 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             rol: '',
             dataFilter: {}
@@ -11764,18 +11841,13 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            attributes = this.collection.toJSON();
-            console.log('SessionListParams', this.parameters);
-            console.log('SessionListData', attributes);
+            attributes = this.collection.toJSON(); d
             var _this = this;
               
-
-           // attributes.rol = this.parameters['rol'];
-       
-            this.$el.html( this.template(attributes) );
-
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
+            this.$wrapperBodySesion = this.$('.body-session-content');
+            this.$el.html( this.template(attributes));
            // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
 
@@ -11788,23 +11860,21 @@ app || (app = {});
         * @param Object MentoringEvaluationModel Model instance
         */
         addOne: function (mentoringModel) {
-            console.log("mentoringModel", mentoringModel);
+
             var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {
                     //rol: this.parameters['rol']
                 }
             });
-            this.$el.append( view.render().el );
-        
-        
+            this.$('.body-session-content').append( view.render().el );
         },
 
         /**
         * Render all view theme of the collection
         */
         addAll: function () {
-           //this.$el.html('');
+            this.$('.body-session-content').html('');
             this.collection.forEach( this.addOne, this );
         },
 
@@ -12001,8 +12071,6 @@ app || (app = {});
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
 
-                console.log(this.model);
-
                 this.acceptSendConfirm = new app.ConfirmWindow({
                     model: _this.model,
                     parameters: {
@@ -12034,7 +12102,7 @@ app || (app = {});
                                     _.extend( _this.configAlert, config );
 
                                     Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });   
+                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                                 }
                             });
                         }
@@ -12714,10 +12782,6 @@ app || (app = {});
 
     app.MentoringSessionListItemView = Backbone.View.extend({
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
-        events: {
-            'click #button-confirm-sesion': 'onConfirmSesion',
-            'click #button-cancel-sesion': 'onCancelSesion'
-        },
         parameters: {
             'rol': ''
         },
@@ -12738,6 +12802,7 @@ app || (app = {});
                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
                 }
             });
+            
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.$modalBase = $('#modal-base-material');
             
@@ -12755,7 +12820,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
            // attributes.rol = this.parameters['rol'];
-           console.log('item',attributes );
+
             this.$el.html( this.template(attributes) );
             
             return this;
@@ -12772,6 +12837,8 @@ app || (app = {});
             };
             this.model.save(data, {patch:true, wait:true});
         },
+
+
 
         /**
         * destroy Mentoring
@@ -13037,7 +13104,7 @@ app || (app = {});
     app.MentoringItemSessionList = Backbone.View.extend({
         template: _.template( ($('#session-mentorig-tpl').html() || '') ),
         events: {
-            'click .goSession': 'onGetSession',
+            //
         },
         parameters: {
             //
@@ -13077,18 +13144,7 @@ app || (app = {});
             }
 
             return this;
-        },
-
-        onGetSession: function(e) {
-            e.preventDefault();
-            
-            var mentoring = $(e.currentTarget).data('session');
-
-            // Redirect to Content Session
-            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
-            Backbone.history.navigate(url, { trigger:true });
         }
-
     });
 
 })(jQuery, this, this.document);
@@ -13120,8 +13176,12 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
+
+            _.bindAll(this, 'render', 'setRequest', 'onAddTarget', 'onRemoveTarget',
+            'onRequestSchedule','responseServer');
+
             this.configAlert = {
-                'wrapper': $('#modal-schedule-mentoring'),
+                'wrapper': $('#modal-schedule-adviser'),
                 'closeTime': 10000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -13139,7 +13199,6 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
-            console.log('attt',attributes);
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -13157,7 +13216,7 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onAddTarget: function (e) {
             var codeKey = e.keyCode || e.which;
@@ -13169,7 +13228,10 @@ app || (app = {});
                 e.preventDefault();
             }
 
-            var targetMentoring = this.$fieldTargetMentoring.val().trim();
+            var targetMentoring = ''
+
+            if(typeof this.$fieldTargetMentoring != 'undefined')
+                targetMentoring = this.$fieldTargetMentoring.val().trim();
 
             if( targetMentoring.length ){
                 this.$targetsWrapper.append( this.templateItemTarget({'target_mentoring': targetMentoring}) );
@@ -13181,7 +13243,7 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onRemoveTarget: function (e) {
             e.preventDefault();
@@ -13197,12 +13259,27 @@ app || (app = {});
             var owner =  this.model.get('owner');
 
             var data = window.Misc.formToJson( e.target );
-                
+            if(typeof data.objetivos_mentoria === 'string'){
+                data.objetivos_mentoria = [ data.objetivos_mentoria ];
+            }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
-            console.log('onRequestScheduleDataAca', data);
-            console.log('onRequestScheduleModel', this.model.toJSON());
 
-            this.model.save(data, {patch:true});
+             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
+                 this.model.save(data, {patch:true});
+            } else {
+                
+                var config = {
+                'text': 'debe agregar al menos un objetivo',
+                'type': 'alert'
+                };
+
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+
+                this.render();
+            }
+           
         },
 
         /**
@@ -13217,11 +13294,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -13255,6 +13332,7 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class MentoringTaskView extend of Backbone View
 * @author TuProyecto || Desarrolladora : @xindykatalina
@@ -14736,7 +14814,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
+            console.log('MentoringCreateMentorView', attributes);
             this.$el.html( this.template(attributes) );
+         
             // Initialize attributes
             this.$wrapperDocuments = this.$('#wrap-documents');
 
@@ -16482,7 +16562,7 @@ app || (app = {});
 	
 			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentor'));
 			//dataFilter.user = this.parameters['user'];
-			console.log('onFilterMentorName',dataFilter );
+		
 			this.getFirstData(dataFilter);
 		},
 
@@ -16587,6 +16667,7 @@ app || (app = {});
 		el: '#mentoring-content',
 		template: _.template( ($('#mentor-detail-tpl').html() || '') ),
 		templateCalendar: _.template( ($('#calendar-mentoring-tpl').html() || '') ),
+		templateSessionsCalendar: _.template( ($('#mentoring-session-calendar-list-item').html() || '') ),
 		templateAsisstance: _.template( ($('#info-assistance-mentor-tpl').html() || '') ),
 		templateExperience: _.template( ($('#info-experience-mentor-tpl').html() || '') ),
 		templateExpertise: _.template( ($('#info-expertise-mentor-tpl').html() || '') ),
@@ -16596,6 +16677,7 @@ app || (app = {});
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
 			'click #recommendation-mentor': 'onRecommendationMentor',
+			'click #request-advisory': 'onRequestAdvisory'
 		},
 		parameters: {
 		   //
@@ -16605,8 +16687,9 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 
-			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg',
+			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser',
+			'addAllSession', 'addOneSession', 'responseServer', 'loadSpinner');
 
 
 			this.setElement( this.el );
@@ -16623,11 +16706,12 @@ app || (app = {});
 
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
+			this.mentoringSessionList = new app.MentoringSessionList();
 
 			this.eventMentoring = new app.EventModel();
 			this.eventCalendarModel = new app.EventModel();
 			this.scheduleMentoring = new app.ConfirmScheduleMentoringView({ model:this.eventMentoring });
-            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel }); 
+            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });
 			this.scheduleAdviser = new app.ScheduleAdviserView({
                 model:this.eventMentoring
             });
@@ -16642,7 +16726,8 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
-			
+			this.$modalAdvisory = $('#modal-request-mentor-advisory');
+
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -16667,12 +16752,23 @@ app || (app = {});
 			this.listenTo( this.model, 'change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+
+			// Sessions Listener
+			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+            this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
+
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-			this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.createEventView, 'addevent', this.createEvent );
+            this.listenTo( this.createEventView, 'editevent', this.editEvent );
+            this.listenTo( this.createEventView, 'removeevent', this.removeEvent );
+
 
 			// Change modal title
 			this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -16685,11 +16781,15 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
 			this.$wrapperDocuments = this.$('#wrap-documents');
+
+			this.$wrapperData = this.$('#body-sesiones-calendario');
+
+			this.mentoringSessionList.fetch({reset:true});
+
 			// overwrite model id attribute
 			if( this.model.changed.id !== undefined ) {
 
@@ -16722,15 +16822,15 @@ app || (app = {});
 
 			if(window.Misc.checkSession(false)) {
 				// call image uploader crop
-				this.setImgUploaderCrop();
+				 this.setImgUploaderCrop();
 
-				$(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
+				// $(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
 
 				this.scheduleMentoring;
 				// set calendar
 				this.setCalendar();
 
-			
+
 			}
 
 			this.ready();
@@ -16811,19 +16911,41 @@ app || (app = {});
 			this.mentorAttachments.render();
 			var attributes = {};
 			attributes.codigo_proyecto = this.codigo_proyecto;
-				
+
 			  this.$calendarMentoring = this.$('#calendar-mentoring');
 			if( this.editMentor )
 				this.editMentor.render();
 
 		},
 
+
+		/**
+		 * Render all view of Sessions
+		 */
+        addAllSession: function() {
+            this.$wrapperData.html('');
+
+            this.mentoringSessionList.forEach( this.addOneSession, this );
+
+		},
+
+		/**
+		 *  render session item
+		 * @param {} mentoringModel
+		 */
+		addOneSession: function (mentoringModel) {
+			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
+
+            // // refresh plugins
+            this.ready();
+        },
+
 		// ==============================================
 		//           start calendar
 		// ==============================================
 		setCalendar: function () {
             var _this = this;
-	
+
             this.$calendarMentoring.fullCalendar({
                 header: {
                   left: 'prevYear, prev,next, nextYear today',
@@ -16858,12 +16980,12 @@ app || (app = {});
                 select: this.onEventSelect,
                 eventClick: this.onEventClick
 			});
-			
+
 			if( this.$calendarMentoring.data('fullCalendar') !== undefined )
 				this.$calendarMentoring.fullCalendar('render');
 		},
-		
-	
+
+
 
 	 /**
         * response of events
@@ -16885,13 +17007,13 @@ app || (app = {});
 			};
 
 			var owner =  this.model.get('owner');
-		
-				
+
+
 		if( owner && attrsEvent['now'] < attrsEvent['end'])
 		{
 			this.renderEventEdit(attrsEvent);
 		}
-	   
+
 	},
 
 
@@ -16919,7 +17041,7 @@ app || (app = {});
 			this.renderEventEdit(attrsSchedule, calEvent);
 
 		}else if( calEvent.codigo_evento !== undefined && calEvent.className.indexOf('disabled') === -1 ){
-			this.renderEventScheduleAdviser(attrsSchedule, calEvent);	
+			this.renderEventScheduleAdviser(attrsSchedule, calEvent);
 		}
 		else if( calEvent.className.indexOf('disabled') === -1 ){
 			this.renderEventSchedule(attrsSchedule, calEvent);
@@ -16936,11 +17058,9 @@ app || (app = {});
 		}
 	},
 
-	renderEventEdit: function (attrsEvent, calEvent) {  
+	renderEventEdit: function (attrsEvent, calEvent) {
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
-		console.log("attrsEventRenderEventEdit", attrsEvent);
-		console.log("calEventRenderEventEdit", calEvent);
 		this.createEventView.attrsEvent = attrsEvent;
 		this.createEventView.calEvent = calEvent;
 		this.eventCalendarModel.resetAttrs({silent:true});
@@ -16950,7 +17070,6 @@ app || (app = {});
 			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
 			this.createEventView.render();
 		}else{
-			console.log("FALSE");
 			this.createEventView.render();
 		}
 
@@ -16973,8 +17092,6 @@ app || (app = {});
 	renderEventScheduleAdviser: function (attrsSchedule, calEvent) {
 		attrsSchedule || (attrsSchedule = {});
 		calEvent || (calEvent = {});
-		console.log("attrsScheduleAdviser",attrsSchedule);
-		console.log("renderEventScheduleAdviser", calEvent);
 		var type = 'encrypt';
 		this.scheduleAdviser.attrsSchedule = attrsSchedule;
 		this.scheduleAdviser.calEvent = calEvent;
@@ -17243,9 +17360,38 @@ app || (app = {});
         * listen when adviser was scheduled
         */
 	   setScheduleAdviser: function () {
-			this.$calendarMentoring.fullCalendar('removeEvents');
+            this.$calendarMentoring.fullCalendar('removeEvents');
 			this.$calendarMentoring.fullCalendar('refetchEvents');
-		},
+        },
+
+         /**
+        * create event on calendar
+        */
+       createEvent: function (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('renderEvent', calEvent, true);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * edit event on calendar
+        */
+        editEvent: function  (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('updateEvent', calEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * remove event on calendar
+        */
+        removeEvent: function (idEvent) {
+            this.$calendarMentoring.fullCalendar('removeEvents', idEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
 
 		/**
 		* Event request mentoring
@@ -17273,7 +17419,39 @@ app || (app = {});
 			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
+        },
+
+
+		/**
+		* Event request mentoring
+		*/
+		onRequestAdvisory: function (e) {
+
+            if( e !== undefined)
+            e.preventDefault();
+
+            // Reference to view requestAdvisory
+			if ( this.requestAdvisory instanceof Backbone.View ){
+				this.requestAdvisory.stopListening();
+				this.requestAdvisory.undelegateEvents();
+				this.requestAdvisory.remove();
+			}
+
+			this.requestAdvisory = new app.RequestAdvisoryView({
+				model: this.model,
+				parameters: {
+				   //
+				}
+            });
+
+
+           // this.$modalBase.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
+            this.$modalAdvisory.find('.content-modal').html( this.requestAdvisory.render().el );
+            this.$modalAdvisory.foundation('reveal', 'open');
+
 		}
+
+
    });
 
 })(jQuery, this, this.document);
@@ -17515,7 +17693,7 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
+* Class ConfirmRemoveProcessMentoringView extends of Backbone View
 * @author TuProyecto || Desarrollador : @cindykatalina
 * @link http://TuProyecto.com
 */
@@ -17525,7 +17703,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ConfirmRemoveMentoringView = Backbone.View.extend({
+    app.ConfirmRemoveProcessMentoringView = Backbone.View.extend({
 
         el: '#modal-base-confirm-tp',
         template: _.template( ($('#mentoring-confirm-remove-tpl').html() || '') ),
@@ -17536,7 +17714,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {	
+        initialize : function(opts) {
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -17567,14 +17745,13 @@ app || (app = {});
         * Mentoring Close Confirm
         */
         onConfirm: function (e) {
-
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
             this.model.destroy({
             	processData: true,
             	wait: true,
             	data: {
-            		'_token': $('meta[name="csrf-token"]').attr('content') 
+            		'_token':$('meta[name="csrf-token"]').attr('content')
             	}
            	});
         }
@@ -18183,6 +18360,11 @@ app || (app = {});
     app.ProcessMentoringList = Backbone.View.extend({
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-process').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-tpl').html() || '') ),
+        templateNotResultMentoring: _.template( ($('#not-result-mentoring-tpl').html() || '') ),
+        events: {
+            'click .redirect___Mentoring': 'onRedirectMentoring',
+        },
         parameters: {
         	'titleConfirm': ''
         },
@@ -18199,7 +18381,7 @@ app || (app = {});
 				_.extend(this.parameters, opts.parameters);
 			}
 
-            
+
             // Initialize
 
             this.mentoringQuestionList = new app.MentoringQuestionList();
@@ -18209,7 +18391,7 @@ app || (app = {});
 
         	// Init Attributes
 
-            this.listenTo( this.collection, 'reset', this.onReset );
+            this.listenTo( this.collection, 'reset', this.onReset ); // collectionSessions
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
@@ -18217,28 +18399,25 @@ app || (app = {});
             this.listenTo( this.mentoringQuestionList, 'reset', this.onResetMentoring );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
 
-            this.on('getData', this.getFirstData);
-            this.on('getDataSessions', this.getFirstDataSessions);
-            this.on('getDataMentoringPending', this.getFirstDataMentoringPending);
-            this.on('getDataMentoringFinish', this.getFirstDataMentoringFinish);
+            this.on('getData', this.getFirstData); // getDataSessions
+            
+            this.on('getDataMentoringAll', this.getFirstDataMentoringAll);
 
-           
-  
+          
 
-            this.mentoringSessionList.trigger('getDataSessions');
         },
 
         /*
         * Render View Element
         */
         render: function() {
-           
-            this.$el.html(this.template()); 
+            this.$el.html(this.template());
 
             this.$wrapperData = this.$('#mentoring-process-main');
             this.$wrapperSessions = this.$('#container-sessions-proccess');
             this.$wrapperMentoringPending = this.$('#container-mentoring-pending-proccess');
-            this.$wrapperMentoringFinish = this.$('#container-mentoring-finish-proccess');
+            this.$wrapperMentoringAll= this.$('#container-mentoring-all-proccess');
+
         },
 
         /**
@@ -18274,7 +18453,7 @@ app || (app = {});
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
         },
-        
+
         getFirstData: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
@@ -18285,22 +18464,9 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
-        },
-
-        getFirstDataSessions: function(dataFilter, replace) {
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
-
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
-
-            this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-            this.pageOld = this.mentoringSessionList.state.currentPage;
         },
 
         getFirstDataMentoringPending: function(dataFilter, replace) {
@@ -18319,7 +18485,7 @@ app || (app = {});
             this.pageOld = this.mentoringQuestionList.state.currentPage;
         },
 
-        getFirstDataMentoringFinish: function(dataFilter, replace) {
+        getFirstDataMentoringAll: function(dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
 
@@ -18329,7 +18495,7 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
 
-            this.parameters.dataFilter.state = window._tp.getState['finalized'];
+            this.parameters.dataFilter.state = '';
 
             this.mentoringQuestionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.mentoringQuestionList.state.currentPage;
@@ -18352,12 +18518,34 @@ app || (app = {});
         },
 
         onReset: function(collection) {
+
             this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
+
+            if (this.collection.length > 0) {
+                this.collection.forEach( this.addOne, this );
+            } else {
+                this.notResultSessions();
+            }
+        },
+
+        notResultSessions: function() {
+            this.$wrapperSessions.html(this.templateNotResultSessions());
         },
 
         addOneMentoring: function(model) {
             var attributes = model.toJSON();
+
+            if (attributes.codigo_estado === window._tp.getState['active']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: ''
+                    }
+                });
+
+                this.$wrapperMentoringAll.append( view.render().el );
+            }
+
 
             if (attributes.codigo_estado === window._tp.getState['pending']) {
                 var view = new app.MentoringQuestionItemView({
@@ -18370,6 +18558,17 @@ app || (app = {});
                 this.$wrapperMentoringPending.append( view.render().el );
             }
 
+            if (attributes.codigo_estado === window._tp.getState['closed']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: 'templateMentoringFinish'
+                    }
+                });
+
+                this.$wrapperMentoringAll.append( view.render().el );
+            }
+
             if (attributes.codigo_estado === window._tp.getState['finalized']) {
                 var view = new app.MentoringQuestionItemView({
                     model: model,
@@ -18378,20 +18577,44 @@ app || (app = {});
                     }
                 });
 
-                this.$wrapperMentoringFinish.append( view.render().el );
+                this.$wrapperMentoringAll.append( view.render().el );
             }
+
+           if (attributes.codigo_estado === window._tp.getState['rejected']) {
+                var view = new app.MentoringQuestionItemView({
+                    model: model,
+                    parameters: {
+                        template: 'templateMentoringRejected'
+                    }
+                });
+
+                this.$wrapperMentoringAll.append( view.render().el );
+           }
 
             // refresh plugins
             this.ready();
         },
 
         onResetMentoring: function(collection) {
+
             this.$wrapperData.html('');
-            this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+
+            if (this.mentoringQuestionList.length > 0) {
+                this.mentoringQuestionList.forEach( this.addOneMentoring, this );
+            } else {
+
+                //this.notResultMentoring();
+            }
+        },
+
+        notResultMentoring: function() {
+
+            this.$wrapperMentoringPending.html(this.templateNotResultMentoring());
+            this.$wrapperMentoringAll.html(this.templateNotResultMentoring());
         },
 
         addOneSession: function (mentoringModel) {
-            
+
             var view = new app.MentoringItemSessionList({
                 model: mentoringModel,
                 parameters: {
@@ -18412,6 +18635,16 @@ app || (app = {});
         addAllSession: function() {
             this.$wrapperData.html('');
             this.mentoringSessionList.forEach( this.addOneSession, this );
+        },
+
+        onRedirectMentoring: function(e) {
+            e.preventDefault();
+
+            var mentoring = $(e.currentTarget).data('mentoring');
+
+            // Redirect to Mentoring Content
+            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
+            Backbone.history.navigate(url, { trigger:true });
         },
 
              /**
@@ -18435,8 +18668,8 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
-* @author TuProyecto || Desarrollador : @cindykatalina
+* Class ProcessMentor extends of Backbone View
+* @author TuProyecto || Desarrollador : @rfigueredo
 * @link http://TuProyecto.com
 */
 
@@ -18451,13 +18684,21 @@ app || (app = {});
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
+        templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        templateTaskItem: _.template( ($('#mentoring-task-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
         events: {
+            'click .modify__Session': 'onModifySession',
+            'click .cancel__Session': 'onCancelSesion',
+            'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
             'click .refuse__Mentoring': 'onRefuse',
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession'
+            'click .cancel__Mentoring': 'onRefuse',
+            'click .add-mentoring-task-session': 'onAddTask',
+            'keypress #mentoring-task-session': 'onAddTask',
+            'click .remove-mentoring-task-session': 'onRemoveTask',
         },
         parameters: {
         	//
@@ -18466,15 +18707,19 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {	
+        initialize : function(opts) {
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender',
+            'onBackSession', 'addAllSession', 'addOneSession', 'onCancelSesion',
+            'responseItemDelete', 'responseServer', 'loadSpinner');
+
+
 
         	//Init Attributes
             this.configAlert = {
-                'wrapper': '#modal-base-material',
-                'closeTime': 7000,
+                'wrapper': '#mentoring-wrapper',
+                'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -18491,40 +18736,54 @@ app || (app = {});
                 return _this;
             });
 
-            // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
-            this.$wrapperData = this.$('#mentoring-process-main');
+            this.confCollection = { reset: true, data: {} };
 
+            this.$wrapperData = this.$('.body-session-content');
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.$noResults = this.$('.no-results-filter');
             this.discussionList = new app.DiscussionList();
-            
+
             this.mentoringSessionList = new app.MentoringSessionList();
-          
-            
+
+            this.mentoringTaskList = new app.MentoringTaskList();
+
+
+
+            this.mentoringSessionModel =   new app.MentoringModel;
+
+
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-          
-
-
-        
-           
-            this.mentoringSessionList.getFirstPage();
-            //this.mentoringSessionList.trigger('getDataSessions');
-            console.log("initList",  this.mentoringSessionList);
+            this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+            this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringSessionList, 'remove', this.responseItemDelete );
+            this.listenTo( this.mentoringTaskList, 'add', this.addOneTask );
+            this.listenTo( this.mentoringTaskList, 'reset', this.addAllTask );
+            this.listenTo( this.mentoringTaskList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringTaskList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringTaskList, 'remove', this.responseItemDelete );
         },
 
-        /*
+       /*
         * Render View Element
         */
-        render: function() {
-            var attributes = {};
-            // attributes['tab'] = 'process';
+       render: function() {
+        var attributes = {};
 
-            this.$wrapperRenderSession = this.$('#mentoring-session');
+        var attributes = this.model.toJSON();
+        this.$wrapperRenderSession = this.$('#mentoring-session');
 
-            this.referenceView();            
-        },
+        this.$wrapperRenderSession.html( this.template(attributes) );
+        this.$wrapperBodySesion = this.$('.body-session-content');
+
+        this.mentoringSessionList.fetch({reset:true});
+
+
+        this.referenceView();
+    },
 
 
         /**
@@ -18538,19 +18797,18 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            // this.ready();
+            var _this = this;
+
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
         },
 
         referenceView: function() {
-       
             var attributes = this.model.toJSON();
-            console.log('processmentorData', attributes);
-            console.log('sessionslist', this.mentoringSessionList.toJSON());
-            console.log('parameters',this.parameters);
 
-            this.$wrapperRenderSession.html( this.template(attributes) );
-           // this.$wrapperSessions = this.$wrapperRenderSession.find('#container-sessions-proccess-list');
-           
              // Reference to view mentoring sessions
             if ( this.mentoringSessions instanceof Backbone.View ){
                 this.mentoringSessions.stopListening();
@@ -18558,35 +18816,8 @@ app || (app = {});
                 this.mentoringSessions.remove();
             }
 
-            this.mentoringSessions = new app.MentoringSessionListView({
-                el:'#container-sessions-proccess-list', 
-                collection: this.mentoringSessionList,
-                parameters: {
-                    
-                }
-            });
 
-            this.mentoringSessions.render();
-           
-         
-            
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
-            
+            // Instance of Discucion component
             this.discussionListView = new app.DiscussionListView({
                 collection: this.discussionList,
                 parameters: {
@@ -18597,122 +18828,537 @@ app || (app = {});
                     }
                 }
             });
+
+                // Instance of Documents of Advice
+                this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
+                    el: this.$wrapperRenderSession.find('#wrap-documents'),
+                    model: this.model,
+                    parameters: {
+                        //
+                    }
+                });
+
+                this.mentoringQuestionDocuments.render();
+
+        },
+
+        noResultsAttached: function() {
+            var attributes = this.model.toJSON();
+
+            this.$wrapperRenderSession.find('#wrap-documents').html( this.templateNotResultSessions(attributes) );
         },
 
         onConclude: function(e) {
             e.preventDefault();
-            
-                // var conf = {
-                //     text: 'La solicitud de asesoría no se ha aprobado.',
-                //     type: 'alert'
-                // };
-                // confAlert = $.extend({}, this.configAlert, conf);
-                // window.Misc.showAlertBox( confAlert );
+            console.log("onConclude");
+            var _this = this,
+                data = {
+                    action: 'conclude'
+                };
 
-            // var attributes = {
-            //     action: 'conclude'
-            // }
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de finalizar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Conclude success');
-            // } });
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: model.get('codigo_asesoria') } ), { trigger:true });
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onAccept: function(e) {
             e.preventDefault();
 
-            // var attributes = {
-            //     action: 'accept'
-            // }
+            var _this = this,
+                data = {
+                    action: 'accept'
+                };
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Accept success');
-            // } });
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-accept-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de aceptar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onRefuse: function(e) {
             e.preventDefault();
 
-            // var attributes = {
-            //     action: 'refuse'
-            // }
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Refuse success');
-            // } });
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
+        },
+
+        onCancel: function(e) {
+            e.preventDefault();
+
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
+
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.index') );
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
+        },
+
+        addOneSession: function (mentoringModel) {
+
+            if ( view instanceof Backbone.View ){
+                view.stopListening();
+                view.undelegateEvents();
+                view.remove();
+            }
+
+            var view = new app.MentoringSessionListItemView({
+                model: mentoringModel,
+                parameters: {
+                    //rol: this.parameters['rol']
+                }
+            });
+            this.$('.body-session-content').append( view.render().el );
+        },
+
+        addOneTask: function (taskModel) {
+
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+
         },
 
         onModifySession: function(e) {
             e.preventDefault();
+            e.stopPropagation();
+            _this = this;
+            this.mentoringTaskList.reset();
+            this.listTaskWrapper.html("");
+            var id = $(e.target).data('id') || null;
+            this.mentoringSessionModel.clear({silent:true});
+            this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
 
-            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+            var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
+            /* if was passed mentoring code */
+            if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
+            {
+                this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
+                this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
+                    attributes.tareas = _this.mentoringTaskList.toJSON();
+                    _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
+                    _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
+                } } );
+
+            }
+
+                this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+                this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        /**
+        * destroy Mentoring
+        */
+        onCancelSesion: function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(e.currentTarget).data('id') || null;
+            this.mentoringSessionModel.clear({silent:true});
+            this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
+
+            if(typeof this.mentoringSessionModel !== 'undefined' &&  this.mentoringSessionModel instanceof Backbone.Model )
+            {
+                this.confirmRemove = new app.ConfirmRemoveProcessMentoringView({
+                    model:   this.mentoringSessionModel ,
+                    parameters: {
+                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
+                    }
+                });
+
+                this.confirmRemove.render();
+            }
         },
 
         onBackSession: function(e) {
             e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateSessionContent());
+            e.stopImmediatePropagation();
+            this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
+            this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
         },
-
-        // getFirstDataSessions: function(dataFilter, replace) {
-        //     dataFilter || (dataFilter = {});
-        //     replace || (replace = false);
-        //     console.log('dataFilter',dataFilter);
-        //     if(replace) {
-        //         this.parameters.dataFilter = dataFilter;
-        //     }else{
-        //         _.extend( this.parameters.dataFilter, dataFilter );
-        //     }
-
-        //     this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-        //     this.pageOld = this.mentoringSessionList.state.currentPage;
-        // },
-
-
-
-        // addOneSession: function (mentoringModel) {
-        //     console.log("addSession");
-        //     var view = new app.MentoringItemSessionList({
-        //         model: mentoringModel,
-        //         parameters: {
-        //             //
-        //         }
-        //     });
-
-        //     this.$wrapperData.append( view.render().el );
-
-        //     // refresh plugins
-        //     this.ready();
-        // },
 
         /**
          * Render all view of Sessions
          */
 
-        // addAllSession: function() {
-        //     //this.$wrapperData.html('');
-        //     this.mentoringSessionList.forEach( this.addOneSession, this );
-        // },
-
-        loadSpinner: function(target, xhr, opts) {
-            window.Misc.setSpinner( this.$el );
+        addAllSession: function() {
+            //this.$wrapperData.html('');
+            this.$('.body-session-content').html('');
+            this.mentoringSessionList.forEach( this.addOneSession, this );
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
-        responseServer: function(target, resp, opts) {
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        }
+        /**
+         * Render all view of Sessions
+         */
+
+        addAllTask: function() {
+            this.listTaskWrapper.html("");
+            this.mentoringTaskList.forEach( this.addOneTask, this );
+
+        },
+
+          /**
+        * add a new target to the adviser schedule
+        */
+       onAddTask: function (e) {
+
+        var codeKey = e.keyCode || e.which;
+        var _this = this;
+            if( e.type == 'keypress' ){
+                if( codeKey !== 13 )
+                    return;
+            }else{
+                e.preventDefault();
+            }
+
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session');
+
+            var fieldTask = $fieldTaskInput.val() || '';
+                fieldTask = fieldTask.trim();
+
+            if( fieldTask.length ){
+
+
+                var taskModel = new app.MentoringTaskModel({
+                    descripcion_tarea_mentoria: fieldTask,
+                    codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
+                });
+
+                window.Misc.setSpinner( this.$el );
+
+                taskModel.save({
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')}
+                },{success: function(model, resp) {
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
+
+                    _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                    var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                    if( resp.success ){
+
+                        _this.mentoringTaskList.add(model);
+                        $fieldTaskInput.val('');
+
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }
+
+
+
+
+                }});
+
+            }
+
+
+
+            if( codeKey === 13 ) return false;
+    },
+
+    /**
+    * add a new target to the adviser schedule
+    */
+    onRemoveTask: function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var id = $(e.currentTarget).data('id') || null;
+            var li =   $(e.target).parents('li');
+
+            var taskModel = this.mentoringTaskList.findWhere({item: id});
+
+            if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
+            {
+
+                taskModel.destroy({
+                    processData: true,
+                    wait: true,
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
+                    },
+                    success: function(model, resp) {
+                                console.log('sucess', resp);
+                            _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                            var text = resp.success ? resp.message : resp.errors,
+                                            type = resp.success ? 'success' : 'alert';
+
+                                        if( _.isObject(resp.errors) ){
+
+                                            var listError = '<ul>';
+
+                                            $.each(resp.errors, function(field, item) {
+                                                listError += '<li>'+ item[0] +'</li>';
+                                            });
+                                            listError += '</ul>';
+
+                                            text = listError;
+                                        }
+
+                                        var config = {
+                                            'text': text,
+                                            'type': type
+                                        };
+                                        _.extend( _this.configAlert, config );
+
+                                        window.Misc.removeSpinner({
+                                            'wrap': _this.$el,
+                                            'direct': false
+                                        });
+
+                            if( resp.success ){
+                                li.remove();
+                            }else{
+                                window.Misc.showAlertBox( _this.configAlert );
+                            }
+                    },
+                    error: function (model, resp) {
+                        console.log('errorResp!',resp );
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$el,
+                            'direct': false
+                        });
+
+                        _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                        var text = resp.errors ? resp.errors : '' ,
+                            type =  'alert';
+
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }});
+
+            } else {
+                    li.remove();
+                }
+        },
+
+
+    loadSpinner: function(target, xhr, opts) {
+        window.Misc.setSpinner( this.$el );
+    },
+
+        /**
+    * response of the server item delete
+    */
+    responseItemDelete: function (model, resp, opts) {
+        //complete proccess
+
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    },
+
+    responseServer: function(target, resp, opts) {
+
+        if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
+            this.$noResults.fadeIn('fast');
+
+
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    }
 
    });
 
 })(jQuery, this, this.document);
 
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
+* Class ProccessMentorList extends of Backbone View
 * @author TuProyecto || Desarrollador : @cindykatalina
 * @link http://TuProyecto.com
 */
@@ -31085,6 +31731,7 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
             this.confirmRemove = new app.ConfirmRemoveMentoringView({
@@ -31095,7 +31742,7 @@ app || (app = {});
             });
 
             this.mentoringModel.set('url_mentoria', this.model.get('url_mentoria'), {silent:true});
-        
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -31151,11 +31798,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -31194,6 +31841,7 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class ConfirmMentoringProfileView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
@@ -31611,8 +32259,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest', 
-            'onRemoveMentoring', 'removeMentoring');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest',
+            'onRemoveMentoring', 'removeEvent');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -31642,7 +32290,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.setRequest );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'destroy', this.removeEvent );
-            //this.listenTo( this.model, 'destroy', this.removeMentoring );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -31654,7 +32301,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
             console.log("attrsSchedule",this.attrsEvent);
-                
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -31703,10 +32350,8 @@ app || (app = {});
         */
         onCreate: function (e) {
             e.preventDefault();
-            
+
             var data = window.Misc.formToJson( e.target );
-            // data.codigo_calendario = 3;
-            console.log("onCReate", data);
             this.model.save(data);
         },
 
@@ -31789,7 +32434,6 @@ app || (app = {});
         */
         onRemove: function (e) {
             e.preventDefault();
-            console.log("onRemoveUserRequestMentoring");
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
                 parameters: {
@@ -31821,12 +32465,6 @@ app || (app = {});
             this.trigger('removeevent', this.calEvent.id );
             this.$('.on-remove-event').removeClass('disabled');
         },
-
-        removeMentoring: function (model, opts) {
-
-            this.trigger('schedule');
-        },
-
 
         onDate: function (e) {
             e.preventDefault();
@@ -32476,7 +33114,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-        	
+
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
 
@@ -32507,14 +33145,25 @@ app || (app = {});
         * Mentoring Cancel Confirm
         */
         onConfirm: function (e) {
-            
+            console.log('onConfirmDelete', this.model.toJSON());
+            attributes = this.model.toJSON();
+            attributes.action = 'remove';
             e.preventDefault();
             this.$el.foundation('reveal', 'close');
-            this.model.destroy({
-            	processData: true,
-            	wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content')}
-           	});
+
+            //var item = new app.MentoringSessionModel();
+            //item.idAtrribute = 'codigo_mentoria';
+            //item.set({'codigo_mentoria': attributes['codigo_mentoria'] }, {'silent':true});
+
+            this.model.save(attributes, { wait: true, success: function(model, resp) {
+               console.log('Refuse success');
+            } });
+
+            // item.destroy({
+            // 	processData: true,
+            // 	wait: true,
+            //     data: { '_token': $('meta[name="csrf-token"]').attr('content')}
+           	// });
         }
    });
 
@@ -42720,7 +43369,6 @@ app || (app = {});
         * render info entity
         */
         renderInfoEntity: function (model, value, opts) {
-            console.log('renderInfoEntity', this.model.toJSON() );
             this.$('#product-infoentity-container').html( this.templateEntity(this.model.toJSON()) );
             this.ready();
         },
@@ -52829,6 +53477,207 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 /**
+* Class RequestAdvisoryView extend of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.RequestAdvisoryView = Backbone.View.extend({
+
+        template: _.template( ($('#request-mentor-advisory-tpl').html() || '') ),
+        events: {
+            'submit #form-request-mentor-advisory': 'onStore'
+        },
+        parameters: {
+            type: '',
+            institucion: ''
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(opts){
+
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+             // Extend options parameters
+            if( _.isObject(opts.parameters) ){
+                _.extend(this.parameters, opts.parameters);
+            }
+
+            this.adviceModel = new app.AdviceModel();
+
+            //Init Attributes
+            this.configAlert = {
+                'wrapper': '#modal-request-mentor-advisory',
+                'closeTime': 7000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+            // Events Listener
+            this.listenTo( this.adviceModel, "request", this.loadSpinner );
+            this.listenTo( this.adviceModel, "sync", this.responseServer );
+
+            // Events Listener custome
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = this.model.toJSON();
+            this.$el.html( this.template(attributes) );
+
+            //Init Attributes
+            this.$formCreate = this.$('#form-request-mentor-advisory');
+
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function () {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function () {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+            var _this = this;
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+            }
+
+
+        },
+
+        /**
+        * Event for create request mentory
+        */
+        onStore: function (e) {
+
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var data = window.Misc.formToJson( e.target );
+            console.log(data);
+            data.type = this.parameters['type'];
+            data.institucion = this.parameters['institucion'];
+
+            if(typeof data['codigo_entidad'] != 'undefined' && !_.isNull(data['codigo_entidad']) )
+            {
+                this.adviceModel.save( data, {patch: true} );
+                this.$formCreate.find(':submit').addClass('disabled');
+            } else {
+                var config = {
+                    'text': 'Debes elegir un emprendimiento',
+                    'type': 'alert'
+                };
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox(this.configAlert );
+            }
+
+
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function ( target, xhr, opts ) {
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function (model, resp, opts) {
+
+            this.$el.foundation('reveal', 'close');
+            // response success or error
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ?
+                    (resp.message !== undefined ? resp.message : '')
+                    : resp.errors;
+
+
+            if( _.isObject( resp.errors ) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, $formReset) {
+                    return function () {
+                        $formReset.find(':submit').removeClass('disabled');
+
+                        if( re.success && re.success !== undefined ){
+
+                            $formReset[0].reset();
+                            $formReset.find('.chosen-select')
+                                      .trigger("chosen:updated");
+
+                        }else{
+                            window.Misc.showAlertBox( conf );
+                        }
+                    };
+                })(this.configAlert, resp, this.$formCreate)
+            });
+        }
+    });
+
+})(jQuery, this, this.document);
+
+/**
 * Class GroupButtonActionsView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -57004,8 +57853,6 @@ app || (app = {});
 		*/
 		onConfirm: function (e) {
 			e.preventDefault();
-
-			 console.log("onConfirm");
 
 			var _this = this;
 
@@ -62565,7 +63412,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-            console.log("llego");
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -62612,7 +63459,6 @@ app || (app = {});
         },
 
         getMentorProcess: function(mentor) {
-            
             var code_mentor = mentor;
             this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
@@ -62645,7 +63491,6 @@ app || (app = {});
         * @param user
         */
         getMentorProfile: function (mentor) {
-
             this.mentorProfileModel = new app.MentorModel();
 
             this.mentorProfileModel.idAttribute = 'codigo_usuario';

@@ -20,9 +20,10 @@
 				<p>Discusiones que se generan con <br> expertos sobre los temas más <br> importantes de la actualidad</p>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-img.png" class="size220" alt="">
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-img.png" class="size220" alt=""><br>
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-name.png" style="height: 87px;" alt="">
 				<p>Encuentra tu propio camino entre un sin <br> fin de posibilidades y prepárate para las <br> pruebas Saber 11 y Admisión.</p>
+				<br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Club-img.png" class="size220" alt="">

@@ -60,36 +60,36 @@ class AsesoriaController extends Controller {
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
                 $errormsg = "El codigo de mentor es inválido: " + $codigo_usuario;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             // Decrypt src-params
             list($user_entity) = TuProyecto::decryptSrcParams(Input::get('codigo_entidad'));
             if(!$user_entity || !is_numeric($user_entity)) {
-                $errormsg = "El mentor no se encuentra en esta institucion" . $user_entity;
+                $errormsg = "No se encuentra el empredimiento de codigo: " . $user_entity;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' =>  $errormsg));
             }
 
             $user = Usuario::find($codigo_usuario);
             if(!$user instanceof Usuario) {
                 $errormsg = "No se encuentra el usuario del mentor de codigo: " + $codigo_usuario;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             $user_mentoring = Usuario::find(Auth::user()->codigo_usuario);
             if(!$user_mentoring instanceof Usuario) {
                 $errormsg = "No se encuentra el usuario de codigo: " + $codigo_usuario;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
                 $errormsg = "No se encuentra el la entidad de codigo: " + $codigo_usuario;
 				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
 			}
 
 			$asesoria = new Asesoria;
@@ -149,7 +149,7 @@ class AsesoriaController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => $e->getMessage()));
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $asesoria->errors));
@@ -238,7 +238,7 @@ class AsesoriaController extends Controller {
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error(sprintf('%s:%s', 'AsesoriaController update', $e->getMessage()));
-                return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+                return Response::json(array('success' => false, 'errors' => $e->getMessage()));
             }
 
             return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.closed')]);

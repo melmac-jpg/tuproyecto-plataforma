@@ -110650,7 +110650,7 @@ Snap.hsb2rgb = function (h, s, v, o) {
  o     r (number) red,
  o     g (number) green,
  o     b (number) blue,
- o     hex (string) color in HTML/CSS format: #••••••
+ o     hex (string) color in HTML/CSS format: #•••••��
  o }
 \*/
 Snap.hsl2rgb = function (h, s, l, o) {

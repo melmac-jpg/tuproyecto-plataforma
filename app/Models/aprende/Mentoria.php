@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models, App\Rol;
+use App\Models, App\Rol, App\Evento, App\EventoInstitucion;
 
 use TuProyecto;
 

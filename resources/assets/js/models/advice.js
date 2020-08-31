@@ -53,7 +53,6 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-
         },
 
         /**

@@ -50,7 +50,7 @@ app || (app = {});
         	//Init Attributes
             this.configAlert = {
                 'wrapper': '#mentoring-wrapper',
-                'closeTime': 6000,
+                'closeTime': 4000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -181,6 +181,7 @@ app || (app = {});
 
         onConclude: function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             console.log("onConclude");
             var _this = this,
                 data = {
@@ -230,7 +231,7 @@ app || (app = {});
 
         onAccept: function(e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var _this = this,
                 data = {
                     action: 'accept'
@@ -278,7 +279,7 @@ app || (app = {});
 
         onRefuse: function(e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var _this = this,
                 data = {
                     action: 'refuse'
@@ -326,7 +327,7 @@ app || (app = {});
 
         onCancel: function(e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var _this = this,
                 data = {
                     action: 'refuse'
@@ -488,6 +489,7 @@ app || (app = {});
                     return;
             }else{
                 e.preventDefault();
+                e.stopImmediatePropagation();
             }
 
             this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');

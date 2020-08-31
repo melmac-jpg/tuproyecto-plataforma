@@ -834,7 +834,7 @@
 				</div>
 				<% } %>
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Crear" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}

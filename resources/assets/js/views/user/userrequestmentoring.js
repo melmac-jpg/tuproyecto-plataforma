@@ -114,7 +114,7 @@ app || (app = {});
         */
         onCreate: function (e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var data = window.Misc.formToJson( e.target );
             this.model.save(data);
         },
@@ -198,6 +198,7 @@ app || (app = {});
         */
         onRemove: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
                 parameters: {
@@ -213,6 +214,7 @@ app || (app = {});
         */
         onRemoveMentoring: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
                 console.log("onRemoveMentoring", this.model.toJSON());
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
@@ -232,7 +234,7 @@ app || (app = {});
 
         onDate: function (e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var initDate = $(e.target).val();
 
             $('#end-event').datetimepicker({

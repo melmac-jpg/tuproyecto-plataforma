@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\Entidad,  App\Ciudad, App\RespuestaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -57,6 +57,22 @@ class Innpulsa
 	public static $evaluation_aldea_20 = 22;
 
 	public static $evaluation_aldea_20_moment_3 = 23;
+
+	public static $evaluation_aldea_20_moment_4 = 24;
+
+	public static function getRegion__Moment_Four__Aldea20($type) {
+		switch($type) {
+			case 'bajo':
+				return 3;
+			break;
+			case 'medioBajo':
+				return 2;
+			break;
+			case 'medio':
+				return 1;
+			break;
+		}
+	}
 
 	/**
 	 * Custom actions send mail challenge.
@@ -1624,8 +1640,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('innovation_component'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 32) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) * 0.32) * 10);
 		    break;
 
 		    case GrupoItemEval::getGroup('market_2020'):
@@ -1638,13 +1653,15 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market_2020'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 33) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round((($query->sum('valor_opc_eval_pregunta')/3 )*0.11)*10);
 		    break;
 
 		    case GrupoItemEval::getGroup('enterprising_team_2020'):
-		    	$query = ResultadoEvaluacionEmprendimiento::query();
-		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+				$query = ResultadoEvaluacionEmprendimiento::query();
+				$query->select(
+					DB::raw("SUM(CASE WHEN item_evaluacion_emprendimiento.codigo_item_evaluacion = 182 THEN valor_opc_eval_pregunta*0.10*10 ELSE valor_opc_eval_pregunta*0.05*10 END)/3 as valor_opc_eval_pregunta")
+				);
+				$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
 		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
 		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
@@ -1652,8 +1669,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team_2020'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 15) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( $query->first()->valor_opc_eval_pregunta);
 		    break;
 
 		    case GrupoItemEval::getGroup('objetives'):
@@ -1666,8 +1682,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('objetives'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 12) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.12) * 100)/12);
 		    break;
 
 			case GrupoItemEval::getGroup('recomendations'):
@@ -1680,8 +1695,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('recomendations'));
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
-				// return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 8) * 100);
-				return round($query->sum('valor_opc_eval_pregunta') );
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.08) * 100)/8);
 			break;
 			
 			default:
@@ -1765,10 +1779,10 @@ class Innpulsa
 	 * Custom scoring Aldea 20
 	 */
 
-	public static function date__4283_aldea20($usuario) {
+	public static function date__4284_aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
 		$query->select('texto_respuesta_encuesta');
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4283);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4284);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 
@@ -1842,12 +1856,12 @@ class Innpulsa
 		$scoring__4342 = self::getScoring__4342__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4373 = self::getScoring__4373__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4392 = self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta);
-		$date__4283 = self::date__4283_aldea20($userSurvey->codigo_usuario_encuesta);
-		if ($date__4283 != null) {
-			$date_response = new DateTime($date__4283->texto_respuesta_encuesta);
+		$date__4284 = self::date__4284_aldea20($userSurvey->codigo_usuario_encuesta);
+		if ($date__4284 != null) {
+			$date_response = new DateTime($date__4284->texto_respuesta_encuesta);
 			$today = new DateTime();
 			$diff__years = $today->diff($date_response);
-			if ($diff__years->y > 1 || $diff__years->y < 7) {
+			if ($diff__years->y >= 1 && $diff__years->y <= 7) {
 				$scoring_date = 10;
 			}
 		}
@@ -2305,6 +2319,92 @@ class Innpulsa
 		}
 
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
+	}
+
+		/**
+	 * Custom keys moment 4.
+	 */
+	public static function keysMomentFour__Aldea20(RegistroFaseUsuario $register)
+	{
+		$register_moment_3 = RegistroFaseUsuario::where('codigo_registro_convocatoria', $register->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('moment_3__Aldea20'))->first();
+		$score_moment_3 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register_moment_3->codigo_registro_fase_usuario)->first();
+		$total_moment_3 = $score_moment_3 instanceof PuntajeRegistroFase ? round(($score_moment_3->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$score_moment_4 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+		$total_moment_4 = $score_moment_4 instanceof PuntajeRegistroFase ? round(($score_moment_4->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$getCity = Innpulsa::getCityOfEntrepreneurship($register->codigo_usuario);
+		$scoreCity = $getCity instanceof RespuestaEncuesta ? Innpulsa::getScore__4287__aldea20($getCity->texto_respuesta_encuesta) : 0;
+		$getCIIU = Innpulsa::getCIIU($register->codigo_usuario);
+
+		$total = 0;
+		$score = 0;
+		$total = round(($total_moment_3 + $total_moment_4 + $scoreCity + $getCIIU), 2);
+
+		if($total >= 70 && $total <= 75) {
+			$score = doubleval('20000000');
+		}
+
+		if($total >= 75 && $total <= 79) {
+			$score = doubleval('40000000');
+		}
+
+		if($total >= 80 && $total <= 100) {
+			$score = doubleval('60000000');
+		}
+
+		return $score;
+	}
+
+	public static function getCIIU($user) {
+		$entidad = Entidad::select('sector_interes.codigo_sector_interes', 'nombre_sector_interes')->where('codigo_usuario', $user)->join('core.sector_interes', 'sector_interes.codigo_sector_interes', '=', 'entidad.codigo_sector_interes')->first();
+		$query = $entidad instanceof Entidad ? SectorInteres::find($entidad->codigo_sector_interes) : null;
+
+		$score = 0;
+		if ($query instanceof SectorInteres) {
+			if($query->ciiu_economia_naranja) {
+				$score = 3;
+			}
+		}
+
+		return $score;
+	}
+
+	public static function getCityOfEntrepreneurship($user) {
+		$userSurvey = UsuarioEncuesta::where('codigo_usuario', $user)->where('codigo_encuesta', 126)->first();
+		if(!$userSurvey instanceof UsuarioEncuesta) {
+			abort(404);
+		}
+
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.texto_pregunta_encuesta', DB::raw("CONCAT(ciudad.nombre_ciudad, ' - ', ciudad.distrito_ciudad) as respuesta"), 'respuesta_encuesta.texto_respuesta_encuesta');
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.ciudad', 'ciudad.codigo_ciudad', '=', DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4287);
+		$data = $query->first();
+
+		return $data;
+	}
+
+	public static function getScore__4287__aldea20($city) {
+		$city = Ciudad::find((int)$city);
+
+		$score = 0;
+		switch ($city->indice_innovacion) {
+			case Innpulsa::getRegion__Moment_Four__Aldea20('bajo'):
+				$score = 5;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medioBajo'):
+				$score = 3;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medio'):
+				$score = 2;
+			break;
+			default:
+				$score = 0;
+			break;
+		}
+
+		return $score;
 	}
 
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
@@ -3401,5 +3501,216 @@ class Innpulsa
 		} catch (\Exception $e) {
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
 		}
+	}
+
+	public static function getScoring__Aldea20__Moment__Four($result) {
+		// Get Items Evatualition
+		$query = ItemEvaluacionEmprendimiento::query();
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
+		$arItems = $query->get();
+
+		// Groups Item Evaluation
+		$query = GrupoItemEval::query();
+		$query->select('texto_comentario_documentador','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
+		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
+
+		$query->leftjoin('core.comen_documentador', function($join) use($result){
+			$join->on('comen_documentador.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval')
+				->where('comen_documentador.codigo_estado', '=', Estado::getState('active'))
+				->where('comen_documentador.codigo_registro_fase_usuario', '=', $result->codigo_registro_fase_usuario);
+        });
+
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval','texto_comentario_documentador');
+		$groups = $query->get();
+
+		$query = EvaluacionItemEmprendimiento::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', 'valor_evaluacion_item', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'));
+		$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
+		$query->leftJoin('core.opc_eval_pregunta', 'evaluacion_item_emprendimiento.valor_evaluacion_item', '=', 'opc_eval_pregunta.codigo_opc_eval_pregunta');
+        $query->join('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('core.registro_convocatoria', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('registro_convocatoria.codigo_registro_convocatoria', $result->codigo_registro_convocatoria);
+		$califications = $query->get();
+
+		// Experts
+		$query = AsignacionJurado::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'usuario.nombre_usuario', 'fecha_resultado_evaluacion', 'hora_resultado_evaluacion');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado', '=', 'asignacion_jurado.codigo_asignacion_jurado');
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario',  $result->codigo_registro_fase_usuario);
+		$query->where('asignacion_jurado.codigo_estado', '!=',  Estado::getState('removed'));
+		$experts = $query->get();
+
+		$total = 0;
+		foreach ($groups as $group) {
+			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+			if($itemsEval->count() > 0) {
+				foreach ($itemsEval as $itemeval) {
+					// Porcentajes
+					foreach ($experts as $expert) {
+						unset($calification);
+
+						$itemx = new \stdClass();
+						$itemx->codigo_usuario = $expert->codigo_usuario;
+						$calification = $califications->where('codigo_usuario', $expert->codigo_usuario)->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval)->first();
+						$valor_experto = 0;
+
+						if($calification instanceof EvaluacionItemEmprendimiento) {
+
+							if ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('innovation_component')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.32) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market_2020')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.11) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team_2020')]) ) {
+								switch ($calification->codigo_item_evaluacion) {
+									case 182:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.10) * 10), 2);
+									break;
+									case 183:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.05) * 10), 2);
+									break;
+								}
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('objetives')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.12) * 100) / 12), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('recomendations')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.08) * 100) / 8), 2);
+								$total += $valor_experto;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		$total = $total / 3;
+		$score_total = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $result->codigo_registro_fase_usuario)->first();
+		if($score_total instanceof PuntajeRegistroFase) {
+			$score_total->valor_puntaje_registro_fase = round($total, 2);
+			$score_total->save();
+		} else {
+			$score_total_new = new PuntajeRegistroFase();
+			$score_total_new->codigo_registro_fase_usuario = $result->codigo_registro_fase_usuario;
+			$score_total_new->codigo_estado = Estado::getState('active');
+			$score_total_new->valor_puntaje_registro_fase = round($total, 2);
+			$score_total_new->save();
+		}
+	}
+
+	public static function validFirstChallengeAldea(UsuarioEncuesta $userSurvey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+		
+		// Validacion inconsistencia empresa
+		if(isset($request['current_page']) && $request['current_page'] == 1) {
+			if($user->codigo_clase_empre_insti == 1) {
+				// Numero contacto
+				if(isset($request['pregunta_4263_opcion']) && (trim($request['pregunta_4263_opcion']) == '')) {
+					$response->success = false;
+					$response->data = "Debe seleccionar el tipo de emprendimiento que quieres postular";
+					return $response;
+				}
+				else{
+					if($request['pregunta_4263_opcion'] == 7015){
+						$response->success = false;
+						$response->data = "Seleccionaste un proyecto para aplicar, pero en el formulario estas indicando que eres una empresa. Por favor valida en el paso anterior ".$request['pregunta_4263_opcion'];
+						return $response;						
+					}
+				}
+			}
+		}
+
+		// Validadación equipo
+		if(isset($request['current_page']) && $request['current_page'] == 5) {
+			$lider = trim($request['pregunta_4373_opcion_7251_campo_7269']);
+			$integrante1 = trim($request['pregunta_4373_opcion_7251_campo_7270']);
+			$integrante2 = trim($request['pregunta_4373_opcion_7251_campo_7271']);
+			$integrante3 = trim($request['pregunta_4373_opcion_7251_campo_7272']);
+			
+			if($lider != ""){
+				$columna_lider = 7251;
+				while($columna_lider <= 7268){
+					$columna_lider++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) && (trim($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$lider;
+						return $response;
+					}
+				}
+			}
+			else{
+				$response->success = false;
+				$response->data = "Se debe diligenciar por lo menos la información completa de quien lidera";
+				return $response;	
+			}
+			if($integrante1 != ""){
+				$columna_integrante1 = 7251;
+				while($columna_integrante1 <= 7268){
+					$columna_integrante1++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante1;
+						return $response;
+					}
+				}
+			}
+			if($integrante2 != ""){
+				$columna_integrante2 = 7251;
+				while($columna_integrante2 <= 7268){
+					$columna_integrante2++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante2;
+						return $response;
+					}
+				}
+			}
+			if($integrante3 != ""){
+				$columna_integrante3 = 7251;
+				while($columna_integrante3 <= 7268){
+					$columna_integrante3++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante3;
+						return $response;
+					}
+				}
+			}
+		}
+	
+		return $response;
 	}
 }

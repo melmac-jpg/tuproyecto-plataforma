@@ -102,7 +102,7 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function update(Request $request, $id)
-	{		
+	{
         if ($request->ajax()) {
     		 // Decrypt url
 			list($url, $codigo_asignacion_jurado) = explode('-', $id);
@@ -131,7 +131,7 @@ class EvaluacionEmprendimientoController extends Controller
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
 				abort(403);
 			}
-			
+
 			$evaluacion_emprendimieto = EvaluacionEmprendimiento::find($assignment->codigo_evaluacion_emprendimiento);
 
 			if(!$evaluacion_emprendimieto instanceof EvaluacionEmprendimiento){
@@ -141,7 +141,7 @@ class EvaluacionEmprendimientoController extends Controller
 			if($evaluacion_emprendimieto->comentario_obligatorio_evaluacion){
 				if(trim($request->input('comentario_resultado_evaluacion'))==""){
 					return response()->json(['success' => false, 'errors' => "El comentario en la evaluación es obligatorio"]);
-				} 			
+				}
 			}
 
 			// Evaluation
