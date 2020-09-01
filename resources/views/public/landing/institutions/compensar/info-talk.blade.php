@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 4 de agosto de 2020</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                            <h5>viernes, 4 de septiembre de 2020</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -28,8 +28,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 12 de agosto de 2020</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                            <h5>jueves, 10 de septiembre de 2020</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 18 de agosto de 2020</h5>
-                            <p class="talk-time">9:00 pm a 10:30 pm</p>
+                            <h5>jueves, 17 de septiembre de 2020</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,7 +52,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 27 de agosto de 2020</h5>
+							<h5>miércoles, 23 de septiembre de 2020</h5>
 							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
@@ -64,7 +64,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>viernes, 28 de agosto de 2020</h5>
+							<h5>miércoles, 30 de septiembre de 2020</h5>
 							<p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
