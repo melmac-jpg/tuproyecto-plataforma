@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
 use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-use App\Mentoria, App\MentoriaInstitucion, App\Evento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Modulo, App\Asesoria;
+use App\Mentoria, App\MentoriaInstitucion, App\Evento, App\EventoInstitucion, App\ObjetivoMentoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Modulo, App\Asesoria;
 use App\Events\Notification;
 
 class MentoriaSessionesController extends Controller
@@ -262,9 +262,15 @@ class MentoriaSessionesController extends Controller
 					$mentoring->codigo_estado = Estado::getState('removed');
 					$mentoring->save();
 
+					Mentoria::where('codigo_mentoria', $codigo_mentoria)
+					->update(['codigo_estado' => Estado::getState('removed')]);
+
 					MentoriaInstitucion::where('codigo_mentoria', $codigo_mentoria)
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
 						->update(['codigo_estado' => Estado::getState('removed')]);
+
+					ObjetivoMentoria::where('codigo_mentoria',$codigo_mentoria )
+					->update(['codigo_estado' => Estado::getState('removed')]);
 
 					Evento::where('codigo_evento', '=', $mentoring->codigo_evento)
 					->update(['codigo_estado' => Estado::getState('active')]);

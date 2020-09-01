@@ -129,8 +129,9 @@ class Evento extends Model {
 			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
 		});
-
+		$query->whereNotIn('evento.codigo_estado', [Estado::getState('removed')]);
 		$query->where('evento.codigo_evento', $event);
+		$query->orderBy('evento.codigo_evento','desc');
 		return $query->first();
 	}
 
@@ -179,7 +180,10 @@ class Evento extends Model {
 		$query->leftJoin('seguridad.usuario as usprorg', 'usprorg.codigo_usuario', '=', 'evento.seg_codigo_usuario');
 
 		// Left join mentoring
-		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
+		$query->leftJoin('aprende.mentoria',function($join) {
+			$join->on('evento.codigo_evento', '=', 'mentoria.codigo_evento')
+			->whereNotIn('mentoria.codigo_estado', [Estado::getState('removed')]);
+			});
 
 		// Filter channel
 		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
@@ -483,11 +487,12 @@ class Evento extends Model {
 		switch ($event->codigo_tipo_evento) {
 			case TipoEvento::getTypeEvent('mentoring'):
 				$mentoring = Mentoria::getMentoringEvent($event->codigo_evento);
+
 				if($mentoring instanceof Mentoria) {
 					$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
 					$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
 
-					$data = $mentoring->objetivos()->get();
+					$data = $mentoring->objetivos()->where('codigo_estado', Estado::getState('active'))->get();
 					$objectives = [];
 					if(count($data) > 0) {
 						foreach ($data as $target) {

@@ -149,8 +149,9 @@ class Mentoria extends Model {
    	}
 
 	public static function getMentoringEvent($event) {
-
-        return Mentoria::select('mentoria.*')->where('codigo_evento', '=', $event)->first();
+		return Mentoria::select('mentoria.*')->where('codigo_evento', '=', $event)
+		->whereNotIn('codigo_estado', [Estado::getState('removed')])
+		->orderBy('mentoria.codigo_evento','desc')->first();
     }
 
     public static function getMentoring($codigo_mentoria)
@@ -302,12 +303,12 @@ class Mentoria extends Model {
 	      throw new \Exception("Event not found");
 		}
 
-		Artisan::call('googleapi:makementorconference', [
-			'mentoringID' => $mentoring->codigo_mentoria,
-			'sessionID' => $event->codigo_evento,
-			'institution' => RegistroSesion::getInstitution(),
+		// Artisan::call('googleapi:makementorconference', [
+		// 	'mentoringID' => $mentoring->codigo_mentoria,
+		// 	'sessionID' => $event->codigo_evento,
+		// 	'institution' => RegistroSesion::getInstitution(),
 
-		]);
+		// ]);
 
 	    // Delete Job
 	    $job->delete();
