@@ -145,6 +145,39 @@ class Innpulsa
 		}
 	}
 
+	public function notificationAldea20($job, $parameters)
+	{
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.innpulsa.aldea20';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
    	/**
 	 * Custom valid create survey first challenge.
 	 *
@@ -3213,14 +3246,14 @@ class Innpulsa
 		switch($title) {
 			case 'laboral':
 				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta',
-					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER > 7
+					DB::raw(DB::raw("( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 7
 					THEN 1.00
 					ELSE
-						( CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER > 3 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER < 6
+						( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 3 AND nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER < 6
 						THEN 0.50
 						ELSE 0.0
 						END)
-					END) as laboral_score'))
+					END) as laboral_score"))
 				);
 				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
