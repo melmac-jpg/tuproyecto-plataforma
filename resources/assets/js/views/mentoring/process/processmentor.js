@@ -445,6 +445,7 @@ app || (app = {});
                 });
 
                 this.confirmRemove.render();
+                this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
             }
         },
 

@@ -52,6 +52,7 @@ app || (app = {});
         */
         onConfirm: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             this.$el.foundation('reveal', 'close');
             this.model.destroy({
             	processData: true,

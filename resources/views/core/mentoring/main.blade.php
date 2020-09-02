@@ -1804,7 +1804,7 @@
 			<ul id="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="f-dropdown" data-dropdown-content>
 
 				<div class="panel">
-					<li><a href="#" class="modify__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Modificar Sesion<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
+					<li><a href="#" class="modify__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
 					<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesion<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
 				</div>
 

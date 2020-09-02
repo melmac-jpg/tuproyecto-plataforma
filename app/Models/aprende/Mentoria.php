@@ -303,12 +303,12 @@ class Mentoria extends Model {
 	      throw new \Exception("Event not found");
 		}
 
-		// Artisan::call('googleapi:makementorconference', [
-		// 	'mentoringID' => $mentoring->codigo_mentoria,
-		// 	'sessionID' => $event->codigo_evento,
-		// 	'institution' => RegistroSesion::getInstitution(),
+		Artisan::call('googleapi:makementorconference', [
+			'mentoringID' => $mentoring->codigo_mentoria,
+			'sessionID' => $event->codigo_evento,
+			'institution' => RegistroSesion::getInstitution(),
 
-		// ]);
+		]);
 
 	    // Delete Job
 	    $job->delete();

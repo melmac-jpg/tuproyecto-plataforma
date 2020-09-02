@@ -75,6 +75,7 @@ app || (app = {});
                     return;
             }else{
                 e.preventDefault();
+                e.stopImmediatePropagation();
             }
 
             var targetMentoring = ''
@@ -96,7 +97,7 @@ app || (app = {});
         */
         onRemoveTarget: function (e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             $(e.target).parents('li').remove();
         },
 
@@ -105,6 +106,7 @@ app || (app = {});
         */
         onRequestSchedule: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             var owner =  this.model.get('owner');
 
             var data = window.Misc.formToJson( e.target );
@@ -116,7 +118,7 @@ app || (app = {});
              if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
                  this.model.save(data, {patch:true});
             } else {
-                
+
                 var config = {
                 'text': 'debe agregar al menos un objetivo',
                 'type': 'alert'
@@ -128,7 +130,7 @@ app || (app = {});
 
                 this.render();
             }
-           
+
         },
 
         /**
