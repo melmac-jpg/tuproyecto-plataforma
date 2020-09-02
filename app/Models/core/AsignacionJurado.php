@@ -199,7 +199,7 @@ class AsignacionJurado extends Model
 		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
 		$query->where('core.item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
-		$arItems = $query->get();		
+		$arItems = $query->get();
 
 		// Get Results Evaluation
 		$object->evaluation = $evaluation->evaluation;
@@ -324,7 +324,7 @@ class AsignacionJurado extends Model
 			$itemgroup = new \stdClass();
 			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
 			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
-            $itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup($register): null;            
+            $itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup($register): null;
 			$itemgroup->sigla_grupo_item_eval = $group->sigla_grupo_item_eval;
 
 			$itemgroup->items = [];
@@ -374,7 +374,7 @@ class AsignacionJurado extends Model
 								// Options questions closed, unique or mulplique answer (y-axis)
 								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 									// Choices closed questions
-									$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();																	
+									$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 									if($arChoicesy->count() > 0) {
 										foreach ($arChoicesy as $choice) {
 											$choiceItem = new \stdClass();
@@ -440,8 +440,9 @@ class AsignacionJurado extends Model
 				$query->orderBy('valor_opc_eval_pregunta', 'desc');
 				$object->options = $query->get();
 			}
-			
+
 			$itemgroup->items = $questions;
+			$itemgroup->extraQuestions = Innpulsa::getExtraQuestionsEvaluation($evaluation);
 			// Add itemgroup
 			$groupsItem[] = $itemgroup;
 		}
