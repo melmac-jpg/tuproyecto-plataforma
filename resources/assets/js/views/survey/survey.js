@@ -254,7 +254,6 @@ app || (app = {});
          * @param Object question Model instance
          */
         addOne: function (questionModel, collection, opts) {
-            
             if( opts.onRemove )
                 return
 
@@ -376,6 +375,7 @@ app || (app = {});
          * Render all view question of the collection
          */
         addAll: function () {
+
             // remove spinner of questions content
             window.Misc.removeSpinner({
                 'wrap': this.$el,
