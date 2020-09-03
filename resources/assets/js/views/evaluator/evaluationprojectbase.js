@@ -118,7 +118,6 @@ app || (app = {});
 		* switch sections
 		*/
 		switchSection: function (toSection) {
-
 			var _this = this;
 
 			var switchSection = {

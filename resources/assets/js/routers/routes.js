@@ -1269,7 +1269,6 @@ app || (app = {});
         * @param survey
         */
         getSurvey: function (survey, user, queryString) {
-
             var queries = this.parseQueryString(queryString);
             queries.url_encuesta = survey;
             queries.codigo_usuario = user;

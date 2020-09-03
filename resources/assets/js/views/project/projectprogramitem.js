@@ -128,7 +128,7 @@ app || (app = {});
 		renderForm: function () {
 			var sendParams = {
 				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
-			};
+            };
 
             var modelReviewSurvey = new app.SurveyModel();
 			modelReviewSurvey.idAttribute = 'url_encuesta';
