@@ -579,14 +579,16 @@
 														
 															<td>
 																<ul class="no-bullet">
-																	<% if(fieldOption.opciones.length) { %>
-																		<% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
-																			<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
-																		<% }) %>
-																	<% } else { %>
-																		<% _.chain(option.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
-																			<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
-																		<% }) %>
+																	<% if(typeof(fieldOption.opciones) != 'undefined') { %>
+																		<% if(fieldOption.opciones.length) { %>
+																			<% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
+																				<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
+																			<% }) %>
+																		<% } else { %>
+																			<% _.chain(option.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
+																				<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
+																			<% }) %>
+																		<% } %>
 																	<% } %>
 																</ul>
 															</td>
