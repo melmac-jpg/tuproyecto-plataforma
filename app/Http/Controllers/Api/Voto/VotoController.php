@@ -241,7 +241,7 @@ class VotoController extends Controller
     public function verifycode(Request $request) {
         $code_vote = $request->has('vote') ? $request->vote : null;
         $code = $request->has('code_verification') ? $request->code_verification : null;
-
+		list($code_vote) = TuProyecto::decryptSrcParams($code_vote);
         if (!is_numeric($code) || !is_numeric($code_vote)) {
             abort(404);
         }
