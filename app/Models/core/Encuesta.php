@@ -425,6 +425,9 @@ class Encuesta extends Model {
             }else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
 				// Queue email Empodera2020
 				Queue::push('Custom\Innpulsa@notificationEmpodera2020', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+			}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
+				// Queue email Empodera2020
+				Queue::push('Custom\Innpulsa@notificationAldea20', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }

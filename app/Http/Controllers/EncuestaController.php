@@ -96,7 +96,6 @@ class EncuestaController extends Controller
 		}
 
 		if ($request->ajax()) {
-			
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
@@ -113,7 +112,7 @@ class EncuestaController extends Controller
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						abort(403);
                     }
-                    $user = Usuario::findOrfail($codigo_usuario);       
+                    $user = Usuario::findOrfail($codigo_usuario);
 				}
 
 				// Active form
@@ -509,7 +508,7 @@ class EncuestaController extends Controller
 					if ($request->has('ended')) {
 						$survey->callback($user, $request, $userSurvey);
 						// DB::rollback();
-						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
+						// return response()->json(['success' => false,'errors' => 'Prueba Error: ']);
 					}
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {

@@ -47,7 +47,7 @@
                         <div id="terms-content" class="terms-content text-left">
                             <input type="checkbox" name="manejo_datos" id="manejo_datos" value="yes" required="" class="validate">
                             <label for="manejo_datos" class="label-terms dark-text" data-error="Debes aceptar los los terminos de datos para continuar">
-                                Acepto los terminos de manejos de datos
+							Acepto los <a href="{{ route('privacidad') }}" target="_blank" rel="noopener noreferrer">términos de manejos de datos</a>
                             </label>
                         </div>
                     </div>

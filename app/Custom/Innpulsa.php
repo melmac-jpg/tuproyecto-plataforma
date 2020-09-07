@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\Entidad,  App\Ciudad, App\RespuestaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -131,6 +131,39 @@ class Innpulsa
 			$data = [];
 			$data['_subject'] = trans('innpulsa.mail.subject');
 			$data['_template'] = 'emails.custom.empodera2020.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public function notificationAldea20($job, $parameters)
+	{
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.innpulsa.aldea20';
 			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
@@ -3213,14 +3246,14 @@ class Innpulsa
 		switch($title) {
 			case 'laboral':
 				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta',
-					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER > 7
+					DB::raw(DB::raw("( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 7
 					THEN 1.00
 					ELSE
-						( CASE WHEN respuesta_encuesta.texto_respuesta_encuesta::INTEGER > 3 AND respuesta_encuesta.texto_respuesta_encuesta::INTEGER < 6
+						( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 3 AND nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER < 6
 						THEN 0.50
 						ELSE 0.0
 						END)
-					END) as laboral_score'))
+					END) as laboral_score"))
 				);
 				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
@@ -3633,7 +3666,7 @@ class Innpulsa
 			$response->data = trans('app.exception');
 			return $response;
 		}
-		
+
 		// Validacion inconsistencia empresa
 		if(isset($request['current_page']) && $request['current_page'] == 1) {
 			if($user->codigo_clase_empre_insti == 1) {
@@ -3647,7 +3680,7 @@ class Innpulsa
 					if($request['pregunta_4263_opcion'] == 7015){
 						$response->success = false;
 						$response->data = "Seleccionaste un proyecto para aplicar, pero en el formulario estas indicando que eres una empresa. Por favor valida en el paso anterior ".$request['pregunta_4263_opcion'];
-						return $response;						
+						return $response;
 					}
 				}
 			}
@@ -3659,7 +3692,7 @@ class Innpulsa
 			$integrante1 = trim($request['pregunta_4373_opcion_7251_campo_7270']);
 			$integrante2 = trim($request['pregunta_4373_opcion_7251_campo_7271']);
 			$integrante3 = trim($request['pregunta_4373_opcion_7251_campo_7272']);
-			
+
 			if($lider != ""){
 				$columna_lider = 7251;
 				while($columna_lider <= 7268){
@@ -3674,7 +3707,7 @@ class Innpulsa
 			else{
 				$response->success = false;
 				$response->data = "Se debe diligenciar por lo menos la información completa de quien lidera";
-				return $response;	
+				return $response;
 			}
 			if($integrante1 != ""){
 				$columna_integrante1 = 7251;
@@ -3710,7 +3743,110 @@ class Innpulsa
 				}
 			}
 		}
-	
+
 		return $response;
+	}
+
+	public static function getExtraQuestionsEvaluation($evaluation) {
+		// Get Answers
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_encuesta', $evaluation->codigo_encuesta);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $evaluation->codigo_usuario_encuesta);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$answers = $query->get();
+
+		$query = AgrupacionPreguntasEval::query();
+		$query->select('pregunta_encuesta.*', 'sigla_moneda', 'agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento');
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'agrupacion_preguntas_eval.codigo_pregunta_encuesta');
+		$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
+		$query->where('agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
+		$query->where('agrupacion_preguntas_eval.codigo_estado', '=', Estado::getState('active'));
+		$query->orderBy('agrupacion_preguntas_eval.orden_agru_preg_eval', 'ASC');
+		$argquestions = $query->get();
+
+		$questions = [];
+		foreach($argquestions as $item) {
+			$object = new \stdClass();
+			$object->codigo_pregunta_encuesta = $item->codigo_pregunta_encuesta;
+			$object->texto_pregunta_encuesta = $item->texto_pregunta_encuesta;
+			$object->texto_opcional_pregunta = $item->texto_opcional_pregunta;
+			$object->tipo_pregunta_encuesta = $item->tipo_pregunta_encuesta;
+			$object->titulo_opciones_pregunta = $item->titulo_opciones_pregunta;
+			$object->tipo_campo_pregunta = $item->tipo_campo_pregunta;
+			$object->sigla_moneda = $item->sigla_moneda;
+			$object->numero_pregunta_encuesta = $item->numero_pregunta_encuesta;
+
+			$respuesta = [];
+			// Build answer
+			if($answers instanceof Collection) {
+				$respuesta = RespuestaEncuesta::buildAnswer($answers, $item->tipo_pregunta_encuesta, $item->codigo_pregunta_encuesta);
+			}
+
+			// Options questions closed, unique or mulplique answer (y-axis)
+			if(in_array($item->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
+				// Choices closed questions
+				$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$item->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+
+				if($arChoicesy->count() > 0) {
+					$options = [];
+					foreach ($arChoicesy as $choice) {
+						$choiceItem = new \stdClass();
+						$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+						$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+						$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+						$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+						$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+						$choiceItem->codigo_pregunta_encuesta = $choice->codigo_pregunta_encuesta;
+						if($choice->calculado_opcion_encuesta == true){
+							$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+						}
+
+						$options[] = $choiceItem;
+					}
+				}
+			}
+
+			// Options questions matriz (x-axis)
+			$campos_opciones = [];
+			if(in_array($item->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+				// Choices closed questions
+				$arChoicesx = OpcionPreguntaEncuesta::where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
+				->where('codigo_pregunta_encuesta', $item->codigo_pregunta_encuesta)
+				->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')
+				->get();
+				if($arChoicesx->count() > 0) {
+					foreach ($arChoicesx as $choice) {
+						$choiceItem = new \stdClass();
+						$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+						$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+						$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+						$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+						$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+						if($choice->calculado_opcion_encuesta == true){
+							$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+						}
+						$campos_opciones[] = $choiceItem;
+					}
+				}
+			}
+
+			$agrupaciones = [];
+			$query = AgrupacionItemEval::query();
+			$query->select('agrupacion_item_ejex', 'agrupacion_item_ejey');
+			$query->where('codigo_pregunta_encuesta', $item->codigo_pregunta_encuesta);
+			$query->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'));
+			$agrupaciones = $query->get();
+
+			$object->respuesta = $respuesta;
+			$object->agrupaciones = isset($agrupaciones) ? $agrupaciones : null;
+			$object->opciones = isset($options) ? $options : null;
+			$object->campos_opciones = isset($campos_opciones) ? $campos_opciones : null;
+
+			$questions[] = $object;
+		}
+
+		return $questions;
 	}
 }
