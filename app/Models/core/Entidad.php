@@ -185,7 +185,7 @@ class Entidad extends BaseModel {
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
         }
-  
+
 		return Cache::rememberForever($cache, function() {
 			$query = Convocatoria::query();
 			$query->select('usuario.codigo_usuario','usuario.nombre_usuario');
@@ -200,7 +200,10 @@ class Entidad extends BaseModel {
    	{
 		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.nickname_usuario', 'usuario_institucion.contador_comentario', 'entidad.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','usuario.identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
+		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','usuario.nombre_usuario',
+		'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.nickname_usuario', 'usuario_institucion.contador_comentario', 'usuario_institucion.contador_votos',
+		'entidad.contador_like', 'entidad.seg_codigo_usuario','usuario.identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario', 'categoria_proyecto.nombre_categoria_proyecto',
+			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'),
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
 			DB::raw("trim(initcap(etapa_proyecto.nombre_etapa_proyecto)) as stage"),
 			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad")
@@ -211,7 +214,7 @@ class Entidad extends BaseModel {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
+		  });
 
 		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 		$query->join('core.clase_emprendimiento_insti', function($join) {
@@ -308,10 +311,15 @@ class Entidad extends BaseModel {
 		$total_entries = $query->count();
 
 		// Get posts
-   		$query->orderByRaw('important desc');
-   		$query->orderBy('entidad.contador_like','desc');
-   		$query->orderBy('entidad.contador_comentario','desc');
-   		$query->orderBy('entidad.codigo_entidad','desc');
+		if(RegistroSesion::getVotation()){
+			$query->orderBy('usuario_institucion.contador_votos','desc');
+		} else {
+			$query->orderByRaw('important desc');
+			$query->orderBy('entidad.contador_like','desc');
+   			$query->orderBy('entidad.contador_comentario','desc');
+		}
+
+		$query->orderBy('entidad.codigo_entidad','desc');
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
@@ -338,8 +346,9 @@ class Entidad extends BaseModel {
         $query = Entidad::query();
 		$query->select('entidad.*', 'usuario.descripcion_adicional_usuario', 'usuario.fecha_nacimiento_usuario', 'usuario.telefono_usuario',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
-			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad"), 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.instagram_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario', 'dato_entidad.codigo_etapa_proyecto',  'dato_entidad.codigo_privacidad_contenido', 'descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad',
-			'founder.codigo_usuario as codigo_founder', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'founder.correo_electronico as correo_electronico_usuario',
+			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad"), 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario',
+			 'usuario.instagram_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario', 'dato_entidad.codigo_etapa_proyecto',  'dato_entidad.codigo_privacidad_contenido', 'descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad',
+			'founder.codigo_usuario as codigo_founder', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'founder.correo_electronico as correo_electronico_usuario', 'usuario_institucion.contador_votos',
 			DB::raw("trim(initcap(ciudadf.nombre_ciudad)) as ciudad_founder"),
 			DB::raw("trim(initcap(etapa_proyecto.nombre_etapa_proyecto)) as stage"),
 			DB::raw("COALESCE(initcap(ciudadf.distrito_ciudad), '') as distrito_ciudad_founder"), 'paisf.nombre_pais as pais_founder',
@@ -392,11 +401,11 @@ class Entidad extends BaseModel {
                 $join->on('imentor.codigo_usuario', '=', 'mentor.codigo_usuario');
                 $join->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
             });
-            
-        }    
+
+        }
 		$query->where(function ($query) {
 			$query->whereIn('dato_entidad.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
-			if(Auth::check()) {  
+			if(Auth::check()) {
                 $query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
                 $query->orWhere(function ($query) {
                     $query->where('mentor.codigo_usuario',  Auth::user()->codigo_usuario);
@@ -407,7 +416,7 @@ class Entidad extends BaseModel {
 		});
 
         $query->whereRaw("trim(lower(usuario.nickname_usuario)) = trim(lower('$nickname'))");
-          
+
         return $query->first();
 	}
 
@@ -467,6 +476,7 @@ class Entidad extends BaseModel {
 
 		$object->contador_comentario = $entity->contador_comentario;
 		$object->contador_like = $entity->contador_like;
+		$object->contador_votos = $entity->contador_votos;
 
 		$object->facebook_usuario = $entity->facebook_usuario;
 		$object->twitter_usuario = $entity->twitter_usuario;

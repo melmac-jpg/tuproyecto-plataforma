@@ -1496,7 +1496,7 @@ app || (app = {});
         },
 
         getMentorProcess: function(mentor) {
-            
+
             var code_mentor = mentor;
             this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
@@ -1607,6 +1607,11 @@ app || (app = {});
                 evaluation: evaluation
             };
 
+            if ( this.evaluationProjectBase instanceof Backbone.View ){
+                this.evaluationProjectBase.stopListening();
+                this.evaluationProjectBase.undelegateEvents();
+            }
+
             this.evaluationProjectBase.parameters = parameters;
             this.evaluationProjectBase.render();
         },
@@ -1640,13 +1645,19 @@ app || (app = {});
         },
 
         verifyVote: function(vote) {
-            var view = new app.VoteVerifyView({
+
+            if ( this.voteVerifyView instanceof Backbone.View ){
+                this.voteVerifyView.stopListening();
+                this.voteVerifyView.undelegateEvents();
+            }
+
+            this.voteVerifyView = new app.VoteVerifyView({
                 parameters: {
                     vote: vote
                 }
             });
 
-            view.render();
+            this.voteVerifyView.render();
         }
 
     }) );
