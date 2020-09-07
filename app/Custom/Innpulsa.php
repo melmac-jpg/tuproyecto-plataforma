@@ -3758,10 +3758,11 @@ class Innpulsa
 		$answers = $query->get();
 
 		$query = AgrupacionPreguntasEval::query();
-		$query->select('pregunta_encuesta.*', 'sigla_moneda');
+		$query->select('pregunta_encuesta.*', 'sigla_moneda', 'agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento');
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'agrupacion_preguntas_eval.codigo_pregunta_encuesta');
 		$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 		$query->where('agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
+		$query->where('agrupacion_preguntas_eval.codigo_estado', '=', Estado::getState('active'));
 		$query->orderBy('agrupacion_preguntas_eval.orden_agru_preg_eval', 'ASC');
 		$argquestions = $query->get();
 
@@ -3787,7 +3788,9 @@ class Innpulsa
 			if(in_array($item->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 				// Choices closed questions
 				$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$item->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+
 				if($arChoicesy->count() > 0) {
+					$options = [];
 					foreach ($arChoicesy as $choice) {
 						$choiceItem = new \stdClass();
 						$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
@@ -3795,9 +3798,11 @@ class Innpulsa
 						$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
 						$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
 						$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+						$choiceItem->codigo_pregunta_encuesta = $choice->codigo_pregunta_encuesta;
 						if($choice->calculado_opcion_encuesta == true){
 							$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
 						}
+
 						$options[] = $choiceItem;
 					}
 				}

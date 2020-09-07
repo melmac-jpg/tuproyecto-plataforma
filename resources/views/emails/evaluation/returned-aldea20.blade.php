@@ -3,7 +3,6 @@
 @section('content')
 	<p align="justify">Recibe un afectuoso saludo de iNNpulsa Colombia, la agencia del Gobierno Nacional que trabaja para forjar las empresas del futuro, empresas preparadas para asumir el reto de crecer colaborando y conectándose.</p>
     <p align="justify"> De antemano queremos agradecerte por permitirnos conocer tu emprendimiento <b> {{ $_emprendimiento }}  </b>.  </p>
-    <br>
     <p aling="justify"> En esta ocasión, la Vicepresidencia de Aceleración y Emprendimiento de iNNpulsa Colombia, te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversa con expertos”. </p>
     <p aling="justify"> Sin embargo, te recomendamos validar los componentes de innovación dentro de tu modelo de negocio, debido a que </p>
     <b><ul>
