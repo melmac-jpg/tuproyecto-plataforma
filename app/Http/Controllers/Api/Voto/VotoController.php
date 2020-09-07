@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Usuario, App\Voto, App\Estado, App\Entidad, App\RegistroSesion;
 use Tymon\JWTAuth\Exceptions\JWTException;
-use  TuProyecto, Auth, JWTAuth, Lang, SendEmail, AWS, DB, Log, URL;
+use  TuProyecto, Auth, JWTAuth, Lang, SendEmail, Queue, AWS, DB, Log, URL;
 
 class VotoController extends Controller
 {
@@ -57,17 +57,11 @@ class VotoController extends Controller
         // Get user institution
         $user_institution = Usuario::getUserMail($user_mail);
 
-        if ($user_institution instanceof Usuario) {
-            $credentials = array(
-                "correo_electronico" => "pedroandl@hotmail.com",
-                "password" => "1280almas"
-            );
-        } else {
-            $credentials = array(
-                "correo_electronico" => "pedroandl@hotmail.com",
-                "password" => "1280almas"
-            );
-        }
+		// api credentials
+		$credentials = array(
+			"correo_electronico" => "pedroandl@hotmail.com",
+			"password" => "1280almas"
+		);
 
         try {
             if (! $token = JWTAuth::attempt($credentials)) {
@@ -79,7 +73,7 @@ class VotoController extends Controller
 
         // Verify if user vote
 
-        $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail);
+        $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone);
         if ($user_vote == 1) {
             return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
@@ -101,14 +95,8 @@ class VotoController extends Controller
 			if ($vote instanceof Voto) {
 				if (isset($user_phone)) {
 					if (strlen($user_phone) == 10) {
-						$sns = AWS::createClient('sns');
-						$args = [
-							"SenderID" => 'FundacionTerpel',
-							"SMSType" => 'Transactional',
-							"Message" => "Tu código de votación es {$vote->numero_voto}, gracias por apoyar el proyecto en diseña el cambio.",
-							"PhoneNumber" => "+57 {$user_phone}"
-						];
-						$sns->publish($args);
+						// Ejecutar tarea en la cola de tareas
+						Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
 					}
 				}
 
@@ -151,36 +139,25 @@ class VotoController extends Controller
             return response()->json(['success' => false, 'error' => 'No existe el voto o no esta pendiente']);
 		}
 
-		 // Get user entity
-		 $entity_user = Usuario::select('usuario.nombre_usuario')->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', 'usuario.codigo_usuario')
-		 ->where('usuario_institucion.codigo_usuario_institucion', '=', $vote->codigo_usuario_institucion)->first();
-
 		try {
 
 			$user_phone = $vote->numero_celular_voto;
 
+			$credentials = array(
+				"correo_electronico" => "pedroandl@hotmail.com",
+				"password" => "1280almas"
+			);
+
+			if (! $token = JWTAuth::attempt($credentials)) {
+					return response()->json(['success' => false, 'error' => trans('app.exception')], 403);
+			}
+
 			if ($vote instanceof Voto) {
 				if (isset($type) && $type === 'number' ) {
 
-					$credentials = array(
-						"correo_electronico" => "pedroandl@hotmail.com",
-						"password" => "1280almas"
-					);
-
-					if (! $token = JWTAuth::attempt($credentials)) {
-							return response()->json(['success' => false, 'error' => 'invalid_credentials', 'error' => trans('app.exception')], 400);
-					}
-
-
 					if (strlen($user_phone) == 10) {
-						$sns = AWS::createClient('sns');
-						$args = [
-							"SenderID" => 'FundacionTerpel',
-							"SMSType" => 'Transactional',
-							"Message" => "Tu código de votación es {$vote->numero_voto}, gracias por apoyar el proyecto en diseña el cambio.",
-							"PhoneNumber" => "+57 {$user_phone}"
-						];
-						$sns->publish($args);
+						// Agregar notificacion por sms a la cola de tareas
+						Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
 					}
 
 					$mesagge = sprintf('El código fue reenviado al número %s', $user_phone );
@@ -188,16 +165,8 @@ class VotoController extends Controller
 					return response()->json(['success' => true, 'message' => $mesagge , 'vote' => TuProyecto::encryptSrcParams([$vote->codigo_voto]) ]);
 
 				} else if(isset($type) && $type === 'email' ) {
-					// Mail notification
-					$data = [];
-					$data['_subject'] = Lang::get('vote.mail.subject', ['project' => $entity_user->nombre_usuario]);
-					$data['_template'] = 'emails.vote.resendcode';
-					$data['_to'] = $vote->correo_electronico_voto;
-					$data['_name_project'] = $entity_user->nombre_usuario;
-					$data['_url_confirm'] = URL::route('voto.verify',['vote'=>TuProyecto::encryptSrcParams([$vote->codigo_voto])], false);
-					$data['_code'] = $vote->numero_voto;
-
-					SendEmail::notification($data);
+					// Agregar notificacion por correo a la cola de tareas
+					Queue::push('App\Voto@emailNotification', ['codigo_voto' => $vote->codigo_voto]);
 
 					$mesagge = sprintf('El código fue reenviado al correo %s', $vote->correo_electronico_voto );
 
