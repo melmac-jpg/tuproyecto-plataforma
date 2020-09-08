@@ -48,11 +48,7 @@
                         <div id="terms-content" class="terms-content text-left">
                             <input type="checkbox" name="manejo_datos" id="manejo_datos" value="yes" required="" class="validate">
                             <label for="manejo_datos" class="label-terms dark-text" data-error="Debes aceptar los los terminos de datos para continuar">
-<<<<<<< HEAD
 							Acepto los <a href="<?php echo e(route('privacidad')); ?>" target="_blank" rel="noopener noreferrer">términos de manejos de datos</a>
-=======
-                                Acepto los terminos de manejos de datos
->>>>>>> e5e15df129b5d705fcf69726875168e54131e5b6
                             </label>
                         </div>
                     </div>
