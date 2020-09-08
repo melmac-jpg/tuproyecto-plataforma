@@ -24,7 +24,9 @@ class Institucion extends Model {
 	{
 		if (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
 			return 'redemprendedoresbavaria';
-  		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
+  		}elseif (strpos(Request::getHost(), 'colabora') !== false) {
+			return 'colabora';
+		}elseif (strpos(Request::getHost(), 'andidelfuturo') !== false) {
 			return 'andifuturo';
   		}elseif (strpos(Request::getHost(), 'hilandoempresa') !== false) {
 			return 'hilandoempresa';
@@ -117,6 +119,7 @@ class Institucion extends Model {
 			case 'sja': return 57;
 			case 'propace': return 75;
 			case 'bwee': return 73;
+			case 'colabora': return 79;
 			default: return 'Not institution identified';
 		endswitch;
     }
