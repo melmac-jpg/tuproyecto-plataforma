@@ -50,8 +50,8 @@
         padding: 1rem;
         button{
           background: #F8E71C;
-          padding: 5px 15px;
-          font-size: 13px;
+          padding: 10px 20px;
+          font-size: 20px;
           font-weight: bold;
           color: #0A70AE;
           margin-top: 70px;
@@ -67,7 +67,7 @@
           }
           @media #{$mobile-only}{
             font-size: 40px;
-            width: 350px;
+            width: 285px;
           }
         }
       }

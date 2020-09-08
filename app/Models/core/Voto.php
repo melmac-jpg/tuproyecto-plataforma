@@ -4,13 +4,24 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use TuProyecto, Lang, AWS, Log, URL, SendEmail;
+
 class Voto extends BaseModel
 {
     protected $table = 'core.voto';
 
     protected $primaryKey = 'codigo_voto';
- 
+
     public $timestamps = false;
+
+	protected $fillable = ['codigo_estado', 'codigo_usuario_institucion', 'cor_codigo_usuario_institucion', 'fecha_voto', 'clase_voto', 'correo_electronico_voto', 'numero_celular_voto'];
+
+	/**
+	 * The attributes excluded from the model's JSON form.
+	 *
+	 * @var array
+	 */
+	protected $hidden = ['numero_voto'];
 
     public static function classVote($term) {
         switch ($term) {
@@ -26,23 +37,24 @@ class Voto extends BaseModel
         }
     }
 
-    public static function userVote($entity, $user_institution, $mail) {
-        
+    public static function userVote($entity, $user_institution, $mail, $number) {
+
         if ($user_institution) {
             $query = Voto::query();
             $query->where('cor_codigo_usuario_institucion', '=', $user_institution->codigo_usuario_institucion);
-            $query->where('codigo_usuario_institucion', '=', $entity);
-            $query->where('correo_electronico_voto', '=', $mail);
-
+			$query->where('codigo_usuario_institucion', '=', $entity);
             return $query->count();
         } else {
             $query = Voto::query();
-            $query->where('codigo_usuario_institucion', '=', $entity);
-            $query->where('correo_electronico_voto', '=', $mail);
+			$query->where('codigo_usuario_institucion', '=', $entity);
+			$query->where(function($query) use ($mail, $number ){
+				$query->where('correo_electronico_voto', '=', $mail);
+				$query->orWhere('numero_celular_voto', '=', $number);
+			});
 
             return $query->count();
         }
-        
+
     }
 
     public static function verifyCode($vote) {
@@ -51,5 +63,80 @@ class Voto extends BaseModel
         $query->where('codigo_estado', '=', Estado::getState('pending'));
 
         return $query->first();
-    }
+	}
+
+	/**
+	* Job Queue notification mail Confirm Evento.
+	*/
+	public function emailNotification($job, $data)
+    {
+
+	    $voto = Self::find($data['codigo_voto']);
+	    if(!$voto instanceof Self) {
+	      throw new \Exception("Voto not found");
+		}
+
+		// Get user entity
+		$entidad = Usuario::select('usuario.nombre_usuario')->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', 'usuario.codigo_usuario')
+		 ->where('usuario_institucion.codigo_usuario_institucion', '=', $voto->codigo_usuario_institucion)->first();
+
+	    if(!$entidad instanceof Usuario) {
+	      throw new \Exception("Event not found");
+	    }
+	    // Mail notification
+		$data = [];
+		$data['_subject'] = Lang::get('vote.mail.subject', ['project' =>$entidad->nombre_usuario]);
+		$data['_template'] = 'emails.vote.resendcode';
+		$data['_to'] = $voto->correo_electronico_voto;
+		$data['_name_project'] =$entidad->nombre_usuario;
+		$data['_url_confirm'] = URL::route('voto.verify',['vote'=>TuProyecto::encryptSrcParams([$voto->codigo_voto])], false);
+		$data['_code'] = $voto->numero_voto;
+
+		SendEmail::notification($data);
+
+	    // Delete Job
+	    $job->delete();
+	  }
+
+	  /**
+	* Job Queue notification mail Confirm Evento.
+	*/
+	public function phoneNotification($job, $data)
+    {
+
+	    $voto = Self::find($data['codigo_voto']);
+	    if(!$voto instanceof Self) {
+	      throw new \Exception("Voto not found");
+		}
+
+		$sns = AWS::createClient('sns');
+		$args = [
+			"SenderID" => 'FundacionTerpel',
+			"SMSType" => 'Transactional',
+			"Message" => "Tu código de votación es {$voto->numero_voto}, gracias por apoyar el proyecto en diseña el cambio.",
+			"PhoneNumber" => "+57 {$voto->numero_celular_voto}"
+		];
+		$sns->publish($args);
+
+	    // Delete Job
+	    $job->delete();
+	  }
+
+
+	/**
+	* Build Voto.
+	*/
+	public static function buildVoto($voto)
+	{
+		$object = new \stdClass();
+		$object->codigo_voto = TuProyecto::encryptSrcParams([$voto->codigo_voto]);
+		$object->codigo_estado = $voto->codigo_estado;
+		$object->codigo_usuario_institucion = $voto->codigo_usuario_institucion;
+		$object->correo_electronico_voto = $voto->correo_electronico_voto;
+		$object->numero_celular_voto = $voto->numero_celular_voto;
+		$object->clase_voto = $voto->clase_voto;
+		$object->fecha_voto = $voto->fecha_voto;
+
+		return $object;
+	}
 }

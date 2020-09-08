@@ -53,7 +53,7 @@ app || (app = {});
             this.$modalUserVote = $('#modal-user-vote');
 
             // Events Listener
-            
+
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -76,19 +76,20 @@ app || (app = {});
         * Fires after of run render function
         */
         afterRender: function () {
-            
+
         },
 
         onSendUserVote: function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             var _this = this;
             data = window.Misc.formToJson(event.target);
             data.entity = this.parameters.entity;
 
             window.Misc.setSpinner( this.$el );
-            
+
             $.post(document.url + Route.route('api.voto.store'), data, function(resp) {
-                
+
                 window.Misc.removeSpinner({
                     'wrap': _this.$el,
                     'direct': true
