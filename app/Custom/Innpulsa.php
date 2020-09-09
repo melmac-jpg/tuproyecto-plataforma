@@ -251,7 +251,7 @@ class Innpulsa
 	public static function aldeaReport(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
         $report = new \stdClass();
-        
+
         switch ($userSurvey->codigo_encuesta) {
 			case self::$challenge:
 				// Empresa
@@ -279,7 +279,7 @@ class Innpulsa
                 return $report;
 			break;
 		}
-		
+
 		// Financiero
 		// $report->cash_flow = self::getCashFlow($answers);
 		// @$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
@@ -288,7 +288,7 @@ class Innpulsa
 		// $report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
 		// $report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
 		// $report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
-		
+
 	}
 
 	public static function getResultGeneral(Collection $answers, UsuarioEncuesta $userSurvey, $report)
@@ -296,30 +296,30 @@ class Innpulsa
 		$result = new \stdClass();
 		$texto_respuesta = '';
         $texto_carta = '';
-        
+
         switch ($userSurvey->codigo_encuesta) {
             case Innpulsa::$challenge:
                 $general_program_challenge = self::$program_challenge;
-                $general_stage_challenge = self::$stage_challenge;                
+                $general_stage_challenge = self::$stage_challenge;
                 $general_stage_challenge_1_2 = self::$stage_challenge_1_2;
-                
-                $validacion_comercial_1 = 1256; 
+
+                $validacion_comercial_1 = 1256;
                 $validacion_comercial_2 = 1667;
 
-                $validacion_venta_1 = 1395; 
+                $validacion_venta_1 = 1395;
                 $validacion_venta_2 = 1851;
                 $validacion_venta_3 = 1258;
                 $validacion_venta_4 = 1259;
-                $validacion_venta_5 = 1260;                
+                $validacion_venta_5 = 1260;
             break;
             case Innpulsa::$challenge_empodera:
                 $general_program_challenge = self::$program_challenge_empodera;
-                $general_stage_challenge = self::$stage_challenge_empodera;                
+                $general_stage_challenge = self::$stage_challenge_empodera;
                 $general_stage_challenge_1_2 = self::$stage_challenge_empodera_1_2;
-                
+
                 $validacion_comercial_1 = 2817;
                 $validacion_comercial_2 = '';
-                
+
                 $validacion_venta_1 = 2878;
                 $validacion_venta_2 = '';
                 $validacion_venta_3 = 2875;
@@ -432,7 +432,7 @@ class Innpulsa
 						</li>
 					</ul>
 				</div>'
-			);            
+			);
 
 			// Validacion comercial
 			if($answers->where('question_id', $validacion_comercial_1)->first()->option_code_y == $validacion_comercial_2)
@@ -1382,7 +1382,7 @@ class Innpulsa
 	}
 
 	public static function averageGroup(GrupoItemEval $group, RegistroFaseUsuario $register)
-	{        
+	{
 		switch ($group->codigo_grupo_item_eval) :
 		    // Evaluacion reto 1.2
 		    case GrupoItemEval::getGroup('average_differential'):
@@ -1513,8 +1513,8 @@ class Innpulsa
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 10) * 100);
             break;
-            
-            // Evaluacion 1.2 Empodera            
+
+            // Evaluacion 1.2 Empodera
 		    case GrupoItemEval::getGroup('average_differential_empodera'):
 			    $query = RespuestaEncuesta::query();
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
@@ -1590,7 +1590,7 @@ class Innpulsa
 		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        return $query->sum('puntaje_opcion_encuesta');
             break;
-            
+
 			default:
 				return null;
 			break;
@@ -1730,7 +1730,7 @@ class Innpulsa
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.08) * 100)/8);
 			break;
-			
+
 			default:
 				return null;
 			break;
@@ -1997,7 +1997,7 @@ class Innpulsa
 			$total = $total + $venta->value;
 		}
 		return $total;
-		
+
 	 }
 
 	 public static function getScoringPeriodoVentasEmpodera2020($user) {
@@ -2024,14 +2024,14 @@ class Innpulsa
 			$scoring_sales = -30;
 		}
 		$respuesta_fecha = Innpulsa::getScoringFechaEmpodera2020($userSurvey->codigo_usuario)->value;
-		
+
 		$fecha_constitucion = new DateTime($respuesta_fecha);
 		$hoy = new DateTime();
 		$annos = $hoy->diff($fecha_constitucion);
-		
+
 		if($annos->y >= 7) {
 			$scoring_fecha_constitucion = -30;
-		}		
+		}
 
 		$query = RespuestaEncuesta::query();
 		$query->select(
@@ -2039,16 +2039,16 @@ class Innpulsa
                 SUM(
                     COALESCE(puntaje_respuesta_encuesta, 0) +
                     (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4248 AND respuesta_encuesta.codigo_opcion_encuesta = 6974
-						THEN 
-							5			
-						ELSE 
-							0 
+						THEN
+							5
+						ELSE
+							0
 					END) +
                     (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6943
 						THEN
 							10
-						ELSE 
-							( 
+						ELSE
+							(
 								CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6941
 								THEN 5
 								ELSE 0
@@ -2056,40 +2056,40 @@ class Innpulsa
 							)
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4246 AND respuesta_encuesta.codigo_opcion_encuesta = 6972
-						THEN 
-							5			
-						ELSE 
-							0 
+						THEN
+							5
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4209 AND respuesta_encuesta.codigo_opcion_encuesta != 6886
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4210 AND respuesta_encuesta.codigo_opcion_encuesta != 6889
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4212 AND respuesta_encuesta.codigo_opcion_encuesta != 6890
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
-						THEN 
-							-15			
-						ELSE 
-							0 
+						THEN
+							-15
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4216 AND respuesta_encuesta.texto_respuesta_encuesta::integer <= 1
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END)
                 ) AS total_evaluation
             ')
@@ -2104,7 +2104,7 @@ class Innpulsa
 	}
 
 	public static function validateAssignPhaseTwoEmpodera2020(UsuarioEncuesta $userSurvey){
-		
+
 		$score = $userSurvey->puntaje_total_encuesta;
 
 		if($score >= 0){
@@ -2113,20 +2113,20 @@ class Innpulsa
 			$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->where('codigo_convocatoria',Innpulsa::$program_challenge_empodera_2020)->first();
 			$fase = RegistroFaseUsuario::where('codigo_registro_convocatoria',$registro_convocatoria->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('empodera2020_register'))->first();
 
-			if($fase instanceof RegistroFaseUsuario){				
+			if($fase instanceof RegistroFaseUsuario){
 
 				$juries = collect([352236,360448]);
 
 				// Insert Assignment
-				$assignment = new AsignacionJurado;				
-				$assignment->codigo_usuario =  $juries->random();				
+				$assignment = new AsignacionJurado;
+				$assignment->codigo_usuario =  $juries->random();
 				$assignment->codigo_estado = Estado::getState('active');
 				$assignment->fecha_asignacion_jurado = date('Y-m-d');
 				$assignment->hora_asignacion_jurado = date('H:i:s');
 				$assignment->codigo_registro_fase_usuario = $fase->codigo_registro_fase_usuario;
-				$assignment->save();				
+				$assignment->save();
 			}
-		}		
+		}
 	}
 
 	/**
@@ -2239,7 +2239,7 @@ class Innpulsa
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
+        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
         return $query->first()->total_evaluation;
     }
 
@@ -2443,7 +2443,7 @@ class Innpulsa
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
 	{
 		if( count($assignmentMembers) > 0 ){
-                
+
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -2456,7 +2456,7 @@ class Innpulsa
 				SendEmail::notification($data);
 			}
         }else{
-            
+
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.agreementconfirm';
@@ -2582,10 +2582,10 @@ class Innpulsa
 			$join->on('detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher')
 				->where('consumo_voucher.codigo_compra', '=', $purchase->codigo_compra);
 		});
-        
+
 		return $query->first();
     }
-    
+
     public static function scoreChallengeEmpodera_1(UsuarioEncuesta $userSurvey)
 	{
 		$query = RespuestaEncuesta::query();
@@ -2639,7 +2639,7 @@ class Innpulsa
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         return $query->first()->total_evaluation;
     }
-    
+
     public static function validFirstChallengeEmpodera(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
@@ -2699,7 +2699,7 @@ class Innpulsa
 		}
 		return $response;
 	}
-	
+
 	// public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
 	// {
 	// 	$response = new \stdClass();
@@ -2723,41 +2723,41 @@ class Innpulsa
 	// 		if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
-			
+
 	// 		$fecha_constitucion = new DateTime($request['pregunta_4211']);
 	// 		$hoy = new DateTime();
 	// 		$annos = $hoy->diff($fecha_constitucion);
-			
+
 	// 		if($annos->y >= 7) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
@@ -2770,11 +2770,11 @@ class Innpulsa
 	// 		$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
 	// 		$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
 	// 		$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
-	// 		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+	// 		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];
 
 	// 		if($lider==32){
 	// 			$numero_mujer++;
-	// 		}		
+	// 		}
 	// 		if($integrante_1==32){
 	// 			$numero_mujer++;
 	// 		}
@@ -2795,19 +2795,19 @@ class Innpulsa
 	// 		$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
 	// 		$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
 
-	// 		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+	// 		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;
 
 	// 		if($ventas_totales <= 0){
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
 	// 			return $response;
 	// 		}
-	// 	}	
+	// 	}
 	// 	return $response;
     // }
 
     public static function scoreChallengeEmpodera_1_2(RegistroFaseUsuario $register)
-	{        
+	{
 		// Scoring reto 1.2 empodera
 		$query = RegistroFaseUsuario::query();
     	$query->select(
@@ -2913,11 +2913,11 @@ class Innpulsa
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
+        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
         return $query->first()->total_evaluation;
 	}
-	
-	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {	
+
+	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {
 
 		$query = RespuestaEncuesta::query();
 		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
@@ -2937,14 +2937,14 @@ class Innpulsa
 			$detalle_voucher = DetalleVoucher::where('codigo_usuario',$userSurvey->codigo_usuario)->first();
 			$codigo_registro_fase_usuario = $detalle_voucher->codigo_registro_fase_usuario; // reto tres
 			$fase = RegistroFaseUsuario::find($codigo_registro_fase_usuario);
-			
+
 			$dataUser = Usuario::find($userSurvey->codigo_usuario);
 			// modificar la fase actual
 
 			$phase_4 = Fase::find( Fase::getIdPhase('four_challenge') );
-					
+
 			if($fase instanceof RegistroFaseUsuario){
-	
+
 				$register = new RegistroFaseUsuario;
 				$register->codigo_fase = $phase_4->codigo_fase;
 				$register->codigo_usuario = $fase->codigo_usuario;
@@ -2970,7 +2970,7 @@ class Innpulsa
 				$data['_inst'] = Institucion::getInstitution('innpulsa');
 				$data['url_action'] = sprintf('/encuesta/aplicar/aldea-reto4/%s?url_fase=%s', TuProyecto::encryptSrcParams([$fase->codigo_usuario]), $phase_4->url_fase);
 				SendEmail::notification($data);
-			}			
+			}
 		}else {
 			$answer_invest = 0;
 		}
@@ -3529,7 +3529,7 @@ class Innpulsa
 
 			$total_score = ( $total_equipo_res + $total_traccion + $total_escalabilidad_res + $total_innovacion_res );
 			$total_score_res = $total_score * 10;
-			
+
 			return $total_score_res;
 		} catch (\Exception $e) {
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));

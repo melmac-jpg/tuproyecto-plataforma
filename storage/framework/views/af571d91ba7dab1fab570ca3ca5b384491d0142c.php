@@ -7,7 +7,7 @@
 		</div>
 
 		
-		<?php echo $__env->make('layout.mainmenu', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php echo $__env->make('public.landing.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 		
 		<div id="main-land" class="main-section">
@@ -24,6 +24,7 @@
 						<button class="full-width button-3">Cotiza</button>
 					</div>
 				</div>
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Desktop.png" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section2+desktop.png" alt="">
 			</section>
 			<section class="show-for-tablet-only">
@@ -40,6 +41,7 @@
 						<button class="full-width button-3">Cotiza</button>
 					</div>
 				</div>
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Desktop.png" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section3+tablet.png" alt="">
 			</section>
 			<section class="show-for-mobile-only">
@@ -55,6 +57,7 @@
 						<button class="full-width button-3">Cotiza</button>
 					</div>
 				</div>
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Mobile.png" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section2+mobile.png" alt="">
 			</section>
 
