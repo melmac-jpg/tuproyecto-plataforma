@@ -468,7 +468,7 @@
 		<% if(extraQuestions.length > 0) { %>
 			<div class="panel-content content-project-evaluation with-header radius">
 				<div class="content-header-panel no-border radius-top">
-					<h4 class="hpanel-title clean-header">Preguntas Adicionales</h4>
+					<h4 class="hpanel-title clean-header">Preguntas Adicionales - <%- nombre_grupo_item_eval %></h4>
 				</div>
 
 				<div id="info-calification-evaluation">
