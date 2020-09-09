@@ -7,8 +7,8 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-		{{-- Main menu options --}}
-		@include('layout.mainmenu')
+		{{-- Header --}}
+		@include('public.landing.header')
 
 		{{-- main land  --}}
 		<div id="main-land" class="main-section">
