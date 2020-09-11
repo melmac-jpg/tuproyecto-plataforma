@@ -78,6 +78,8 @@ class Institucion extends Model {
 			return 'propace';
 		}elseif (strpos(Request::getHost(), 'bwee') !== false) {
 			return 'bwee';
+		}elseif (strpos(Request::getHost(), 'tureto') !== false) {
+			return 'tureto';
 		}
 		
 		return 'tuproyecto';
@@ -120,6 +122,7 @@ class Institucion extends Model {
 			case 'propace': return 75;
 			case 'bwee': return 73;
 			case 'colabora': return 79;
+			case 'tureto': return 77;
 			default: return 'Not institution identified';
 		endswitch;
     }
