@@ -468,7 +468,7 @@
 		<% if(extraQuestions.length > 0) { %>
 			<div class="panel-content content-project-evaluation with-header radius">
 				<div class="content-header-panel no-border radius-top">
-					<h4 class="hpanel-title clean-header">Preguntas Adicionales</h4>
+					<h4 class="hpanel-title clean-header">Preguntas Adicionales - <%- nombre_grupo_item_eval %></h4>
 				</div>
 
 				<div id="info-calification-evaluation">
@@ -576,17 +576,7 @@
 														
 															<td>
 																<ul class="no-bullet">
-																	<% if(typeof(fieldOption.opciones) != 'undefined') { %>
-																		<% if(fieldOption.opciones.length) { %>
-																			<% _.chain(fieldOption.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
-																				<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
-																			<% }) %>
-																		<% } else { %>
-																			<% _.chain(option.opciones).filter(function(fieldOpt) { return item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta; }).each(function (fieldOpt) { %>
-																				<li><span class="text-md"><%- fieldOpt.nombre_item_opcion_encuesta %></span></li>
-																			<% }) %>
-																		<% } %>
-																	<% } %>
+																	<li><span class="text-md"><%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] ? item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : '' %></span></li>
 																</ul>
 															</td>
 						
