@@ -15,50 +15,94 @@
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section1+desktop.png" alt="">
 				<div class="row">
 					<div class="small-4 columns">
-						<button class="full-width button-1">Asesórate</button>
+						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-2">Intercambia</button>
+						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-3">Cotiza</button>
+						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
 					</div>
 				</div>
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Desktop.png" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section2+desktop.png" alt="">
+				<div class="row col-equal-height">
+					<div class="small-3 small-offset-1 columns">
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/list.png">
+						</div>
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/text.png"><br><br>
+							<a href="register" ><button class="full-width button-2">Aqui</button></a>
+						</div>
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/mailship.png">
+						</div>
+
+					</div>
+					<div class="small-7 small-offset-1 right columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section4-destop.png" alt="">
+					</div>
+				</div>
+
 			</section>
 			<section class="show-for-tablet-only">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section1+tablet.png" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section2+tablet.png" alt="">
 				<div class="row">
 					<div class="small-4 columns">
-						<button class="full-width button-1">Asesórate</button>
+						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-2">Intercambia</button>
+						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-3">Cotiza</button>
+						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
 					</div>
 				</div>
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Desktop.png" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section3+tablet.png" alt="">
+				<div class="row col-equal-height">
+					<div class="small-3 small-offset-1 columns">
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/list.png">
+						</div>
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/text.png"><br><br>
+							<a href="register" ><button class="full-width button-2">Aqui</button></a>
+						</div>
+						<div class="small-12">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/mailship.png">
+						</div>
+
+					</div>
+					<div class="small-7 small-offset-1 right columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section4-destop.png" alt="">
+					</div>
+				</div>
 			</section>
 			<section class="show-for-mobile-only">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section1+mobile.png" alt="">
 				<div class="row">
 					<div class="small-4 columns">
-						<button class="full-width button-1">Asesórate</button>
+						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-2">Intercambia</button>
+						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
 					</div>
 					<div class="small-4 columns">
-						<button class="full-width button-3">Cotiza</button>
+						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
 					</div>
 				</div>
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section+Comovamos+Mobile.png" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/section2+mobile.png" alt="">
+				<div class="row col-equal-height">
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/img1.png" alt="">
+					<div class="mobile-2 columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/img2.png" alt="">
+					</div>
+					<div class="mobile-10 columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/img3.png" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/img4.png" alt="">
+						<a href="register" ><button class="button-2">Aqui</button></a>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/img5.png" alt="">
+					</div>
+				</div>
 			</section>
 
 		</div>

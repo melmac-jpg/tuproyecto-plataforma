@@ -10,8 +10,9 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-
-		@include('public.landing.institutions.tureto.header')
+		{{-- Header --}}
+		@include('public.landing.header')
+	
 		@include('public.landing.institutions.tureto.banner')
 
 
