@@ -18,9 +18,9 @@ ProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index','showUrl']]);
-        $this->middleware('subscription', ['except' => ['index']]);
-        $this->middleware('intended', ['only' => ['index', 'showUrl']]);
+        $this->middleware('auth', ['except' => ['index','showUrl']]);    	
+		$this->middleware('subscription', ['only' => ['create', 'showUrl']]);
+		$this->middleware('intended', ['only' => ['index', 'showUrl']]);
     }
 
 	/**

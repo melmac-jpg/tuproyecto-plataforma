@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, SendEmail, URL;
 
-use App\Usuario, App\Estado, App\Like, App\PuntoUsuario, App\Entidad, App\Recurso, App\RegistroSesion;
+use App\Usuario, App\Estado,  App\Voto, App\Like, App\PuntoUsuario, App\Entidad, App\Recurso, App\RegistroSesion;
 
 class VotoController extends Controller
 {
@@ -64,7 +64,7 @@ class VotoController extends Controller
                     $dataUser = Usuario::find($objResource->codigo_usuario);
                 }
 
-                if($request->has('email')) {                    
+                if($request->has('email')) {
                     if(Usuario::validateMailtoVote($request->input('email'))){
                         $user = Usuario::getUserMail($request->input('email'));
                         if(!$user instanceof Usuario){
@@ -91,11 +91,11 @@ class VotoController extends Controller
                         // Commit Transaction
                         DB::commit();
                         return response()->json(['success' => true, 'requestPost' => true, 'message' => Lang::get('vote.email.success', ['user' => $data['_to_name'], 'mail' => $data['_to']])]);
-                    }else{                        
-                        DB::rollback();                                                
+                    }else{
+                        DB::rollback();
                         return response()->json(['success' => false, 'requestPost' => true, 'errors' => 'No se permite las votaciones con cuentas de correo temporal']);
-                    }                                       
-               	}                
+                    }
+               	}
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
@@ -224,7 +224,19 @@ class VotoController extends Controller
 
     // View of verify vote
 
-    public function verify() {
-        return view('core.project.vote.verify');
+    public function verify(Request $request, $id) {
+		$data = $request->all();
+		// Decrypt src-params
+		list($codigo_voto) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_voto|| !is_numeric($codigo_voto)) {
+			abort(403);
+		}
+
+		$voto = Voto::buildVoto( Voto::find($codigo_voto));
+		$entidad = Usuario::select('usuario.nombre_usuario','usuario.nickname_usuario')->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', 'usuario.codigo_usuario')
+		->where('usuario_institucion.codigo_usuario_institucion', '=', $voto->codigo_usuario_institucion)->first();
+
+
+        return view('core.project.vote.verify', compact('voto','entidad'));
     }
 }

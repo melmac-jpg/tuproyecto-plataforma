@@ -226,6 +226,7 @@ class Curso extends Model {
 		if($typeCourse == 'coursesNoted' || $typeCourse == 'webinarsNoted' || $typeCourse == 'lecturesNoted'){
    			$query->orderBy('curso_institucion.contador_inscritos','desc');
 		}else{
+			$query->orderBy('curso.orden_curso', 'asc');
 			$query->orderBy('curso.fecha_registro_curso', 'desc');
 		}
 		$data = $query->skip(isset($filters['offset']) && !empty($filters['offset']) ? $filters['offset'] : '')->take($filters['limit'])->get();

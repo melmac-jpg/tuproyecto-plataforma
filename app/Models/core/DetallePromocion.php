@@ -16,7 +16,7 @@ class DetallePromocion extends Model
 	protected $primaryKey = 'codigo_detalle_promocion';
 
     public $timestamps = false;
-    
+
     public static function detailPromotionByProduct(array $filters = [])
     {
         $query = DetallePromocion::query();
@@ -29,6 +29,8 @@ class DetallePromocion extends Model
         if(isset($filters['codigo_promocion']) && !empty($filters['codigo_promocion'])){
             $query->where('promocion.codigo_promocion', '<>', $filters['codigo_promocion']);
         }
+
+        $query->where('detalle_promocion.codigo_estado', Estado::getState('active'));
 
         return $query->first();
     }

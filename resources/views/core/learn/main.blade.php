@@ -175,9 +175,9 @@
 											{{-- webinars content main filters --}}
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
-													<label>Precio</label><br><br>
-													<input id="payment-webinars" type="checkbox"><label for="payment-webinars">De pago</label><br><br>
-													<input id="free-webinars" type="checkbox"><label for="free-webinars">Gratis</label>
+													<label>{{ transtp('learn.filter.title') }}</label><br><br>
+													<input id="payment-webinars" type="checkbox"><label for="payment-webinars">{{ transtp('learn.payment') }}</label><br><br>
+													<input id="free-webinars" type="checkbox"><label for="free-webinars">{{ transtp('learn.free') }}</label>
 												</form>
 											</div>
 											{{-- webinars content main items --}}
@@ -209,9 +209,9 @@
 											{{-- lectures content main filters --}}
 											<div class="large-2 mobile-12 columns filters"><br>
 												<form action="" id="form-filter-courses" name="form-filter-courses">
-													<label>Precio</label><br><br>
-													<input id="payment-lectures" type="checkbox"><label for="payment-lectures">De pago</label><br><br>
-													<input id="free-lectures" type="checkbox"><label for="free-lectures">Gratis</label>
+													<label>{{ transtp('learn.filter.title') }}</label><br><br>
+													<input id="payment-lectures" type="checkbox"><label for="payment-lectures">{{ transtp('learn.payment') }}</label><br><br>
+													<input id="free-lectures" type="checkbox"><label for="free-lectures">{{ transtp('learn.free') }}</label>
 												</form>
 											</div>
 											{{-- lectures content main items --}}
@@ -245,8 +245,8 @@
 												<div class="large-2 mobile-12 columns filters"><br>
 													<form action="" id="form-filter-courses" name="form-filter-courses">
 														<label>Precio</label><br><br>
-														<input id="payment-mycourses" type="checkbox"><label for="payment-mycourses">De pago</label><br><br>
-														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">Gratis</label>
+														<input id="payment-mycourses" type="checkbox"><label for="payment-mycourses">{{ transtp('learn.payment') }}</label><br><br>
+														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">{{ transtp('learn.free') }}</label>
 													</form>
 												</div>
 												{{-- mycontent content main items --}}
@@ -296,7 +296,7 @@
                     <p class="text-xmd category-list-item bold-text light-text ellipsis is-truncated"><%- nombre_categoria_curso %></p>
                     <div class="bottom-item-list no-border">
                         <div class="foot-info-mask">
-                            <% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
+                            <% if( curso_gratis ) { %><span class="text-md dark-text">{{ transtp('learn.freecourse') }}</span><% } %>
                         </div>
                     </div>
                 </div>
@@ -410,9 +410,9 @@
 							<strong><%- nombre_categoria_curso%></strong>
 							<hr>
 							<% if(curso_gratis) { %>
-								<span class="course-price dark-text">Gratis</span>
+								<span class="course-price text-md dark-text">{{ transtp('learn.freecourse') }}</span>
 							<% }else{ %>
-								<span class="course-price dark-text">$ <%- precio_curso%></span>
+								<span class="course-price text-md dark-text">$ <%- precio_curso%></span>
 							<% } %>
 
 							@if(Auth::check())
@@ -809,20 +809,7 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-			<video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto">
-				<source type="video/vimeo" src="<%- src %>" />
-				<object class="" type="application/x-shockwave-flash"
-					data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
-					<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
-					<param name="allowfullscreen" value="true" />
-					<param name="allowScriptAccess" value="always">
-					<param name="allowNetworking" value="all">
-					<param name="wmode" value="opaque">
-					<param name="bgcolor" value="#000000">
-					<param name="flashvars" value="" />
-					{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
-				</object>
-			</video>
+		<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 		<% } %>
 	</script>
 	{{-- Item course theme class list --}}

@@ -275,12 +275,20 @@
 								</li>
 							</ul>
 							<ul class="social-box-icons">
-								<li class="no-wrap">
-									<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
-									<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
-									<span class="data-count-likes text-xsm"><%- contador_like %></span>
-									</a>
-								</li>
+								@if(App\RegistroSesion::getVotation())
+									<li class="no-wrap">
+										<i class="mdi mdi-vote  vcenter mdi-16"></i>
+										<span class="text-xsm"> <%- contador_votos %> </span>
+										</a>
+									</li>
+								@else
+									<li class="no-wrap">
+										<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+										<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
+										<span class="data-count-likes text-xsm"><%- contador_like %></span>
+										</a>
+									</li>
+								@endif
 							</ul>
 						</li>
 					</ul>
@@ -527,8 +535,12 @@
 									</li>
 									@if (App\RegistroSesion::getVotation())
 										<li>
+											<span class="item-basic-profile text-sm">
+												<i class="mdi mdi-vote  vcenter mdi-21 gutter-right  gray-base-text"></i>
+												<em><%- contador_votos %></em>
+											</span>
 											<div class="text-left">
-												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar</button>
+												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar </button>
 											</div>
 										</li>
 									@endif

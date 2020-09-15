@@ -84,7 +84,7 @@ app || (app = {});
 
 			var _this = this,
 			attributes = this.model.toJSON();
-			console.log('Attributes Template', attributes);
+			// console.log('Attributes Template', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -112,7 +112,8 @@ app || (app = {});
 		renderInfoProject: function () {
 
 			var attributes = this.modelProject.toJSON();
-
+			attributes.visibilidad_aplicacion = this.model.get('visibilidad_aplicacion');
+			// console.log(attributes);
 			this.$('#info-project-evaluation').html( this.templateProject(attributes) );
 
 			if( this.modelProject.changed.codigo_entidad !== undefined ) {

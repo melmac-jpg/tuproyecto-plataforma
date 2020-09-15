@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Entidad, App\Ciudad, App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -55,6 +55,24 @@ class Innpulsa
 	public static $final_evaluation_empresarios = 113;
 
 	public static $evaluation_aldea_20 = 22;
+
+	public static $evaluation_aldea_20_moment_3 = 23;
+
+	public static $evaluation_aldea_20_moment_4 = 24;
+
+	public static function getRegion__Moment_Four__Aldea20($type) {
+		switch($type) {
+			case 'bajo':
+				return 3;
+			break;
+			case 'medioBajo':
+				return 2;
+			break;
+			case 'medio':
+				return 1;
+			break;
+		}
+	}
 
 	/**
 	 * Custom actions send mail challenge.
@@ -113,6 +131,39 @@ class Innpulsa
 			$data = [];
 			$data['_subject'] = trans('innpulsa.mail.subject');
 			$data['_template'] = 'emails.custom.empodera2020.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public function notificationAldea20($job, $parameters)
+	{
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.innpulsa.aldea20';
 			$data['_to'] = $user->correo_electronico;
 			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];
@@ -200,7 +251,7 @@ class Innpulsa
 	public static function aldeaReport(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
         $report = new \stdClass();
-        
+
         switch ($userSurvey->codigo_encuesta) {
 			case self::$challenge:
 				// Empresa
@@ -228,7 +279,7 @@ class Innpulsa
                 return $report;
 			break;
 		}
-		
+
 		// Financiero
 		// $report->cash_flow = self::getCashFlow($answers);
 		// @$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
@@ -237,7 +288,7 @@ class Innpulsa
 		// $report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
 		// $report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
 		// $report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
-		
+
 	}
 
 	public static function getResultGeneral(Collection $answers, UsuarioEncuesta $userSurvey, $report)
@@ -245,30 +296,30 @@ class Innpulsa
 		$result = new \stdClass();
 		$texto_respuesta = '';
         $texto_carta = '';
-        
+
         switch ($userSurvey->codigo_encuesta) {
             case Innpulsa::$challenge:
                 $general_program_challenge = self::$program_challenge;
-                $general_stage_challenge = self::$stage_challenge;                
+                $general_stage_challenge = self::$stage_challenge;
                 $general_stage_challenge_1_2 = self::$stage_challenge_1_2;
-                
-                $validacion_comercial_1 = 1256; 
+
+                $validacion_comercial_1 = 1256;
                 $validacion_comercial_2 = 1667;
 
-                $validacion_venta_1 = 1395; 
+                $validacion_venta_1 = 1395;
                 $validacion_venta_2 = 1851;
                 $validacion_venta_3 = 1258;
                 $validacion_venta_4 = 1259;
-                $validacion_venta_5 = 1260;                
+                $validacion_venta_5 = 1260;
             break;
             case Innpulsa::$challenge_empodera:
                 $general_program_challenge = self::$program_challenge_empodera;
-                $general_stage_challenge = self::$stage_challenge_empodera;                
+                $general_stage_challenge = self::$stage_challenge_empodera;
                 $general_stage_challenge_1_2 = self::$stage_challenge_empodera_1_2;
-                
+
                 $validacion_comercial_1 = 2817;
                 $validacion_comercial_2 = '';
-                
+
                 $validacion_venta_1 = 2878;
                 $validacion_venta_2 = '';
                 $validacion_venta_3 = 2875;
@@ -381,7 +432,7 @@ class Innpulsa
 						</li>
 					</ul>
 				</div>'
-			);            
+			);
 
 			// Validacion comercial
 			if($answers->where('question_id', $validacion_comercial_1)->first()->option_code_y == $validacion_comercial_2)
@@ -1331,7 +1382,7 @@ class Innpulsa
 	}
 
 	public static function averageGroup(GrupoItemEval $group, RegistroFaseUsuario $register)
-	{        
+	{
 		switch ($group->codigo_grupo_item_eval) :
 		    // Evaluacion reto 1.2
 		    case GrupoItemEval::getGroup('average_differential'):
@@ -1462,8 +1513,8 @@ class Innpulsa
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 10) * 100);
             break;
-            
-            // Evaluacion 1.2 Empodera            
+
+            // Evaluacion 1.2 Empodera
 		    case GrupoItemEval::getGroup('average_differential_empodera'):
 			    $query = RespuestaEncuesta::query();
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
@@ -1539,7 +1590,7 @@ class Innpulsa
 		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        return $query->sum('puntaje_opcion_encuesta');
             break;
-            
+
 			default:
 				return null;
 			break;
@@ -1601,6 +1652,84 @@ class Innpulsa
 				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 10) * 100);
 		    break;
+
+			default:
+				return null;
+			break;
+		endswitch;
+	}
+
+	public static function generalAverageGroupAldea2020(GrupoItemEval $group, RegistroFaseUsuario $register) {
+
+		switch ($group->codigo_grupo_item_eval) :
+		    // Evaluacion reto 2 Aldea 2020
+		    case GrupoItemEval::getGroup('innovation_component'):
+				$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('innovation_component'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) * 0.32) * 10);
+		    break;
+
+		    case GrupoItemEval::getGroup('market_2020'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market_2020'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+				return round((($query->sum('valor_opc_eval_pregunta')/3 )*0.11)*10);
+		    break;
+
+		    case GrupoItemEval::getGroup('enterprising_team_2020'):
+				$query = ResultadoEvaluacionEmprendimiento::query();
+				$query->select(
+					DB::raw("SUM(CASE WHEN item_evaluacion_emprendimiento.codigo_item_evaluacion = 182 THEN valor_opc_eval_pregunta*0.10*10 ELSE valor_opc_eval_pregunta*0.05*10 END)/3 as valor_opc_eval_pregunta")
+				);
+				$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team_2020'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+				return round( $query->first()->valor_opc_eval_pregunta);
+		    break;
+
+		    case GrupoItemEval::getGroup('objetives'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('objetives'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.12) * 100)/12);
+		    break;
+
+			case GrupoItemEval::getGroup('recomendations'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 24);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('recomendations'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
+				return round( ( (($query->sum('valor_opc_eval_pregunta') / 3) * 0.08) * 100)/8);
+			break;
 
 			default:
 				return null;
@@ -1683,10 +1812,10 @@ class Innpulsa
 	 * Custom scoring Aldea 20
 	 */
 
-	public static function date__4283_aldea20($usuario) {
+	public static function date__4284_aldea20($usuario) {
 		$query = RespuestaEncuesta::query();
 		$query->select('texto_respuesta_encuesta');
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4283);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4284);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 
@@ -1760,12 +1889,12 @@ class Innpulsa
 		$scoring__4342 = self::getScoring__4342__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4373 = self::getScoring__4373__Aldea20($userSurvey->codigo_usuario_encuesta);
 		$scoring__4392 = self::getScoring__4392__Aldea20($userSurvey->codigo_usuario_encuesta);
-		$date__4283 = self::date__4283_aldea20($userSurvey->codigo_usuario_encuesta);
-		if ($date__4283 != null) {
-			$date_response = new DateTime($date__4283->texto_respuesta_encuesta);
+		$date__4284 = self::date__4284_aldea20($userSurvey->codigo_usuario_encuesta);
+		if ($date__4284 != null) {
+			$date_response = new DateTime($date__4284->texto_respuesta_encuesta);
 			$today = new DateTime();
 			$diff__years = $today->diff($date_response);
-			if ($diff__years->y > 1 || $diff__years->y < 7) {
+			if ($diff__years->y >= 1 && $diff__years->y <= 7) {
 				$scoring_date = 10;
 			}
 		}
@@ -1868,7 +1997,7 @@ class Innpulsa
 			$total = $total + $venta->value;
 		}
 		return $total;
-		
+
 	 }
 
 	 public static function getScoringPeriodoVentasEmpodera2020($user) {
@@ -1895,14 +2024,14 @@ class Innpulsa
 			$scoring_sales = -30;
 		}
 		$respuesta_fecha = Innpulsa::getScoringFechaEmpodera2020($userSurvey->codigo_usuario)->value;
-		
+
 		$fecha_constitucion = new DateTime($respuesta_fecha);
 		$hoy = new DateTime();
 		$annos = $hoy->diff($fecha_constitucion);
-		
+
 		if($annos->y >= 7) {
 			$scoring_fecha_constitucion = -30;
-		}		
+		}
 
 		$query = RespuestaEncuesta::query();
 		$query->select(
@@ -1910,16 +2039,16 @@ class Innpulsa
                 SUM(
                     COALESCE(puntaje_respuesta_encuesta, 0) +
                     (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4248 AND respuesta_encuesta.codigo_opcion_encuesta = 6974
-						THEN 
-							5			
-						ELSE 
-							0 
+						THEN
+							5
+						ELSE
+							0
 					END) +
                     (CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6943
 						THEN
 							10
-						ELSE 
-							( 
+						ELSE
+							(
 								CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4234 AND respuesta_encuesta.codigo_opcion_encuesta = 6941
 								THEN 5
 								ELSE 0
@@ -1927,40 +2056,40 @@ class Innpulsa
 							)
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4246 AND respuesta_encuesta.codigo_opcion_encuesta = 6972
-						THEN 
-							5			
-						ELSE 
-							0 
+						THEN
+							5
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4209 AND respuesta_encuesta.codigo_opcion_encuesta != 6886
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4210 AND respuesta_encuesta.codigo_opcion_encuesta != 6889
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4212 AND respuesta_encuesta.codigo_opcion_encuesta != 6890
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4215 AND respuesta_encuesta.codigo_opcion_encuesta != 6897
-						THEN 
-							-15			
-						ELSE 
-							0 
+						THEN
+							-15
+						ELSE
+							0
 					END) +
 					(CASE WHEN pregunta_encuesta.codigo_pregunta_encuesta = 4216 AND respuesta_encuesta.texto_respuesta_encuesta::integer <= 1
-						THEN 
-							-30			
-						ELSE 
-							0 
+						THEN
+							-30
+						ELSE
+							0
 					END)
                 ) AS total_evaluation
             ')
@@ -1975,7 +2104,7 @@ class Innpulsa
 	}
 
 	public static function validateAssignPhaseTwoEmpodera2020(UsuarioEncuesta $userSurvey){
-		
+
 		$score = $userSurvey->puntaje_total_encuesta;
 
 		if($score >= 0){
@@ -1984,20 +2113,20 @@ class Innpulsa
 			$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->where('codigo_convocatoria',Innpulsa::$program_challenge_empodera_2020)->first();
 			$fase = RegistroFaseUsuario::where('codigo_registro_convocatoria',$registro_convocatoria->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('empodera2020_register'))->first();
 
-			if($fase instanceof RegistroFaseUsuario){				
+			if($fase instanceof RegistroFaseUsuario){
 
 				$juries = collect([352236,360448]);
 
 				// Insert Assignment
-				$assignment = new AsignacionJurado;				
-				$assignment->codigo_usuario =  $juries->random();				
+				$assignment = new AsignacionJurado;
+				$assignment->codigo_usuario =  $juries->random();
 				$assignment->codigo_estado = Estado::getState('active');
 				$assignment->fecha_asignacion_jurado = date('Y-m-d');
 				$assignment->hora_asignacion_jurado = date('H:i:s');
 				$assignment->codigo_registro_fase_usuario = $fase->codigo_registro_fase_usuario;
-				$assignment->save();				
+				$assignment->save();
 			}
-		}		
+		}
 	}
 
 	/**
@@ -2110,7 +2239,7 @@ class Innpulsa
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
+        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
         return $query->first()->total_evaluation;
     }
 
@@ -2225,10 +2354,96 @@ class Innpulsa
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
 	}
 
+		/**
+	 * Custom keys moment 4.
+	 */
+	public static function keysMomentFour__Aldea20(RegistroFaseUsuario $register)
+	{
+		$register_moment_3 = RegistroFaseUsuario::where('codigo_registro_convocatoria', $register->codigo_registro_convocatoria)->where('codigo_fase', Fase::getIdPhase('moment_3__Aldea20'))->first();
+		$score_moment_3 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register_moment_3->codigo_registro_fase_usuario)->first();
+		$total_moment_3 = $score_moment_3 instanceof PuntajeRegistroFase ? round(($score_moment_3->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$score_moment_4 = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+		$total_moment_4 = $score_moment_4 instanceof PuntajeRegistroFase ? round(($score_moment_4->valor_puntaje_registro_fase * 0.50), 2) : 0;
+		$getCity = Innpulsa::getCityOfEntrepreneurship($register->codigo_usuario);
+		$scoreCity = $getCity instanceof RespuestaEncuesta ? Innpulsa::getScore__4287__aldea20($getCity->texto_respuesta_encuesta) : 0;
+		$getCIIU = Innpulsa::getCIIU($register->codigo_usuario);
+
+		$total = 0;
+		$score = 0;
+		$total = round(($total_moment_3 + $total_moment_4 + $scoreCity + $getCIIU), 2);
+
+		if($total >= 70 && $total <= 75) {
+			$score = doubleval('20000000');
+		}
+
+		if($total >= 75 && $total <= 79) {
+			$score = doubleval('40000000');
+		}
+
+		if($total >= 80 && $total <= 100) {
+			$score = doubleval('60000000');
+		}
+
+		return $score;
+	}
+
+	public static function getCIIU($user) {
+		$entidad = Entidad::select('sector_interes.codigo_sector_interes', 'nombre_sector_interes')->where('codigo_usuario', $user)->join('core.sector_interes', 'sector_interes.codigo_sector_interes', '=', 'entidad.codigo_sector_interes')->first();
+		$query = $entidad instanceof Entidad ? SectorInteres::find($entidad->codigo_sector_interes) : null;
+
+		$score = 0;
+		if ($query instanceof SectorInteres) {
+			if($query->ciiu_economia_naranja) {
+				$score = 3;
+			}
+		}
+
+		return $score;
+	}
+
+	public static function getCityOfEntrepreneurship($user) {
+		$userSurvey = UsuarioEncuesta::where('codigo_usuario', $user)->where('codigo_encuesta', 126)->first();
+		if(!$userSurvey instanceof UsuarioEncuesta) {
+			abort(404);
+		}
+
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.texto_pregunta_encuesta', DB::raw("CONCAT(ciudad.nombre_ciudad, ' - ', ciudad.distrito_ciudad) as respuesta"), 'respuesta_encuesta.texto_respuesta_encuesta');
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.ciudad', 'ciudad.codigo_ciudad', '=', DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'));
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4287);
+		$data = $query->first();
+
+		return $data;
+	}
+
+	public static function getScore__4287__aldea20($city) {
+		$city = Ciudad::find((int)$city);
+
+		$score = 0;
+		switch ($city->indice_innovacion) {
+			case Innpulsa::getRegion__Moment_Four__Aldea20('bajo'):
+				$score = 5;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medioBajo'):
+				$score = 3;
+			break;
+			case Innpulsa::getRegion__Moment_Four__Aldea20('medio'):
+				$score = 2;
+			break;
+			default:
+				$score = 0;
+			break;
+		}
+
+		return $score;
+	}
+
 	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
 	{
 		if( count($assignmentMembers) > 0 ){
-                
+
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
@@ -2241,7 +2456,7 @@ class Innpulsa
 				SendEmail::notification($data);
 			}
         }else{
-            
+
 			// Send notification
 			$data = [];
 			$data['_template'] = 'emails.marketplace.agreementconfirm';
@@ -2367,10 +2582,10 @@ class Innpulsa
 			$join->on('detalle_voucher.codigo_detalle_voucher', '=', 'consumo_voucher.codigo_detalle_voucher')
 				->where('consumo_voucher.codigo_compra', '=', $purchase->codigo_compra);
 		});
-        
+
 		return $query->first();
     }
-    
+
     public static function scoreChallengeEmpodera_1(UsuarioEncuesta $userSurvey)
 	{
 		$query = RespuestaEncuesta::query();
@@ -2424,7 +2639,7 @@ class Innpulsa
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         return $query->first()->total_evaluation;
     }
-    
+
     public static function validFirstChallengeEmpodera(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
@@ -2484,7 +2699,7 @@ class Innpulsa
 		}
 		return $response;
 	}
-	
+
 	// public static function validFirstChallengeEmpodera2020(UsuarioEncuesta $userSurvey, $request)
 	// {
 	// 	$response = new \stdClass();
@@ -2508,41 +2723,41 @@ class Innpulsa
 	// 		if(isset($request['pregunta_4209_opcion']) && ($request['pregunta_4209_opcion'] == '' || $request['pregunta_4209_opcion'] != 6886)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Estar legalmente constituido en Colombia como persona jurídica ante una Cámara de Comercio o quien haga sus veces.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4210_opcion']) && ($request['pregunta_4210_opcion'] == '' || $request['pregunta_4210_opcion'] != 6889)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para personas juridicas";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
-			
+
 	// 		$fecha_constitucion = new DateTime($request['pregunta_4211']);
 	// 		$hoy = new DateTime();
 	// 		$annos = $hoy->diff($fecha_constitucion);
-			
+
 	// 		if($annos->y >= 7) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener menos de 7 años de operación comercial, es decir, de haber iniciado ventas.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4212_opcion']) && ($request['pregunta_4212_opcion'] == '' || $request['pregunta_4212_opcion'] != 6890)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El programa esta diseñado para empresas registradas en Colombia";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4214_opcion']) && ($request['pregunta_4214_opcion'] == '' || ($request['pregunta_4214_opcion'] != 6894 && $request['pregunta_4214_opcion'] != 6895))) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4215_opcion']) && ($request['pregunta_4215_opcion'] == '' || $request['pregunta_4215_opcion'] != 6897)) {
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: El líder del emprendimiento debe tener dedicación completa al emprendimiento.";
-	// 			return $response;		
+	// 			return $response;
 	// 		}
 
 	// 		if(isset($request['pregunta_4216']) && (trim($request['pregunta_4216']) == '' || trim($request['pregunta_4216']) <= 1)) {
@@ -2555,11 +2770,11 @@ class Innpulsa
 	// 		$lider = $request['pregunta_4217_opcion_6923_campo_6915'];
 	// 		$integrante_1 = $request['pregunta_4217_opcion_6923_campo_6916'];
 	// 		$integrante_2 = $request['pregunta_4217_opcion_6923_campo_6917'];
-	// 		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];		
+	// 		$integrante_3 = $request['pregunta_4217_opcion_6923_campo_6918'];
 
 	// 		if($lider==32){
 	// 			$numero_mujer++;
-	// 		}		
+	// 		}
 	// 		if($integrante_1==32){
 	// 			$numero_mujer++;
 	// 		}
@@ -2580,19 +2795,19 @@ class Innpulsa
 	// 		$ventas_ano_2 = $request['pregunta_4218_opcion_6922_campo_6920'];
 	// 		$ventas_ano_3 = $request['pregunta_4218_opcion_6922_campo_6921'];
 
-	// 		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;				
+	// 		$ventas_totales = $ventas_ano_1+$ventas_ano_2+$ventas_ano_3;
 
 	// 		if($ventas_totales <= 0){
 	// 			$response->success = false;
 	// 			$response->data = "Actualmente no cumple con el siguiente criterio para avanzar en el programa: Tener tracción comercial (ventas) al momento de la postulación.";
 	// 			return $response;
 	// 		}
-	// 	}	
+	// 	}
 	// 	return $response;
     // }
 
     public static function scoreChallengeEmpodera_1_2(RegistroFaseUsuario $register)
-	{        
+	{
 		// Scoring reto 1.2 empodera
 		$query = RegistroFaseUsuario::query();
     	$query->select(
@@ -2698,11 +2913,11 @@ class Innpulsa
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);        
+        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
         return $query->first()->total_evaluation;
 	}
-	
-	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {	
+
+	public static function changePhaseFour(UsuarioEncuesta $userSurvey) {
 
 		$query = RespuestaEncuesta::query();
 		$query->select('respuesta_encuesta.codigo_respuesta_encuesta as value');
@@ -2722,14 +2937,14 @@ class Innpulsa
 			$detalle_voucher = DetalleVoucher::where('codigo_usuario',$userSurvey->codigo_usuario)->first();
 			$codigo_registro_fase_usuario = $detalle_voucher->codigo_registro_fase_usuario; // reto tres
 			$fase = RegistroFaseUsuario::find($codigo_registro_fase_usuario);
-			
+
 			$dataUser = Usuario::find($userSurvey->codigo_usuario);
 			// modificar la fase actual
 
 			$phase_4 = Fase::find( Fase::getIdPhase('four_challenge') );
-					
+
 			if($fase instanceof RegistroFaseUsuario){
-	
+
 				$register = new RegistroFaseUsuario;
 				$register->codigo_fase = $phase_4->codigo_fase;
 				$register->codigo_usuario = $fase->codigo_usuario;
@@ -2755,12 +2970,883 @@ class Innpulsa
 				$data['_inst'] = Institucion::getInstitution('innpulsa');
 				$data['url_action'] = sprintf('/encuesta/aplicar/aldea-reto4/%s?url_fase=%s', TuProyecto::encryptSrcParams([$fase->codigo_usuario]), $phase_4->url_fase);
 				SendEmail::notification($data);
-			}			
+			}
 		}else {
 			$answer_invest = 0;
 		}
 
 		return $answer_invest;
-	 }
+	}
 
+	// Innovacion
+
+	public static function getResponseEvaluationAldea20__three__moment__innovacion($register, $title){
+		$query = RespuestaEncuesta::query();
+		switch($title) {
+			case 'propiedad':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4357 AND respuesta_encuesta.codigo_opcion_encuesta = 7207 THEN 0.5 ELSE 0.0 END  ) as propiedad_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4357);
+			break;
+			case 'motivo':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4389 AND respuesta_encuesta.codigo_opcion_encuesta IN (7320, 7319, 7318)
+					THEN 0.0
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4389 AND respuesta_encuesta.codigo_opcion_encuesta IN (7315, 7317)
+						THEN 0.30
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4389 AND respuesta_encuesta.codigo_opcion_encuesta = 7314
+							THEN
+								0.75
+							ELSE
+								1.50
+							END
+							)
+						END
+						)
+					END  ) as motivo_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4389);
+			break;
+			case 'tipo';
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta IN (7137, 7138)
+				THEN 0.0
+				ELSE
+					( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7139
+					THEN 0.80
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7140
+						THEN 1.20
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7141
+							THEN 1.60
+							ELSE 2.00
+							END )
+						END )
+					END )
+				END  ) as tipo_score'));
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4334);
+			break;
+		}
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
+
+	public static function Calificacion__Aldea20__three_moment__innovacion($register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->select(
+			'opc_eval_pregunta.nombre_opc_eval_pregunta', 'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion',
+			'opc_eval_pregunta.valor_opc_eval_pregunta as total_scoring',
+			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')	) as nombre_usuario")
+		);
+
+		// Get items
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=','resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+		// Get user information
+		$query->leftJoin('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.persona', 'persona.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+
+		$query->where('asignacion_jurado.codigo_registro_fase_usuario', '=', $register);
+		$query->where('opc_eval_pregunta.codigo_grup_opc_eval_pregunta', '=', 81);
+		$query->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 174);
+
+		return $query->get();
+	}
+
+	// Escalabilidad
+
+	public static function getResponseEvaluationAldea20__three__moment__escalabilidad($register, $title){
+		$query = RespuestaEncuesta::query();
+		switch($title) {
+			case 'idioma':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4280 AND respuesta_encuesta.codigo_opcion_encuesta = 7033 THEN 1.0 ELSE 0.0 END  ) as idioma_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4280);
+			break;
+			case 'metas':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4351 AND respuesta_encuesta.codigo_opcion_encuesta IN (7198, 7197)
+					THEN 0.0
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4351 AND respuesta_encuesta.codigo_opcion_encuesta IN (7200, 7201, 7202)
+						THEN 1.00
+						ELSE 0.50
+						END
+						)
+					END  ) as metas_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4351);
+			break;
+			case 'tipo';
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta IN (7137, 7138)
+				THEN 0.0
+				ELSE
+					( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7139
+					THEN 0.80
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7140
+						THEN 1.20
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4334 AND respuesta_encuesta.codigo_opcion_encuesta = 7141
+							THEN 1.60
+							ELSE 2.00
+							END )
+						END )
+					END )
+				END  ) as tipo_score'));
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4334);
+			break;
+		}
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
+
+	public static function Calificacion__potential__Aldea20__three_moment__equipo($register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->select(
+			'opc_eval_pregunta.nombre_opc_eval_pregunta', 'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion',
+			DB::raw('( CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 302 OR evaluacion_item_emprendimiento.valor_evaluacion_item = 303
+			THEN 0
+			ELSE
+				( CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 304
+				THEN 1.5
+				ELSE
+					( CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 305
+					THEN 3
+					ELSE
+						( CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 306
+						THEN 4
+						ELSE 5
+						END)
+					END)
+				END)
+			END) as total_score'),
+			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')	) as nombre_usuario")
+		);
+
+		// Get items
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=','resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+		// Get user information
+		$query->leftJoin('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.persona', 'persona.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+
+		$query->where('asignacion_jurado.codigo_registro_fase_usuario', '=', $register);
+		$query->where('opc_eval_pregunta.codigo_grup_opc_eval_pregunta', '=', 83);
+		$query->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 176);
+
+		return $query->get();
+	}
+
+	// Traccion
+
+	public static function getResponseEvaluationAldea20__three__moment__traccion($register, $title) {
+		$query = RespuestaEncuesta::query();
+		switch($title) {
+			case 'alcance':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4330 AND respuesta_encuesta.codigo_opcion_encuesta = 7133
+					THEN 0.0
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4330 AND respuesta_encuesta.codigo_opcion_encuesta = 7134
+						THEN 0.45
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4330 AND respuesta_encuesta.codigo_opcion_encuesta = 7135
+							THEN 1.05
+							ELSE 1.50
+							END )
+						END)
+					END  ) as alcance_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4330);
+			break;
+			case 'cuentas':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4338 AND respuesta_encuesta.codigo_opcion_encuesta IN (7154, 7155)
+					THEN 0.0
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4338 AND respuesta_encuesta.codigo_opcion_encuesta IN (7156, 7160, 7158)
+						THEN 0.75
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4338 AND respuesta_encuesta.codigo_opcion_encuesta IN (7157, 7159)
+							THEN 1.50
+							END)
+						END
+						)
+					END  ) as cuentas_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4338);
+			break;
+			case 'estados';
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4339 AND respuesta_encuesta.codigo_opcion_encuesta = 7162
+				THEN 1.50
+				ELSE 0.0
+				END  ) as estados_score'));
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4339);
+			break;
+			case 'indicadores':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4367 AND respuesta_encuesta.codigo_opcion_encuesta IN (7215, 7218)
+					THEN 0.20
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4367 AND respuesta_encuesta.codigo_opcion_encuesta IN (7216, 7217, 7219)
+						THEN 1.00
+						END
+						)
+					END  ) as indicadores_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4367);
+			break;
+		}
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
+
+	// Equipo
+
+	public static function getResponseEvaluationAldea20__three__moment__equipo($register, $title) {
+		$query = RespuestaEncuesta::query();
+		switch($title) {
+			case 'laboral':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta',
+					DB::raw(DB::raw("( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 7
+					THEN 1.00
+					ELSE
+						( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 3 AND nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER < 6
+						THEN 0.50
+						ELSE 0.0
+						END)
+					END) as laboral_score"))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+				$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7637);
+				$query->where('respuesta_encuesta.cor_codigo_opcion_encuesta', '=', 7269);
+			break;
+			case 'riesgo':
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw(DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4381 AND respuesta_encuesta.codigo_opcion_encuesta = 7302
+					THEN 0.0
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4383 AND respuesta_encuesta.codigo_opcion_encuesta = 7304
+						THEN 0.10
+						ELSE
+							( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4384 AND respuesta_encuesta.codigo_opcion_encuesta = 7306
+							THEN 0.25
+							ELSE
+								( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4385 AND respuesta_encuesta.codigo_opcion_encuesta = 7308
+								THEN
+									0.40
+								ELSE
+									( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4387 AND respuesta_encuesta.codigo_opcion_encuesta = 7311
+									THEN 0.50
+									ELSE
+										( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4387 AND respuesta_encuesta.codigo_opcion_encuesta = 7310
+										THEN 0.50
+										END )
+									END )
+								END)
+							END)
+						END)
+					END  ) as riesgo_score'))
+				);
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4381, 4383, 4384, 4385, 4387]);
+			break;
+			case 'decisiones';
+				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+					DB::raw('( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4368 AND respuesta_encuesta.codigo_opcion_encuesta = 7220
+				THEN 0.0
+				ELSE
+					( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4368 AND respuesta_encuesta.codigo_opcion_encuesta = 7221
+					THEN 0.25
+					ELSE
+						( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4368 AND ( respuesta_encuesta.codigo_opcion_encuesta = 7222 OR respuesta_encuesta.codigo_opcion_encuesta = 7223 OR respuesta_encuesta.codigo_opcion_encuesta = 7224 )
+						THEN 0.50
+						END)
+					END)
+				END  ) as decisiones_score'));
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+				$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4368);
+			break;
+		}
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
+
+	public static function getSectorExprerienceAldea20__three__moment__equipo($register) {
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
+			DB::raw('respuesta_encuesta.texto_respuesta_encuesta::varchar(255)'));
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7264);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$data = $query->get();
+		$response = [];
+
+		foreach($data as $item) {
+			$response['texto_pregunta_encuesta'] = $item->texto_pregunta_encuesta;
+			$response['texto_opcion_encuesta'] = $item->texto_opcion_encuesta;
+			$response['texto_respuesta_encuesta'] = (int)$item->texto_respuesta_encuesta;
+
+			if ($item->texto_respuesta_encuesta > 3) {
+				$data = '1.00';
+				$response['sector_scoring'] = $data;
+
+				return $response;
+			} else {
+				$data = '0.0';
+				$response['sector_scoring'] = $data;
+			}
+		}
+
+		return $response;
+	}
+
+	public static function getEmprendorExprerienceAldea20__three__moment__equipo($register) {
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta', 'item_opcion_encuesta.nombre_item_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+		$query->leftJoin('core.item_opcion_encuesta', function($join) {
+			$join->on(DB::raw('item_opcion_encuesta.codigo_item_opcion_encuesta::varchar(255)'), '=', 'respuesta_encuesta.texto_respuesta_encuesta');
+		});
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7267);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$data = $query->get();
+		$response= [];
+
+		foreach($data as $item) {
+			$response['texto_pregunta_encuesta'] = $item->texto_pregunta_encuesta;
+			$response['texto_opcion_encuesta'] = $item->texto_opcion_encuesta;
+			$response['texto_respuesta_encuesta'] = $item->nombre_item_opcion_encuesta;
+
+			if ((int)$item->texto_respuesta_encuesta == 123 || (int)$item->texto_respuesta_encuesta == 124 || (int)$item->texto_respuesta_encuesta == 125) {
+				$data = '1.00';
+				$response['emprendor_scoring'] = $data;
+
+				return $response;
+			} else {
+				$data = '0.0';
+
+				$response['emprendor_scoring'] = $data;
+			}
+		}
+
+		return $response;
+	}
+
+	public static function getRolesAldea20__three__moment__equipo($register) {
+		$query = RespuestaEncuesta::query();
+		$query->select(DB::raw('COUNT(respuesta_encuesta.texto_respuesta_encuesta::INTEGER) as cantidad'));
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7263);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$query->whereIn(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::varchar(255)'), [108, 109, 116, 113]);
+		$data = $query->first();
+
+		if ($data->cantidad == 3) {
+			$score = '2.00';
+		} else if ($data->cantidad == 2) {
+			$score = '1.00';
+		} else {
+			$score = '0.0';
+		}
+
+		return $score;
+	}
+
+	public static function getGenderAldea20__three__moment__equipo($register) {
+		$query = RespuestaEncuesta::query();
+		$query->select(DB::raw('COUNT(respuesta_encuesta.texto_respuesta_encuesta::INTEGER) as gender'));
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
+		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7252);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$query->where(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::varchar(255)'), '=', '86');
+		$data = $query->first();
+
+		if ($data->gender >= 1 && $data->gender <= 2) {
+			$data = '1.00';
+		} else {
+			$data = '0.0';
+		}
+
+		return $data;
+	}
+
+	public static function Calificacion__Aldea20__three_moment__equipo($register) {
+		$query = ResultadoEvaluacionEmprendimiento::query();
+		$query->select(
+			'opc_eval_pregunta.nombre_opc_eval_pregunta', 'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion',
+			'opc_eval_pregunta.valor_opc_eval_pregunta as total_scoring',
+			DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')	) as nombre_usuario")
+		);
+
+		// Get items
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=','resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+		// Get user information
+		$query->leftJoin('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.persona', 'persona.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+
+		$query->where('asignacion_jurado.codigo_registro_fase_usuario', '=', $register);
+		$query->where('opc_eval_pregunta.codigo_grup_opc_eval_pregunta', '=', 84);
+		$query->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 177);
+
+		return $query->get();
+	}
+
+	public static function getScoring__Aldea20__Moment__Three(RegistroFaseUsuario $register) {
+		try {
+			$userSurvey = UsuarioEncuesta::select('usuario_encuesta.codigo_usuario_encuesta')->join('core.registro_convocatoria', 'registro_convocatoria.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta')->where('registro_convocatoria.codigo_registro_convocatoria', '=', $register->codigo_registro_convocatoria)->first();
+			if(!$userSurvey instanceof UsuarioEncuesta) {
+				abort(404);
+				Log::error(sprintf('%s:%s', 'Usuario Encuesta not found', $e->getMessage()));
+			}
+
+			// Innovacion
+			$propiedad_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'propiedad');
+			$motivo_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'motivo');
+			$tipo_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'tipo');
+			$calificacion_innovacion = Innpulsa::Calificacion__Aldea20__three_moment__innovacion($register->codigo_registro_fase_usuario);
+			$total_innovacion = ( ( isset($propiedad_innovacion->propiedad_score) ? $propiedad_innovacion->propiedad_score : 0 ) + ( isset($motivo_innovacion->motivo_score) ? $motivo_innovacion->motivo_score : 0 ) + ( isset($tipo_innovacion->tipo_score) ? $tipo_innovacion->tipo_score : 0 ) );
+
+			$total_cal_innovacion = 0;
+			if (count($calificacion_innovacion) > 0) {
+				foreach($calificacion_innovacion as $cal) {
+					$total_cal_innovacion = $total_cal_innovacion + $cal->total_scoring;
+				}
+			}
+
+			$total_innovacion = $total_innovacion + ($total_cal_innovacion * 0.6);
+			$total_innovacion_res = $total_innovacion * 0.3;
+
+			// Escalabilidad
+
+			$idioma_escalabilidad = Innpulsa::getResponseEvaluationAldea20__three__moment__escalabilidad($userSurvey->codigo_usuario_encuesta, 'idioma');
+			$metas_escalabilidad = Innpulsa::getResponseEvaluationAldea20__three__moment__escalabilidad($userSurvey->codigo_usuario_encuesta, 'metas');
+			$calificacion_escalabilidad = Innpulsa::Calificacion__potential__Aldea20__three_moment__equipo($register->codigo_registro_fase_usuario);
+			$total_escalabilidad = ( ( isset($idioma_escalabilidad->idioma_score) ? $idioma_escalabilidad->idioma_score : 0 ) + ( isset($metas_escalabilidad->metas_score) ? $metas_escalabilidad->metas_score : 0 ) );
+
+			$total_cal_escalabilidad = 0;
+			if (count($calificacion_escalabilidad) > 0) {
+				foreach($calificacion_escalabilidad as $cal) {
+					$total_cal_escalabilidad = $total_cal_escalabilidad + $cal->total_score;
+				}
+			}
+
+			$total_escalabilidad = $total_escalabilidad + ($total_cal_escalabilidad * 0.8);
+			$total_escalabilidad_res = $total_escalabilidad * 0.15;
+
+			 // Traccion
+
+			$alcance_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'alcance');
+			$cuentas_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'cuentas');
+			$estados_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'estados');
+			$indicadores_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'indicadores');
+			$total_traccion = ( ( isset($alcance_traccion->alcance_score) ? $alcance_traccion->alcance_score : 0 ) + ( isset($cuentas_traccion->cuentas_score) ? $cuentas_traccion->cuentas_score : 0 ) + ( isset($estados_traccion->estados_score) ? $estados_traccion->estados_score : 0 ) + ( isset($indicadores_traccion->indicadores_score) ? $indicadores_traccion->indicadores_score : 0 ) );
+			$total_traccion = $total_traccion * 0.1;
+
+			// Equipo
+			$experiencia_laboral_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'laboral');
+			$experiencia_sector_equipo = Innpulsa::getSectorExprerienceAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$experiencia_emprendedora_equipo = Innpulsa::getEmprendorExprerienceAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$roles_equipo = Innpulsa::getRolesAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$genero_equipo = Innpulsa::getGenderAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$riesgo_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'riesgo');
+			$decisiones_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'decisiones');
+			$calificacion_equipo = Innpulsa::Calificacion__Aldea20__three_moment__equipo($register->codigo_registro_fase_usuario);
+			$total_equipo = ( ( isset($experiencia_laboral_equipo->laboral_score) ? $experiencia_laboral_equipo->laboral_score : 0 ) + ( isset($experiencia_sector_equipo['sector_scoring']) ? $experiencia_sector_equipo['sector_scoring'] : 0 ) + ( isset($experiencia_emprendedora_equipo['emprendor_scoring']) ? $experiencia_emprendedora_equipo['emprendor_scoring'] : 0 ) + ( isset($roles_equipo) ? $roles_equipo : 0 ) + ( isset($genero_equipo) ? $genero_equipo : 0 ) + ( isset($riesgo_equipo->riesgo_score) ? $riesgo_equipo->riesgo_score : 0 ) + ( isset($decisiones_equipo->decisiones_score) ?  $decisiones_equipo->decisiones_score : 0 ) );
+
+			$total_cal_equipo= 0;
+			if (count($calificacion_equipo) > 0) {
+				foreach($calificacion_equipo as $cal) {
+					$total_cal_equipo = $total_cal_equipo + (int)$cal->total_scoring;
+				}
+			}
+
+			$total_equipo = $total_equipo + ($total_cal_equipo * 0.3);
+			$total_equipo_res = $total_equipo * 0.45;
+
+			$total_score = ( $total_equipo_res + $total_traccion + $total_escalabilidad_res + $total_innovacion_res );
+			$total_score_res = $total_score * 10;
+
+			return $total_score_res;
+		} catch (\Exception $e) {
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public static function getScoring__Aldea20__Moment__Four($result) {
+		// Get Items Evatualition
+		$query = ItemEvaluacionEmprendimiento::query();
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
+		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
+		$arItems = $query->get();
+
+		// Groups Item Evaluation
+		$query = GrupoItemEval::query();
+		$query->select('texto_comentario_documentador','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
+		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
+
+		$query->leftjoin('core.comen_documentador', function($join) use($result){
+			$join->on('comen_documentador.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval')
+				->where('comen_documentador.codigo_estado', '=', Estado::getState('active'))
+				->where('comen_documentador.codigo_registro_fase_usuario', '=', $result->codigo_registro_fase_usuario);
+        });
+
+		$query->where('codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval','texto_comentario_documentador');
+		$groups = $query->get();
+
+		$query = EvaluacionItemEmprendimiento::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', 'valor_evaluacion_item', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'));
+		$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
+		$query->leftJoin('core.opc_eval_pregunta', 'evaluacion_item_emprendimiento.valor_evaluacion_item', '=', 'opc_eval_pregunta.codigo_opc_eval_pregunta');
+        $query->join('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion');
+		$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('core.registro_convocatoria', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria');
+		$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', $result->codigo_evaluacion_emprendimiento);
+		$query->where('registro_convocatoria.codigo_registro_convocatoria', $result->codigo_registro_convocatoria);
+		$califications = $query->get();
+
+		// Experts
+		$query = AsignacionJurado::query();
+		$query->select('asignacion_jurado.codigo_usuario', 'usuario.nombre_usuario', 'fecha_resultado_evaluacion', 'hora_resultado_evaluacion');
+		$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+		$query->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'asignacion_jurado.codigo_usuario');
+		$query->leftJoin('core.resultado_evaluacion_emprendimiento', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado', '=', 'asignacion_jurado.codigo_asignacion_jurado');
+		$query->where('registro_fase_usuario.codigo_registro_fase_usuario',  $result->codigo_registro_fase_usuario);
+		$query->where('asignacion_jurado.codigo_estado', '!=',  Estado::getState('removed'));
+		$experts = $query->get();
+
+		$total = 0;
+		foreach ($groups as $group) {
+			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+			if($itemsEval->count() > 0) {
+				foreach ($itemsEval as $itemeval) {
+					// Porcentajes
+					foreach ($experts as $expert) {
+						unset($calification);
+
+						$itemx = new \stdClass();
+						$itemx->codigo_usuario = $expert->codigo_usuario;
+						$calification = $califications->where('codigo_usuario', $expert->codigo_usuario)->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval)->first();
+						$valor_experto = 0;
+
+						if($calification instanceof EvaluacionItemEmprendimiento) {
+
+							if ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('innovation_component')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.32) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market_2020')]) ) {
+								$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.11) * 10), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team_2020')]) ) {
+								switch ($calification->codigo_item_evaluacion) {
+									case 182:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.10) * 10), 2);
+									break;
+									case 183:
+										$valor_experto = round((($calification->valor_opc_eval_pregunta * 0.05) * 10), 2);
+									break;
+								}
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('objetives')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.12) * 100) / 12), 2);
+								$total += $valor_experto;
+							}
+							elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('recomendations')]) ) {
+								$valor_experto = round(((($calification->valor_opc_eval_pregunta * 0.08) * 100) / 8), 2);
+								$total += $valor_experto;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		$total = $total / 3;
+		$score_total = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $result->codigo_registro_fase_usuario)->first();
+		if($score_total instanceof PuntajeRegistroFase) {
+			$score_total->valor_puntaje_registro_fase = round($total, 2);
+			$score_total->save();
+		} else {
+			$score_total_new = new PuntajeRegistroFase();
+			$score_total_new->codigo_registro_fase_usuario = $result->codigo_registro_fase_usuario;
+			$score_total_new->codigo_estado = Estado::getState('active');
+			$score_total_new->valor_puntaje_registro_fase = round($total, 2);
+			$score_total_new->save();
+		}
+	}
+
+	public static function validFirstChallengeAldea(UsuarioEncuesta $userSurvey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+
+		// Validacion inconsistencia empresa
+		if(isset($request['current_page']) && $request['current_page'] == 1) {
+			if($user->codigo_clase_empre_insti == 1) {
+				// Numero contacto
+				if(isset($request['pregunta_4263_opcion']) && (trim($request['pregunta_4263_opcion']) == '')) {
+					$response->success = false;
+					$response->data = "Debe seleccionar el tipo de emprendimiento que quieres postular";
+					return $response;
+				}
+				else{
+					if($request['pregunta_4263_opcion'] == 7015){
+						$response->success = false;
+						$response->data = "Seleccionaste un proyecto para aplicar, pero en el formulario estas indicando que eres una empresa. Por favor valida en el paso anterior ".$request['pregunta_4263_opcion'];
+						return $response;
+					}
+				}
+			}
+		}
+
+		// Validadación equipo
+		if(isset($request['current_page']) && $request['current_page'] == 5) {
+			$lider = trim($request['pregunta_4373_opcion_7251_campo_7269']);
+			$integrante1 = trim($request['pregunta_4373_opcion_7251_campo_7270']);
+			$integrante2 = trim($request['pregunta_4373_opcion_7251_campo_7271']);
+			$integrante3 = trim($request['pregunta_4373_opcion_7251_campo_7272']);
+
+			if($lider != ""){
+				$columna_lider = 7251;
+				while($columna_lider <= 7268){
+					$columna_lider++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) && (trim($request['pregunta_4373_opcion_'.$columna_lider.'_campo_7269']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$lider;
+						return $response;
+					}
+				}
+			}
+			else{
+				$response->success = false;
+				$response->data = "Se debe diligenciar por lo menos la información completa de quien lidera";
+				return $response;
+			}
+			if($integrante1 != ""){
+				$columna_integrante1 = 7251;
+				while($columna_integrante1 <= 7268){
+					$columna_integrante1++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante1.'_campo_7270']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante1;
+						return $response;
+					}
+				}
+			}
+			if($integrante2 != ""){
+				$columna_integrante2 = 7251;
+				while($columna_integrante2 <= 7268){
+					$columna_integrante2++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante2.'_campo_7271']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante2;
+						return $response;
+					}
+				}
+			}
+			if($integrante3 != ""){
+				$columna_integrante3 = 7251;
+				while($columna_integrante3 <= 7268){
+					$columna_integrante3++;
+					if(isset($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) && (trim($request['pregunta_4373_opcion_'.$columna_integrante3.'_campo_7272']) == '')){
+						$response->success = false;
+						$response->data = "Faltan completar campos de para el integrante ".$integrante3;
+						return $response;
+					}
+				}
+			}
+		}
+
+		return $response;
+	}
+
+	public static function getExtraQuestionsEvaluation($evaluation) {
+		// Get Answers
+		$query = RespuestaEncuesta::query();
+		$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
+		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		$query->where('pregunta_encuesta.codigo_encuesta', $evaluation->codigo_encuesta);
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $evaluation->codigo_usuario_encuesta);
+		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		$answers = $query->get();
+
+		$query = AgrupacionPreguntasEval::query();
+		$query->select('pregunta_encuesta.*', 'sigla_moneda', 'agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento');
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'agrupacion_preguntas_eval.codigo_pregunta_encuesta');
+		$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
+		$query->where('agrupacion_preguntas_eval.codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
+		$query->where('agrupacion_preguntas_eval.codigo_estado', '=', Estado::getState('active'));
+		$query->orderBy('agrupacion_preguntas_eval.orden_agru_preg_eval', 'ASC');
+		$argquestions = $query->get();
+
+		$questions = [];
+		foreach($argquestions as $item) {
+			$object = new \stdClass();
+			$object->codigo_pregunta_encuesta = $item->codigo_pregunta_encuesta;
+			$object->texto_pregunta_encuesta = $item->texto_pregunta_encuesta;
+			$object->texto_opcional_pregunta = $item->texto_opcional_pregunta;
+			$object->tipo_pregunta_encuesta = $item->tipo_pregunta_encuesta;
+			$object->titulo_opciones_pregunta = $item->titulo_opciones_pregunta;
+			$object->tipo_campo_pregunta = $item->tipo_campo_pregunta;
+			$object->sigla_moneda = $item->sigla_moneda;
+			$object->numero_pregunta_encuesta = $item->numero_pregunta_encuesta;
+
+			$respuesta = [];
+			// Build answer
+			if($answers instanceof Collection) {
+				$respuesta = RespuestaEncuesta::buildAnswer($answers, $item->tipo_pregunta_encuesta, $item->codigo_pregunta_encuesta);
+			}
+
+			// Options questions closed, unique or mulplique answer (y-axis)
+			if(in_array($item->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
+				// Choices closed questions
+				$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$item->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+
+				if($arChoicesy->count() > 0) {
+					$options = [];
+					foreach ($arChoicesy as $choice) {
+						$choiceItem = new \stdClass();
+						$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+						$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+						$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+						$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+						$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+						$choiceItem->codigo_pregunta_encuesta = $choice->codigo_pregunta_encuesta;
+						if($choice->calculado_opcion_encuesta == true){
+							$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+						}
+
+						$options[] = $choiceItem;
+					}
+				}
+			}
+
+			// Options questions matriz (x-axis)
+			$campos_opciones = [];
+			if(in_array($item->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+				// Choices closed questions
+				$arChoicesx = OpcionPreguntaEncuesta::where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
+				->where('codigo_pregunta_encuesta', $item->codigo_pregunta_encuesta)
+				->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')
+				->get();
+				if($arChoicesx->count() > 0) {
+					foreach ($arChoicesx as $choice) {
+						$choiceItem = new \stdClass();
+						$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+						$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+						$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+						$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+						$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+						if($choice->calculado_opcion_encuesta == true){
+							$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+						}
+						$campos_opciones[] = $choiceItem;
+					}
+				}
+			}
+
+			$agrupaciones = [];
+			$query = AgrupacionItemEval::query();
+			$query->select('agrupacion_item_ejex', 'agrupacion_item_ejey');
+			$query->where('codigo_pregunta_encuesta', $item->codigo_pregunta_encuesta);
+			$query->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'));
+			$agrupaciones = $query->get();
+
+			$object->respuesta = $respuesta;
+			$object->agrupaciones = isset($agrupaciones) ? $agrupaciones : null;
+			$object->opciones = isset($options) ? $options : null;
+			$object->campos_opciones = isset($campos_opciones) ? $campos_opciones : null;
+
+			$questions[] = $object;
+		}
+
+		return $questions;
+	}
 }

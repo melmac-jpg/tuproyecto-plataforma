@@ -35,7 +35,7 @@ return [
 		],
 		'terms' => [
 			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>',
-			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.'
+			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.<br>Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de :institution.'
 		]
 	],
 
@@ -359,6 +359,7 @@ return [
 		'filter'=> [
 			'title' => 'Cursos'
 		],
+		'freecourse' => 'Gratis',
 		'relevantcourses'=> 'Cursos Destacados',
 		'sidecourse'=> [
 			'discussion' => [

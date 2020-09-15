@@ -83,7 +83,7 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
-       
+
         $survey = Encuesta::getSurveyUrl($id);
 
 		if(!$survey instanceof Encuesta) {
@@ -91,12 +91,11 @@ class EncuestaController extends Controller
             if ($request->ajax()) {
                 return response()->json(['success' => false, 'errors' => 'survey not found']);
             }
-            
+
 			abort(404,'Survey not found');
 		}
 
 		if ($request->ajax()) {
-			
 			$user = $userSurvey = $answers = null;
 			if($request->has('codigo_usuario_encuesta')) {
 				// Detail form
@@ -113,7 +112,7 @@ class EncuestaController extends Controller
 					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						abort(403);
                     }
-                    $user = Usuario::findOrfail($codigo_usuario);       
+                    $user = Usuario::findOrfail($codigo_usuario);
 				}
 
 				// Active form
@@ -124,13 +123,13 @@ class EncuestaController extends Controller
                     array_push($states, Estado::getState('complete'));
                 }
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
-                    // Usuario encuesta    
+                    // Usuario encuesta
                     $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso',$resource->resource)->whereIn('codigo_estado', $states)->first();
 				}else{
                     $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->whereIn('codigo_estado', $states)->first();
 				}
             }
-            
+
 			if(Auth::check() && $userSurvey instanceof UsuarioEncuesta)
 			{
 				$query = RespuestaEncuesta::query();
@@ -140,8 +139,8 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
             }
-            
-            
+
+
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
 		$error = "encuesta no encontrada";
@@ -171,7 +170,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-     
+
 		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
@@ -187,13 +186,13 @@ class EncuestaController extends Controller
                 Log::error(sprintf('%s:%s', 'EncuestaController update', $message));
 				abort(404, $message);
 			}
-        
+
 			$response = new \stdClass();
 			$response->message = $survey->respuesta_encuesta;
 
 			$answers = [];
             $questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
-         
+
 			if($questions->count()) {
 
 				// Custom actions before insert survey
@@ -270,7 +269,7 @@ class EncuestaController extends Controller
 					if(!$userSurvey instanceof UsuarioEncuesta) {
 						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
 					}
-                
+
                     if ($survey->redirect_encuesta) {
                         $response->redirect_to = $survey->redirect_encuesta ?: null;
                     }
@@ -295,7 +294,7 @@ class EncuestaController extends Controller
 
 					// Validations
                     $result = $survey->validate($userSurvey, $request->all());
-                    
+
 
 					if(!$result->success){
 						Log::error(sprintf('%s:Invalid Survey! %s', 'EncuestaController update',  $result->error));
@@ -305,13 +304,13 @@ class EncuestaController extends Controller
                     Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-            
+
 				// Init save survey
 				DB::beginTransaction();
 				try {
                     foreach ($questions as $question)
 					{
-                                                
+
 						// Prepare answer response
 						$answerResponse = new \stdClass();
 						$answerResponse->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
@@ -508,8 +507,8 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->callback($user, $request, $userSurvey);
-						// DB::rollback();
-						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
+						//DB::rollback();
+						//return response()->json(['success' => false,'errors' => 'Prueba Error: ' . $total]);
 					}
 
 					if($survey->tipo_porcentaje_avance == Encuesta::getAdvanceType('questions')) {
@@ -530,10 +529,10 @@ class EncuestaController extends Controller
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
-					
+
 					// DB::rollback();
 					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
-                    
+
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
@@ -583,7 +582,7 @@ class EncuestaController extends Controller
 	 */
 	public function revision(Request $request, $url, $userSurvey)
 	{
-        
+
 		$survey = Encuesta::getSurveyUrl($url);
 		if(!$survey instanceof Encuesta) {
 			abort(404);
@@ -671,7 +670,7 @@ class EncuestaController extends Controller
 
 		return redirect()->route('muro.index');
     }
-    
+
     /**
 	 * Check estatus from survey.
 	 *
@@ -738,7 +737,7 @@ class EncuestaController extends Controller
 	public function informe(Request $request)
 	{
 		if($request->ajax())
-    	{			
+    	{
 			if($request->has('codigo_usuario_encuesta'))
     		{
 				// Decrypt src-params
@@ -759,7 +758,7 @@ class EncuestaController extends Controller
 
 	            // Get data
         		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
-			
+
         		// Prepare response
         		$response = new \stdClass();
 

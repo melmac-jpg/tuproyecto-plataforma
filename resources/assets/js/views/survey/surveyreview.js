@@ -75,9 +75,9 @@ app || (app = {});
         */
         render: function () {
             var attributes = this.model.toJSON();
-            console.log(attributes);
             attributes.review = this.parameters.review;
-            
+            // console.log('Survey Review', attributes);
+
             this.$el.html( this.template(attributes) );
 
             // Initialize renference to elements
@@ -87,7 +87,6 @@ app || (app = {});
 
             // overwrite model id attribute
             if( this.model.changed.codigo_encuesta !== undefined ) {
-
                 this.model.idAttribute = 'codigo_encuesta';
                 this.model.set({ 'codigo_encuesta': this.model.get('codigo_encuesta') }, {'silent':true} );
 

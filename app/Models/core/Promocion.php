@@ -67,7 +67,6 @@ class Promocion extends Model
 		$query->join('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
 		$query->join('core.producto', function($join){
             $join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
-                // ->where('detalle_promocion.codigo_estado', Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 		$query->where('promocion.codigo_promocion', $promotion_code);
@@ -76,6 +75,7 @@ class Promocion extends Model
 
 	public static function promotions(array $filters = [])
 	{
+
 		$promotions = [];
 		$query = Promocion::query();
 		$query->select('promocion.*', 'codigo_detalle_promocion', 'valor_detalle_promocion', 'porcentaje_descuento_promocion', 'producto.codigo_producto', 'nombre_producto', 'url_producto', 'usuario_institucion.codigo_usuario');
@@ -84,29 +84,34 @@ class Promocion extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		$query->leftJoin('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
-		$query->leftJoin('core.producto', function($join){
+		$query->leftjoin('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
+
+		$query->leftjoin('core.producto', function($join){
 			$join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
+				->where('producto.codigo_estado','=' ,Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		if(!isset($filters['type'])){
-			$query->whereRaw('detalle_promocion.codigo_estado = '.Estado::getState('active').' OR promocion.codigo_estado = '.Estado::getState('active'));
-		}
-
 		if(isset($filters['type']) && $filters['type'] == 'owner'){
 			$query->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
-        }
+        } else {
+			$query->where('promocion.codigo_estado',Estado::getState('active'));
+		}
 
-        if(isset($filters['view']) && !empty($filters['view'])){
-            $query->where('promocion.fecha_fin_promocion', '>=', date("Y-m-d"));
-        }
+		$query->where(function ($query) {
+			$query->where('producto.codigo_estado', '=', Estado::getState('active'))
+				  ->orWhere('producto.codigo_estado', '=', NULL);
+		});
 
-		// Total entries
+        if(isset($filters['view']) && !empty($filters['view']) && $filters['view']){
+			$query->whereDate('promocion.fecha_fin_promocion', '>=', date("Y-m-d"));
+		}
+
 		$total_entries = $query->count();
 
 		// Get posts
-    	$query->skip($filters['offset'])->take($filters['limit']);
+		$query->skip($filters['offset'])->take($filters['limit']);
+
 		$query->orderBy('promocion.codigo_promocion', 'asc');
 		$data = $query->get();
 
@@ -140,7 +145,6 @@ class Promocion extends Model
 		$object->valor_detalle_promocion = $promotion->valor_detalle_promocion;
 		$object->porcentaje_descuento_promocion = $promotion->porcentaje_descuento_promocion;
 		$object->promo = $promotion->tipo_promocion == self::getTypePromo('promotion') ? true : false;
-
 		$object->nombre_producto = $promotion->nombre_producto;
 		$object->url_producto = $promotion->url_producto;
 		return $object;

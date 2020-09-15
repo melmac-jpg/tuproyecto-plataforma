@@ -63,6 +63,7 @@ class TemaCurso extends Model {
 	  	}
 
 		$query->where('aprende.tema_curso.codigo_curso', $course);
+		$query->orderBy('tema_curso.orden_tema', 'asc');
 		$query->orderBy('tema_curso.codigo_tema_curso', 'asc');
 		$query->orderBy('contenido_curso.orden_contenido_curso', 'asc');
 		$data = $query->get();

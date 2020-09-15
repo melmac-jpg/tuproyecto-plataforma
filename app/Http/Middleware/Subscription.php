@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-use Custom\RedCoomeva;
+use Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft;
 
 use App\RegistroSesion, App\Institucion;
 
@@ -27,6 +27,24 @@ class Subscription
 					switch ($institucion->codigo_institucion) {
 		    			case Institucion::getInstitution('redcoo'):
 		    				$response = RedCoomeva::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
+						break;
+						case Institucion::getInstitution('compensar'):
+		    				$response = Compensar::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
+						break;
+						case Institucion::getInstitution('cenisoft'):
+		    				$response = Cenisoft::subscription($request, $request->user());
 		    				if(!$response->success) {
 					            if ($request->ajax()) {
 					            	abort(402);
