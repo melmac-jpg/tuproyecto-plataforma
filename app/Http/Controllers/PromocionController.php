@@ -81,12 +81,12 @@ class PromocionController extends Controller
                 }
             }
 
-			$data = $request->all();
+            $data = $request->all();
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
                 ->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 
-            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){   
+            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){
                 $valPromotion = DetallePromocion::detailPromotionByProduct( $request->all() );
                 if($valPromotion instanceof DetallePromocion){
                     return response()->json(['success' => false, 'errors' => 'Hay una promoción activa para este producto, verifique.']);
