@@ -16,7 +16,7 @@ class DetallePromocion extends Model
 	protected $primaryKey = 'codigo_detalle_promocion';
 
     public $timestamps = false;
-    
+
     public static function detailPromotionByProduct(array $filters = [])
     {
         $query = DetallePromocion::query();
