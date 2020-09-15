@@ -30,6 +30,8 @@ class DetallePromocion extends Model
             $query->where('promocion.codigo_promocion', '<>', $filters['codigo_promocion']);
         }
 
+        $query->where('detalle_promocion.codigo_estado', Estado::getState('active'));
+
         return $query->first();
     }
 }
