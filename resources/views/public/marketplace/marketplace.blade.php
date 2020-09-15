@@ -24,7 +24,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label single bold-text inst-color-secondary">Vista previa</label>
-						<span class="text-xmd light-text">Tamaño real de la imagen (1180px X 320px)</span>
+						<span class="text-xmd light-text">Tamaño real de la imagen ( 365px X 240px )</span>
 					</div>
 				</div>
 				<div class="row">
@@ -79,7 +79,7 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label single bold-text inst-color-secondary">Vista previa</label>
-						<span class="text-xmd light-text">Tamaño real de la imagen (1180px X 320px)</span>
+						<span class="text-xmd light-text">Tamaño real de la imagen (1180px X 320px) </span>
 					</div>
 				</div>
 				<div class="row">

@@ -84,9 +84,9 @@ class Promocion extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		$query->join('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
+		$query->leftjoin('core.detalle_promocion', 'promocion.codigo_promocion', '=', 'detalle_promocion.codigo_promocion');
 
-		$query->join('core.producto', function($join){
+		$query->leftjoin('core.producto', function($join){
 			$join->on('core.detalle_promocion.codigo_producto', '=', 'producto.codigo_producto')
 				->where('producto.codigo_estado','=' ,Estado::getState('active'))
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
