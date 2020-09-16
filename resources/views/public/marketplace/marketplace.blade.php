@@ -24,7 +24,11 @@
 					</div>
 					<div class="tablet-6 columns">
 						<label class="label single bold-text inst-color-secondary">Vista previa</label>
+<<<<<<< HEAD
 						<span class="text-xmd light-text">Tamaño real de la imagen ( 365px X 240px )</span>
+=======
+						<span class="text-xmd light-text">Tamaño real de la imagen (365px X 240px)</span>
+>>>>>>> master
 					</div>
 				</div>
 				<div class="row">
