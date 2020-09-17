@@ -188,6 +188,8 @@ return [
 
 	// Marketplace
 	'marketplace' => [
+		'purchaseTitle' => 'Compras',
+		'nonePurchase' => 'No tienes compras realizadas.',
 		'products' => 'Mis Productos',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',

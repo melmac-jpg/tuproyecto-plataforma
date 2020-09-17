@@ -123,7 +123,7 @@
                             </li>
                             <?php if( Auth::check() ): ?>
                                 <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras (<?php echo e(Auth::user()->institucion->contador_compras); ?>)</a>
+                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis <?php echo e(transtp('marketplace.purchaseTitle')); ?>" aria-controls="my-purchases"><?php echo e(transtp('marketplace.purchaseTitle')); ?> (<?php echo e(Auth::user()->institucion->contador_compras); ?>)</a>
 								</li>
 								<?php if(Auth::user()->hasRole(['seller', 'super-admin'])): ?>
                                 <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
@@ -335,7 +335,7 @@
 													
 													<div class="small-9 columns">
 														<div class="content-data-list">
-															<?php echo $__env->make('public.noresults', ['message' => 'No tienes compras realizadas.'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+															<?php echo $__env->make('public.noresults', ['message' => transtp('marketplace.nonePurchase')], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 															<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 browse-list-mask list-my-purchases">
 																<!-- Render mypurchases list -->
 															</ul>

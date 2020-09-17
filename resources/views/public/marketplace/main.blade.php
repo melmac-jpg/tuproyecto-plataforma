@@ -123,7 +123,7 @@
                             </li>
                             @if( Auth::check() )
                                 <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
+                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis {{transtp('marketplace.purchaseTitle')}}" aria-controls="my-purchases">{{transtp('marketplace.purchaseTitle')}} ({{ Auth::user()->institucion->contador_compras }})</a>
 								</li>
 								@if(Auth::user()->hasRole(['seller', 'super-admin']))
                                 <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
@@ -335,7 +335,7 @@
 													{{-- purchases list --}}
 													<div class="small-9 columns">
 														<div class="content-data-list">
-															@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
+															@include('public.noresults', ['message' => transtp('marketplace.nonePurchase')])
 															<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 browse-list-mask list-my-purchases">
 																<!-- Render mypurchases list -->
 															</ul>
