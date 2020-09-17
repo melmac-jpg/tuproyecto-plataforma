@@ -305,7 +305,7 @@ app || (app = {});
 				imgCrop: $('#image-product-tocrop'),
 				previewImg: $('#product-preview-tocrop'),
 				uploaderImg: $('#uploader-image-product'),
-				templateImgUploader: 'qq-img-uploader-template',
+				templateImgUploader: 'qq-img-product-uploader-template',
 				configImg: {
 					maxWidthImg : 646 * 4,
 					maxHeightImg : 374 * 4,
