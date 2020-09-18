@@ -3319,14 +3319,14 @@ class Innpulsa
 	public static function getSectorExprerienceAldea20__three__moment__equipo($register) {
 		$query = RespuestaEncuesta::query();
 		$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta',
-			DB::raw('respuesta_encuesta.texto_respuesta_encuesta::varchar(255)'));
+			DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'));
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->join('core.opcion_encuesta', 'opcion_encuesta.codigo_opcion_encuesta', '=', 'respuesta_encuesta.codigo_opcion_encuesta');
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $register);
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7264);
-		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7269, 7270, 7271, 7272]);
 		$data = $query->get();
 		$response = [];
 
@@ -3361,7 +3361,7 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4373);
 		$query->where('respuesta_encuesta.codigo_opcion_encuesta', '=', 7267);
-		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7270, 7271, 7272]);
+		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7269, 7270, 7271, 7272]);
 		$data = $query->get();
 		$response= [];
 
@@ -3547,7 +3547,7 @@ class Innpulsa
 	}
 
 	public static function Calificacion__Aldea20__three_moment__traccion($register) {
-		$query = RespuestaEncuesta::query();
+		$query = ResultadoEvaluacionEmprendimiento::query();
 		$query->select(
 			'opc_eval_pregunta.nombre_opc_eval_pregunta', 'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion',
 			'opc_eval_pregunta.valor_opc_eval_pregunta as total_scoring',
