@@ -265,10 +265,10 @@ app || (app = {});
 				imgCrop: $('#image-promotion-tocrop'),
 				previewImg: $('#promotion-preview-tocrop'),
 				uploaderImg: $('#uploader-image-promotion'),
-				templateImgUploader: 'qq-img-uploader-template',
+				templateImgUploader: 'qq-img-promotion-uploader-template',
 				configImg: {
-					maxWidthImg : 1180 * 4,
-					maxHeightImg : 320 * 4,
+					maxWidthImg : 1180 * 2,
+					maxHeightImg : 320 * 2,
 					minWidthImg : 1180,
 					minHeightImg : 320
 				},

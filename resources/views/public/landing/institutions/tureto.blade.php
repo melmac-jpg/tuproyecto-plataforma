@@ -12,7 +12,7 @@
 
 		{{-- Header --}}
 		@include('public.landing.header')
-	
+
 		@include('public.landing.institutions.tureto.banner')
 
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
@@ -27,9 +27,6 @@
 		</footer>
 
 	</div>
-	<footer class="footer" id="footer-land">
-		{{-- Sitemap footer --}}
-		@include('public.landing.institutions.tureto.footer')
-	</footer>
+
 </div>
 @stop

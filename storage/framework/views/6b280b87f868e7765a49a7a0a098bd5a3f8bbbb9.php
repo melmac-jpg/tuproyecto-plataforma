@@ -10,11 +10,8 @@
 
 		
 		<?php echo $__env->make('public.landing.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-	
+
 		<?php echo $__env->make('public.landing.institutions.tureto.banner', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-
-
-
 
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
@@ -28,6 +25,8 @@
 		</footer>
 
 	</div>
+	
+</div>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layout.landing.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

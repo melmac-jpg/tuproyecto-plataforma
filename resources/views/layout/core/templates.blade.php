@@ -337,6 +337,96 @@
         </dialog>
     </div>
 </script>
+
+{{-- Template for image product loader --}}
+<script type="text/template" id="qq-img-product-uploader-template">
+    <div class="qq-uploader-selector qq-uploader-picture" qq-drop-area-text="Arrastra una imagen aquí">
+    	<div class="qq-upload-drop-area-selector" qq-hide-dropzone>
+            <span class="qq-upload-drop-area-text-selector"></span>
+        </div>
+        <small class="description-field-form">
+        	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
+			<br>
+			<span>El tamaño optimo de la imagen es de 646px X 374px</span>
+			<br>
+            <div class="qq-upload-button-selector qq-upload-btn-picture">
+	            <div>{{ transtp('programs.uploadimgprogram') }}</div>
+	        </div>
+        </small>
+        <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
+        	<li></li>
+        </ul>
+
+        <dialog class="qq-alert-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cerrar</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-confirm-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">No</button>
+                <button class="qq-ok-button-selector">Si</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-prompt-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <input type="text">
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cancelar</button>
+                <button class="qq-ok-button-selector">Continuar</button>
+            </div>
+        </dialog>
+    </div>
+</script>
+
+{{-- Template for image promotion loader --}}
+<script type="text/template" id="qq-img-promotion-uploader-template">
+    <div class="qq-uploader-selector qq-uploader-picture" qq-drop-area-text="Arrastra una imagen aquí">
+    	<div class="qq-upload-drop-area-selector" qq-hide-dropzone>
+            <span class="qq-upload-drop-area-text-selector"></span>
+        </div>
+        <small class="description-field-form">
+        	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
+			<br>
+			<span>El tamaño optimo de la imagen es de 1180px X 320px</span>
+			<br>
+            <div class="qq-upload-button-selector qq-upload-btn-picture">
+	            <div>{{ transtp('programs.uploadimgprogram') }}</div>
+	        </div>
+        </small>
+        <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
+        	<li></li>
+        </ul>
+
+        <dialog class="qq-alert-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cerrar</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-confirm-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">No</button>
+                <button class="qq-ok-button-selector">Si</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-prompt-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <input type="text">
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cancelar</button>
+                <button class="qq-ok-button-selector">Continuar</button>
+            </div>
+        </dialog>
+    </div>
+</script>
 {{-- Template for attachment loader --}}
 <script type="text/template" id="qq-attachment-uploader-template">
 	<div class="qq-uploader-selector qq-uploader-one-attachment">
@@ -847,7 +937,7 @@
 							<ul class="no-bullet">
 								<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
 									<li><%- start +' - '+ end %></li>
-								<% } %>	
+								<% } %>
 								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
@@ -893,8 +983,8 @@
 										{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 									</div>
 								</div>
-			
-							 <% }else{ %> 
+
+							 <% }else{ %>
 								<div class="small-12 columns">
 									<div data-alert class="notice-box-tp text-center warning">
 										<span>
@@ -949,7 +1039,7 @@
 							<ul class="no-bullet">
 							<% if(typeof( start) !== 'undefined' && typeof(end) !== 'undefined' ){ %>
 								<li><%- start +' - '+ end %></li>
-							<% } %>	
+							<% } %>
 								<li><a href="<%- window.Misc.urlFull(Route.route('calendario.evento.show', { evento: url_evento })) %>" target="_blank"><h6 class="inst-color-invert"><%- nombre_evento %></h6></a></li>
 							</ul>
 						</div>
