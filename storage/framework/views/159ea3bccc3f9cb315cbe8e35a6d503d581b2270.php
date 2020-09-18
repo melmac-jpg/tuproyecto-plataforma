@@ -403,19 +403,19 @@
 			<li>
 				<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.no_image')); ?>')" class="image-project-evaluation" />
 				<div class="info-inner-evaluation">
-					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>					
+					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>
 				</div>
 			</li>
 			<% if( visibilidad_aplicacion ) { %>
 			<li>
 				<div class="info-inner-evaluation">
-				 	<ul class="list-info-inner-evaluation">
+					<ul class="list-info-inner-evaluation">
 						<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-						<li>
-							<label class="label single text-sm gray-base-text">Ciudad</label>
-							<p class="text-sm dark-text"><%- nombre_ciudad %>, <%- nombre_pais %></p>
-						</li>							
-						<% } %>					 	
+							<li>
+								<label class="label single text-sm gray-base-text">Ciudad</label>
+								<p class="text-sm dark-text"><%- nombre_ciudad %>, <%- nombre_pais %></p>
+							</li>
+						<% } %>
 				 		<li>
 				 			<label class="label single text-sm gray-base-text">Industria</label>
 							<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
