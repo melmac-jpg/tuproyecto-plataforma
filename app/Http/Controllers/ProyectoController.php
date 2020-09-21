@@ -18,7 +18,7 @@ ProyectoController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index','showUrl']]);    	
+        $this->middleware('auth', ['except' => ['index','showUrl']]);
 		$this->middleware('subscription', ['only' => ['create', 'showUrl']]);
 		$this->middleware('intended', ['only' => ['index', 'showUrl']]);
     }
@@ -404,7 +404,6 @@ ProyectoController extends Controller {
 	*/
 	public function showUrl($id, $tab = null)
 	{
-
 		// Type encrypt params
 		switch (Input::get('type')) {
 		    case 'encrypt':
@@ -420,7 +419,7 @@ ProyectoController extends Controller {
 		        break;
 			default:
 				$user = Entidad::getEntityUrl($id);
-				break;
+			break;
 		}
 
 		if(!$user instanceof Entidad) {

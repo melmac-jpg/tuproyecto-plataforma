@@ -452,9 +452,45 @@
 	 								</li>
 	 							</ul>
 				 			</div>
-				 		</li>
+						 </li>
 				 		<li class="text-right">
 							<a href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto:url_nickname,tab:'basico'}) ) %>" title="{{ transtp('entities.see') }}" target="_blank" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
+						</li>
+						<li>
+							<label class="label single text-sm gray-base-text">Redes Sociales</label>
+							<div class="card-creator-info card-user-info">
+								<ul class="inline-list-grid no-spacing align-center">
+									<li>
+										<ul class="list-info-data no-bullet">
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- linkedin_usuario %>"> Linkedin </a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- facebook_usuario %>">Facebook</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- instagram_usuario %>">Instagram</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- twitter_usuario %>">Twitter</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- pagina_web_usuario %>">Pagina Web</a>
+												</div>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
 						</li>
 				 	</ul>
 				</div>
