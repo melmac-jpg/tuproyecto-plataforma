@@ -677,7 +677,6 @@ class UsuarioController extends Controller {
 	 */
 	public function showUrl($id, $tab = null)
 	{
-	
 		// Type encrypt params
 		switch (Input::has('type')) {
 		    case 'encrypt':
