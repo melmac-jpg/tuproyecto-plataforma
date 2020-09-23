@@ -214,6 +214,10 @@ class Curso extends Model {
 		$query->where(function ($query) {
     		$query->where('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 			if(Auth::check()) {
+				if(RegistroSesion::getInstitution() == RegistroSesion::getInstitutionCode('compensar')) {
+					$query->orWhere('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('hidden'));
+				}
+
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
 		});

@@ -194,5 +194,13 @@ class RegistroSesion extends Model {
 
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());
-    }
+	}
+	
+	public static function getInstitutionCode($institution) {
+		switch ($institution) {
+			case 'compensar':
+				return 30;
+			break;
+		}
+	}
 }
