@@ -48,7 +48,6 @@ class Voto extends BaseModel
             $query = Voto::query();
 			$query->where('codigo_usuario_institucion', '=', $entity);
 			$query->where(function($query) use ($mail, $number ){
-				$query->where('correo_electronico_voto', '=', $mail);
 				$query->orWhere('numero_celular_voto', '=', $number);
 			});
 
