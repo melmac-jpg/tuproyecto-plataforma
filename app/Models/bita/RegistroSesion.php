@@ -194,5 +194,5 @@ class RegistroSesion extends Model {
 
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());
-    }
+	}
 }
