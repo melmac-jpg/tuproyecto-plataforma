@@ -48,6 +48,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
+            //console.log("ScheduleAdviserModel", attributes );
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements

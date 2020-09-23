@@ -19,8 +19,10 @@ return array(
     'mail.request.body' => 'te ha solicitado una sesión de mentoría',
     'mail.body.request.description' => 'Descripción: ',
     'mail.body.request.objective' => 'Objetivos: ',
-    'mail.request.view' => 'Ver Calendario',
-    'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
+	'mail.request.view' => 'Ver Calendario',
+	'mail.request.viewsurvey' => 'Formulario Modelo de Negocios',
+	'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
+	'mail.request.survey' => 'Para diligenciar el modelo de negocio haga click aquí',
 
 	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
 	'mail.mentorconfirm.subject' => 'has confirmado la solicitud de programar una sesión de mentoría con :user .',

@@ -892,6 +892,13 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
+					<select name="codigo_tema_principal_evento" id="codigo_tema_principal_evento" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('calendario.evento.tema') ) %>" data-initial-value="<%- typeof(codigo_tema_principal_evento) !== 'undefined' ? codigo_tema_principal_evento : 0 %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                    </select>
+                    <label for="codigo_tema_principal_evento">Tema Principal del Evento</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="virtual" required class="validate" readonly>
 					<label for="lugar_evento">Lugar</label>
 				</div>
@@ -1055,7 +1062,7 @@
 					<div class="row">
 						<div class="small-12 columns">
                         <% if(typeof(objetivos_mentoria) !== 'undefined' && !_.isEmpty(objetivos_mentoria)){ %>
-                        <label for="">Objetivos</label>
+                        <label for="">Objetivos ACA</label>
                         <ul class="targets-schedule-mentoring list-data-aside">
                             <% _.each(objetivos_mentoria, function (target) { %>
                             <li><%- target.texto_tag %></li>

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use TuProyecto;
-
+use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion;
 use Input, Auth, Validator, Queue, Lang, App, DB, Log;
 
 class Evento extends Model {
@@ -53,7 +53,7 @@ class Evento extends Model {
     public static function getUrlEvent($event)
 	{
 		$query = Evento::query();
-        $query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento',
+        $query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento',  DB::raw("trim(initcap(tema_principal_evento.nombre_tema_principal_evento)) as nombre_tema_principal_evento"),
         'imagen_usuario', 'nickname_usuario', 'seo.*',
             DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"),
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
@@ -82,6 +82,14 @@ class Evento extends Model {
       	});
 
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+
+		$query->leftjoin('core.tema_principal_institucion', function($join) {
+			$join->on('evento.codigo_tema_principal_institucion', '=', 'tema_principal_institucion.codigo_tema_principal_institucion')
+			 ->where('tema_principal_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+			 ->where('tema_principal_institucion.codigo_estado', '=', Estado::getState('active'));
+		   });
+
+		$query->leftjoin('core.tema_principal_evento', 'evento.codigo_tema_principal_evento', '=', 'tema_principal_evento.codigo_tema_principal_evento');
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
@@ -117,13 +125,24 @@ class Evento extends Model {
     public static function getEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'seo.*');
+		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', DB::raw("trim(initcap(tema_principal_evento.nombre_tema_principal_evento)) as nombre_tema_principal_evento"), 'seo.*');
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
         $query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
+
+		$query->leftjoin('core.tema_principal_institucion', function($join) {
+			$join->on('evento.codigo_tema_principal_evento', '=', 'tema_principal_institucion.codigo_tema_principal_evento')
+			 ->where('tema_principal_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+			 ->where('tema_principal_institucion.codigo_estado', '=', Estado::getState('active'));
+		   });
+
+		$query->leftjoin('core.tema_principal_evento', function($join) {
+			$join->on('tema_principal_institucion.codigo_tema_principal_evento', '=', 'tema_principal_evento.codigo_tema_principal_evento');
+			$join->on('tema_principal_institucion.codigo_tema_principal_evento', '=',  'evento.codigo_tema_principal_evento');
+		});
 
         $query->leftJoin('core.seo', function($join){
 			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
@@ -448,6 +467,8 @@ class Evento extends Model {
 		$object->resumen_evento = $event->resumen_evento;
 		$object->lugar_evento = $event->lugar_evento;
 		$object->codigo_tipo_evento = $event->codigo_tipo_evento;
+		$object->codigo_tema_principal_evento = $event->codigo_tema_principal_evento;
+		$object->nombre_tema_principal_evento = $event->nombre_tema_principal_evento;
 		$object->codigo_ciudad = $event->codigo_ciudad;
 		$object->nombre_ciudad = $event->ciudad->nombre_ciudad;
 		$object->fecha_evento = $event->fecha_evento;
@@ -599,10 +620,11 @@ class Evento extends Model {
 		   			$omentoring->descripcion_objetivo_mentoria = Input::get('objetivos_mentoria');
 		   			$omentoring->save();
 		   		}
-		   	}
+			   }
 
    			// Mail notification
-			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
+			'codigo_evento' => $event->codigo_evento ]);
 			return Lang::get('mentoring.notification.schedule');
 		}
 		throw new \Exception($mentoring->errors);

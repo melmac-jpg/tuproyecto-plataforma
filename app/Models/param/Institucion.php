@@ -81,7 +81,7 @@ class Institucion extends Model {
 		}elseif (strpos(Request::getHost(), 'tureto') !== false) {
 			return 'tureto';
 		}
-		
+
 		return 'tuproyecto';
 	}
 
@@ -116,6 +116,7 @@ class Institucion extends Model {
 			case 'dinamiza': return 69;
 			case 'compensar': return 30;
 			case 'cenisoft': return 46;
+			case 'demo': return 48;
 			case 'jucapp' : return 56;
 			case 'serviu': return 74;
 			case 'sja': return 57;

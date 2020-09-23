@@ -2354,9 +2354,16 @@
 					<% } %>
 				</div>
 			</div>
+			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
+				<div class="row">
+					<div class="small-12 columns">
+						<label>Tema Principal: <%- typeof( nombre_tema_principal_evento) !== 'undefined' ? nombre_tema_principal_evento : '' %></label>
+					</div>
+				</div>
+			<% } %>
 			<div class="row">
 				<div class="small-12 columns">
-					<label for="">Objetivos</label>
+					<label for="">Objetivos:</label>
 					<% if(stateEvent == 'available') { %>
 						<div class="row collapse">
 							<div class="small-10 columns">

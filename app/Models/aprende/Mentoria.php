@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models, App\Rol, App\Evento, App\EventoInstitucion;
+use App\Models, App\Rol, App\Evento, App\Encuesta;
 
 use TuProyecto;
 
@@ -254,7 +254,25 @@ class Mentoria extends Model {
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
 	      throw new \Exception("Event not found");
-	    }
+		}
+
+		$url_survey = null;
+
+
+		if(RegistroSesion::institution()->modelo_negocio_institucion){
+			$encuestaInstitucion = EncuestaInstitucion::where('codigo_institucion', RegistroSesion::getInstitution())
+			->where('codigo_lugar_aplicacion', LugarAplicacion::getPlace('projects'))
+			->where('codigo_estado', Estado::getState('active'))
+			->first();
+
+			if($encuestaInstitucion  instanceof EncuestaInstitucion) {
+				$survey = Encuesta::find($encuestaInstitucion->codigo_encuesta);
+				if($survey instanceof Encuesta) {
+					$url_survey = $survey->url_encuesta;
+				}
+			}
+		}
+
 	    // Mail notification User
 	    $data = array();
 	    $data['_subject'] = Lang::get('mentoring.mail.request.subject',['user' => $mentoring->usuario->nombre_usuario]);
@@ -279,7 +297,9 @@ class Mentoria extends Model {
 	    $data['_url_user_action_owner'] = URL::route('usuario.nickname.tab',['nickname' => $event ->usuario->nickname_usuario, 'tab' => 'calendario'], false);
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
-	    $data['lugar_evento'] = $event->lugar_evento;
+		$data['_url_survey'] = $url_survey;
+		$data['_url_survey_action'] = sprintf('/encuesta/aplicar/%s/%s', $url_survey ,TuProyecto::encryptSrcParams([$mentoring->usuario->codigo_usuario]));
+		$data['lugar_evento'] = $event->lugar_evento;
 		SendEmail::notification($data);
 
 
