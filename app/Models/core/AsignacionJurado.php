@@ -122,7 +122,7 @@ class AsignacionJurado extends Model
    	public static function getDataEvaluation($codigo_asignacion_jurado)
    	{
    		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.aceptacion_termnos_evaluacion', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'evaluacion_emprendimiento.visibilidad_aplicacion', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('COALESCE(puntaje_total_eval_emprendi, 0) AS puntaje_total_eval_emprendi'), DB::raw('(CASE WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase', 'fase_cancelacion', 'fase_entidad_editable', 'usuario.nickname_usuario as nickname_usuario_proyecto', 'usuario.nombre_usuario as nombre_usuario_proyecto',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'entidad.facebook_entidad as facebook', 'entidad.twitter_entidad as twitter', 'entidad.linkedin_entidad as linkedin', 'entidad.instagram_entidad as instagram', 'usuario.pagina_web_usuario as pagina_web', 'evaluacion_emprendimiento.aceptacion_termnos_evaluacion', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'evaluacion_emprendimiento.visibilidad_aplicacion', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('COALESCE(puntaje_total_eval_emprendi, 0) AS puntaje_total_eval_emprendi'), DB::raw('(CASE WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase', 'fase_cancelacion', 'fase_entidad_editable', 'usuario.nickname_usuario as nickname_usuario_proyecto', 'usuario.nombre_usuario as nombre_usuario_proyecto',
 			DB::raw("(jurado.nombre_usuario || ' ' || COALESCE(pjurado.primer_apellido_persona, '') || ' ' || COALESCE(pjurado.segundo_apellido_persona, '')) as nombre_usuario_jurado"), 'registro_convocatoria.codigo_usuario_encuesta'
 		);
 
@@ -134,6 +134,7 @@ class AsignacionJurado extends Model
 
 		$query->join('seguridad.usuario', 'registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftJoin('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario as jurado', 'asignacion_jurado.codigo_usuario', '=', 'jurado.codigo_usuario');
 		$query->leftJoin('core.persona as pjurado', 'jurado.codigo_usuario', '=', 'pjurado.codigo_usuario');
@@ -160,6 +161,7 @@ class AsignacionJurado extends Model
 	*/
    	public static function buildEvaluation($evaluation)
    	{
+
 		$object = new \stdClass();
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$evaluation->codigo_usuario]);
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$evaluation->seg_codigo_usuario]);
@@ -173,6 +175,11 @@ class AsignacionJurado extends Model
 		$object->nickname_usuario_proyecto = $evaluation->nickname_usuario_proyecto;
 		$object->nombre_usuario_proyecto = $evaluation->nombre_usuario_proyecto;
 		$object->nombre_usuario_jurado = $evaluation->nombre_usuario_jurado;
+		$object->facebook = $evaluation->facebook;
+		$object->twitter = $evaluation->twitter;
+		$object->linkedin = $evaluation->linkedin;
+		$object->instagram = $evaluation->instagram;
+		$object->pagina = $evaluation->pagina_web;
 
 		$object->codigo_evaluacion_emprendimiento = $evaluation->codigo_evaluacion_emprendimiento;
 		$object->codigo_registro_fase_usuario = $evaluation->codigo_registro_fase_usuario;

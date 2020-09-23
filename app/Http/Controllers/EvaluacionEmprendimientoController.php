@@ -78,7 +78,6 @@ class EvaluacionEmprendimientoController extends Controller
 		}
 
 		if ($request->ajax()) {
-			// dd(AsignacionJurado::buildEvaluation($assignment));
 			return response()->json( AsignacionJurado::buildEvaluation($assignment) );
 		}
 		return view('core/evaluator/main');
