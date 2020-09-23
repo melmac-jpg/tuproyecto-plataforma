@@ -8,5 +8,9 @@ return [
     'marketplace' => [
         'purchaseTitle' => 'Intercambios',
         'nonePurchase' => 'No tienes intercambios realizados.'
-    ]
+    ],
+    'users' => [
+		'entrepreneurship' => 'Empresas',
+		'program' => 'Oportunidades'
+	]
 ];

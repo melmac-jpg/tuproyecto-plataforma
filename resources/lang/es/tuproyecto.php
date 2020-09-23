@@ -374,5 +374,9 @@ return [
 				'title' => 'DESARROLLADORES'
 			]
 		]
-    ]
+	],
+	'users' => [
+		'entrepreneurship' => 'Emprendimientos',
+		'program' => 'Convocatorias'
+	]
 ];
