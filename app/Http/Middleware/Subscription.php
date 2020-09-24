@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-use Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft;
+use Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft, App\Custom\Colabora;
 
 use App\RegistroSesion, App\Institucion;
 
