@@ -189,6 +189,12 @@ return [
 		'purchaseTitle' => 'Compras',
 		'nonePurchase' => 'No tienes compras realizadas.',
 		'products' => 'Mis Productos',
+		'buyProduct' => 'Adquirir',
+		'titleconfirmPurchase' => 'Confirmación de compra',
+		'titleButtonConfirmPurchase' => 'Confirmar compra',
+		'showPurchases' => 'Ver mis compras',
+		'paymentMethods' => 'Medios de pago',
+		'confirmPurchase' => 'confirmanos tu compra',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
 		'purchaserMessages' => [

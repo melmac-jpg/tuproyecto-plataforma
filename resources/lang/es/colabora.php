@@ -7,7 +7,13 @@ return [
     ],
     'marketplace' => [
         'purchaseTitle' => 'Intercambios',
-        'nonePurchase' => 'No tienes intercambios realizados.'
+        'nonePurchase' => 'No tienes intercambios realizados.',
+        'buyProduct' => 'Solicitar Intercambio',
+        'titleconfirmPurchase' => 'Confirmación de intercambio',
+        'titleButtonConfirmPurchase' => 'Confirmar solicitud',
+        'showPurchases' => 'Ver mis solicitudes',
+        'paymentMethods' => 'Medios de intercambio',
+        'confirmPurchase' => 'confirmanos tu intercambio',
     ],
     'users' => [
 		'entrepreneurship' => 'Empresas',
