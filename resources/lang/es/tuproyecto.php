@@ -195,6 +195,10 @@ return [
 		'showPurchases' => 'Ver mis compras',
 		'paymentMethods' => 'Medios de pago',
 		'confirmPurchase' => 'confirmanos tu compra',
+		'reviewPurchase' => 'Revisa detalladamente tu compra y confirma',
+		'finishPurchaseReview' => 'Finalizar compra',
+		'numberPurchase' => 'Tu número de compra:',
+		'showSuccessPurchases' => 'Ver mis compras',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
 		'purchaserMessages' => [

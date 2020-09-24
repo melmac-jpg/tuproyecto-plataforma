@@ -14,6 +14,15 @@ return [
         'showPurchases' => 'Ver mis solicitudes',
         'paymentMethods' => 'Medios de intercambio',
         'confirmPurchase' => 'confirmanos tu intercambio',
+        'reviewPurchase' => 'Revisa detalladamente tu intercambio',
+        'finishPurchaseReview' => 'Finalizar intercambio',
+        'numberPurchase' => 'Tu número de solicitud:',
+        'showSuccessPurchases' => 'Ver mis solicitudes',
+        'purchase' => [
+            'seller' => 'Datos',
+            'success' => '¡Felicitaciones, has finalizado tu solicitud!',
+            'instructions' => 'Solo debes comunicarte con la persona indicada para acordar el pago y el envío.',
+        ]
     ],
     'users' => [
 		'entrepreneurship' => 'Empresas',
