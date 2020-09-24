@@ -75,9 +75,9 @@ class TerminosController extends Controller
 
             // Commit Transaction
             DB::commit();
-            
-            session(['_acceptance_terms' => true]);
-            return redirect('comunidad');
+
+			session(['_acceptance_terms' => true]);
+            return redirect(RegistroSesion::getInstitutionHome());;
 
         }catch(\Exception $e){
             DB::rollback();

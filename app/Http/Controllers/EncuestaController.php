@@ -83,6 +83,7 @@ class EncuestaController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
+		$data = $request->all();
 
         $survey = Encuesta::getSurveyUrl($id);
 

@@ -472,7 +472,7 @@ app || (app = {});
                 case window._tp.typeQuestionSurvey['matriz']: renderQuestion = 'templateMatrizQuestion'; break;
                 default: renderQuestion = 'templateOpenQuestion'; break;
             }
-            
+
             var view = new app.SurveyQuestionView({
                 model: question,
                 id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
@@ -494,7 +494,7 @@ app || (app = {});
          * @param Mixin value
          */
         renderQuestions: function (model, value) {
-            
+
             if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
             var _this = this,
@@ -624,7 +624,7 @@ app || (app = {});
                 e.preventDefault();
                 e.stopPropagation();
             }
-          
+
             if(this.surveyQuestions.hasNextPage()) {
 
                 // Remove questions than was added dynamically
@@ -681,7 +681,7 @@ app || (app = {});
             _.extend(data, this.parameters.params);
 
             this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-             
+
                     if( !resp.success )
                         return;
 
@@ -696,13 +696,13 @@ app || (app = {});
                                 .extend(answer).value();
                         });
                     }
-                    
+
                     // redirect to
                     if( !_this.surveyQuestions.hasNextPage() ) {
                         if( resp.message && resp.redirect === false ) {
                         //console.log('nextModel', _this.model.toJSON());
-                        //    console.log('resp',    resp);
-                        //    console.log('el',_this.$el);
+                            console.log('resp',    resp);
+                          console.log('el',_this.$el);
                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );

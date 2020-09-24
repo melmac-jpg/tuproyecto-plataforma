@@ -280,7 +280,7 @@ class VotoController extends Controller
 		$encryption_key = base64_decode($key);
 
         // To decrypt, split the encrypted data from our IV - our unique separator used was "::"
-        dd(base64_decode($data));
+        // dd(base64_decode($data));
 		list($encrypted_data, $iv) = explode('::', base64_decode($data), 2);
 		return openssl_decrypt($encrypted_data, 'aes-256-cbc', $encryption_key, 0, $iv);
     }
