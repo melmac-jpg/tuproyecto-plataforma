@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-use Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft;
+use Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft, App\Custom\Colabora;
 
 use App\RegistroSesion, App\Institucion;
 
@@ -52,7 +52,15 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 	    				break;
-
+						case Institucion::getInstitution('colabora'):
+		    				$response = Colabora::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
+	    				break;
 	    				default:
 							return redirect()->route('precios');
 					}

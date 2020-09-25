@@ -20,11 +20,11 @@
 											reenviar al número (+57) {{ $voto->numero_celular_voto }}
 										</a>
 									</small><br>
-									<small>
+									{{-- <small>
 										<a id="re-send-vote-email" class="re-send-vote" data-type="email" href="#">
 											reenviar al correo {{ $voto->correo_electronico_voto }}
 										</a>
-									</small>
+									</small> --}}
 									@if($entidad instanceof App\Usuario)
 									<small>
 										<a id="back-to-proyect"  class="linkto-inst-color"  href="{{ route('proyecto.proyecto',['proyecto'=> $entidad->nickname_usuario]) }}"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver al proyecto</a>

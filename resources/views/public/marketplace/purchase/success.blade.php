@@ -22,7 +22,7 @@
 								{{ $purchase->codigo_estado == App\Estado::getState('offer') ? transtp('marketplace.offer.instructions') : transtp('marketplace.purchase.instructions') }}
 							</p>
 							@if($purchase->codigo_estado != App\Estado::getState('offer'))
-								<span class="text-md light-text">Tu número de compra:</span>
+								<span class="text-md light-text">{!! transtp('marketplace.numberPurchase') !!}</span>
 								<br>
 								<span class="sky-blue-text">{{ $purchase->codigo_compra }}</span>
 							@endif
@@ -68,7 +68,7 @@
 						<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
 					</div>
 					<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
-						<a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+						<a href="{{ route('marketplace.compras.index') }}" title="{!! transtp('marketplace.showSuccessPurchases') !!}" class="button medium sky-blue expand btn-shadow radius btn-lowerc">{!! transtp('marketplace.showSuccessPurchases') !!}</a>
 					</div>
 				</div>
 			</div>

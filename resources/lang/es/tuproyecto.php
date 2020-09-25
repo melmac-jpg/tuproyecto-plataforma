@@ -191,6 +191,16 @@ return [
 		'purchaseTitle' => 'Compras',
 		'nonePurchase' => 'No tienes compras realizadas.',
 		'products' => 'Mis Productos',
+		'buyProduct' => 'Adquirir',
+		'titleconfirmPurchase' => 'Confirmación de compra',
+		'titleButtonConfirmPurchase' => 'Confirmar compra',
+		'showPurchases' => 'Ver mis compras',
+		'paymentMethods' => 'Medios de pago',
+		'confirmPurchase' => 'confirmanos tu compra',
+		'reviewPurchase' => 'Revisa detalladamente tu compra y confirma',
+		'finishPurchaseReview' => 'Finalizar compra',
+		'numberPurchase' => 'Tu número de compra:',
+		'showSuccessPurchases' => 'Ver mis compras',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
 		'purchaserMessages' => [
@@ -376,5 +386,9 @@ return [
 				'title' => 'DESARROLLADORES'
 			]
 		]
-    ]
+	],
+	'users' => [
+		'entrepreneurship' => 'Emprendimientos',
+		'program' => 'Convocatorias'
+	]
 ];

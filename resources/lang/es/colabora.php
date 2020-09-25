@@ -7,6 +7,25 @@ return [
     ],
     'marketplace' => [
         'purchaseTitle' => 'Intercambios',
-        'nonePurchase' => 'No tienes intercambios realizados.'
-    ]
+        'nonePurchase' => 'No tienes intercambios realizados.',
+        'buyProduct' => 'Solicitar Intercambio',
+        'titleconfirmPurchase' => 'Confirmación de intercambio',
+        'titleButtonConfirmPurchase' => 'Confirmar solicitud',
+        'showPurchases' => 'Ver mis solicitudes',
+        'paymentMethods' => 'Medios de intercambio',
+        'confirmPurchase' => 'confirmanos tu intercambio',
+        'reviewPurchase' => 'Revisa detalladamente tu intercambio',
+        'finishPurchaseReview' => 'Finalizar intercambio',
+        'numberPurchase' => 'Tu número de solicitud:',
+        'showSuccessPurchases' => 'Ver mis solicitudes',
+        'purchase' => [
+            'seller' => 'Datos',
+            'success' => '¡Felicitaciones, has finalizado tu solicitud!',
+            'instructions' => 'Solo debes comunicarte con la persona indicada para acordar el pago y el envío.',
+        ]
+    ],
+    'users' => [
+		'entrepreneurship' => 'Empresas',
+		'program' => 'Oportunidades'
+	]
 ];

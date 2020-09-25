@@ -6,7 +6,7 @@
 			</span>
 		</div>
 		<div class="description-content text-center">
-			<h5 class="thin-header sky-blue-text clean-header">Revisa detalladamente tu compra y confirma</h5>
+			<h5 class="thin-header sky-blue-text clean-header">{!! transtp('marketplace.reviewPurchase') !!}</h5>
 		</div>
 	</div>
 </div>
@@ -77,7 +77,7 @@
 					<a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
 				</div>
 				<div class="mobile-12 small-12 tablet-4 medium-3 columns end">
-					{!! Form::submit('Finalizar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+					{!! Form::submit(transtp('marketplace.finishPurchaseReview'), ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 				</div>
 			</div>
 		{!! Form::close() !!}

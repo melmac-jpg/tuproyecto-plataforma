@@ -6,7 +6,7 @@
 			</span>
 		</div>
 		<div class="description-content text-center">
-			<h5 class="thin-header sky-blue-text clean-header">Medios de pago</h5>
+			<h5 class="thin-header sky-blue-text clean-header">{!! transtp('marketplace.paymentMethods') !!}</h5>
 		</div>
 	</div>
 </div>

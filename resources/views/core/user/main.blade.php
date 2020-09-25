@@ -166,10 +166,10 @@
 						</li>
 						@if (Auth::check())
 							<li class="tab-title <%- tab=='proyectos' ? 'active' : '' %>">
-								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">Emprendimientos</a>
+								<a href="#user-projects" title="Emprendimientos" class="get-projects-user" aria-controls="user-projects">{{ transtp('users.entrepreneurship') }}</a>
 							</li>
 							<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
-								<a href="#user-program" title="Convocatorias" class="get-program-user" aria-controls="user-program">Convocatorias</a>
+								<a href="#user-program" title="Convocatorias" class="get-program-user" aria-controls="user-program">{{ transtp('users.program') }}</a>
 							</li>
 							@if( Auth::user()->ability('super-admin', 'view', ['module'  => '/marketplace']) )
 								<li class="tab-title <%- tab=='productos' ? 'active' : '' %>">

@@ -1462,7 +1462,7 @@
 					<div class="small-12 columns">
 
 						<div class="panel-purchase-confirm panel-info with-title">
-							<h5 class="title-panel text-left">Confirmación de compra</h5>
+							<h5 class="title-panel text-left">{!! transtp('marketplace.titleconfirmPurchase') !!}</h5>
 
 							<div class="row">
 								<div class="small-10 small-centered columns">
@@ -1472,7 +1472,7 @@
 										</span>
 									</div>
 									<div class="description-content text-center">
-										<span class="dark-text bold-text text-lg">{{ Auth::user()->nombre_usuario }}, <span class="thin-text sky-blue-text">confírmanos tu compra</span></span>
+										<span class="dark-text bold-text text-lg">{{ Auth::user()->nombre_usuario }}, <span class="thin-text sky-blue-text">{!! transtp('marketplace.confirmPurchase') !!}</span></span>
 									</div>
 								</div>
 							</div>
@@ -1562,10 +1562,10 @@
                                                         <a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
                                             </div>
 											<div class="mobile-12 small-4 tablet-4 medium-4 columns">
-												{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']) !!}
+												{!! Form::submit(transtp('marketplace.titleButtonConfirmPurchase'), ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']) !!}
                                             </div>
                                             <div class="mobile-12 small-3 medium-3 columns end">
-                                                <a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+                                                <a href="{{ route('marketplace.compras.index') }}" title="{!! transtp('marketplace.showPurchases') !!}" class="button medium sky-blue expand btn-shadow radius btn-lowerc">{!! transtp('marketplace.showPurchases') !!}</a>
                                             </div>
                                         </div>
 									{!! Form::close() !!}

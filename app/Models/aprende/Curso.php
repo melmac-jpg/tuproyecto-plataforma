@@ -172,7 +172,9 @@ class Curso extends Model {
 			    case 'micontenido':
 			    	if(Auth::check()) {
 		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
-		 			}
+					 }
+
+					 $query->orWhere('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('hidden'));
 		 		break;
 			}
 		}
@@ -212,7 +214,7 @@ class Curso extends Model {
 
  		// Privacy
 		$query->where(function ($query) {
-    		$query->where('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+			$query->where('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 			if(Auth::check()) {
 				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
