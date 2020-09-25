@@ -72,9 +72,9 @@ class VotoController extends Controller
         }
 
         // Verify if user vote
-
+		$user_vote = 0;
         $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone);
-        if ($user_vote == 1) {
+        if ($user_vote > 0) {
             return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
