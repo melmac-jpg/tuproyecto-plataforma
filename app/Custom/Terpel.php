@@ -6,13 +6,15 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail;
 
-use App\Usuario, App\Encuesta, App\UsuarioInstitucion, App\RegistroConvocatoria, App\OrientacionConvocatoria, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
+use App\Usuario, App\Encuesta, App\ResultadoEvaluacionEmprendimiento, App\UsuarioInstitucion, App\RegistroConvocatoria, App\OrientacionConvocatoria, App\RegistroSesion, App\UsuarioEncuesta, App\RespuestaEncuesta, App\Entidad, App\Estado, App\Rol, App\ClaseEmprendimiento, App\DatoEntidad, App\PrivacidadContenido, App\OpcionPreguntaEncuesta, App\Tag, App\PreguntaEncuesta;
 
 class Terpel
 {
 	public static $register = 31;
 
 	public static $challenge = 120;
+
+	public static $evaluation_terpel_20_first_moment = 25;
 
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
@@ -204,4 +206,14 @@ class Terpel
 		$user->descripcion_adicional_usuario = $html;
 		$user->save();
 	}
+
+	public static function calculateScore__Terpel_2020($register) {
+        $query = ResultadoEvaluacionEmprendimiento::query();
+        $query->select(DB::raw('SUM(puntaje_resul_eval_empren) as total'));
+        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+        $query->where('asignacion_jurado.codigo_registro_fase_usuario', '=', $register);
+
+        return $query->first();
+    }
 }
