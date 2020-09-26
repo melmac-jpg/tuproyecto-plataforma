@@ -191,7 +191,11 @@ class EventoController extends Controller {
 		}
 
 		if(!$event instanceof Evento) {
-           // abort(404);
+			if ($request->ajax()) {
+				Log::error(sprintf('%s:%s', 'EventoController@show', 'Evento no encontrado' ));
+				return response()->json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+            abort(404);
 		}
 
 		$eventDetail = Evento::buildEvent($event);
