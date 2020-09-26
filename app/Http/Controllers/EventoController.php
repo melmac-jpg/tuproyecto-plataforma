@@ -31,9 +31,9 @@ class EventoController extends Controller {
 	public function index(Request $request)
 	{
         $data = $request->all();
-        
+
 		if($request->ajax()){
-            
+
 			return response()->json(Evento::getEvents($data));
 		}
 		return view('public/calendar/main');
@@ -59,7 +59,7 @@ class EventoController extends Controller {
 	{
 		if ($request->ajax()) {
 			$data = $request->all();
-		
+
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
 				abort(403);
@@ -174,7 +174,7 @@ class EventoController extends Controller {
         // Filters
 		switch ($request->has('type')) {
 			case 'encrypt':
-				
+
 				// Decrypt src-params
 				list($codigo_evento) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_evento || !is_numeric($codigo_evento)) {
@@ -188,7 +188,11 @@ class EventoController extends Controller {
 		}
 
 		if(!$event instanceof Evento) {
-           // abort(404);
+			if ($request->ajax()) {
+				Log::error(sprintf('%s:%s', 'EventoController@show', 'Evento no encontrado' ));
+				return response()->json(array('success' => false, 'errors' => Lang::get('app.exception')));
+			}
+            abort(404);
 		}
 
 		$eventDetail = Evento::buildEvent($event);

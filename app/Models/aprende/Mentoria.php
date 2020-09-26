@@ -62,7 +62,7 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -157,7 +157,7 @@ class Mentoria extends Model {
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
-			
+
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"));
 
@@ -167,7 +167,7 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -203,7 +203,7 @@ class Mentoria extends Model {
 		$object->nickname_usuario_mentor = $mentoring->nickname_usuario_mentor;
 
 		$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
-		
+
 		// Valid date available evaluation
 		$object->evaluacion = false;
 		if( sprintf("%s %s", $mentoring->fecha_fin_evento, $mentoring->hora_fin_evento) <= date('Y-m-d H:i:s') && $mentoring->codigo_estado == Estado::getState('confirmed') ){
