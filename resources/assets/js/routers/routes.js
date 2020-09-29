@@ -548,7 +548,6 @@ app || (app = {});
         * @param String nickname
         */
         getUser: function (nickname, tab, queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {

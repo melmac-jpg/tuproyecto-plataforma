@@ -101,7 +101,7 @@ class GrupoUsuarioController extends Controller {
 			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]),'n' => Input::get('nombre_usuario'),'a' => Input::get('primer_apellido_persona'), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = Input::get('nombre_usuario').' '.Input::get('primer_apellido_persona') ;
 			        }else{
-			        	$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
+						$data['_url_confirm'] = URL::route('usuario.equipo.confirmar',['m' => TuProyecto::encryptSrcParams([Input::get('email')]),'u' => TuProyecto::encryptSrcParams([$entity->codigo_usuario]), 'r' => Input::get('codigo_rol_usuario_grupo_insti')], false);
 			        	$data['_to_name'] = $datauser->nombre_usuario;
 			        }
 
@@ -249,7 +249,7 @@ class GrupoUsuarioController extends Controller {
 
             }
 
-            $member = GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
+			$member = GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
             if($member instanceof GrupoUsuario) {
                 if($member->codigo_estado != Estado::getState('active')) {
                     GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
@@ -261,7 +261,7 @@ class GrupoUsuarioController extends Controller {
                 $member->codigo_usuario = $user->codigo_usuario;
                 $member->codigo_estado = Estado::getState('active');
                 $member->codigo_rol_usuario_grupo_insti = Input::get('r');
-                $member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
+				$member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
                 $member->save();
             }
 

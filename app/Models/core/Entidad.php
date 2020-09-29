@@ -245,7 +245,7 @@ class Entidad extends BaseModel {
 	        	}
 	        break;
 
-	        case 'proyectos':
+			case 'proyectos':
     			$query->where('clase_emprendimiento.codigo_clase_emprendimiento', ClaseEmprendimiento::getClass('entrepreneurship'));
 	        break;
 
@@ -263,8 +263,11 @@ class Entidad extends BaseModel {
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		            abort(403);
 		        }
-
+				$query->leftJoin('core.grupo_usuario', function($join) use($codigo_usuario) {
+					$join->on('entidad.codigo_usuario', '=', 'grupo_usuario.codigo_usuario');
+				});
 				$query->where('entidad.seg_codigo_usuario', '=', $codigo_usuario);
+				$query->orWhere('grupo_usuario.seg_codigo_usuario', '=', $codigo_usuario);
 				if(Auth::user()->codigo_usuario != $codigo_usuario){
 					$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 				}
