@@ -53,7 +53,7 @@ class Evento extends Model {
     public static function getUrlEvent($event)
 	{
 		$query = Evento::query();
-        $query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento',  DB::raw("trim(initcap(tema_principal_evento.nombre_tema_principal_evento)) as nombre_tema_principal_evento"),
+        $query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento', DB::raw("CASE WHEN tema_principal_evento.nombre_tema_principal_evento IS NULL THEN '' ELSE nombre_tema_principal_evento END AS nombre_tema_principal_evento"),
         'imagen_usuario', 'nickname_usuario', 'seo.*',
             DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"),
             DB::raw(sprintf('%s %s', Seo::$raw_follow, 'as enlaces_motores_busqueda')),
@@ -84,12 +84,15 @@ class Evento extends Model {
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
 
 		$query->leftjoin('core.tema_principal_institucion', function($join) {
-			$join->on('evento.codigo_tema_principal_institucion', '=', 'tema_principal_institucion.codigo_tema_principal_institucion')
+			$join->on('evento.codigo_tema_principal_evento', '=', 'tema_principal_institucion.codigo_tema_principal_evento')
 			 ->where('tema_principal_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 			 ->where('tema_principal_institucion.codigo_estado', '=', Estado::getState('active'));
 		   });
 
-		$query->leftjoin('core.tema_principal_evento', 'evento.codigo_tema_principal_evento', '=', 'tema_principal_evento.codigo_tema_principal_evento');
+		$query->leftjoin('core.tema_principal_evento', function($join) {
+			$join->on('tema_principal_institucion.codigo_tema_principal_evento', '=', 'tema_principal_evento.codigo_tema_principal_evento');
+			$join->on('tema_principal_institucion.codigo_tema_principal_evento', '=',  'evento.codigo_tema_principal_evento');
+		});
 
 		$query->join('seguridad.usuario', 'evento.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');

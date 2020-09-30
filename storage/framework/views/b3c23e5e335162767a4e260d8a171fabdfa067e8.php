@@ -1062,7 +1062,7 @@
 					<div class="row">
 						<div class="small-12 columns">
                         <% if(typeof(objetivos_mentoria) !== 'undefined' && !_.isEmpty(objetivos_mentoria)){ %>
-                        <label for="">Objetivos ACA</label>
+                        <label for="">Objetivos</label>
                         <ul class="targets-schedule-mentoring list-data-aside">
                             <% _.each(objetivos_mentoria, function (target) { %>
                             <li><%- target.texto_tag %></li>
@@ -1082,34 +1082,35 @@
 					<div class="row">
 						<% if(typeof stateEvent !== 'undefined' && stateEvent == 'confirm'){ %>
 							<% if(  owner ) { %>
-								<div class="row">
-									<div class="small-12 medium-3 medium-offset-6 columns">
-										<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar</a>
-									</div>
-									<div class="small-12 medium-3 columns">
-										<?php echo Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')); ?>
-
-									</div>
-								</div>
-							<% }else{ %>
 								<div class="small-12 columns">
 									<div data-alert class="notice-box-tp text-center warning">
 										<span>
-											!Pendiente por confirmar mentoría!
+											!Pendiente por confirmar en el calendario de mentorías!
+										</span>
+										<i class="icon-alert"></i>
+									</div>
+								</div>
+							<% }else{ %>
+									<div class="small-12 columns">
+										<div data-alert class="notice-box-tp text-center warning">
+											<span>
+												!Pendiente por confirmar mentoría!
+											</span>
+											<i class="icon-alert"></i>
+										</div>
+									</div>
+							<% } %>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
+							<% if(typeof codigo_tipo_evento !== 'undefined' && codigo_tipo_evento == 1){ %>
+								<div class="small-12 columns">
+									<div data-alert class="notice-box-tp text-center secondary">
+										<span>
+											!Pendiente para solicitud de mentoría!
 										</span>
 										<i class="icon-alert"></i>
 									</div>
 								</div>
 							<% } %>
-						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
-							<div class="small-12 columns">
-								<div data-alert class="notice-box-tp text-center secondary">
-									<span>
-										!Pendiente para solicitud de mentoría!
-									</span>
-									<i class="icon-alert"></i>
-								</div>
-							</div>
                         <% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'unregistered'){%>
 							<div class="small-12 columns">
                             <% if(typeof(view) !== 'undefined' && view){%>

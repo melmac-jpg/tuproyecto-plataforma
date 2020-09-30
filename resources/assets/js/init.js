@@ -1470,7 +1470,7 @@ var app = app || {};
                     position: { my: "center center", at: "center center", of: window }
                 },
                 '.modal-adviser-schedule': {
-                    title: 'Descripción de mentoría',
+                    title: 'Descripción del Evento',
                     modal: true,
                     dialogClass: 'modal-basic-jq',
                     autoOpen: false,

@@ -141,12 +141,12 @@ app || (app = {});
                     end: calendar.moment(end).format('YYYY-MM-DD HH:mm'),
                     now: calendar.moment().format('YYYY-MM-DD HH:mm')
                 };
-                
+
            if( attrsEvent['now'] < attrsEvent['end'])
            {
             this.renderEventEdit(attrsEvent);
            }
-           
+
         },
 
         /**
@@ -177,7 +177,7 @@ app || (app = {});
             }
         },
 
-        renderEventEdit: function (attrsEvent, calEvent) {  
+        renderEventEdit: function (attrsEvent, calEvent) {
             attrsEvent || (attrsEvent = {});
             calEvent || (calEvent = {});
 
@@ -198,13 +198,14 @@ app || (app = {});
         renderEventShedule: function (attrsSchedule, calEvent) {
             attrsSchedule || (attrsSchedule = {});
             calEvent || (calEvent = {});
-            
+               //console.log('attrsSchedule',attrsSchedule);
+               //console.log('calEvent',calEvent);
             this.scheduleMentoring.attrsSchedule = attrsSchedule;
             this.scheduleMentoring.calEvent = calEvent;
             this.eventMentoring.resetAttrs({silent:true});
             this.eventMentoring.set('codigo_evento', calEvent.codigo_evento);
             this.eventMentoring.fetch({data: {type:this.$type , processData: true}});
-
+            //console.log('eventMentoring',  this.eventMentoring);
             this.scheduleMentoring.$el.dialog('open');
         },
 
