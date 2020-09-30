@@ -102,7 +102,7 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function update(Request $request, $id)
-	{		
+	{
         if ($request->ajax()) {
     		 // Decrypt url
 			list($url, $codigo_asignacion_jurado) = explode('-', $id);
@@ -175,10 +175,10 @@ class EvaluacionEmprendimientoController extends Controller
                     {
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion"))
                         {
-                        	$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+							$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
                         	if(!$choice instanceof OpcionEvaluacionPregunta) {
     							throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
-                        	}
+							}
 
                         	$evalItemEntrepreneurship = EvaluacionItemEmprendimiento::where('evaluacion_item_emprendimiento.codigo_resultado_evaluacion', $evalEntrepreneurship->codigo_resultado_evaluacion)->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', $item->codigo_item_evaluacion)->first();
 
