@@ -69,7 +69,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-
             $(this.el).off('click', '.edit-field');
             this.delegateEvents({
                 'click .edit-field': 'onOpenEditForm'

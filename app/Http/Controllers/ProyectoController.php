@@ -31,7 +31,6 @@ ProyectoController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()) {
-
 			return Response::json(Entidad::getEntitys());
 		}
 
