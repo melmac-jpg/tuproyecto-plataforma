@@ -2376,11 +2376,11 @@ class Innpulsa
 			$score = doubleval('20000000');
 		}
 
-		if($total >= 75 && $total <= 79) {
+		if($total > 75 && $total <= 79) {
 			$score = doubleval('40000000');
 		}
 
-		if($total >= 80 && $total <= 100) {
+		if($total > 79 && $total <= 100) {
 			$score = doubleval('60000000');
 		}
 

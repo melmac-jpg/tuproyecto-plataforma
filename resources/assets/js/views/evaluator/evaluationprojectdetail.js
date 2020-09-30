@@ -81,7 +81,6 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var _this = this,
 			attributes = this.model.toJSON();
 			// console.log('Attributes Template', attributes);
