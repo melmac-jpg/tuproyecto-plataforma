@@ -131,7 +131,7 @@ class EvaluacionEmprendimientoController extends Controller
 			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
 				abort(403);
 			}
-			
+
 			$evaluacion_emprendimieto = EvaluacionEmprendimiento::find($assignment->codigo_evaluacion_emprendimiento);
 
 			if(!$evaluacion_emprendimieto instanceof EvaluacionEmprendimiento){

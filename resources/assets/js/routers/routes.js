@@ -1448,7 +1448,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-            console.log("llego");
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -1495,7 +1495,6 @@ app || (app = {});
         },
 
         getMentorProcess: function(mentor) {
-
             var code_mentor = mentor;
             this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
@@ -1528,7 +1527,6 @@ app || (app = {});
         * @param user
         */
         getMentorProfile: function (mentor) {
-
             this.mentorProfileModel = new app.MentorModel();
 
             this.mentorProfileModel.idAttribute = 'codigo_usuario';

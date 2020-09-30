@@ -15,10 +15,11 @@ class ProcesoMentoriaController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));            
+            return response()->json(Mentoria::getMentors(Auth::user()->codigo_usuario));
         }
 
-        return view('core/mentoring/main');
+        $mentor = Auth::user()->hasRole(['mentor']);
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**
@@ -49,8 +50,10 @@ class ProcesoMentoriaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function show($id)
-    {
+    {   
         $user = Usuario::find(Auth::user()->codigo_usuario);
+
+        
         $mentor = $user->hasRole('mentor');
 
         return view('core/mentoring/main', compact('mentor'));

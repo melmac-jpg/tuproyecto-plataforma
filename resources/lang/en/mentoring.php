@@ -4,12 +4,12 @@ return array(
 	'mentor' => 'Mentor|Mentors',
 	'mentoring' => 'Mentoring',
 	'error.title' => 'There is already a mentoring associated with this description for this project, <a href=":url" target="_blank">View</a>.',
-	
+
     'new.question.mentoring' => 'Ask Mentoring',
     'new.question' =>'new question',
 
     'view.mentor' => 'View as mentor',
-    'view.entrepreneur' => 'View as entrepreneur',   
+    'view.entrepreneur' => 'View as entrepreneur',
 
     'mail.subject' => 'Response Mentoring',
     'mail.body' => 'Has made a comment on mentoring',
@@ -17,9 +17,11 @@ return array(
     'mail.view' => 'View comments',
     'mail.request.subject' => ':user he has asked you a mentoring session',
     'mail.request.body' => 'He has asked you a mentoring session',
-    'mail.request.view' => 'View Calendar',
+	'mail.request.view' => 'View Calendar',
+	'mail.request.viewsurvey' => 'Business Model Form',
     'mail.request.confirm' => 'To confirm this consultation please enter your calendar',
-    'mail.body.request.description' => 'Description : ',
+	'mail.request.survey' => 'To fill business model please click here:',
+	'mail.body.request.description' => 'Description : ',
     'mail.body.request.objective' => 'Objectives: ',
 
     'mail.confirm.subject' => ':user you have confirmed your request to schedule a mentoring session',
@@ -34,14 +36,14 @@ return array(
     'mail.evaluation.entrepreneur.body' => 'Your inquiry has been answered, please qualify this mentoring.',
     'evaluation.entrepreneur.success' => 'Your review has been recorded. It is very important to know your opinion about the mentor.',
     'calification.mentor.success' => 'Your rate was recorded.',
-    
+
     'mail.evaluation.mentor.subject' => 'Hello mentor',
     'mail.evaluation.mentor.body' => 'It has been called your mentoring',
     'mail.evaluation.qualification' => 'Qualification',
 
     'rol.entrepreneur' => 'Entrepreneur',
     'rol.mentor' => 'Mentor',
-    
+
     'close.confirm' => 'Remember: Once closed not receive more feedback on this topic, but you may consult at any time.',
 
     'task.remove.confirm' => 'Remember: Once you delete the task you can not recover, you must create another task.',

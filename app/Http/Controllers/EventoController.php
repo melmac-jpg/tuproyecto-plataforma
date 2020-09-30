@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Auth, Log, Lang, App;
 
-use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal, App\Usuario;
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TemaPrincipalEvento, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal, App\Usuario;
 
 class EventoController extends Controller {
 
@@ -62,7 +62,9 @@ class EventoController extends Controller {
 
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
-				abort(403);
+				$message = "EL tipo de evento no es válido";
+				Log::error(sprintf('%s:%s', 'EventoController store',$message));
+				return response()->json(['success' => false, 'errors' => $message]);
 			}
 
 			$event = new Evento;
@@ -75,6 +77,7 @@ class EventoController extends Controller {
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
 					$event->codigo_estado = Estado::getState('active');
 					$event->privacidad_evento = false;
+					$event->codigo_tema_principal_evento = $request->has('codigo_tema_principal_evento') ? (int) $request->codigo_tema_principal_evento : null;
 					$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 
 		   			// Date start event
@@ -396,4 +399,46 @@ class EventoController extends Controller {
 		}
     	abort(404);
 	}
+
+	 /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function temaseventolist(Request $request)
+    {
+        if($request->ajax()){
+			$data = [];
+
+				$query = TemaPrincipalEvento::query();
+				$query->select('tema_principal_evento.codigo_tema_principal_evento as id', DB::raw("trim(COALESCE(initcap(nombre_tema_principal_evento), '')) as text"));
+				$query->join('core.tema_principal_institucion', function($join) {
+					$join->on('tema_principal_evento.codigo_tema_principal_evento', '=', 'tema_principal_institucion.codigo_tema_principal_evento')
+					->where('tema_principal_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('tema_principal_institucion.codigo_estado', '=', Estado::getState('active'));
+				});
+				if($request->has('id') ){
+					$query->where("tema_principal_evento.codigo_tema_principal_evento", "=", $request->id);
+				}
+
+				if($request->has('q')) {
+					$query->where( function($query) use($request) {
+						$query->whereRaw("tema_principal_evento.nombre_tema_principal_evento ilike '%".$request->q."%'");
+					});
+				}
+
+				if($request->has('dataId') &&  is_numeric($request->dataId) && (int) $request->dataId > 0 ) {
+					$query->where("tema_principal_evento.codigo_tema_principal_evento", "=",(int) $request->dataId);
+				}
+                $query->orderby('tema_principal_evento.nombre_tema_principal_evento','asc');
+
+				$data = $query->limit( 50 )->get();
+				$data = $query->get();
+
+
+            return response()->json($data);
+		}
+
+		abort('404');
+    }
 }

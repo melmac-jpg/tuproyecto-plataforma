@@ -901,7 +901,14 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
+					<select name="codigo_tema_principal_evento" id="codigo_tema_principal_evento" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('calendario.evento.tema') ) %>" data-initial-value="<%- typeof(codigo_tema_principal_evento) !== 'undefined' ? codigo_tema_principal_evento : 0 %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                    </select>
+                    <label for="codigo_tema_principal_evento">Tema Principal del Evento</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns input-field">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="virtual" required class="validate" readonly>
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
@@ -918,11 +925,13 @@
 				</div>
 			</div>
 			<div class="row save-section">
+				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
 				<div class="small-12 medium-3 medium-offset-6 columns">
 					<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
 				</div>
+				<% } %>
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Solicitar" type="submit">
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -973,7 +982,7 @@
 					</div>
 					<% } %>
 					<div class="row">
-						<% if(stateEvent == 'confirm'){ %>
+						<% if(typeof stateEvent !== 'undefined' && stateEvent == 'confirm'){ %>
 							<% if(  owner ) { %>
 								<div class="row">
 									<div class="small-12 medium-3 medium-offset-6 columns">
@@ -994,7 +1003,7 @@
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available' && !owner){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center secondary">
 									<span>
@@ -1003,7 +1012,7 @@
 									<i class="icon-alert"></i>
 								</div>
 							</div>
-                        <% }else if(stateEvent == 'unregistered'){%>
+                        <% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'unregistered'){%>
 							<div class="small-12 columns">
                             <% if(typeof(view) !== 'undefined' && view){%>
 								<div data-alert class="notice-box-tp text-center primaryy">
@@ -1014,7 +1023,7 @@
 								</div>
                             <% } %>
 							</div>
-						<% }else if(stateEvent == 'confirmed'){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
 									<span>
@@ -1075,36 +1084,38 @@
 					</div>
 					<% } %>
 					<div class="row">
-						<% if(stateEvent == 'confirm'){ %>
+						<% if(typeof stateEvent !== 'undefined' && stateEvent == 'confirm'){ %>
 							<% if(  owner ) { %>
-								<div class="row">
-									<div class="small-12 medium-3 medium-offset-6 columns">
-										<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar</a>
-									</div>
-									<div class="small-12 medium-3 columns">
-										{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
-									</div>
-								</div>
-							<% }else{ %>
 								<div class="small-12 columns">
 									<div data-alert class="notice-box-tp text-center warning">
 										<span>
-											!Pendiente por confirmar mentoría!
+											!Pendiente por confirmar en el calendario de mentorías!
+										</span>
+										<i class="icon-alert"></i>
+									</div>
+								</div>
+							<% }else{ %>
+									<div class="small-12 columns">
+										<div data-alert class="notice-box-tp text-center warning">
+											<span>
+												!Pendiente por confirmar mentoría!
+											</span>
+											<i class="icon-alert"></i>
+										</div>
+									</div>
+							<% } %>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent== 'available' && !owner){%>
+							<% if(typeof codigo_tipo_evento !== 'undefined' && codigo_tipo_evento == 1){ %>
+								<div class="small-12 columns">
+									<div data-alert class="notice-box-tp text-center secondary">
+										<span>
+											!Pendiente para solicitud de mentoría!
 										</span>
 										<i class="icon-alert"></i>
 									</div>
 								</div>
 							<% } %>
-						<% }else if(stateEvent== 'available' && !owner){%>
-							<div class="small-12 columns">
-								<div data-alert class="notice-box-tp text-center secondary">
-									<span>
-										!Pendiente para solicitud de mentoría!
-									</span>
-									<i class="icon-alert"></i>
-								</div>
-							</div>
-                        <% }else if(stateEvent == 'unregistered'){%>
+                        <% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'unregistered'){%>
 							<div class="small-12 columns">
                             <% if(typeof(view) !== 'undefined' && view){%>
 								<div data-alert class="notice-box-tp text-center primaryy">
@@ -1115,7 +1126,7 @@
 								</div>
                             <% } %>
 							</div>
-						<% }else if(stateEvent == 'confirmed'){%>
+						<% }else if(typeof stateEvent !== 'undefined' && stateEvent == 'confirmed'){%>
 							<div class="small-12 columns">
 								<div data-alert class="notice-box-tp text-center success">
 									<span>

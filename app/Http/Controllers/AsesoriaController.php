@@ -31,7 +31,8 @@ class AsesoriaController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Asesoria::getPostsMentoring());
 		}
-		return View::make('core/mentoring/main');
+		$mentor = Auth::user()->hasRole(['mentor']);
+		return View::make('core/mentoring/main', compact('mentor'));
    	}
 
 	/**
@@ -53,35 +54,44 @@ class AsesoriaController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-
+			$data = Input::all();
 			// Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                abort(403);
+                $errormsg = "El codigo de mentor es inválido: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             // Decrypt src-params
             list($user_entity) = TuProyecto::decryptSrcParams(Input::get('codigo_entidad'));
             if(!$user_entity || !is_numeric($user_entity)) {
-                abort(403);
+                $errormsg = "No se encuentra el empredimiento de codigo: " . $user_entity;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' =>  $errormsg));
             }
 
             $user = Usuario::find($codigo_usuario);
             if(!$user instanceof Usuario) {
-                abort(404);
+                $errormsg = "No se encuentra el usuario del mentor de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             $user_mentoring = Usuario::find(Auth::user()->codigo_usuario);
             if(!$user_mentoring instanceof Usuario) {
-                abort(404);
+                $errormsg = "No se encuentra el usuario de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
             }
 
             $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
-                abort(404);
-            }
+                $errormsg = "No se encuentra el la entidad de codigo: " + $codigo_usuario;
+				Log::error(sprintf('%s:%s', 'AsesoriaController@store', $errormsg));
+				return Response::json(array('success' => false, 'errors' => $errormsg));
+			}
 
-			$data = Input::all();
 			$asesoria = new Asesoria;
 			if ($asesoria->isValid($data)) {
 				DB::beginTransaction();
@@ -139,7 +149,7 @@ class AsesoriaController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => $e->getMessage()));
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $asesoria->errors));
@@ -207,7 +217,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-        
+
         // Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
@@ -219,21 +229,19 @@ class AsesoriaController extends Controller {
             abort(404);
 		}
 
-        if(Request::ajax()) {            
+        if(Request::ajax()) {
             $data = Input::all();
-            try{       
+            try{
                 AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
                 ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
                 ->update(['codigo_estado' => Estado::getState('closed')]);
-                
             }catch(\Exception $e){
                 DB::rollback();
-                Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
-                return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+                Log::error(sprintf('%s:%s', 'AsesoriaController update', $e->getMessage()));
+                return Response::json(array('success' => false, 'errors' => $e->getMessage()));
             }
 
             return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$advice->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.closed')]);
-            
         }
 
         abort(404);
@@ -295,7 +303,7 @@ class AsesoriaController extends Controller {
 
 					// Commit Transaction
 					DB::commit();
-					return redirect('/mentoria');
+					return redirect('/mentoria/preguntas');
 
 				}catch(\Exception $e){
 					DB::rollback();
@@ -303,6 +311,9 @@ class AsesoriaController extends Controller {
 					abort(500);
 				}
 			}
+			return redirect('/mentoria/preguntas');
+		} else if($advice->emprendedor == Auth::user()->codigo_usuario){
+
 			return redirect('/mentoria/preguntas');
 		}
 		abort(403);
@@ -316,6 +327,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function aceptar($id)
 	{
+
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
@@ -327,15 +339,15 @@ class AsesoriaController extends Controller {
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
-		
-		if($advice->mentor == Auth::user()->codigo_usuario){			
-			if($advice->codigo_estado == Estado::getState('pending')){				
+
+		if($advice->mentor == Auth::user()->codigo_usuario){
+			if($advice->codigo_estado == Estado::getState('pending')){
 				DB::beginTransaction();
-				try {					
+				try {
 					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
 					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
-					    ->update(['codigo_estado' => Estado::getState('active')]);					
-					
+					    ->update(['codigo_estado' => Estado::getState('active')]);
+
 					// Send notification
 					$data = [];
 					$data['_template'] = 'emails.mentoring.acceptadvice';
@@ -343,23 +355,23 @@ class AsesoriaController extends Controller {
 					$data['_subject'] = 'Solicitud de mentoría aceptada';
 					$data['_to'] = $advice->correo_emprendedor;
 					$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
-					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
+					$data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);
 					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
 					SendEmail::notification($data);
-					
+
                     // Broadcasting event
                     event(new Notification([
                         'title' => 'Solicitud de mentoría aceptada',
                         'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-                        'url' => route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]),
+                        'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
                         'receivedBy' => $advice->emprendedor,
                         'module' => Modulo::getModule('mentoring'),
                         'resource' => $advice->codigo_asesoria
 					]));
-				
+
 					// Commit Transaction
 					DB::commit();
-					return redirect()->route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
+					return redirect()->route('mentoria.mentores.procesos.show', ['procesos' => $id]);
 
 				}catch(\Exception $e){
 					DB::rollback();

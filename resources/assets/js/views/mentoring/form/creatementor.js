@@ -80,7 +80,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
 
+            console.log('MentoringCreateMentorView', attributes);
             this.$el.html( this.template(attributes) );
+         
             // Initialize attributes
             this.$wrapperDocuments = this.$('#wrap-documents');
 

@@ -188,6 +188,7 @@ class EncuestaController extends Controller
 				abort(404, $message);
 			}
 
+
 			$response = new \stdClass();
 			$response->message = $survey->respuesta_encuesta;
 
@@ -213,6 +214,7 @@ class EncuestaController extends Controller
 					if($request->has('codigo_usuario')) {
 						// Decrypt src-params
 						list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+
 						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 							throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "decryptSrcParams codigo_usuario $codigo_usuario"));
 						}
@@ -249,6 +251,7 @@ class EncuestaController extends Controller
 
 					}else{
 						$resource = $survey->getResource($request);
+
 						if(is_null($resource->resource) || is_null($resource->module)) {
 							throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir modulo ($resource->resource) y recurso ($resource->module)"));
 						}
@@ -267,9 +270,11 @@ class EncuestaController extends Controller
 						}
 					}
 
+
 					if(!$userSurvey instanceof UsuarioEncuesta) {
 						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
 					}
+
 
                     if ($survey->redirect_encuesta) {
                         $response->redirect_to = $survey->redirect_encuesta ?: null;

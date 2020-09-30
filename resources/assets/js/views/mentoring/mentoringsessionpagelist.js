@@ -43,7 +43,7 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            console.log('SessionList', this.collection);
+          
             var _this = this,
                 attributes = {};
 

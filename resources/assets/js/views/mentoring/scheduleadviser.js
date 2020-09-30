@@ -25,8 +25,12 @@ app || (app = {});
         */
         initialize: function () {
             // Init Attributes
+
+            _.bindAll(this, 'render', 'setRequest', 'onAddTarget', 'onRemoveTarget',
+            'onRequestSchedule','responseServer');
+
             this.configAlert = {
-                'wrapper': $('#modal-schedule-mentoring'),
+                'wrapper': $('#modal-schedule-adviser'),
                 'closeTime': 10000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -44,7 +48,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
-            console.log('attt',attributes);
+            //console.log("ScheduleAdviserModel", attributes );
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -62,7 +66,7 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onAddTarget: function (e) {
             var codeKey = e.keyCode || e.which;
@@ -72,9 +76,13 @@ app || (app = {});
                     return;
             }else{
                 e.preventDefault();
+                e.stopImmediatePropagation();
             }
 
-            var targetMentoring = this.$fieldTargetMentoring.val().trim();
+            var targetMentoring = ''
+
+            if(typeof this.$fieldTargetMentoring != 'undefined')
+                targetMentoring = this.$fieldTargetMentoring.val().trim();
 
             if( targetMentoring.length ){
                 this.$targetsWrapper.append( this.templateItemTarget({'target_mentoring': targetMentoring}) );
@@ -86,11 +94,11 @@ app || (app = {});
         },
 
         /**
-        * add a new target to the adviser schedule 
+        * add a new target to the adviser schedule
         */
         onRemoveTarget: function (e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             $(e.target).parents('li').remove();
         },
 
@@ -99,15 +107,31 @@ app || (app = {});
         */
         onRequestSchedule: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
             var owner =  this.model.get('owner');
 
             var data = window.Misc.formToJson( e.target );
-                
+            if(typeof data.objetivos_mentoria === 'string'){
+                data.objetivos_mentoria = [ data.objetivos_mentoria ];
+            }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
-            console.log('onRequestScheduleDataAca', data);
-            console.log('onRequestScheduleModel', this.model.toJSON());
 
-            this.model.save(data, {patch:true});
+             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
+                 this.model.save(data, {patch:true});
+            } else {
+
+                var config = {
+                'text': 'debe agregar al menos un objetivo',
+                'type': 'alert'
+                };
+
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+
+                this.render();
+            }
+
         },
 
         /**
@@ -122,11 +146,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 

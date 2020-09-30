@@ -1,6 +1,6 @@
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
-* @author TuProyecto || Desarrollador : @cindykatalina
+* Class ProcessMentor extends of Backbone View
+* @author TuProyecto || Desarrollador : @rfigueredo
 * @link http://TuProyecto.com
 */
 
@@ -15,13 +15,21 @@ app || (app = {});
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
+        templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        templateTaskItem: _.template( ($('#mentoring-task-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
+        templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
         events: {
+            'click .modify__Session': 'onModifySession',
+            'click .cancel__Session': 'onCancelSesion',
+            'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
             'click .accept__Mentoring': 'onAccept',
             'click .refuse__Mentoring': 'onRefuse',
-            'click .modify__Session': 'onModifySession',
-            'click .back__Tosession': 'onBackSession'
+            'click .cancel__Mentoring': 'onRefuse',
+            'click .add-mentoring-task-session': 'onAddTask',
+            'keypress #mentoring-task-session': 'onAddTask',
+            'click .remove-mentoring-task-session': 'onRemoveTask',
         },
         parameters: {
         	//
@@ -30,15 +38,19 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts) {	
+        initialize : function(opts) {
         	// extends attributtes
             _.extend( this.parameters, opts.parameters );
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender',
+            'onBackSession', 'addAllSession', 'addOneSession', 'onCancelSesion',
+            'responseItemDelete', 'responseServer', 'loadSpinner');
+
+
 
         	//Init Attributes
             this.configAlert = {
-                'wrapper': '#modal-base-material',
-                'closeTime': 7000,
+                'wrapper': '#mentoring-wrapper',
+                'closeTime': 4000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -55,40 +67,54 @@ app || (app = {});
                 return _this;
             });
 
-            // Wrapper
-            this.$wrapperBodySesion = this.$('.body-session-content');
-           ;
-            this.$wrapperData = this.$('#mentoring-process-main');
+            this.confCollection = { reset: true, data: {} };
 
+            this.$wrapperData = this.$('.body-session-content');
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.$noResults = this.$('.no-results-filter');
             this.discussionList = new app.DiscussionList();
-            
+
             this.mentoringSessionList = new app.MentoringSessionList();
-          
-            
+
+            this.mentoringTaskList = new app.MentoringTaskList();
+
+
+
+            this.mentoringSessionModel =   new app.MentoringModel;
+
+
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
-          
-
-
-        
-           
-            this.mentoringSessionList.getFirstPage();
-            //this.mentoringSessionList.trigger('getDataSessions');
-            console.log("initList",  this.mentoringSessionList);
+            this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+            this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringSessionList, 'remove', this.responseItemDelete );
+            this.listenTo( this.mentoringTaskList, 'add', this.addOneTask );
+            this.listenTo( this.mentoringTaskList, 'reset', this.addAllTask );
+            this.listenTo( this.mentoringTaskList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringTaskList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringTaskList, 'remove', this.responseItemDelete );
         },
 
-        /*
+       /*
         * Render View Element
         */
-        render: function() {
-            var attributes = {};
-            // attributes['tab'] = 'process';
+       render: function() {
+        var attributes = {};
 
-            this.$wrapperRenderSession = this.$('#mentoring-session');
+        var attributes = this.model.toJSON();
+        this.$wrapperRenderSession = this.$('#mentoring-session');
 
-            this.referenceView();            
-        },
+        this.$wrapperRenderSession.html( this.template(attributes) );
+        this.$wrapperBodySesion = this.$('.body-session-content');
+
+        this.mentoringSessionList.fetch({reset:true});
+
+
+        this.referenceView();
+    },
 
 
         /**
@@ -102,19 +128,18 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            // this.ready();
+            var _this = this;
+
+            // reflow foundation plugins
+            if( _.has($.fn, 'foundation') ){
+                this.$el.foundation('abide');
+                $(document).foundation('dropdown', 'reflow');
+            }
         },
 
         referenceView: function() {
-       
             var attributes = this.model.toJSON();
-            console.log('processmentorData', attributes);
-            console.log('sessionslist', this.mentoringSessionList.toJSON());
-            console.log('parameters',this.parameters);
 
-            this.$wrapperRenderSession.html( this.template(attributes) );
-           // this.$wrapperSessions = this.$wrapperRenderSession.find('#container-sessions-proccess-list');
-           
              // Reference to view mentoring sessions
             if ( this.mentoringSessions instanceof Backbone.View ){
                 this.mentoringSessions.stopListening();
@@ -122,35 +147,8 @@ app || (app = {});
                 this.mentoringSessions.remove();
             }
 
-            this.mentoringSessions = new app.MentoringSessionListView({
-                el:'#container-sessions-proccess-list', 
-                collection: this.mentoringSessionList,
-                parameters: {
-                    
-                }
-            });
 
-            this.mentoringSessions.render();
-           
-         
-            
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
-            
+            // Instance of Discucion component
             this.discussionListView = new app.DiscussionListView({
                 collection: this.discussionList,
                 parameters: {
@@ -161,115 +159,533 @@ app || (app = {});
                     }
                 }
             });
+
+                // Instance of Documents of Advice
+                this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
+                    el: this.$wrapperRenderSession.find('#wrap-documents'),
+                    model: this.model,
+                    parameters: {
+                        //
+                    }
+                });
+
+                this.mentoringQuestionDocuments.render();
+
+        },
+
+        noResultsAttached: function() {
+            var attributes = this.model.toJSON();
+
+            this.$wrapperRenderSession.find('#wrap-documents').html( this.templateNotResultSessions(attributes) );
         },
 
         onConclude: function(e) {
             e.preventDefault();
-            
-                // var conf = {
-                //     text: 'La solicitud de asesoría no se ha aprobado.',
-                //     type: 'alert'
-                // };
-                // confAlert = $.extend({}, this.configAlert, conf);
-                // window.Misc.showAlertBox( confAlert );
+            e.stopImmediatePropagation();
+            console.log("onConclude");
+            var _this = this,
+                data = {
+                    action: 'conclude'
+                };
 
-            // var attributes = {
-            //     action: 'conclude'
-            // }
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-end-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de finalizar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Conclude success');
-            // } });
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
+                                    user: model.get('codigo_asesoria') } ), { trigger:true });
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onAccept: function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
+            var _this = this,
+                data = {
+                    action: 'accept'
+                };
 
-            // var attributes = {
-            //     action: 'accept'
-            // }
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-accept-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de aceptar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Accept success');
-            // } });
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
         },
 
         onRefuse: function(e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
 
-            // var attributes = {
-            //     action: 'refuse'
-            // }
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
 
-            // this.model.save(attributes, { wait: true, success: function(model, resp) {
-            //    console.log('Refuse success');
-            // } });
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.loadUrl();
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
+        },
+
+        onCancel: function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var _this = this,
+                data = {
+                    action: 'refuse'
+                };
+
+            this.acceptSendConfirm = new app.ConfirmWindow({
+                model: _this.model,
+                parameters: {
+                    template: _.template($("#mentoring-refuse-confirm-tpl").html() || ""),
+                    titleConfirm: "¿ Está seguro de rechazar la mentoría ?",
+                    onConfirm: function () {
+                        _this.model.save(data, {patch: true, wait: true,
+                            success: function (model, resp) {
+                                // response success or error
+                                var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                                Backbone.history.navigate(Route.route('mentoria.preguntas.index') );
+                            }
+                        });
+                    }
+                }
+            });
+
+            this.acceptSendConfirm.render();
+        },
+
+        addOneSession: function (mentoringModel) {
+
+            if ( view instanceof Backbone.View ){
+                view.stopListening();
+                view.undelegateEvents();
+                view.remove();
+            }
+
+            var view = new app.MentoringSessionListItemView({
+                model: mentoringModel,
+                parameters: {
+                    //rol: this.parameters['rol']
+                }
+            });
+            this.$('.body-session-content').append( view.render().el );
+        },
+
+        addOneTask: function (taskModel) {
+
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+
         },
 
         onModifySession: function(e) {
             e.preventDefault();
+            e.stopPropagation();
+            _this = this;
+            this.mentoringTaskList.reset();
+            this.listTaskWrapper.html("");
+            var id = $(e.target).data('id') || null;
+            this.mentoringSessionModel.clear({silent:true});
+            this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
 
-            this.$el.find('.body-session-content').html(this.templateDevelopmentSession());
-            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+            var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
+            /* if was passed mentoring code */
+            if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
+            {
+                this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
+                this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
+                    attributes.tareas = _this.mentoringTaskList.toJSON();
+                    _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
+                    _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
+                } } );
+
+            }
+
+                this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+                this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+        },
+
+        /**
+        * destroy Mentoring
+        */
+        onCancelSesion: function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(e.currentTarget).data('id') || null;
+            this.mentoringSessionModel.clear({silent:true});
+            this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
+
+            if(typeof this.mentoringSessionModel !== 'undefined' &&  this.mentoringSessionModel instanceof Backbone.Model )
+            {
+                this.confirmRemove = new app.ConfirmRemoveProcessMentoringView({
+                    model:   this.mentoringSessionModel ,
+                    parameters: {
+                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
+                    }
+                });
+
+                this.confirmRemove.render();
+                this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
+            }
         },
 
         onBackSession: function(e) {
             e.preventDefault();
-
-            this.$el.find('.body-session-content').html(this.templateSessionContent());
+            e.stopImmediatePropagation();
+            this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
+            this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
         },
-
-        // getFirstDataSessions: function(dataFilter, replace) {
-        //     dataFilter || (dataFilter = {});
-        //     replace || (replace = false);
-        //     console.log('dataFilter',dataFilter);
-        //     if(replace) {
-        //         this.parameters.dataFilter = dataFilter;
-        //     }else{
-        //         _.extend( this.parameters.dataFilter, dataFilter );
-        //     }
-
-        //     this.mentoringSessionList.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-        //     this.pageOld = this.mentoringSessionList.state.currentPage;
-        // },
-
-
-
-        // addOneSession: function (mentoringModel) {
-        //     console.log("addSession");
-        //     var view = new app.MentoringItemSessionList({
-        //         model: mentoringModel,
-        //         parameters: {
-        //             //
-        //         }
-        //     });
-
-        //     this.$wrapperData.append( view.render().el );
-
-        //     // refresh plugins
-        //     this.ready();
-        // },
 
         /**
          * Render all view of Sessions
          */
 
-        // addAllSession: function() {
-        //     //this.$wrapperData.html('');
-        //     this.mentoringSessionList.forEach( this.addOneSession, this );
-        // },
-
-        loadSpinner: function(target, xhr, opts) {
-            window.Misc.setSpinner( this.$el );
+        addAllSession: function() {
+            //this.$wrapperData.html('');
+            this.$('.body-session-content').html('');
+            this.mentoringSessionList.forEach( this.addOneSession, this );
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
         },
 
-        responseServer: function(target, resp, opts) {
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        }
+        /**
+         * Render all view of Sessions
+         */
+
+        addAllTask: function() {
+            this.listTaskWrapper.html("");
+            this.mentoringTaskList.forEach( this.addOneTask, this );
+
+        },
+
+          /**
+        * add a new target to the adviser schedule
+        */
+       onAddTask: function (e) {
+
+        var codeKey = e.keyCode || e.which;
+        var _this = this;
+            if( e.type == 'keypress' ){
+                if( codeKey !== 13 )
+                    return;
+            }else{
+                e.preventDefault();
+                e.stopImmediatePropagation();
+            }
+
+            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            var $fieldTaskInput =  this.$('.body-session-content').find('#mentoring-task-session');
+
+            var fieldTask = $fieldTaskInput.val() || '';
+                fieldTask = fieldTask.trim();
+
+            if( fieldTask.length ){
+
+
+                var taskModel = new app.MentoringTaskModel({
+                    descripcion_tarea_mentoria: fieldTask,
+                    codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
+                });
+
+                window.Misc.setSpinner( this.$el );
+
+                taskModel.save({
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')}
+                },{success: function(model, resp) {
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
+
+                    _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                    var text = resp.success ? resp.message : resp.errors,
+                                    type = resp.success ? 'success' : 'alert';
+
+                                if( _.isObject(resp.errors) ){
+
+                                    var listError = '<ul>';
+
+                                    $.each(resp.errors, function(field, item) {
+                                        listError += '<li>'+ item[0] +'</li>';
+                                    });
+                                    listError += '</ul>';
+
+                                    text = listError;
+                                }
+
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+                                _.extend( _this.configAlert, config );
+
+                    if( resp.success ){
+
+                        _this.mentoringTaskList.add(model);
+                        $fieldTaskInput.val('');
+
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }
+
+
+
+
+                }});
+
+            }
+
+
+
+            if( codeKey === 13 ) return false;
+    },
+
+    /**
+    * add a new target to the adviser schedule
+    */
+    onRemoveTask: function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var id = $(e.currentTarget).data('id') || null;
+            var li =   $(e.target).parents('li');
+
+            var taskModel = this.mentoringTaskList.findWhere({item: id});
+
+            if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
+            {
+
+                taskModel.destroy({
+                    processData: true,
+                    wait: true,
+                    data: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
+                    },
+                    success: function(model, resp) {
+                                console.log('sucess', resp);
+                            _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                            var text = resp.success ? resp.message : resp.errors,
+                                            type = resp.success ? 'success' : 'alert';
+
+                                        if( _.isObject(resp.errors) ){
+
+                                            var listError = '<ul>';
+
+                                            $.each(resp.errors, function(field, item) {
+                                                listError += '<li>'+ item[0] +'</li>';
+                                            });
+                                            listError += '</ul>';
+
+                                            text = listError;
+                                        }
+
+                                        var config = {
+                                            'text': text,
+                                            'type': type
+                                        };
+                                        _.extend( _this.configAlert, config );
+
+                                        window.Misc.removeSpinner({
+                                            'wrap': _this.$el,
+                                            'direct': false
+                                        });
+
+                            if( resp.success ){
+                                li.remove();
+                            }else{
+                                window.Misc.showAlertBox( _this.configAlert );
+                            }
+                    },
+                    error: function (model, resp) {
+                        console.log('errorResp!',resp );
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$el,
+                            'direct': false
+                        });
+
+                        _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
+
+                        var text = resp.errors ? resp.errors : '' ,
+                            type =  'alert';
+
+                        if( _.isObject(resp.errors) ){
+
+                            var listError = '<ul>';
+
+                            $.each(resp.errors, function(field, item) {
+                                listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
+
+                            text = listError;
+                        }
+
+                        var config = {
+                            'text': text,
+                            'type': type
+                        };
+                        _.extend( _this.configAlert, config );
+
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }});
+
+            } else {
+                    li.remove();
+                }
+        },
+
+
+    loadSpinner: function(target, xhr, opts) {
+        window.Misc.setSpinner( this.$el );
+    },
+
+        /**
+    * response of the server item delete
+    */
+    responseItemDelete: function (model, resp, opts) {
+        //complete proccess
+
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    },
+
+    responseServer: function(target, resp, opts) {
+
+        if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
+            this.$noResults.fadeIn('fast');
+
+
+        window.Misc.removeSpinner({
+            'wrap': this.$el,
+            'direct': false
+        });
+    }
 
    });
 

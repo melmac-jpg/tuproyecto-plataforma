@@ -2,7 +2,9 @@
 // ----------------------------
 %mentoring-mentor {
 	#profile-mentor-section {
+    #mentor-list-tabs-filter{
 
+    }
 		#header-profile-mentor {
 			margin-bottom: rem-calc(15);
 			padding: {
@@ -30,7 +32,11 @@
 		}
     .container-profile{
       #content-profile-mentor{
+        margin: 2rem 0rem;
         padding: 0rem 0.6rem;
+        .container-information-mentor{
+          padding: .6rem;
+        }
         .header-profile{
           border-bottom: 1px solid gray;
           .padding-1{
@@ -59,7 +65,7 @@
             }
             .tabs{
               position: relative;
-              bottom: -118px;
+              bottom: -119px;
               right: -6px;
 
               .tab-title{
@@ -83,6 +89,9 @@
               }
             }
           }
+        }
+        .container-mentor-profile{
+          padding: 3.5rem 1rem 1rem;
         }
       }
     }

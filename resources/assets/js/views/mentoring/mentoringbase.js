@@ -24,7 +24,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts){
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender',
+                            'getCreateMentor');
 
             if( !_.isUndefined(opts) && _.isObject(opts.parameters) ){
                 _.extend(this.parameters, opts.parameters);
@@ -50,22 +51,22 @@ app || (app = {});
 
             this.mentoringProcessModel = new app.MentoringProcess();
             this.mentoringProcessList = new app.MentorignProcessList();
-
+            
             // events listener
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            
-            var attributes = {};
+           
+            var attributes =  {};
             attributes['tab'] = this.parameters['tab'];
-            
             this.$el.html( this.template(attributes) );
-
+            
             this.referenceToSections();
 
             return this;
@@ -117,38 +118,6 @@ app || (app = {});
                     }, this.parameters['dataFilter'])
                 }
             });
-
-            // Reference to view mentoring sessions
-            // if ( this.mentoringSessions instanceof Backbone.View ){
-            //     this.mentoringSessions.stopListening();
-            //     this.mentoringSessions.undelegateEvents();
-            //     this.mentoringSessions.remove();
-            // }
-            // this.mentoringSessions = new app.MentoringSessionPageListView({
-            //     collection: this.mentoringSessionList,
-            //     parameters: {
-            //         rol: this.parameters['rol'],
-            //         dataFilter: _.extend({
-            //             'rol': this.parameters['rol']
-            //         }, this.parameters['dataFilter'])
-            //     }
-            // });
-
-            // // Reference to view availability
-            // if ( this.mentoringAvailability instanceof Backbone.View ){
-            //     this.mentoringAvailability.stopListening();
-            //     this.mentoringAvailability.undelegateEvents();
-            //     this.mentoringAvailability.remove();
-            // }
-            // this.mentoringAvailability = new app.MentoringAvailabilityView({
-            //     // collection: this.mentoringSessionList,
-            //     // parameters: {
-            //     //     rol: this.parameters['rol'],
-            //     //     dataFilter: _.extend({
-            //     //         'rol': this.parameters['rol']
-            //     //     }, this.parameters['dataFilter'])
-            //     // }
-            // });
         },
 
         /**
@@ -356,8 +325,7 @@ app || (app = {});
 
             this.mentoringProccessView.render();
             this.mentoringProccessView.trigger('getData');
-            this.mentoringProccessView.trigger('getDataMentoringPending');
-            this.mentoringProccessView.trigger('getDataMentoringFinish');
+            this.mentoringProccessView.trigger('getDataMentoringAll');
         }
 
     });

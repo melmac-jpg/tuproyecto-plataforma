@@ -2,7 +2,27 @@
 //-------------------------------
 %mentoring-questions {
 
+  #container-tab-main{
+    padding: 0rem 1.3rem;
+    .title-main{
+      margin: 1rem -.7rem;
+    }
+  }
 
+
+  .container-targets{
+    border-bottom: 1px solid #c3c3c3;
+    padding-top: 10px;
+    .link-process{
+      overflow:hidden;
+      white-space:nowrap;
+      text-overflow: ellipsis;
+      text-decoration:none;
+      &:hover{
+        text-decoration:none;
+      }
+    }
+  }
 	// table mentoring questions
   #mentoring-questions-data {
   	margin: {

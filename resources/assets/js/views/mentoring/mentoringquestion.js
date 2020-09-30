@@ -156,8 +156,6 @@ app || (app = {});
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;
 
-                console.log(this.model);
-
                 this.acceptSendConfirm = new app.ConfirmWindow({
                     model: _this.model,
                     parameters: {
@@ -189,7 +187,7 @@ app || (app = {});
                                     _.extend( _this.configAlert, config );
 
                                     Backbone.history.navigate(Route.route('mentoria.preguntas.evaluacion.mentor.create', {
-                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });   
+                                        user: _this.model.get('codigo_asesoria') } ), { trigger:true });
                                 }
                             });
                         }

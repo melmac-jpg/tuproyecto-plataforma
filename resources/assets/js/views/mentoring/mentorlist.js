@@ -220,7 +220,7 @@ app || (app = {});
 	
 			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentor'));
 			//dataFilter.user = this.parameters['user'];
-			console.log('onFilterMentorName',dataFilter );
+		
 			this.getFirstData(dataFilter);
 		},
 

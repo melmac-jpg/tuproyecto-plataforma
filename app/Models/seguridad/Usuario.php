@@ -19,6 +19,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 use App\Models;
+use App\RolUsuario;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -338,7 +339,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'), 'forma_ayuda_mentoria','nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
+		$query->select('usuario.*', 'persona.codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona',
+		'persona.genero_persona', 'persona.estado_civil_persona', 'persona.codigo_nivel_educacion',
+		DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais',
+		'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad',
+		'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona',
+		'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		'forma_ayuda_mentoria','nivel_educacion_usuario.nombre_nivel_educacion', 'ultimo_ingreso_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario')),
 			DB::raw("(SELECT CASE WHEN aceptacion_terminos.fecha_aceptacion_terminos IS NULL THEN FALSE ELSE TRUE END  FROM seguridad.aceptacion_terminos
@@ -402,9 +409,30 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getUserId($id)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'jefe_hogar', 'discapacidad', 'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion', 'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'forma_ayuda_mentoria','codigo_sector_trabajo', 'persona.codigo_especialidad as codigo_especialidad_destacada','cor_codigo_ciudad', 'codigo_nivel_idioma', 'estado_civil_persona'
-		);
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona',
+		'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona',
+		DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'jefe_hogar', 'discapacidad',
+		'codigo_tipo_vivienda', 'codigo_estrato', 'codigo_lista_ocupacion', 'codigo_autodenominacion',
+		'codigo_grupo_poblacional', 'codigo_grupo_comunitario', 'codigo_grupo_social', 'forma_ayuda_mentoria',
+		DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		'codigo_sector_trabajo', 'persona.codigo_especialidad as codigo_especialidad_destacada','cor_codigo_ciudad',
+		'codigo_nivel_idioma', 'estado_civil_persona');
+
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		// User institution
+		$query->leftjoin('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
+
+		// Mentor
+		$query->leftjoin('seguridad.rol_usuario as mentor', function($join) {
+			$join->on('mentor.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
+				->on('mentor.user_id', '=', 'usuario_institucion.codigo_usuario')
+				->where('mentor.role_id', '=',Rol::getRole('mentor'));
+        });
+
 		$query->whereRaw("usuario.codigo_usuario = $id");
 		return $query->first();
    	}
@@ -618,6 +646,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->codigo_profesion_persona = $user->codigo_profesion_persona;
 		$object->codigo_ocupacion_persona = $user->codigo_ocupacion_persona;
 		$object->last_income = session('last_income');
+		$object->ultimo_ingreso_usuario = $user->ultimo_ingreso_usuario;
+		if(isset($user->ultimo_ingreso_usuario) && !empty($user->ultimo_ingreso_usuario))
+		{
+			$object->ultimo_ingreso_usuario_ago = TuProyecto::timeAgo($user->ultimo_ingreso_usuario) ;
+		}else{
+			$object->ultimo_ingreso_usuario_ago = NULL;
+		}
+
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
@@ -1096,14 +1132,31 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function attachRole($role, $state = null)
 	{
 		if(is_object($role)) {
-			$role = $role->getKey();
+			$role =  $role->getKey();
 		}
 
 		if(is_array($role)) {
 			$role = $role['id'];
 		}
 
-		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution(), 'codigo_estado' => is_null($state) ? Estado::getState('active') : $state ]);
+		$state = is_null($state) ? Estado::getState('active') : $state;
+
+		$rol_usuario = RolUsuario::where('role_id',$role)
+		->where('codigo_institucion', RegistroSesion::getInstitution())
+		->where('user_id', $this->codigo_usuario)
+		->first();
+
+
+		if($rol_usuario instanceof RolUsuario ){
+			RolUsuario::where('role_id',$role)
+						->where('codigo_institucion', RegistroSesion::getInstitution())
+						->where('user_id', $this->codigo_usuario)
+						->update(['codigo_estado'=> $state]);
+		}else{
+			$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution(), 'codigo_estado' => is_null($state) ? Estado::getState('active') : $state ]);
+		}
+
+
 	}
 
 	/**

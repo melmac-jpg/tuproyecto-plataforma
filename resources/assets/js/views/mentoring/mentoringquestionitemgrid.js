@@ -60,7 +60,6 @@ app || (app = {});
         onCloseMentoringQuestion: function (e) {
             e.preventDefault();
 
-                console.log(this.model.toJSON());
                 var data = {};
                 data['codigo_estado'] = window._tp.getState['closed'];
                 _this = this;

@@ -49,8 +49,10 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
+
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsSchedule );
+            //console.log('ConfirmScheduleMentoringAttr', attributes);
             this.confirmRemove = new app.ConfirmRemoveMentoringView({
                 model:this.mentoringModel,
                 parameters: {
@@ -59,7 +61,7 @@ app || (app = {});
             });
 
             this.mentoringModel.set('url_mentoria', this.model.get('url_mentoria'), {silent:true});
-        
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -80,7 +82,7 @@ app || (app = {});
         onConfirmSchedule: function (e) {
 
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var attributes = this.model.toJSON();
 
             var data = {'url_mentoria' : attributes.url_mentoria, '_token': $('meta[name="csrf-token"]').attr('content')};
@@ -93,8 +95,8 @@ app || (app = {});
         * destroy Mentoring
         */
         onRemove: function (e) {
-
             e.preventDefault();
+            e.stopImmediatePropagation();
             this.confirmRemove.render();
         },
 
@@ -115,11 +117,11 @@ app || (app = {});
         * response of the server
         */
         responseServer: function (target, resp, opts) {
-            
+
             this.$formSchedule.find(':submit').removeClass('disabled');
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
