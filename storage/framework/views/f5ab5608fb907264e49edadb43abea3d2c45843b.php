@@ -110,17 +110,19 @@
 									</div>
 								</li>
 								<li>
+									<?php if(Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) ): ?>
+									<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
 									<div class="row">
-										<div class="large-5 columns">
+											<div class="large-5 columns">
 
-										<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
 												<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> Solicitar Proceso de Mentoría </button>
-										<% }%>
-										</div>
-										<div class="large-4 columns left">
-											<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting sky-blue-text"></i> Recomendar a un colega </button>
-										</div>
+											</div>
+											<div class="large-4 columns left">
+												<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue"> <i class="mdi mdi-human-greeting sky-blue-text"></i> Recomendar a un colega </button>
+											</div>
 									</div>
+									<% }%>
+									<?php endif; ?>
 								</li>
 							</ul>
 						</div>
@@ -155,12 +157,14 @@
 									</div>
 								</li>
 							</div>
+							<?php if(Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) ): ?>
 							<div class="large-12 columns">
 								<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
 									<button id="request-advisory" class="full-width btn-sm radius z-depth-1 lower-text" > Solicitar Proceso</button>
+									<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
 								<% } %>
-								<button id="recommendation-mentor" class="full-width btn-sm radius z-depth-1 white-skyblue lower-text"> <i class="mdi mdi-human-greeting"></i>Recomendar a un colega </button>
 							</div>
+							<?php endif; ?>
 						</div>
 					</div>
 
