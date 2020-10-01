@@ -16,32 +16,32 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 4 de septiembre de 2020</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>jueves, 10 de septiembre de 2020</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>jueves, 17 de septiembre de 2020</h5>
+                            <h5>jueves, 8 de octubre de 2020</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>viernes, 16 de octubre de 2020</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>miércoles, 21 de octubre de 2020</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,24 +52,12 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 23 de septiembre de 2020</h5>
+							<h5>jueves, 29 de octubre de 2020</h5>
 							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
-                </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-							<h5>miércoles, 30 de septiembre de 2020</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>
+                </li>                
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
