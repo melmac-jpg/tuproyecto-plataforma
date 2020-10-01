@@ -16,6 +16,8 @@ class Terpel
 
 	public static $evaluation_terpel_20_first_moment = 25;
 
+	public static $evaluation_terpel_20_second_moment = 26;
+
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
             case 'entrepreneurship': return 3;
@@ -207,22 +209,109 @@ class Terpel
 		$user->save();
 	}
 
-	public static function calculateScore__Terpel_2020($register) {
-		$score = self::getScore__Groups__Terpel_2020($register, 'Prueba');
-		
+	public static function calculateScore__FirstMoment_Terpel_2020($register) {
+		$siente = self::getScore__Groups__Terpel_2020($register, 'SIENTE', [197, 198, 199])->total;
+		$imagina = self::getScore__Groups__Terpel_2020($register, 'IMAGINA', [200, 201, 202])->total;
+		$haz = self::getScore__Groups__Terpel_2020($register, 'HAZ', [204, 203, 205, 206, 207])->total;
+		$comparte = self::getScore__Groups__Terpel_2020($register, 'COMPARTE', [208, 209, 210])->total;
+		$transformacion = self::getScore__Groups__Terpel_2020($register, 'TRANSFORMACION', [211, 212])->total;
+		$sostenibilidad = self::getScore__Groups__Terpel_2020($register, 'SOSTENIBILIDAD', [213, 214, 215, 216])->total;
+		$inovacion = self::getScore__Groups__Terpel_2020($register, 'INOVACION', [217, 218])->total;
+		$impactosocial = self::getScore__Groups__Terpel_2020($register, 'IMPACTOSOCIAL', [219, 220, 221, 222, 223])->total;
+		$score = round( ( $siente + $imagina + $haz + $comparte + $transformacion + $sostenibilidad + $inovacion + $impactosocial ), 2 );
+
 		return $score;
 	}
 
-	public static function getScore__Groups__Terpel_2020($register, $group) {
+	public static function calculateScore__SecondMoment_Terpel_2020($register) {
+		$siente = self::getScore__Groups__Terpel_2020($register, 'SIENTE', [224, 225, 226])->total;
+		$imagina = self::getScore__Groups__Terpel_2020($register, 'IMAGINA', [227, 228, 229])->total;
+		$haz = self::getScore__Groups__Terpel_2020($register, 'HAZ', [230, 231, 232, 233, 234])->total;
+		$comparte = self::getScore__Groups__Terpel_2020($register, 'COMPARTE', [235, 236, 237])->total;
+		$transformacion = self::getScore__Groups__Terpel_2020($register, 'TRANSFORMACION', [238, 239])->total;
+		$sostenibilidad = self::getScore__Groups__Terpel_2020($register, 'SOSTENIBILIDAD', [240, 241, 242, 243])->total;
+		$inovacion = self::getScore__Groups__Terpel_2020($register, 'INOVACION', [244, 245])->total;
+		$impactosocial = self::getScore__Groups__Terpel_2020($register, 'IMPACTOSOCIAL', [246, 247, 248, 249, 250])->total;
+		$score = round( ( $siente + $imagina + $haz + $comparte + $transformacion + $sostenibilidad + $inovacion + $impactosocial ), 2 );
+
+		return $score;
+	}
+
+	public static function getScore__Groups__Terpel_2020($register, $group, array $items) {
 		$query = ResultadoEvaluacionEmprendimiento::query();
-        switch ($variable) {
+        switch ($group) {
 			case 'SIENTE':
-				$query->select();
-				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', [197, 198, 199]);
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
 			break;
-			default:
-				# code...
-				break;
+			case 'IMAGINA':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'HAZ':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 3
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'COMPARTE':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'TRANSFORMACION':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'SOSTENIBILIDAD':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 2.5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'INOVACION':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 5
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
+			case 'IMPACTOSOCIAL':
+				$query->select(DB::raw('SUM(
+					CASE WHEN evaluacion_item_emprendimiento.valor_evaluacion_item = 5
+					THEN 2
+					ELSE 0
+					END
+				) as total'));
+				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', $items);
+			break;
 		}
         $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
         $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
