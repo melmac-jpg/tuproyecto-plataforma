@@ -34,7 +34,7 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 						break;
-						case Institucion::getInstitution('compensar'):
+						case Institucion::getInstitution('compensar'):							
 		    				$response = Compensar::subscription($request, $request->user());
 		    				if(!$response->success) {
 					            if ($request->ajax()) {
@@ -52,7 +52,7 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 	    				break;
-						case Institucion::getInstitution('colabora'):
+						case Institucion::getInstitution('colabora'):							
 		    				$response = Colabora::subscription($request, $request->user());
 		    				if(!$response->success) {
 					            if ($request->ajax()) {
