@@ -336,7 +336,7 @@
 							<div class="row" id="container-bar">
 								<div class="small-1 no-padding columns">
 									<li class="left tab-title disabled">
-										<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+										<a class="text-xlg">{{ transtp('mentoring.title') }}<i class="mdi mdi-presentation"></i></a>
 									</li>
 								</div>
 								<div class="small-4 text-right no-padding right columns">
@@ -345,11 +345,11 @@
 									</li>
 
 									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 									</li>
 
 									<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 									</li>
 								</div>
 							</div>
@@ -615,7 +615,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<input type="text" id="mentoring-name" name="q" placeholder="Buscar un mentor" >
+							<input type="text" id="mentoring-name" name="q" placeholder="{{ transtp('mentoring.filters.title') }}" >
 								<span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
 							</div>
 						</div>
