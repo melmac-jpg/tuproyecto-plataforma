@@ -84,7 +84,7 @@
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-1">
 				<div class="rows">
 					<div style="background: black; padding: 0px 200px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/YouTube-Aldea+1%402x.png" alt="">
+					<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
 					</div>
 					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
 					<div id="contain-img1">
@@ -163,7 +163,7 @@
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-2">
 				<div class="rows">
 					<div style="background: black; padding: 0px 200px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/YouTube-Aldea+1%402x.png" alt="">
+						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
 					</div>
 					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
 					<div id="contain-img2">
@@ -178,8 +178,13 @@
 							</h2>
 						</div>
 					</div>
-					<div class="row container-infoextra-page2">
-						<div class="small-6 columns">
+
+
+
+					
+
+					<div class="container-infoextra-page2 row full-width">
+						<div class="small-5 small-offset-1 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
@@ -191,9 +196,21 @@
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 class="text-center title-infofull1-page2">
-								Beneficios del programa
-							</h2>
+							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
+
+							</div>
+						</div>
+					</div>
+
+					
+
+					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
+						<div class="small-6 columns">
+							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
+								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
+							</div>
+						</div>
+						<div class="small-6 columns">
 							<p class="text-infofull2-page2">
 								✔ Alistamiento financiero
 								<br><br> ✔ Asesoría estratégica en Modelo de negocio
@@ -201,6 +218,12 @@
 								<br><br> ✔ Bootcamps de Prototipado y validación de productos y servicios
 								<br><br> ✔ Entrenamiento: Valientes Liderazgo extremo
 							</p>
+						</div>
+
+						
+
+						<div class="small-12">
+							<button class="center-block radius btn-postulate"><a href="<?php echo e(URL::route('convocatoria.index')); ?>">!POSTÚLATE AHORA!</a></button>
 						</div>
 					</div>
 				</div>
@@ -214,7 +237,7 @@
 					
 
 					<div style="background: black; padding: 0px 200px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/YouTube-Aldea+1%402x.png" alt="">
+						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
 					</div>
 
 					
@@ -300,9 +323,14 @@
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-4">
 				<div class="rows">
 					<div style="background: black; padding: 0px 200px;">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/YouTube-Aldea+1%402x.png" alt="">
+						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
 					</div>
 					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
+
+
+					
+
+
 					<div id="contain-img4">
 						<div class="small-7 columns" id="container-img4-page2">
 						</div>
@@ -313,8 +341,11 @@
 							</h2>
 						</div>
 					</div>
-					<div class="row container-infoextra-page2">
-						<div class="small-6 columns">
+						
+					
+
+					<div class="container-infoextra-page2 row full-width">
+						<div class="small-5 small-offset-1 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
@@ -330,9 +361,21 @@
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<h2 class="text-center title-infofull1-page2">
-								Beneficios del programa
-							</h2>
+							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
+
+							</div>
+						</div>
+					</div>
+
+					
+
+					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
+						<div class="small-6 columns">
+							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
+								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
+							</div>
+						</div>
+						<div class="small-6 columns">
 							<p   class="text-infofull2-page2">
 								✔ Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
 
@@ -344,10 +387,16 @@
 								<br><br>
 							</p>
 						</div>
-					</div>
-			</section>
-		</div>
 
+						
+
+						<div class="small-12">
+							<button class="center-block radius btn-postulate"><a href="<?php echo e(URL::route('convocatoria.index')); ?>">!POSTÚLATE AHORA!</a></button>
+						</div>
+					</div>
+
+				</div>
+			</section>
 		</div>
 		
 		<footer class="footer" id="footer-land">
