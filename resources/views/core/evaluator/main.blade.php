@@ -790,19 +790,19 @@
 									<% } %>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
 									<div class="right stars-rating stars-30">
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required" <%- item.calification == 5 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required" <%- item.calification == 4 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required" <%- item.calification == 3 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required" <%- item.calification == 2 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required" <%- item.calification == 1 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 									</div>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('upload')] ) { %>
