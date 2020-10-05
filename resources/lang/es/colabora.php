@@ -27,5 +27,27 @@ return [
     'users' => [
 		'entrepreneurship' => 'Empresas',
 		'program' => 'Oportunidades'
-	]
+    ],
+    'mentoring' => [
+        'title' => 'Preguntas de Negocio',
+        'tabMentor' => 'Especialistas',
+        'tabProcess' => 'Procesos',
+        'filters' => [
+			'title' => 'Buscar un especialista'
+		],
+    ],
+    // Entidades
+	'entities' => [
+        'main' => 'Empresas',
+        'filters' => [
+			'project' => 'Nombre de la empresa'
+		]
+    ],
+    // Aprende
+    'learn' => [
+        'type' => [
+            'courses' => 'Consultorias',
+            'mycontent'=>'Mis consultorias'
+        ]
+    ]
 ];

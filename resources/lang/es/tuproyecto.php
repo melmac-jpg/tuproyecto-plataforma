@@ -148,6 +148,9 @@ return [
 	// Mentorias
 	'mentoring' => [
 		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
+		'title' => 'Mentorías',
+		'tabMentor' => 'Mentores',
+		'tabProcess' => 'Procesos de mentoria',
 		'create' => [
 			'experience' => 'Mi experiencia',
 			'select' => 'Elige un proyecto',
@@ -182,6 +185,9 @@ return [
 		],
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
+		],
+		'filters' => [
+			'title' => 'Buscar un mentor'
 		],
 		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
 	],
