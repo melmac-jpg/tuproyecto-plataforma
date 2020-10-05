@@ -42,7 +42,6 @@
 								<li class="has-dropdown">
 									<a href="#" id="hamburger"><i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i></a>
 									<ul class="dropdown center-block" style="background: transparent;">
-										<div id="contenedor" class="full-width" style="display: block;margin: auto;height: 200px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;"></div>
 										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 400px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
 											<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Inicio</a></li>
 											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'programas'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Convocatorias</a></li>
