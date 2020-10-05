@@ -184,6 +184,23 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore->save();
 				}
 			break;
+			case Terpel::$evaluation_terpel_20_three_moment:
+				$scoring = Terpel::calculateScore__ThreeMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+
+				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+				if($registerScore instanceof PuntajeRegistroFase) {
+					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->codigo_estado = Estado::getState('active');
+					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$registerScore->save();
+				} else {
+					$newRegisterScore = new PuntajeRegistroFase();
+					$newRegisterScore->codigo_estado = Estado::getState('active');
+					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->save();
+				}
+			break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
 			break;
