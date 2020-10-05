@@ -19,15 +19,15 @@
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/services.png" class="center-block img1" alt="">
 					</div>
 					<div class="small-4 columns">
-						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
+						<a href="comunidad"><button class="full-width button-1">Asesórate</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/nfnmdbcmGsI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-4 columns">
-						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
+						<a href="marketplace"><button class="full-width button-2">Intercambia</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-4 columns">
-						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div  class="small-10 small-offset-1">
@@ -62,15 +62,15 @@
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/colabora/services.png" class="center-block img1" alt="">
 					</div>
 					<div class="small-12 columns">
-						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
+						<a href="comunidad"><button class="full-width button-1">Asesórate</button></a>
 						<iframe width="560" height="380" src="https://www.youtube.com/embed/nfnmdbcmGsI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
+						<a href="marketplace"><button class="full-width button-2">Intercambia</button></a>
 						<iframe width="560" height="380" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="380" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div  class="small-10 small-offset-1">
@@ -103,15 +103,15 @@
 						<iframe width="400" height="200" src="https://www.youtube.com/embed/pgbq7AfQkDk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="mentorias"><button class="full-width button-1">Asesórate</button></a>
+						<a href="comunidad"><button class="full-width button-1">Asesórate</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/nfnmdbcmGsI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria"><button class="full-width button-2">Intercambia</button></a>
+						<a href="marketplace"><button class="full-width button-2">Intercambia</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 				</div>

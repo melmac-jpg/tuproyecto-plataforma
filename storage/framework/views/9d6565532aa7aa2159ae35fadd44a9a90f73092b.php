@@ -57,9 +57,9 @@
 			<div class="tablet-4 columns input-field">
 				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
 					<option value="" disabled selected>Elige una modalidad</option>
-					<option value="1">Virtual</option>
-					<option value="2">Semipresencial</option>
-					<option value="3">Presencial</option>
+					<option value="1"><?php echo e(transtp('marketplace.create.modality.virtual')); ?></option>
+					<option value="2"><?php echo e(transtp('marketplace.create.modality.semipresencial')); ?></option>
+					<option value="3"><?php echo e(transtp('marketplace.create.modality.presencial')); ?></option>
 				</select>
 				<label>Modalidad:</label>
 			</div>

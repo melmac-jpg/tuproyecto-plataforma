@@ -22,6 +22,14 @@ return [
             'seller' => 'Datos',
             'success' => '¡Felicitaciones, has finalizado tu solicitud!',
             'instructions' => 'Solo debes comunicarte con la persona indicada para acordar el pago y el envío.',
+        ],
+        'create' => [
+            'typeownerentity' => 'Empresa',
+            'modality' => [
+				'virtual' => 'Venta',
+				'semipresencial' => 'Intercambio',
+				'presencial' => 'Ambas'
+			]
         ]
     ],
     'users' => [

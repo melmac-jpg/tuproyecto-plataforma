@@ -266,7 +266,12 @@ return [
 		'create' => [
 			'products' => 'Crear producto',
 			'promos' => 'Crear promoción',
-			'typeownerentity'=>'Proyecto/Empresa'
+			'typeownerentity'=>'Proyecto/Empresa',
+			'modality' => [
+				'virtual' => 'Virtual',
+				'semipresencial' => 'Semipresencial',
+				'presencial' => 'Presencial'
+			]
 		]
 	],
 

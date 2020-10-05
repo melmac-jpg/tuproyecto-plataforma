@@ -25,10 +25,27 @@ class RazonRegistro extends Model {
         }
 
         return Cache::rememberForever('_get_reasons_register', function() {
+
+            $razones_institucion = "";
+
             $query = RazonRegistro::query();
-            $query->select('codigo_razon_registro', 'nombre_razon_registro');
+            $query->select('razon_registro.codigo_razon_registro', 'nombre_razon_registro');            
+            $query->join('param.razones_institucion as ri', function($join) {
+                $join->on('razon_registro.codigo_razon_registro', '=', 'ri.codigo_razon_registro')
+                    ->where('ri.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('ri.codigo_estado', '=', Estado::getState('active'));
+            });
             $query->orderby('nombre_razon_registro', 'asc');
-            return $query->pluck('nombre_razon_registro', 'codigo_razon_registro')->toArray();  
+            $razones_institucion = $query->pluck('nombre_razon_registro', 'codigo_razon_registro')->toArray();
+
+            if(count($razones_institucion) == 0){
+                $query = RazonRegistro::query();
+                $query->select('codigo_razon_registro', 'nombre_razon_registro');
+                $query->orderby('nombre_razon_registro', 'asc');
+                $razones_institucion = $query->pluck('nombre_razon_registro', 'codigo_razon_registro')->toArray();  
+            }
+            return $razones_institucion;
+            
         });
     }
 }
