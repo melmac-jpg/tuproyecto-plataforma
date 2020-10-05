@@ -17,7 +17,7 @@ use App\DetalleVoucher;
 
 use Auth, URL, DB, Input, Queue, Log;
 
-use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza, Custom\Propace;
 
 class Encuesta extends Model {
 	/**
@@ -683,6 +683,9 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
+		} else if(in_array($this->codigo_encuesta, [Propace::$firstSurveyCourse])) {
+			$score = $this->generalScore($userSurvey);
+			Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario);
 		} else {
 			$score = $this->generalScore($userSurvey);
 		}
