@@ -2264,6 +2264,29 @@ var app = app || {};
                         adaptiveHeight: true,
                         autoplay: false
                         // pauseOnDotsHover: true
+                    },
+                    '.slick-slider1-innpulsa-landing2020': {
+                        dots: false,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 6000
+
+                        // pauseOnDotsHover: true
+                    },
+                    '.slick-slider2-innpulsa-landing2020': {
+                        dots: true,
+                        slidesToShow: 3,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        infinite: true,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 6000
+
+                        // pauseOnDotsHover: true
                     }
 
             };
