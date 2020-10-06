@@ -21,7 +21,7 @@ class MentorController extends Controller
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['show']]);
-
+        $this->middleware('subscription', ['only' => ['create','show']]);
 		$this->middleware('ability:super-admin,assign-mentor,mentoria', ['only' => ['create', 'store']]);
     }
 
