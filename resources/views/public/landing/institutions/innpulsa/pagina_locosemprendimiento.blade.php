@@ -9,33 +9,94 @@
 	</div>
 	{{-- Header --}}
 	@include('public.landing.institutions.innpulsa.header')
-		
+
 	{{-- main land  --}}
 	<div id="main-land" class="main-section" data-stellar-offset-parent="true">
-		<div id="header-new-design4" class="rows">
-			<div id="gradient-header-new-design4">
-				<div class="center-block container-text-banner-page4 hide-for-mobile-only">
-					<h1 class="text-center">
-						¡Somos el equipo de ACELERACIÓN Y EMPRENDIMIENTO de iNNpulsa Colombia!
-					</h1>
+
+
+		{{-- Miga de pan --}}
+
+		<div class="full-width" id="banner-us-page">
+			<div class="xlage-8 medium-10 small-12 xlarge-offset-2 medium-offset-1 small-offset-0 columns container-breadcum"> 
+				<h3 class="title-breadcum-impact-page">
+					¿Cómo lo hacemos?
+				</h3>
+				<small class="paragraph-breadcum-impact-page">
+					Inicio / Nuestro Impacto
+				</small>
+			</div>
+		</div>
+
+		{{-- Video de youtube  --}}
+
+		<div class="row" id="video-us-page">
+			<div class="large-8 large-offset-2 medium-8 medium-offset-2 tablet-10 tablet-offset-1 small-12 small-offset-0 columns">
+				<h3 class="text-center">
+					Somos la Vicepresidencia de Aceleración y Emprendimiento
+				</h3>
+				<iframe class="full-width" height="400" src="https://www.youtube.com/embed/MOSnkBnONGA"  allowfullscreen></iframe>
+			</div>
+		</div>
+
+		{{-- seccion informativa 1 --}}
+
+		<div class="row full-width col-equal-height" id="section2-us-page">
+			<div class="large-8 large-offset-2 medium-8 medium-offset-2 tablet-10 tablet-offset-1 small-12 small-offset-0 columns">
+				<h2 class="text-center">
+					Somos apasionados por el emprendimiento, pensamos en grande, somos auténticos, diversos y dinámicos.
+				</h2>
+				<p class="text-center">
+					Disponemos nuestro talento para generar impacto en los emprendedores de Colombia, por medio de programas diferenciados y de alto valor.
+					<br><br>
+					Celebramos los triunfos de nuestros emprendedores y los acompañamos en sus retos estratégicos, para transformar sus emprendimientos al más alto nivel.
+				</p>
+			</div>
+		</div>
+
+		{{-- seccion informativa 2 --}}
+
+		<div id="section3-us-page" class="row full-width col-equal-height">
+			<h3 class="center-block">
+				Nuestros ejes estratégicos
+			</h3>
+			<div class="large-10 large-offset-1 medium-10 medium-offset-1 tablet-12 tablet-offset-0 small-12 small-offset-0 columns" id="container-items-us-page">
+				<div class="row">
+					<div class="small-10 small-offset-1 tablet-4 tablet-offset-0 medium-4 medium-offset-0 columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/us+page/op-emprendedores%402x.png" alt="">
+						<h2>Emprendedores</h2>
+						<p>
+							Potenciamos emprendedores, para que desarrollen las habilidades y capacidades que necesitan para detonar su potencial de liderazgo.
+						</p>
+					</div>
+					<div class="small-10 small-offset-1 tablet-4 tablet-offset-0 medium-4 medium-offset-0 columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/us+page/op-emprendedores%402x+(1).png" alt="">
+						<h2>Emprendimientos</h2>
+						<p>
+							Acompañamos emprendimientos, a través de programas de aceleración empresarial para que logren alcanzar un crecimiento extraordinario.
+						</p>
+					</div>
+					<div class="small-10 small-offset-1 tablet-4 tablet-offset-0 medium-4 medium-offset-0 columns">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/us+page/op-emprendedores%402x+(2).png" alt="">
+						<h2>Ecosistema</h2>
+						<p>
+							Fortalecemos los ecosistemas de emprendimiento regionales, para que los emprendedores tengan un entorno favorable y encuentren el apoyo que necesitan para crecer.
+						</p>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<div class="row" id="container-section1-page4">
-			<div class="small-6 columns">
-				<h3 class="text1-page4">
-					Somos apasionados por el emprendimiento, pensamos en grande, somos auténticos, diversos y dinámicos.
-				</h3>
-			</div>
-			<div class="small-6 columns">
-				<p class="text2-page4">
-					Disponemos nuestro talento para generar impacto en los emprendedores de Colombia, por medio de programas diferenciados y de alto valor. Celebramos los triunfos de nuestros emprendedores y los acompañamos en sus retos estratégicos, para transformar sus emprendimientos al más alto nivel.
-				</p>
-				<button> <a href="/">Volver</a> </button>
+		{{-- Boton de postulate --}}
+
+		<div class="row full-width" id="section4-us-page">
+			<div class="small-12 columns">
+				<button class="center-block radius">
+					<a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a>
+				</button>
 			</div>
 		</div>
-	</div>	
+
+	</div>
 	{{-- Footer --}}
 	<footer class="footer" id="footer-land">
 		{{-- Sitemap footer --}}
