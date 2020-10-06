@@ -336,7 +336,7 @@
 							<div class="row" id="container-bar">
 								<div class="small-1 no-padding columns">
 									<li class="left tab-title disabled">
-										<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+										<a class="text-xlg">{{ transtp('mentoring.title') }}<i class="mdi mdi-presentation"></i></a>
 									</li>
 								</div>
 								<div class="small-4 text-right no-padding right columns">
@@ -345,11 +345,11 @@
 									</li>
 
 									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 									</li>
 
 									<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 									</li>
 								</div>
 							</div>
@@ -615,7 +615,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<input type="text" id="mentoring-name" name="q" placeholder="Buscar un mentor" >
+							<input type="text" id="mentoring-name" name="q" placeholder="{{ transtp('mentoring.filters.title') }}" >
 								<span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
 							</div>
 						</div>
@@ -799,7 +799,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -852,7 +852,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -904,7 +904,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<h4 class="text-md gray-base-text"><%- description %></h4>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<div class="large-3 hide-for-mobile-only columns">
@@ -970,7 +970,7 @@
 				<% } else { %>
 					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
 				<% } %>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(mentor) { %>
 				<div class="large-3 columns">
@@ -1028,7 +1028,7 @@
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(mentor) { %>
@@ -1828,7 +1828,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
@@ -1885,7 +1885,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %> - <%- estado %> </h4>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
 						<div class="large-3 hide-for-mobile-only columns">
