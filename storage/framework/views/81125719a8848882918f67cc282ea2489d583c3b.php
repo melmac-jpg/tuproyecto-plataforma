@@ -90,6 +90,7 @@
 	<script>window.document.url = "<?php echo e(URL::to('/')); ?>";</script>
 	
 	<script src="<?php echo e(elixir('js/vendor/vendor.min.js')); ?>"></script>
+	<script src="https://f.vimeocdn.com/js/froogaloop2.min.js"></script>
 	
 	<script src="<?php echo e(elixir('js/component.js')); ?>"></script>
 	<script src="<?php echo e(elixir('js/app.min.js')); ?>"></script>

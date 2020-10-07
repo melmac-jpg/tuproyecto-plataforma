@@ -20,7 +20,8 @@ class CursoController extends Controller {
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['index', 'showUrl']]);
-        $this->middleware('intended', ['only' => ['index', 'showUrl']]);
+		$this->middleware('intended', ['only' => ['index', 'showUrl']]);
+		$this->middleware('subscription', ['only' => ['showUrl']]);
     }
 
 	/**

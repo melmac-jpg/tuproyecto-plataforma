@@ -93,9 +93,14 @@ Route::group(['middleware' => 'auth'], function()
 
 		Route::resource('preguntas', 'AsesoriaController', ['only' => ['index','show', 'create','store','update']]);
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
-		Route::resource('sessiones', 'MentoriaSessionesController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
+		Route::group(['prefix' => 'sesiones', 'as' => 'sesiones.'], function() {
+			Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store', 'destroy','update']]);
+		});
+		Route::resource('sessiones', 'MentoriaSessionesController', ['except' => ['edit']]);
 	});
 	Route::resource('mentoria', 'MentoriaController', ['only' => ['index']]);
+
+
 
 	/*
 	| Prefix File
@@ -118,18 +123,18 @@ Route::group(['middleware' => 'auth'], function()
 Route::group(['prefix' => 'usuario', 'as' => 'usuario.'], function()
 {
 	Route::resource('identificacion', 'TipoIdentificacionController', ['only' => ['index']]);
-	
+
 	Route::group(['prefix' => 'economicos', 'as' => 'economicos.'], function()
 	{
-		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'SectorEconomicoPersonaController@selectorlist']);	
+		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'SectorEconomicoPersonaController@selectorlist']);
 	});
 	Route::resource('economicos', 'SectorEconomicoPersonaController', ['only' => ['index', 'update', 'destroy']]);
 
 	Route::resource('razones', 'RazonRegistroUsuarioController', ['only' => ['index', 'update', 'destroy']]);
-	
+
 	Route::group(['prefix' => 'especialidades', 'as' => 'especialidades.'], function()
 	{
-		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'EspecialidadUsuarioController@selectorlist']);	
+		Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'EspecialidadUsuarioController@selectorlist']);
 	});
 	Route::resource('especialidades', 'EspecialidadUsuarioController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('intereses', 'SectorInteresUsuarioController', ['only' => ['index', 'update', 'destroy']]);
@@ -232,7 +237,7 @@ Route::group(['prefix' => 'foro', 'as' => 'foro.'], function()
 */
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
 Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
-{	
+{
 	Route::resource('etapa', 'EtapaProyectoController', ['only' => ['index']]);
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
@@ -273,7 +278,7 @@ Route::resource('grupo', 'GrupoController', ['only' => ['index', 'update']]);
 | Prefix Calls
 */
 Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
-{	
+{
 	Route::get('selectorlist', ['as' => 'selector.list', 'uses' => 'ConvocatoriaController@selectorlist']);
 	Route::get('aplicar/validacion', ['as' => 'aplicar.validacion', 'uses' => 'ConvocatoriaController@validApply']);
 	Route::get('{convocatoria}/aplicar/{step}', ['as' => 'aplicar', 'uses' => 'ConvocatoriaController@apply'])->where('step', 'terminos|entidad|formulario');
@@ -306,7 +311,7 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
 
-		//Prefix Curso
+		//Prefix tema
 		Route::group(['prefix' => 'tema', 'as' => 'tema.'], function()
 		{
 			Route::resource('adjunto', 'AdjuntoTemaController', ['only' => ['index', 'update']]);
@@ -344,6 +349,7 @@ Route::group(['prefix' => 'calendario', 'as' => 'calendario.'], function()
 	Route::group(['prefix' => 'evento', 'as' => 'evento.'], function()
 	{
 		Route::resource('participar', 'UsuarioEventoController', ['only' => ['index', 'store', 'show', 'destroy']]);
+		Route::get('tema', ['as' => 'tema', 'uses' => 'EventoController@temaseventolist']);
 	});
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });

@@ -1,5 +1,5 @@
 /**
-* Class ConfirmRemoveMentoringView extends of Backbone View
+* Class ProccessMentorList extends of Backbone View
 * @author TuProyecto || Desarrollador : @cindykatalina
 * @link http://TuProyecto.com
 */

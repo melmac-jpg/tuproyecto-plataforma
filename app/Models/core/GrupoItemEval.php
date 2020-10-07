@@ -39,6 +39,11 @@ class GrupoItemEval extends Model
 			case 'productive_chains_empodera': return 27;
 			case 'diferential_market_empodera_2020': return 28;
 			case 'aldea_20': return 12;
+			case 'innovation_component': return 34;
+			case 'market_2020': return 35;
+			case 'enterprising_team_2020': return 36;
+			case 'objetives': return 37;
+			case 'recomendations': return 38;
 			default: return 'Not average identified';
 		endswitch;
 	}
@@ -57,6 +62,15 @@ class GrupoItemEval extends Model
 		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
 		{
 			return Innpulsa::generalAverageGroup($this, $register);
+		}
+		return null;
+	}
+
+	public function generalAverageGroupAldea2020(RegistroFaseUsuario $register)
+	{
+		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('innovation_component'), self::getGroup('market_2020'), self::getGroup('enterprising_team_2020'), self::getGroup('objetives'), self::getGroup('recomendations')]))
+		{
+			return Innpulsa::generalAverageGroupAldea2020($this, $register);
 		}
 		return null;
 	}

@@ -11,10 +11,6 @@ app || (app = {});
 
     app.MentoringSessionListItemView = Backbone.View.extend({
         template: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
-        events: {
-            'click #button-confirm-sesion': 'onConfirmSesion',
-            'click #button-cancel-sesion': 'onCancelSesion'
-        },
         parameters: {
             'rol': ''
         },
@@ -35,6 +31,7 @@ app || (app = {});
                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
                 }
             });
+            
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.$modalBase = $('#modal-base-material');
             
@@ -52,7 +49,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
            // attributes.rol = this.parameters['rol'];
-           console.log('item',attributes );
+
             this.$el.html( this.template(attributes) );
             
             return this;
@@ -69,6 +66,8 @@ app || (app = {});
             };
             this.model.save(data, {patch:true, wait:true});
         },
+
+
 
         /**
         * destroy Mentoring

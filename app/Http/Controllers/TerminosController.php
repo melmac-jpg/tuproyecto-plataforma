@@ -47,7 +47,7 @@ class TerminosController extends Controller
 
             // Terms
             $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));
-            if($terms instanceof TerminosCondiciones) {
+			if($terms instanceof TerminosCondiciones) {
                 $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
                 if(!$acceptanceTerms instanceof AceptacionTerminos) {
                     $acceptanceTerms = new AceptacionTerminos();
@@ -75,9 +75,9 @@ class TerminosController extends Controller
 
             // Commit Transaction
             DB::commit();
-            
-            session(['_acceptance_terms' => true]);
-            return redirect('comunidad');
+
+			session(['_acceptance_terms' => true]);
+            return redirect(RegistroSesion::getInstitutionHome());;
 
         }catch(\Exception $e){
             DB::rollback();

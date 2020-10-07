@@ -278,9 +278,11 @@
 								<li class="tab-title active">
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
 								</li>
+								<% if( visibilidad_aplicacion ) { %>
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
+								<% } %>
 								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
 									<li class="tab-title">
 										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
@@ -320,8 +322,8 @@
 												<div class="small-12 columns">
 													<h6 class="dark-text bold-header clean-header">{{ transtp('evaluations.titlecomment') }}</h6>
 													<div class="input-field">
-														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
-														<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+														<textarea placeholder="Comenta aquí" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
+														<label for="comentario_resultado_evaluacion"></label>
 													</div>
 												</div>
 											</div>
@@ -399,17 +401,60 @@
 				<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
 				<div class="info-inner-evaluation">
 					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>
-					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-						<span class="gray-base-text thin-text text-sm">
-							<i class="mdi mdi-map-marker-radius mdi-16"></i>
-							<%- nombre_ciudad %>, <%- nombre_pais %>
-						</span>
-					<% } %>
 				</div>
 			</li>
 			<li>
 				<div class="info-inner-evaluation">
-				 	<ul class="list-info-inner-evaluation">
+					<ul class="list-info-inner-evaluation">
+						<li>
+							<label class="label single text-sm gray-base-text">Redes Sociales</label>
+							<div class="card-creator-info card-user-info">
+								<ul class="inline-list-grid no-spacing align-center">
+									<li>
+										<ul class="list-info-data no-bullet">
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- linkedin_usuario %>"> Linkedin </a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- facebook_usuario %>">Facebook</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- instagram_usuario %>">Instagram</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- twitter_usuario %>">Twitter</a>
+												</div>
+											</li>
+											<li>
+												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- pagina_web_usuario %>">Pagina Web</a>
+												</div>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</li>
+			<% if( visibilidad_aplicacion ) { %>
+			<li>
+				<div class="info-inner-evaluation">
+					<ul class="list-info-inner-evaluation">
+						<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+							<li>
+								<label class="label single text-sm gray-base-text">Ciudad</label>
+								<p class="text-sm dark-text"><%- nombre_ciudad %>, <%- nombre_pais %></p>
+							</li>
+						<% } %>
 				 		<li>
 				 			<label class="label single text-sm gray-base-text">Industria</label>
 							<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
@@ -449,18 +494,158 @@
 	 								</li>
 	 							</ul>
 				 			</div>
-				 		</li>
+						 </li>
 				 		<li class="text-right">
 							<a href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto:url_nickname,tab:'basico'}) ) %>" title="{{ transtp('entities.see') }}" target="_blank" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
 						</li>
 				 	</ul>
 				</div>
 			</li>
+			<% } %>
 		</ul>
 	</script>
 
 	{{-- Item Evaluation View --}}
 	<script type="text/template" id="evaluation-item-tpl">
+		<% if(extraQuestions.length > 0) { %>
+			<div class="panel-content content-project-evaluation with-header radius">
+				<div class="content-header-panel no-border radius-top">
+					<h4 class="hpanel-title clean-header">Preguntas Adicionales - <%- nombre_grupo_item_eval %></h4>
+				</div>
+
+				<div id="info-calification-evaluation">
+					<% _.each(extraQuestions, function (item) { %>
+						<div class="inner-section-evaluation">
+							<% if( item.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<!-- Matriz field answer -->
+								<% var answerQuestion = item.respuesta %>
+								<% if(!_.isNull(item.respuesta) && !_.isUndefined(item.respuesta)) { %>
+									<% if(item.tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
+
+										@foreach( App\Ciudad::getCities() as $city)
+											<% if(item.respuesta == '{{ $city->key }}') { answerQuestion = "{{ $city->value }}"; } %>
+										@endforeach
+
+									<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['date'] || item.tipo_campo_pregunta == window._tp.typeQuestionField['before_date']) {
+
+										answerQuestion = window.moment(item.respuesta).format('YYYY-MM-DD');
+
+									} else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['number_format']) { %>
+
+										answerQuestion = Globalize.formatNumber(parseFloat(item.respuesta));
+
+									} else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['ciiu']) { %>
+
+										@foreach( App\SectorInteres::getInterests() as $interest )
+											<% if(item.respuesta == '{{ $interest->codigo_sector_interes }}') { answerQuestion = "{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}"; } %>
+										@endforeach
+
+									<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['education_level']) { %>
+
+										@foreach( App\NivelEducacion::getLevels() as $level )
+											<% if(item.respuesta == '{{ $level->codigo_nivel_educacion }}') { answerQuestion = "{{ $level->nombre_nivel_educacion }}"; } %>
+										@endforeach
+
+									<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['economic_sector']) { %>
+
+										@foreach( App\SectorEconomico::getSectors() as $sector )
+											<% if(item.respuesta == '{{ $sector->codigo_sector_economico }}') { answerQuestion = "{{ $sector->nombre_sector_economico }}"; } %>
+										@endforeach
+
+									<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['currency'] || item.tipo_campo_pregunta == window._tp.typeQuestionField['negative_currency']) {
+
+										answerQuestion = Globalize.formatCurrency(parseFloat(question.respuesta), item.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2});
+
+									} else {
+										answerQuestion = item.respuesta;
+									} %>
+								<% } %>
+
+								<p class="lighter-text text-md gray-dark-text bold-text"><%= item.texto_pregunta_encuesta %></p>
+								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
+									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
+								<% } %>
+							<% } else if( item.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
+								<div class="title-question-survey">
+									<span class="pos-question-survey"><%- item.numero_pregunta_encuesta ? item.numero_pregunta_encuesta +'.' : '' %></span>
+									<%= item.texto_pregunta_encuesta %>
+								</div>
+								<% if(item.texto_opcional_pregunta) { %>
+									<p class="text-xmd gray-dark-text thin-text"><%- item.texto_opcional_pregunta %></p>
+								<% } %>
+								<table class="grid-matriz-survey responsive-table">
+									<thead>
+										<tr>
+											<th><%- item.titulo_opciones_pregunta ? item.titulo_opciones_pregunta : '' %></th>
+											<% _.each(item.campos_opciones, function (fieldOption) { %>
+												<th data-field="head_<%- fieldOption.codigo_opcion_encuesta %>"><%- fieldOption.texto_opcion_encuesta %></th>
+											<% }); %>
+										</tr>
+									</thead>
+									<tbody>
+										<% if(!_.isNull(item.respuesta) && !_.isUndefined(item.respuesta)) { %>
+											<% _.each(item.opciones, function (option) { %>
+												<tr>
+													<th id="matriz-option-<%- option.codigo_opcion_encuesta %>" class="<%- option.calculado_opcion_encuesta ? 'dark-text bold-text' : ''%>"><%- option.texto_opcion_encuesta %></th>
+													<% _.each(item.campos_opciones, function (fieldOption) {
+														var typeField = option.tipo_campo_opcion || item.tipo_campo_pregunta;
+														fieldOption.tipo_campo_opcion && (typeField = fieldOption.tipo_campo_opcion);
+													%>
+														<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
+
+															<td><%- window.moment(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]).format('YYYY-MM-DD') %></td>
+						
+														<% } else if(typeField == window._tp.typeQuestionField['number_format']) { %>
+															<td><%- Globalize.formatNumber(parseFloat(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])) %></td>
+						
+														<% } else if( typeField == window._tp.typeQuestionField['currency'] || typeField == window._tp.typeQuestionField['negative_currency']) { %>
+						
+															<td class="text-right"><%- Globalize.formatCurrency(parseFloat(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), item.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2}) %></td>
+						
+														<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
+						
+															<td class="text-right"><%- Globalize.formatNumber(parseInt(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])/100, { style: "percent", round: 'round', }) %></td>
+						
+														<% } else if(typeField == window._tp.typeQuestionField['cities']) { %>
+						
+															@foreach( App\Ciudad::getCities() as $city)
+																<% if(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == '{{ $city->key }}') { %>
+																	<p class="text-md">{{ $city->value }}</p>
+																<% } %>
+															@endforeach
+						
+														<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
+														
+															<td>
+																<ul class="no-bullet">
+																	<li><span class="text-md"><%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] ? item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : '' %></span></li>
+																</ul>
+															</td>
+						
+														<% } else if( typeField == window._tp.typeQuestionField['image'] ) { %>
+						
+															<td>
+																<div class="field-with-image">
+																	<img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';" />
+																</div>
+															</td>
+						
+														<% } else { %>
+						
+															<td><%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %></td>
+						
+														<% } %>
+													<% }); %>
+											<% }); %>
+										<% } %>
+									</tbody>
+								</table>
+							<% } %>
+						</div>
+					<% }); %>
+				</div>
+			</div>
+		<% } %>
 
 		<div class="panel-content content-project-evaluation with-header radius">
 			<div class="content-header-panel no-border radius-top">
@@ -526,7 +711,7 @@
 									} %>
 								<% } %>
 
-								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
+								<p class="lighter-text text-md gray-dark-text bold-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
 								<% } %>
@@ -578,11 +763,13 @@
 
 													<td class="text-right" style="width:20%"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex]), { style: "percent", round: 'round' }) %></td>
 
-												<% } else { %>
+												<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
 
 													<td class="text-right" style="width:20%"><%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %></td>
 
-												<% } %>
+												<% } else { %>
+													<td class="text-right" style="width:20%"><%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %></td>
+												<% }  %>
 											</tr>
 										</tbody>
 									</table>
@@ -602,21 +789,20 @@
 										</select>
 									<% } %>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
-
 									<div class="right stars-rating stars-30">
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required" <%- item.calification == 5 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required" <%- item.calification == 4 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required" <%- item.calification == 3 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required" <%- item.calification == 2 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required" <%- item.calification == 1 ? 'checked' : '' %>>
 										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 									</div>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('upload')] ) { %>

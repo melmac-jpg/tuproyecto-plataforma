@@ -548,7 +548,6 @@ app || (app = {});
         * @param String nickname
         */
         getUser: function (nickname, tab, queryString) {
-
             var queries = this.parseQueryString(queryString);
 
             if(!window.Misc.checkSession(false) && tab != 'basico') {
@@ -1269,7 +1268,6 @@ app || (app = {});
         * @param survey
         */
         getSurvey: function (survey, user, queryString) {
-
             var queries = this.parseQueryString(queryString);
             queries.url_encuesta = survey;
             queries.codigo_usuario = user;
@@ -1450,7 +1448,7 @@ app || (app = {});
         * @param String queryString
         */
         applyToProgram: function (convocatoria, step, queryString) {
-            console.log("llego");
+
             var queries = this.parseQueryString(queryString);
 
             var parameters = {
@@ -1497,7 +1495,6 @@ app || (app = {});
         },
 
         getMentorProcess: function(mentor) {
-            
             var code_mentor = mentor;
             this.baseMetoring.parameters = {'tab': 'sesiones', 'action': 'sesiones'};
             this.baseMetoring.render();
@@ -1530,7 +1527,6 @@ app || (app = {});
         * @param user
         */
         getMentorProfile: function (mentor) {
-
             this.mentorProfileModel = new app.MentorModel();
 
             this.mentorProfileModel.idAttribute = 'codigo_usuario';
@@ -1608,6 +1604,11 @@ app || (app = {});
                 evaluation: evaluation
             };
 
+            if ( this.evaluationProjectBase instanceof Backbone.View ){
+                this.evaluationProjectBase.stopListening();
+                this.evaluationProjectBase.undelegateEvents();
+            }
+
             this.evaluationProjectBase.parameters = parameters;
             this.evaluationProjectBase.render();
         },
@@ -1641,13 +1642,19 @@ app || (app = {});
         },
 
         verifyVote: function(vote) {
-            var view = new app.VoteVerifyView({
+
+            if ( this.voteVerifyView instanceof Backbone.View ){
+                this.voteVerifyView.stopListening();
+                this.voteVerifyView.undelegateEvents();
+            }
+
+            this.voteVerifyView = new app.VoteVerifyView({
                 parameters: {
                     vote: vote
                 }
             });
 
-            view.render();
+            this.voteVerifyView.render();
         }
 
     }) );

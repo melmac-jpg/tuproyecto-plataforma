@@ -50,7 +50,7 @@ class PromocionController extends Controller
         if(!Institucion::hasPermission('create-promotion')) {
             abort(403);
         }
- 
+
 		// Only create promotions when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.index' );
@@ -81,12 +81,12 @@ class PromocionController extends Controller
                 }
             }
 
-			$data = $request->all();
+            $data = $request->all();
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
                 ->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 
-            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){   
+            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){
                 $valPromotion = DetallePromocion::detailPromotionByProduct( $request->all() );
                 if($valPromotion instanceof DetallePromocion){
                     return response()->json(['success' => false, 'errors' => 'Hay una promoción activa para este producto, verifique.']);
@@ -112,7 +112,7 @@ class PromocionController extends Controller
 						if(!$product instanceof Producto){
 							abort(404);
                         }
-                        
+
                         $precio_producto = $product->producto_sin_precio ? 0 : $product->precio_producto;
 						$promotionDetail = new DetallePromocion;
 						$promotionDetail->codigo_producto = $request->codigo_producto;
@@ -163,7 +163,7 @@ class PromocionController extends Controller
 		if(!$validationType instanceof Promocion){
             throw new \Exception("No se encontró el id: $codigo_promocion");
         }
-        
+
         if($validationType->tipo_promocion == Promocion::getTypePromo('promotion')){
             $promotion = Promocion::promotion( $codigo_promocion );
         }
@@ -195,12 +195,12 @@ class PromocionController extends Controller
 		if(!$codigo_promocion || !is_numeric($codigo_promocion)) {
 			abort(403);
         }
-        
+
         $validationType = Promocion::find($codigo_promocion);
 		if(!$validationType instanceof Promocion){
             throw new \Exception("No se encontró el id: $codigo_promocion");
         }
-        
+
         if($validationType->tipo_promocion == Promocion::getTypePromo('promotion')){
             $promotion = Promocion::promotion( $codigo_promocion );
         }
@@ -238,7 +238,7 @@ class PromocionController extends Controller
                     return response()->json(['success' => false, 'errors' => "El intervalo entre la fecha de inicio y la fecha fin no puede ser superior a $promotion_days días, verifique."]);
                 }
             }
-            
+
 			$data = $request->all();
 
 			// Decrypt src-params
@@ -254,10 +254,10 @@ class PromocionController extends Controller
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', Auth::user()->codigo_usuario)
                 ->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-                
+
             $promotionDetail = DetallePromocion::where('codigo_promocion', $promotion->codigo_promocion)->first();
 
-            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){  
+            if($request->tipo_promocion == Promocion::getTypePromo('promotion')){
                 $valPromotion = DetallePromocion::detailPromotionByProduct( $promotionDetail->toArray() );
                 if($valPromotion instanceof DetallePromocion){
                     return response()->json(['success' => false, 'errors' => 'Hay una promoción activa para este producto, verifique.']);
@@ -316,6 +316,6 @@ class PromocionController extends Controller
 	 */
 	public function destroy($id)
 	{
-        // 
+        //
     }
 }

@@ -57,7 +57,9 @@ class InformeController extends Controller
         list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($id);
         if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
             abort(403);
-        }
+		}
+
+		//$codigo_usuario_encuesta = 26752;
 
         $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
         if(!$userSurvey instanceof UsuarioEncuesta){
@@ -82,8 +84,8 @@ class InformeController extends Controller
             case Innpulsa::$challenge_empodera:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
-			break;
-			case Dinamiza::$diagnostic:
+            break;
+            case Dinamiza::$diagnostic:
 				$response->identificacion_usuario = $user->identificacion_usuario;
 				$response->report = Dinamiza::diagnosticReport($answers, $userSurvey);
             break;

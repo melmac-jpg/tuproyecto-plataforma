@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Usuario, App\Voto, App\Estado, App\Entidad, App\RegistroSesion;
 use Tymon\JWTAuth\Exceptions\JWTException;
-use Auth, JWTAuth, AWS;
+use  TuProyecto, Auth, JWTAuth, Lang, SendEmail, Queue, AWS, DB, Log, URL;
 
 class VotoController extends Controller
 {
@@ -38,7 +38,7 @@ class VotoController extends Controller
      */
     public function store(Request $request)
     {
-        $key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1'; 
+        $key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
         $user_mail = $request->has('correo_electronico') ? trim($request->correo_electronico) : null;
         $acepting_dates = $request->has('manejo_datos') ? trim($request->manejo_datos) : null;
         $user_name = $request->has('name') ? trim($request->name) : null;
@@ -57,63 +57,141 @@ class VotoController extends Controller
         // Get user institution
         $user_institution = Usuario::getUserMail($user_mail);
 
-        if ($user_institution instanceof Usuario) {
-            $credentials = array(
-                "correo_electronico" => "pedroandl@hotmail.com",
-                "password" => "1280almas"
-            );
-        } else {
-            $credentials = array(
-                "correo_electronico" => "pedroandl@hotmail.com",
-                "password" => "1280almas"
-            );
-        }
+		// api credentials
+		$credentials = array(
+			"correo_electronico" => "pedroandl@hotmail.com",
+			"password" => "1280almas"
+		);
 
         try {
             if (! $token = JWTAuth::attempt($credentials)) {
-                return response()->json(['success' => false, 'message' => 'invalid_credentials', 'error' => trans('app.exception')], 400);
+                return response()->json(['success' => false, 'error' => 'invalid_credentials', 'error' => trans('app.exception')], 400);
             }
         } catch (JWTException $e) {
-            return response()->json(['success' => false, 'message' => 'could_not_create_token', 'error' => trans('app.exception')], 500);
+            return response()->json(['success' => false, 'error' => 'could_not_create_token', 'error' => trans('app.exception')], 500);
         }
 
         // Verify if user vote
-
-        $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail);
-        if ($user_vote == 1) {
+		$user_vote = 0;
+        $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone);
+        if ($user_vote > 0) {
             return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
-        $vote = new Voto();
-        $vote->codigo_estado = Estado::getState('pending');
-        $vote->codigo_usuario_institucion = $entity_user->codigo_usuario_institucion;
-        $vote->cor_codigo_usuario_institucion = isset($user_institution) ? $user_institution->codigo_usuario_institucion : null;
-        $vote->fecha_voto = date('Y-m-d H:m:s');
-        $vote->clase_voto = isset($user_institution) ? Voto::classVote('register') : Voto::classVote('not_register');
-        $vote->correo_electronico_voto = $user_mail;
-        $vote->numero_celular_voto = $user_phone;
-        $vote->numero_voto = mt_rand(100000, 999999);
-        $vote->save();
 
-        if ($vote instanceof Voto) {
-            if (isset($user_phone)) {
-                if (strlen($user_phone) == 10) {
-                    $sns = AWS::createClient('sns');
-                    $args = [
-                        "SenderID" => 'FundacionTerpel',
-                        "SMSType" => 'Transactional',
-                        "Message" => "Hola, este es tu codigo de votación {$vote->numero_voto}",
-                        "PhoneNumber" => "+57 {$user_phone}"
-                    ];
-                    $sns->publish($args);
-                }
-            }
-        } else {
-            return  response()->json(['success' => false, 'error' => trans('app.exception')]); 
-        }
+		try {
+			DB::beginTransaction();
+			$vote = new Voto();
+			$vote->codigo_estado = Estado::getState('pending');
+			$vote->codigo_usuario_institucion = $entity_user->codigo_usuario_institucion;
+			$vote->cor_codigo_usuario_institucion = isset($user_institution) ? $user_institution->codigo_usuario_institucion : null;
+			$vote->fecha_voto = date('Y-m-d H:m:s');
+			$vote->clase_voto = isset($user_institution) ? Voto::classVote('register') : Voto::classVote('not_register');
+			$vote->correo_electronico_voto = $user_mail;
+			$vote->numero_celular_voto = $user_phone;
+			$vote->numero_voto = mt_rand(100000, 999999);
+			$vote->save();
 
-        return response()->json(['success' => true, 'message' => 'Voto registrado correctamente', 'vote' => $vote->codigo_voto]);
-    }
+			if ($vote instanceof Voto) {
+				if (isset($user_phone)) {
+					if (strlen($user_phone) == 10) {
+						// Ejecutar tarea en la cola de tareas
+						Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
+					}
+				}
+
+			} else {
+				return  response()->json(['success' => false, 'error' => trans('app.exception')]);
+			}
+
+			DB::commit();
+
+			return response()->json(['success' => true, 'message' => 'Voto registrado correctamente', 'vote' => TuProyecto::encryptSrcParams([$vote->codigo_voto]) ]);
+
+		} catch(\Exception $e) {
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\Api\Voto\VotoController::store', $e->getMessage()));
+			return response()->json(['success' => false, 'error' => Lang::get('app.exception')]);
+		}
+
+	}
+
+    /**
+     * resend verification code
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function resend(Request $request)
+    {
+		$data = $request->all();
+
+		$code_vote = $request->has('vote') ? $data['vote'] : null;
+		$type = $request->has('type') ? $data['type'] : 'number';
+
+		list($code_vote) = TuProyecto::decryptSrcParams($code_vote);
+        if(!$code_vote || !is_numeric($code_vote)) {
+                    throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+				}
+
+		$vote = Voto::verifyCode($code_vote);
+        if (!$vote instanceof Voto) {
+            return response()->json(['success' => false, 'error' => 'No existe el voto o no esta pendiente']);
+		}
+
+		try {
+
+			$user_phone = $vote->numero_celular_voto;
+
+			$credentials = array(
+				"correo_electronico" => "pedroandl@hotmail.com",
+				"password" => "1280almas"
+			);
+
+			if (! $token = JWTAuth::attempt($credentials)) {
+					return response()->json(['success' => false, 'error' => trans('app.exception')], 403);
+			}
+
+			if ($vote instanceof Voto) {
+				if (isset($type) && $type === 'number' ) {
+
+					if (strlen($user_phone) == 10) {
+						// Agregar notificacion por sms a la cola de tareas
+						Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
+					}
+
+					$mesagge = sprintf('El código fue reenviado al número %s', $user_phone );
+
+					return response()->json(['success' => true, 'message' => $mesagge , 'vote' => TuProyecto::encryptSrcParams([$vote->codigo_voto]) ]);
+
+				} else if(isset($type) && $type === 'email' ) {
+					// Agregar notificacion por correo a la cola de tareas
+					Queue::push('App\Voto@emailNotification', ['codigo_voto' => $vote->codigo_voto]);
+
+					$mesagge = sprintf('El código fue reenviado al correo %s', $vote->correo_electronico_voto );
+
+					return response()->json(['success' => true, 'message' => $mesagge , 'vote' => TuProyecto::encryptSrcParams([$vote->codigo_voto]) ]);
+				}
+
+			} else {
+				return  response()->json(['success' => false, 'error' => trans('app.exception')]);
+			}
+
+			return response()->json(['success' => false, 'error' => 'No se pudo reenviar el código']);
+
+		} catch (JWTException $e) {
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\Api\Voto\VotoController::resend', $e->getMessage()));
+			return response()->json(['success' => false, 'error' => trans('app.exception')], 500);
+		}catch (\Exception $e) {
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'App\Http\Controllers\Api\Voto\VotoController::resend', $e->getMessage()));
+			return response()->json(['success' => false, 'error' => Lang::get('app.exception')]);
+		}
+
+	}
+
+
 
     /**
      * Display the specified resource.
@@ -163,7 +241,7 @@ class VotoController extends Controller
     public function verifycode(Request $request) {
         $code_vote = $request->has('vote') ? $request->vote : null;
         $code = $request->has('code_verification') ? $request->code_verification : null;
-        
+		list($code_vote) = TuProyecto::decryptSrcParams($code_vote);
         if (!is_numeric($code) || !is_numeric($code_vote)) {
             abort(404);
         }
@@ -182,7 +260,7 @@ class VotoController extends Controller
             return response()->json(['success' => true, 'message' => 'Tu voto fue registrado correctamente']);
         } else {
             return response()->json(['success' => false, 'message' => 'Los codigos no coinciden']);
-        }        
+        }
     }
 
     public function my_encrypt($data, $key) {
@@ -202,9 +280,9 @@ class VotoController extends Controller
 		$encryption_key = base64_decode($key);
 
         // To decrypt, split the encrypted data from our IV - our unique separator used was "::"
-        dd(base64_decode($data));
+        // dd(base64_decode($data));
 		list($encrypted_data, $iv) = explode('::', base64_decode($data), 2);
 		return openssl_decrypt($encrypted_data, 'aes-256-cbc', $encryption_key, 0, $iv);
     }
-    
+
 }

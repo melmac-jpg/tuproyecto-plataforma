@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use TuProyecto, Auth, DB;
+use TuProyecto, Auth, DB, Log, SendEmail, Lang;
 
 use App\RedUsuario;
 
@@ -78,6 +78,37 @@ class UsuarioEvento extends Model
 		$response->items = $usersEvents;
 		return $response;
 	}
+
+		/**
+	* Job Queue notification mail.
+	*/
+	public function notification($job, $data)
+    {
+
+	    $event = Evento::find($data['codigo_evento']);
+	    if(!$event instanceof Evento) {
+	      throw new \Exception("Event not found");
+		}
+
+	    $usuario = Usuario::find($data['codigo_usuario']);
+	    if(!$usuario instanceof Usuario) {
+	      throw new \Exception("Usuario not found");
+		}
+
+
+	    // Mail notification
+	    $data = array();
+		$data['_inst'] = RegistroSesion::getInstitution();
+		$data['_subject'] = Lang::get('event.mail.participate.subject');
+		$data['_template'] = 'emails.event.notification';
+	    $data['_to'] = $usuario->correo_electronico;
+		$data['_to_name'] = $usuario->nombre_usuario;
+		$data['_event_name'] = $event->nombre_evento;
+		$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
+		SendEmail::notification($data);
+	    // Delete Job
+	    $job->delete();
+  	}
 
 	public static function buildEventoUsuario($usuario)
 	{

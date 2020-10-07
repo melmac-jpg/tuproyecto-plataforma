@@ -123,8 +123,38 @@
 <div id="modal-create-calendar-event" class="modal-event-calendar" role="dialog">
 	{{-- Content modal --}}
 	<div class="content-modal"></div>
-
 </div>
+
+{{-- Modal request mentor advisory --}}
+<div id="modal-request-mentor-advisory" class="modal-request-mentor-advisory  reveal-modal-form xsmall clearfix" data-reveal>
+	{{-- Title modal --}}
+	<div class="title-modal-top no-padding">
+		<div class="row gray-dark-bg"  style="padding:1rem;">
+			<div class="large-11 center-block">
+				<div class="row">
+					<div class="large-2 mobile-3 columns">
+
+						<img src="{{  Auth::user() ? Auth::user()->imagen_usuario : '' }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+					</div>
+					<div class="large-10 mobile-9 columns">
+						<small class="text-md white-text">Solicitud de mentoria</small><br>
+						@if(isset($mentorUser) && $mentorUser )
+							<small class="text-xlg white-text">{{ $mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona }}</small><br>
+							<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
+						@endif
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	{{-- Content modal --}}
+	<div class="content-modal no-padding"></div>
+	{{-- Footer modal --}}
+	<div class="footer-modal hidesoft"></div>
+	<a class="close close-reveal-modal">&#215;</a>
+</div>
+
 {{-- Modal create calendar event --}}
 <div id="modal-create-request-mentoring" class="modal-request-mentoring" role="dialog">
 	{{-- Content modal --}}

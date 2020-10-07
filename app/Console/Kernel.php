@@ -12,7 +12,7 @@ class Kernel extends ConsoleKernel
      *
      * @var array
      */
-    protected $commands = [       
+    protected $commands = [
         // Algolia
         Commands\Algolia\AlgoliaSync::class,
         Commands\Algolia\AlgoliaSyncItem::class,
@@ -20,7 +20,8 @@ class Kernel extends ConsoleKernel
         Commands\Algolia\AlgoliaDesyncItem::class,
 
         // GoogleApi
-        Commands\GoogleApi\MakeCalendarConference::class,
+		Commands\GoogleApi\MakeCalendarConference::class,
+		Commands\GoogleApi\MakeMentorConference::class,
     ];
 
     /**

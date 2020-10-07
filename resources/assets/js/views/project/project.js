@@ -884,6 +884,12 @@ app || (app = {});
 
 		onUserVote: function(e) {
 			e.preventDefault();
+            e.stopImmediatePropagation();
+
+            if ( view instanceof Backbone.View ){
+                view.stopListening();
+                view.undelegateEvents();
+            }
 
 			var view = new app.VoteUserView({
 				parameters: {

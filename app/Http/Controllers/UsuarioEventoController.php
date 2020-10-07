@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use TuProyecto, Auth, Log, DB, Lang;
+use TuProyecto, Auth, Log, DB, Queue, Lang;
 
 use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
 
@@ -80,6 +80,10 @@ class UsuarioEventoController extends Controller
 				$response->success = true;
 				$response->message = '¡Te has registrado correctamente!';
 				$response->register = true;
+
+				Queue::push('App\UsuarioEvento@notification', [
+					'codigo_evento' => $event->codigo_evento ,
+					'codigo_usuario' => $user->codigo_usuario ]);
 
 				DB::commit();
 				return response()->json($response);

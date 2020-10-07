@@ -37,7 +37,7 @@ class CompraController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function index(Request $request)
-	{	
+	{
 		// RegistroSesion::getIntitutionTypeCoin()
 		if($request->ajax()) {
 			return response()->json(Compra::getProductsUser(Compra::getTypeUser('purchaser')));

@@ -14,6 +14,7 @@ app || (app = {});
 		el: '#mentoring-content',
 		template: _.template( ($('#mentor-detail-tpl').html() || '') ),
 		templateCalendar: _.template( ($('#calendar-mentoring-tpl').html() || '') ),
+		templateSessionsCalendar: _.template( ($('#mentoring-session-calendar-list-item').html() || '') ),
 		templateAsisstance: _.template( ($('#info-assistance-mentor-tpl').html() || '') ),
 		templateExperience: _.template( ($('#info-experience-mentor-tpl').html() || '') ),
 		templateExpertise: _.template( ($('#info-expertise-mentor-tpl').html() || '') ),
@@ -23,6 +24,7 @@ app || (app = {});
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
 			'click #recommendation-mentor': 'onRecommendationMentor',
+			'click #request-advisory': 'onRequestAdvisory'
 		},
 		parameters: {
 		   //
@@ -32,8 +34,9 @@ app || (app = {});
 		* Constructor Method
 		*/
 		initialize : function(opts) {
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg', 
-			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg',
+			'onEventSelect', 'onEventClick','renderEventEdit','renderEventSchedule', 'renderEventScheduleAdviser',
+			'addAllSession', 'addOneSession', 'responseServer', 'loadSpinner');
 
 
 			this.setElement( this.el );
@@ -50,11 +53,12 @@ app || (app = {});
 
 			this.userProfileModel = new app.UserModel();
 			this.recommendationModel = new app.RecommendationModel();
+			this.mentoringSessionList = new app.MentoringSessionList();
 
 			this.eventMentoring = new app.EventModel();
 			this.eventCalendarModel = new app.EventModel();
 			this.scheduleMentoring = new app.ConfirmScheduleMentoringView({ model:this.eventMentoring });
-            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel }); 
+            this.createEventView = new app.UserRequestMentoringView({ model:this.eventCalendarModel });
 			this.scheduleAdviser = new app.ScheduleAdviserView({
                 model:this.eventMentoring
             });
@@ -69,7 +73,8 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-message-tp');
-			
+			this.$modalAdvisory = $('#modal-request-mentor-advisory');
+
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -94,12 +99,23 @@ app || (app = {});
 			this.listenTo( this.model, 'change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+
+			// Sessions Listener
+			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
+            this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
+            this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
+
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-			this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.scheduleAdviser, 'schedule', this.setScheduleAdviser );
+            this.listenTo( this.createEventView, 'addevent', this.createEvent );
+            this.listenTo( this.createEventView, 'editevent', this.editEvent );
+            this.listenTo( this.createEventView, 'removeevent', this.removeEvent );
+
 
 			// Change modal title
 			this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -112,11 +128,15 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
-
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
 			this.$wrapperDocuments = this.$('#wrap-documents');
+
+			this.$wrapperData = this.$('#body-sesiones-calendario');
+
+			this.mentoringSessionList.fetch({reset:true});
+
 			// overwrite model id attribute
 			if( this.model.changed.id !== undefined ) {
 
@@ -149,15 +169,15 @@ app || (app = {});
 
 			if(window.Misc.checkSession(false)) {
 				// call image uploader crop
-				this.setImgUploaderCrop();
+				 this.setImgUploaderCrop();
 
-				$(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
+				// $(document).on('opened.fndtn.reveal', this.$el, this.scheduleMentoring );
 
 				this.scheduleMentoring;
 				// set calendar
 				this.setCalendar();
 
-			
+
 			}
 
 			this.ready();
@@ -238,19 +258,41 @@ app || (app = {});
 			this.mentorAttachments.render();
 			var attributes = {};
 			attributes.codigo_proyecto = this.codigo_proyecto;
-				
+
 			  this.$calendarMentoring = this.$('#calendar-mentoring');
 			if( this.editMentor )
 				this.editMentor.render();
 
 		},
 
+
+		/**
+		 * Render all view of Sessions
+		 */
+        addAllSession: function() {
+            this.$wrapperData.html('');
+
+            this.mentoringSessionList.forEach( this.addOneSession, this );
+
+		},
+
+		/**
+		 *  render session item
+		 * @param {} mentoringModel
+		 */
+		addOneSession: function (mentoringModel) {
+			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
+
+            // // refresh plugins
+            this.ready();
+        },
+
 		// ==============================================
 		//           start calendar
 		// ==============================================
 		setCalendar: function () {
             var _this = this;
-	
+
             this.$calendarMentoring.fullCalendar({
                 header: {
                   left: 'prevYear, prev,next, nextYear today',
@@ -285,12 +327,12 @@ app || (app = {});
                 select: this.onEventSelect,
                 eventClick: this.onEventClick
 			});
-			
+
 			if( this.$calendarMentoring.data('fullCalendar') !== undefined )
 				this.$calendarMentoring.fullCalendar('render');
 		},
-		
-	
+
+
 
 	 /**
         * response of events
@@ -312,13 +354,13 @@ app || (app = {});
 			};
 
 			var owner =  this.model.get('owner');
-		
-				
+
+
 		if( owner && attrsEvent['now'] < attrsEvent['end'])
 		{
 			this.renderEventEdit(attrsEvent);
 		}
-	   
+
 	},
 
 
@@ -346,7 +388,7 @@ app || (app = {});
 			this.renderEventEdit(attrsSchedule, calEvent);
 
 		}else if( calEvent.codigo_evento !== undefined && calEvent.className.indexOf('disabled') === -1 ){
-			this.renderEventScheduleAdviser(attrsSchedule, calEvent);	
+			this.renderEventScheduleAdviser(attrsSchedule, calEvent);
 		}
 		else if( calEvent.className.indexOf('disabled') === -1 ){
 			this.renderEventSchedule(attrsSchedule, calEvent);
@@ -363,11 +405,9 @@ app || (app = {});
 		}
 	},
 
-	renderEventEdit: function (attrsEvent, calEvent) {  
+	renderEventEdit: function (attrsEvent, calEvent) {
 		attrsEvent || (attrsEvent = {});
 		calEvent || (calEvent = {});
-		console.log("attrsEventRenderEventEdit", attrsEvent);
-		console.log("calEventRenderEventEdit", calEvent);
 		this.createEventView.attrsEvent = attrsEvent;
 		this.createEventView.calEvent = calEvent;
 		this.eventCalendarModel.resetAttrs({silent:true});
@@ -377,7 +417,6 @@ app || (app = {});
 			this.eventCalendarModel.fetch({data: {type:this.$type , processData: true}});
 			this.createEventView.render();
 		}else{
-			console.log("FALSE");
 			this.createEventView.render();
 		}
 
@@ -400,8 +439,6 @@ app || (app = {});
 	renderEventScheduleAdviser: function (attrsSchedule, calEvent) {
 		attrsSchedule || (attrsSchedule = {});
 		calEvent || (calEvent = {});
-		console.log("attrsScheduleAdviser",attrsSchedule);
-		console.log("renderEventScheduleAdviser", calEvent);
 		var type = 'encrypt';
 		this.scheduleAdviser.attrsSchedule = attrsSchedule;
 		this.scheduleAdviser.calEvent = calEvent;
@@ -670,9 +707,38 @@ app || (app = {});
         * listen when adviser was scheduled
         */
 	   setScheduleAdviser: function () {
-			this.$calendarMentoring.fullCalendar('removeEvents');
+            this.$calendarMentoring.fullCalendar('removeEvents');
 			this.$calendarMentoring.fullCalendar('refetchEvents');
-		},
+        },
+
+         /**
+        * create event on calendar
+        */
+       createEvent: function (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('renderEvent', calEvent, true);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * edit event on calendar
+        */
+        editEvent: function  (calEvent) {
+            calEvent || (calEvent = {});
+            this.$calendarMentoring.fullCalendar('updateEvent', calEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
+
+        /**
+        * remove event on calendar
+        */
+        removeEvent: function (idEvent) {
+            this.$calendarMentoring.fullCalendar('removeEvents', idEvent);
+            this.$calendarMentoring.fullCalendar('removeEvents');
+			this.$calendarMentoring.fullCalendar('refetchEvents');
+        },
 
 		/**
 		* Event request mentoring
@@ -700,7 +766,40 @@ app || (app = {});
 			this.$modalBaseMaterial.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
 			this.$modalBaseMaterial.find('.content-modal').html( this.recommendationMentorView.render().el );
 			this.$modalBaseMaterial.foundation('reveal', 'open');
+        },
+
+
+		/**
+		* Event request mentoring
+		*/
+		onRequestAdvisory: function (e) {
+
+            if( e !== undefined)
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            // Reference to view requestAdvisory
+			if ( this.requestAdvisory instanceof Backbone.View ){
+				this.requestAdvisory.stopListening();
+				this.requestAdvisory.undelegateEvents();
+				this.requestAdvisory.remove();
+			}
+
+			this.requestAdvisory = new app.RequestAdvisoryView({
+				model: this.model,
+				parameters: {
+				   //
+				}
+            });
+
+
+           // this.$modalBase.find('.inner-title-modal').html( $(e.currentTarget).attr('area-title') ).removeClass('text-center');
+            this.$modalAdvisory.find('.content-modal').html( this.requestAdvisory.render().el );
+            this.$modalAdvisory.foundation('reveal', 'open');
+
 		}
+
+
    });
 
 })(jQuery, this, this.document);

@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use Artisaninweb\SoapWrapper\SoapWrapper;
 
 use Custom\RedCoomeva;
+use App\Custom\Compensar;
+use App\Custom\Cenisoft;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal, App\ListaOcupacion, App\LocalidadCiudad, App\BarrioLocalidad, App\Estrato, App\TipoVivienda, App\SectorTrabajo, App\Autodenominacion, App\GrupoPoblacional, App\GrupoComunitario, App\GrupoSocial, App\NivelIdioma;
 
@@ -450,7 +452,15 @@ class UsuarioController extends Controller {
 			case Institucion::getInstitution('redcoo'):
 				$data['custom'] = true;
 				$data['response'] = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
-			break;
+				break;
+			case Institucion::getInstitution('compensar'):
+				$data['custom'] = true;
+				$data['response'] = Compensar::verifyaccount(Auth::user());
+				break;
+			case Institucion::getInstitution('cenisoft'):
+				$data['custom'] = true;
+				$data['response'] = Cenisoft::verifyaccount(Auth::user());
+				break;
 		}
 		return view('core.user.verify', $data);
 	}
@@ -667,7 +677,6 @@ class UsuarioController extends Controller {
 	 */
 	public function showUrl($id, $tab = null)
 	{
-	
 		// Type encrypt params
 		switch (Input::has('type')) {
 		    case 'encrypt':
@@ -681,7 +690,7 @@ class UsuarioController extends Controller {
 		 			->where('usuario.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
 		        break;
-		    default:
+			default:
 				$user = Usuario::getDataUser($id);
 				break;
 		}

@@ -23,8 +23,8 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function () {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest', 
-            'onRemoveMentoring', 'removeMentoring');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setRequest',
+            'onRemoveMentoring', 'removeEvent');
 
             //Init Attributes
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -54,7 +54,6 @@ app || (app = {});
             this.listenTo( this.model, 'request', this.setRequest );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'destroy', this.removeEvent );
-            //this.listenTo( this.model, 'destroy', this.removeMentoring );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
         },
@@ -66,7 +65,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             _.extend( attributes, this.attrsEvent );
             console.log("attrsSchedule",this.attrsEvent);
-                
+
             this.$el.find('.content-modal').html( this.template(attributes) );
 
             //Initialize Reference to elements
@@ -115,10 +114,8 @@ app || (app = {});
         */
         onCreate: function (e) {
             e.preventDefault();
-            
+            e.stopImmediatePropagation();
             var data = window.Misc.formToJson( e.target );
-            // data.codigo_calendario = 3;
-            console.log("onCReate", data);
             this.model.save(data);
         },
 
@@ -201,7 +198,7 @@ app || (app = {});
         */
         onRemove: function (e) {
             e.preventDefault();
-            console.log("onRemoveUserRequestMentoring");
+            e.stopImmediatePropagation();
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
                 parameters: {
@@ -217,6 +214,7 @@ app || (app = {});
         */
         onRemoveMentoring: function (e) {
             e.preventDefault();
+            e.stopImmediatePropagation();
                 console.log("onRemoveMentoring", this.model.toJSON());
             var confirmRemove = new app.ConfirmWindow({
                 model: this.model,
@@ -234,15 +232,9 @@ app || (app = {});
             this.$('.on-remove-event').removeClass('disabled');
         },
 
-        removeMentoring: function (model, opts) {
-
-            this.trigger('schedule');
-        },
-
-
         onDate: function (e) {
             e.preventDefault();
-
+            e.stopImmediatePropagation();
             var initDate = $(e.target).val();
 
             $('#end-event').datetimepicker({

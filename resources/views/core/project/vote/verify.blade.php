@@ -16,15 +16,20 @@
 								<input id="code_verification" name="code_verification" type="text" class="form-control" placeholder="Codigo de verificación" maxlength="6" required>
 									<button type="submit" class="button xsmall radius full-width sky-blue"> Verificar </button>
 									<small>
-										<a href="">
-											reenviar al (+57) 321 456 ****
+										<a id="re-send-vote-number" class="re-send-vote" data-type="number" href="#">
+											reenviar al número (+57) {{ $voto->numero_celular_voto }}
 										</a>
 									</small><br>
-									<small>
-										<a href="#" data-reveal-id="myModal">
-											Cambiar numero
+									{{-- <small>
+										<a id="re-send-vote-email" class="re-send-vote" data-type="email" href="#">
+											reenviar al correo {{ $voto->correo_electronico_voto }}
 										</a>
+									</small> --}}
+									@if($entidad instanceof App\Usuario)
+									<small>
+										<a id="back-to-proyect"  class="linkto-inst-color"  href="{{ route('proyecto.proyecto',['proyecto'=> $entidad->nickname_usuario]) }}"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter"></i> volver al proyecto</a>
 									</small>
+									@endif
 								{!! Form::close() !!}
 
 								<div id="myModal" class="reveal-modal tiny" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">

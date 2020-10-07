@@ -25,8 +25,7 @@
 											</span>
 										</div>
 										<div class="wrap-description-terms text-center">
-											<p class="text-center text-md lighter-text"><?php echo transtp('steps.terms.intro'); ?><br>
-												Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de  <?php echo e(ucwords( App\RegistroSesion::getInstitutionName() )); ?>.</p>
+											<p class="text-center text-md lighter-text"><?php echo transtp('steps.terms.intro',['institution' => ucwords( App\RegistroSesion::getInstitutionName() )]); ?></p>
 										</div>
 										<div id="terms-content" class="terms-content text-center">
 											<?php echo Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']); ?>

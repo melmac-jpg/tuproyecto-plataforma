@@ -15,9 +15,9 @@ use TuProyecto;
 use App\Estado;
 use App\DetalleVoucher;
 
-use Auth, URL, Input, Queue, Log;
+use Auth, URL, DB, Input, Queue, Log;
 
-use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza, Custom\Propace;
 
 class Encuesta extends Model {
 	/**
@@ -130,7 +130,7 @@ class Encuesta extends Model {
 	        })
 			->first();
        }
-       
+
        public static function getCompletedSurveyUrl($url) {
 
 		return Encuesta::whereRaw("trim(lower(url_encuesta)) = trim(lower('$url'))")
@@ -139,7 +139,7 @@ class Encuesta extends Model {
 			->join('core.encuesta_institucion', function($join) {
 				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
 					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-					
+
 	        })
 			->first();
    	}
@@ -193,11 +193,11 @@ class Encuesta extends Model {
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
                 $object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
-                
+
 
 				// Survey version
                 $version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
-                
+
 
 				// Prepare questions
 				$query = $survey->questions();
@@ -387,7 +387,6 @@ class Encuesta extends Model {
 			}
 		}
 
-      
 		// Calculate score survey
 		$total_score = $this->calculateScore($userSurvey);
 
@@ -397,7 +396,7 @@ class Encuesta extends Model {
         $userSurvey->puntaje_total_encuesta = $total_score;
         $userSurvey->fecha_fin_usuario_encuesta = date('Y-m-d H:i:s');
 		$userSurvey->save();
-        
+
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
 		{
@@ -426,6 +425,9 @@ class Encuesta extends Model {
             }else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
 				// Queue email Empodera2020
 				Queue::push('Custom\Innpulsa@notificationEmpodera2020', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+			}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
+				// Queue email Empodera2020
+				Queue::push('Custom\Innpulsa@notificationAldea20', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
@@ -448,7 +450,7 @@ class Encuesta extends Model {
         if (in_array($this->codigo_encuesta, [Bolivar::$survey_emprende_2020])) {
         	Bolivar::sendMailEndApplication($user);
         }
-         
+
         return true;
    	}
 
@@ -463,7 +465,7 @@ class Encuesta extends Model {
 		}
 
 		// Validate score survey
-		$this->validateScore($userSurvey);		
+		$this->validateScore($userSurvey);
 
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria')) {
@@ -485,7 +487,7 @@ class Encuesta extends Model {
 			if (in_array($this->codigo_encuesta, [Cenisoft::$diagnostic])) {
 				Cenisoft::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(),  $call->codigo_convocatoria);
 			}
-			
+
 			if (in_array($this->codigo_encuesta, [Compensar::$diagnostic])) {
 				Compensar::diagnostic($user, $userSurvey, RegistroSesion::getInstitution(), $call->codigo_convocatoria, RegistroSesion::getInstitutionUrl());
 			}
@@ -516,6 +518,14 @@ class Encuesta extends Model {
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			// Aldea valid apply first challenge
 			$valid = Innpulsa::validFirstChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
+		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
+			// Aldea valid apply first challenge aldea 20
+			$valid = Innpulsa::validFirstChallengeAldea($userSurvey, $request);
 			if(!$valid->success) {
 				$response->error = $valid->data;
 				return $response;
@@ -660,7 +670,9 @@ class Encuesta extends Model {
 	*/
    	public function calculateScore(UsuarioEncuesta $userSurvey)
 	{
+
 		$score = 0;
+
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			$score = Innpulsa::scoreChallenge_1($userSurvey);
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
@@ -671,15 +683,35 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
+		} else if(in_array($this->codigo_encuesta, [Propace::$firstSurveyCourse])) {
+			$score = $this->generalScore($userSurvey);
+			Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario);
+		} else {
+			$score = $this->generalScore($userSurvey);
 		}
+
 		return $score;
 	}
 
+	/**
+	 * Compute total score of evaluation anwswered by user
+	 */
+	public function generalScore(UsuarioEncuesta $userSurvey){
+
+			$query = RespuestaEncuesta::query();
+			$query->select(DB::raw('SUM(COALESCE(puntaje_respuesta_encuesta, 0) ) AS total_evaluation'));
+			$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+        	$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+			$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+			$scoring = $query->first()->total_evaluation;
+		return $scoring;
+	}
+
 	public function validateScore(UsuarioEncuesta $userSurvey)
-	{		
+	{
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera_2020])) {
-			Innpulsa::validateAssignPhaseTwoEmpodera2020($userSurvey);			
-		} 
+			Innpulsa::validateAssignPhaseTwoEmpodera2020($userSurvey);
+		}
 	}
 
    	/**

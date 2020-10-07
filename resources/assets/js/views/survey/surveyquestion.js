@@ -73,7 +73,7 @@ app || (app = {});
         render: function () {
             var attributes = this.model.toJSON();
             attributes.review = this.parameters.review;
-            console.log(attributes);
+            // console.log('Survey Question', attributes);
             this.$el.html( this[this.parameters['renderTemplate']](attributes) ).fadeIn('fast');
 
             // Initialize renference to elements

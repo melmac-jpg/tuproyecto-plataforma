@@ -45,7 +45,7 @@ class RegistroSesion extends Model {
 
 		// Type Payment
 		$type_payment = TipoPagoInstitucion::getTypePaymentInstitution($institution->codigo_institucion);
-		
+
 		if ($type_payment instanceof TipoPagoInstitucion) {
 			Cookie::queue(Cookie::forever('_inst_coin', $type_payment->coin));
 		}
@@ -145,7 +145,17 @@ class RegistroSesion extends Model {
 	}
 
 	public static function getInstitutionHome() {
-		return Session::get( '_inst_home', 'comunidad' );
+		$inst_home =  Session::get( '_inst_home', 'comunidad' );
+		//dd($inst_home);
+		switch ($inst_home) {
+			case 'usuario/nickname':
+				$nickname = Auth::user()->nickname_usuario;
+				if(isset($nickname) && !empty(trim($nickname,'/'))){
+					$inst_home = 'usuario/'.$nickname;
+				}
+				break;
+		}
+		return $inst_home;
 	}
 
 	public static function getInstitutionUrl() {
@@ -194,5 +204,5 @@ class RegistroSesion extends Model {
 
     public static function institution() {
     	return Institucion::findOrFail(RegistroSesion::getInstitution());
-    }
+	}
 }

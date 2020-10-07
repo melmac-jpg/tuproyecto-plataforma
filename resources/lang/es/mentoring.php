@@ -4,12 +4,12 @@ return array(
 	'mentor' => 'Mentor|Mentores',
 	'mentoring' => 'Mentorías',
 	'error.title' => 'Ya hay una mentoría asociada con esta descripción para este proyecto, <a href=":url" target="_blank">Ver</a>.',
-	
-    'new.question.mentoring' => 'Pregunta en mentoría',
-    'new.question' =>'Crear nueva pregunta', 
 
-    'view.mentor' => 'Ver como mentor', 
-    'view.entrepreneur' => 'Ver como emprendedor', 
+    'new.question.mentoring' => 'Pregunta en mentoría',
+    'new.question' =>'Crear nueva pregunta',
+
+    'view.mentor' => 'Ver como mentor',
+    'view.entrepreneur' => 'Ver como emprendedor',
 
     'mail.subject' => 'Respuesta en Mentoría',
     'mail.body' => 'ha realizado un comentario en la mentoría',
@@ -19,11 +19,15 @@ return array(
     'mail.request.body' => 'te ha solicitado una sesión de mentoría',
     'mail.body.request.description' => 'Descripción: ',
     'mail.body.request.objective' => 'Objetivos: ',
-    'mail.request.view' => 'Ver Calendario',
-    'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
+	'mail.request.view' => 'Ver Calendario',
+	'mail.request.viewsurvey' => 'Formulario Modelo de Negocios',
+	'mail.request.confirm' => 'Para confirmar esta asesoria por favor ingresa a tu calendario.',
+	'mail.request.survey' => 'Para diligenciar el modelo de negocio haga click aquí',
 
-    'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+	'mail.mentorconfirm.subject' => 'has confirmado la solicitud de programar una sesión de mentoría con :user .',
     'mail.confirm.body' => 'ha confirmado tu solicitud de programar una sesión de mentoría:',
+    'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar una sesión de mentoría con ',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Lugar:',

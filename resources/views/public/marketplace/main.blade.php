@@ -48,9 +48,9 @@
 								<div class="small-12 columns input-field">
 									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad" placeholder="Seleccione una modalidad">
 										<option value=""></option>
-										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>Virtual</option>
-										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>Semipresencial</option>
-										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>Presencial</option>
+										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.virtual') }}</option>
+										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.semipresencial') }}</option>
+										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.presencial') }}</option>
 									</select>
 									<label>Modalidad:</label>
 								</div>
@@ -123,11 +123,13 @@
                             </li>
                             @if( Auth::check() )
                                 <li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Compras ({{ Auth::user()->institucion->contador_compras }})</a>
-                                </li>
+                                    <a href="<%- Route.route('marketplace.compras.index') %>" title="Mis {{transtp('marketplace.purchaseTitle')}}" aria-controls="my-purchases">{{transtp('marketplace.purchaseTitle')}} ({{ Auth::user()->institucion->contador_compras }})</a>
+								</li>
+								@if(Auth::user()->hasRole(['seller', 'super-admin']))
                                 <li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales"> Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
-                                </li>
+								</li>
+								@endif
                                 <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
                                     <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
                                 </li>
@@ -333,7 +335,7 @@
 													{{-- purchases list --}}
 													<div class="small-9 columns">
 														<div class="content-data-list">
-															@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
+															@include('public.noresults', ['message' => transtp('marketplace.nonePurchase')])
 															<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 browse-list-mask list-my-purchases">
 																<!-- Render mypurchases list -->
 															</ul>
@@ -548,7 +550,7 @@
 									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 								</div>
 							</li>
-						</ul>   
+						</ul>
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">
@@ -1460,7 +1462,7 @@
 					<div class="small-12 columns">
 
 						<div class="panel-purchase-confirm panel-info with-title">
-							<h5 class="title-panel text-left">Confirmación de compra</h5>
+							<h5 class="title-panel text-left">{!! transtp('marketplace.titleconfirmPurchase') !!}</h5>
 
 							<div class="row">
 								<div class="small-10 small-centered columns">
@@ -1470,7 +1472,7 @@
 										</span>
 									</div>
 									<div class="description-content text-center">
-										<span class="dark-text bold-text text-lg">{{ Auth::user()->nombre_usuario }}, <span class="thin-text sky-blue-text">confírmanos tu compra</span></span>
+										<span class="dark-text bold-text text-lg">{{ Auth::user()->nombre_usuario }}, <span class="thin-text sky-blue-text">{!! transtp('marketplace.confirmPurchase') !!}</span></span>
 									</div>
 								</div>
 							</div>
@@ -1560,10 +1562,10 @@
                                                         <a href="{{ route('marketplace.index') }}" title="Volver a catálogo" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Volver a catálogo</a>
                                             </div>
 											<div class="mobile-12 small-4 tablet-4 medium-4 columns">
-												{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']) !!}
+												{!! Form::submit(transtp('marketplace.titleButtonConfirmPurchase'), ['class' => 'button medium sky-blue expand btn-shadow radius btn-lowerc']) !!}
                                             </div>
                                             <div class="mobile-12 small-3 medium-3 columns end">
-                                                <a href="{{ route('marketplace.compras.index') }}" title="Ver mis compras" class="button medium sky-blue expand btn-shadow radius btn-lowerc">Ver mis compras</a>
+                                                <a href="{{ route('marketplace.compras.index') }}" title="{!! transtp('marketplace.showPurchases') !!}" class="button medium sky-blue expand btn-shadow radius btn-lowerc">{!! transtp('marketplace.showPurchases') !!}</a>
                                             </div>
                                         </div>
 									{!! Form::close() !!}
@@ -1758,7 +1760,7 @@
 																			<% if(tab === 'compras') { %>
 																				<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
 																			<% } %>
-																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																			<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text">  Archivo unificado de entregables (haga un solo pdf con todos los entregables) </label>
 																		</td>
 																		<td>
 																			<ul class="no-bullet inline-list-grid align-center">
@@ -1819,7 +1821,7 @@
 														<tbody>
 															<tr>
 																<td class="text-md dark-text">
-																	<label for="check_deliverable-" class="dark-text"> Certificado de Existencia y Representación Legal no mayor a 30 días </label>
+																	<label for="check_deliverable-" class="dark-text">  Archivo unificado de entregables (haga un solo pdf con todos los entregables) </label>
 																</td>
 																<td>
 																	<div class="uploader-certificate-attachments">

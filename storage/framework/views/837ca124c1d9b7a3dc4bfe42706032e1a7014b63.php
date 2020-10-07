@@ -127,8 +127,38 @@
 <div id="modal-create-calendar-event" class="modal-event-calendar" role="dialog">
 	
 	<div class="content-modal"></div>
-
 </div>
+
+
+<div id="modal-request-mentor-advisory" class="modal-request-mentor-advisory  reveal-modal-form xsmall clearfix" data-reveal>
+	
+	<div class="title-modal-top no-padding">
+		<div class="row gray-dark-bg"  style="padding:1rem;">
+			<div class="large-11 center-block">
+				<div class="row">
+					<div class="large-2 mobile-3 columns">
+
+						<img src="<?php echo e(Auth::user() ? Auth::user()->imagen_usuario : ''); ?>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
+					</div>
+					<div class="large-10 mobile-9 columns">
+						<small class="text-md white-text">Solicitud de mentoria</small><br>
+						<?php if(isset($mentorUser) && $mentorUser ): ?>
+							<small class="text-xlg white-text"><?php echo e($mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona); ?></small><br>
+							<input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario])); ?>">
+						<?php endif; ?>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	
+	<div class="content-modal no-padding"></div>
+	
+	<div class="footer-modal hidesoft"></div>
+	<a class="close close-reveal-modal">&#215;</a>
+</div>
+
 
 <div id="modal-create-request-mentoring" class="modal-request-mentoring" role="dialog">
 	

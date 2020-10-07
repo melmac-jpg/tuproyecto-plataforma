@@ -18,26 +18,28 @@
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/debates-img.png" class="size220" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/debates-name.png" alt="">
 				<p>Discusiones que se generan con <br> expertos sobre los temas más <br> importantes de la actualidad</p>
+				<br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-img.png" class="size220" alt="">
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-img.png" class="size220" alt=""><br>
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-name.png" style="height: 87px;" alt="">
 				<p>Encuentra tu propio camino entre un sin <br> fin de posibilidades y prepárate para las <br> pruebas Saber 11 y Admisión.</p>
+				<br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Club-img.png" class="size220" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Club-name.png" alt="">
-				<p>Club de Cine, Libros y Arte</p>
+				<p>Club de Cine, Libros y Arte</p><br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/WorkShop-img.png" class="size220" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/WorkShop-name.png" alt="">
-				<p>Talleres permanentes de <br> emprendimiento, prototipo de <br> productos, creación literaria…</p>
+				<p>Talleres permanentes de <br> emprendimiento, prototipo de <br> productos, creación literaria…</p><br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/cursos-img.png" class="size220" alt="">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/cursos-name.png" alt="">
-				<p>Respaldados por las mejores <br> universidades del país.</p>
+				<p>Respaldados por las mejores <br> universidades del país.</p><br>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/weschool-img.png" class="size220" alt="">

@@ -4,11 +4,11 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use App\Models;
+use App\Models, App\Rol, App\Evento, App\Encuesta;
 
 use TuProyecto;
 
-use DB, Input, Auth, Config, Validator, Lang, URL, SendEmail;
+use DB, Input, Auth, Log, Artisan, Config, Validator, Lang, URL, SendEmail;
 
 class Mentoria extends Model {
 	/**
@@ -62,9 +62,17 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
 
 		// Evaluation
 		$query->leftJoin('aprende.evaluacion_mentoria', 'mentoria.codigo_mentoria', '=', 'evaluacion_mentoria.codigo_mentoria');
@@ -141,8 +149,9 @@ class Mentoria extends Model {
    	}
 
 	public static function getMentoringEvent($event) {
-
-        return Mentoria::select('mentoria.*')->where('codigo_evento', '=', $event)->first();
+		return Mentoria::select('mentoria.*')->where('codigo_evento', '=', $event)
+		->whereNotIn('codigo_estado', [Estado::getState('removed')])
+		->orderBy('mentoria.codigo_evento','desc')->first();
     }
 
     public static function getMentoring($codigo_mentoria)
@@ -157,7 +166,7 @@ class Mentoria extends Model {
 			// Mentor data
 			DB::raw("mentor.codigo_usuario as mentor"),
 			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
-			
+
 			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
 			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"));
 
@@ -167,7 +176,11 @@ class Mentoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'mentoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
+
 		$query->join('seguridad.usuario as emprendedor', 'mentoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -203,7 +216,7 @@ class Mentoria extends Model {
 		$object->nickname_usuario_mentor = $mentoring->nickname_usuario_mentor;
 
 		$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
-		
+
 		// Valid date available evaluation
 		$object->evaluacion = false;
 		if( sprintf("%s %s", $mentoring->fecha_fin_evento, $mentoring->hora_fin_evento) <= date('Y-m-d H:i:s') && $mentoring->codigo_estado == Estado::getState('confirmed') ){
@@ -236,13 +249,31 @@ class Mentoria extends Model {
     {
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
-	    }
-	    // Mail notification
+	      throw new \Exception("Event not found");
+		}
+
+		$url_survey = null;
+
+
+		if(RegistroSesion::institution()->modelo_negocio_institucion){
+			$encuestaInstitucion = EncuestaInstitucion::where('codigo_institucion', RegistroSesion::getInstitution())
+			->where('codigo_lugar_aplicacion', LugarAplicacion::getPlace('projects'))
+			->where('codigo_estado', Estado::getState('active'))
+			->first();
+
+			if($encuestaInstitucion  instanceof EncuestaInstitucion) {
+				$survey = Encuesta::find($encuestaInstitucion->codigo_encuesta);
+				if($survey instanceof Encuesta) {
+					$url_survey = $survey->url_encuesta;
+				}
+			}
+		}
+
+	    // Mail notification User
 	    $data = array();
 	    $data['_subject'] = Lang::get('mentoring.mail.request.subject',['user' => $mentoring->usuario->nombre_usuario]);
 	    $data['_template'] = 'emails.mentoring.request';
@@ -266,8 +297,11 @@ class Mentoria extends Model {
 	    $data['_url_user_action_owner'] = URL::route('usuario.nickname.tab',['nickname' => $event ->usuario->nickname_usuario, 'tab' => 'calendario'], false);
 	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
-	    $data['lugar_evento'] = $event->lugar_evento;
-	    SendEmail::notification($data);
+		$data['_url_survey'] = $url_survey;
+		$data['_url_survey_action'] = sprintf('/encuesta/aplicar/%s/%s', $url_survey ,TuProyecto::encryptSrcParams([$mentoring->usuario->codigo_usuario]));
+		$data['lugar_evento'] = $event->lugar_evento;
+		SendEmail::notification($data);
+
 
 	    // Delete Job
 	    $job->delete();
@@ -278,29 +312,23 @@ class Mentoria extends Model {
 	*/
   	public function notificationConfirm($job, $data)
     {
+
+
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($data['codigo_evento']);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
-	    }
-	    // Mail notification
-	    $data = [];
-	    $data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $event->usuario->nombre_usuario]);
-	    $data['_template'] = 'emails.mentoring.confirm';
+	      throw new \Exception("Event not found");
+		}
 
-	    // Data Template
-	    $data['_name_user_action'] = $event->usuario->nombre_usuario;
-	    $data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $event ->usuario->nickname_usuario], false);
-	    $data['lugar_evento'] = $event->lugar_evento;
-	    $data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
-	    $data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($event->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
-	    $data['_to'] = $mentoring->usuario->correo_electronico;
-	    $data['_to_name'] = $mentoring->usuario->nombre_usuario;
+		Artisan::call('googleapi:makementorconference', [
+			'mentoringID' => $mentoring->codigo_mentoria,
+			'sessionID' => $event->codigo_evento,
+			'institution' => RegistroSesion::getInstitution(),
 
-	    SendEmail::notification($data);
+		]);
 
 	    // Delete Job
 	    $job->delete();
@@ -311,13 +339,14 @@ class Mentoria extends Model {
 	*/
   	public function evaluationMentoring($job, $data)
     {
+
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
-	      throw new Exception("Mentoring not found");
+	      throw new \Exception("Mentoring not found");
 	    }
 	    $event = Evento::find($mentoring->codigo_evento);
 	    if(!$event instanceof Evento) {
-	      throw new Exception("Event not found");
+	      throw new \Exception("Event not found");
 	    }
 	    // Mail notification
 	    $data = [];
@@ -335,7 +364,244 @@ class Mentoria extends Model {
 
 	    // Delete Job
 	    $job->delete();
-  	}
+	  }
+
+	  public static function getMentors(array $filter = null) {
+
+		$mentorings = [];
+		$query = Mentoria::query();
+		$query->select(
+			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
+			DB::raw('mentoria.codigo_estado as codigo_estado'),
+			// Mentor data
+			DB::raw('mentor.codigo_usuario as mentor'),
+			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
+			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
+			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"),
+			DB::raw("mentor.nombre_usuario as short_name_mentor"),
+			DB::raw("imentor.ultimo_ingreso_usuario as ultimo_ingreso_mentor"),
+
+			// Entrepreneur data
+			DB::raw('emprendedor.codigo_usuario as emprendedor'),
+			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
+			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
+			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
+			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
+			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor")
+		);
+
+		// Mentor data
+		$query->join('seguridad.usuario as mentor', 'mentor.codigo_usuario', '=', 'mentoria.seg_codigo_usuario');
+		$query->leftJoin('core.persona as pmentor', 'pmentor.codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
+
+		// Entrepreneur data
+		$query->join('seguridad.usuario as emprendedor', 'emprendedor.codigo_usuario', '=', 'mentoria.codigo_usuario');
+		$query->leftJoin('core.persona as pemprendedor', 'pemprendedor.codigo_usuario', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+		   });
+
+		$query->join('aprende.mentoria_institucion', function($join) {
+			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
+				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->whereNotIn('mentoria_institucion.codigo_estado', [ Estado::getState('removed') ]);
+		});
+
+		$query->where(function($query){
+			$query->where('mentor.codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->orWhere('emprendedor.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		});
+
+		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
+
+		//filter state
+
+		if(isset($filter['state']) && !empty($filter['state']) ){
+			$state = (int) $filter['state'];
+
+			$query->where('mentoria.codigo_estado', $state);
+		}
+
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+		$data = $query->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $itemMentoring) {
+				$mentorings[] = Mentoria::buildMentoringSession($itemMentoring);
+			}
+		}
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $mentorings;
+
+   		return $response;
+	  }
+
+	  public static function getMentor($mentor)
+	  {
+		$mentorings = [];
+		$query = Mentoria::query();
+		$query->select(
+			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
+			'mentoria_institucion.codigo_estado',
+			// Mentor data
+			DB::raw('mentor.codigo_usuario as mentor'),
+			DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
+			DB::raw("COALESCE(mentor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_mentor"),
+			DB::raw("mentor.nickname_usuario as nickname_usuario_mentor"),
+			DB::raw("mentor.nombre_usuario as short_name_mentor"),
+
+			// Entrepreneur data
+			DB::raw('emprendedor.codigo_usuario as emprendedor'),
+			DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
+			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
+			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
+			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor")
+		);
+
+		// Mentor data
+		$query->join('seguridad.usuario as mentor', 'mentor.codigo_usuario', '=', 'mentoria.seg_codigo_usuario');
+		$query->leftJoin('core.persona as pmentor', 'pmentor.codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as imentor', function($join) {
+            $join->on('mentor.codigo_usuario', '=', 'imentor.codigo_usuario')
+             ->where('imentor.codigo_institucion', '=', RegistroSesion::getInstitution());
+	   	});
+
+		   // Entrepreneur data
+		$query->join('seguridad.usuario as emprendedor', 'emprendedor.codigo_usuario', '=', 'mentoria.codigo_usuario');
+		$query->leftJoin('core.persona as pemprendedor', 'pemprendedor.codigo_usuario', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.usuario_institucion as iemprendedor', function($join) {
+            $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
+             ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
+	   	});
+		$query->join('aprende.mentoria_institucion', function($join) {
+			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
+				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
+
+		$query->where('mentoria.codigo_mentoria', '=', $mentor);
+
+		// Get total posts
+		$total_entries = $query->get()->count();
+		$data = $query->first();
+
+		if (isset($data) && !empty($data)) {
+			$mentorings = Mentoria::buildMentorngSession($data);
+			$mentorings->total_entries = $total_entries;
+		} else {
+			$mentorings['total_entries'] = $total_entries;
+		}
+
+		$response = new \stdClass();
+
+		$response->items = $mentorings;
+
+   		return $mentorings;
+	  }
+
+	  public static function getAttachedMentor($mentor) {
+
+	  }
+
+	  public static function buildMentorngSession($mentoring) {
+		$object = new \stdClass();
+		// Dates of session
+		$object->description = $mentoring->descripcion;
+		$object->date = $mentoring->fecha;
+		$object->hour = $mentoring->hora;
+		$object->estado = $mentoring->codigo_estado;
+		$object->attached = [];
+
+		// data entrepreneur
+		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;
+		$object->identificacion_usuario = $mentoring->identificacion_usuario;
+		$object->imagen_usuario_emprendedor = $mentoring->imagen_usuario_emprendedor;
+		$object->nickname_usuario_emprendedor = $mentoring->nickname_usuario_emprendedor;
+        $object->short_name_emprendedor = $mentoring->short_name_emprendedor;
+        $object->ultimo_ingreso_emprendedor = $mentoring->ultimo_ingreso_emprendedor;
+        $object->ultimo_ingreso_emprendedor_ago = $mentoring->ultimo_ingreso_emprendedor ? TuProyecto::timeAgo($mentoring->ultimo_ingreso_emprendedor) : '' ;
+		$object->emprendedor = Auth::user()->codigo_usuario == $mentoring->emprendedor ? true : false;
+
+		// data entrepreneurship
+		$object->nombre_emprendimiento = $mentoring->nombre_emprendimiento;
+		$object->descripcion_emprendimiento = $mentoring->descripcion_emprendimiento;
+		$object->url_emprendimiento = $mentoring->url_emprendimiento;
+
+		$object->nombre_usuario_mentor = $mentoring->nombre_usuario_mentor;
+		$object->imagen_usuario_mentor = $mentoring->imagen_usuario_mentor;
+		$object->nickname_usuario_mentor = $mentoring->nickname_usuario_mentor;
+        $object->short_name_mentor = $mentoring->short_name_mentor;
+        $object->ultimo_ingreso_mentor = $mentoring->ultimo_ingreso_mentor;
+        $object->ultimo_ingreso_mentor_ago = $mentoring->ultimo_ingreso_mentor ? TuProyecto::timeAgo($mentoring->ultimo_ingreso_mentor) : '';
+		$object->evaluation_mentor = $mentoring->evaluation_mentor;
+		$object->mentor = Auth::user()->codigo_usuario == $mentoring->mentor ? true : false;
+
+		// $object->url_profile = $mentoring->usuario->getProfileUrl();
+
+		return $object;
+	  }
+
+	  public static function buildMentoringSession($mentoring) {
+		$object = new \stdClass();
+
+		// Dates of session
+		// TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria])
+		$object->codigo_mentoria = TuProyecto::encryptSrcParams([$mentoring->codigo_mentoria]);
+		$object->id_mentoria = $mentoring->codigo_mentoria;
+		$object->description = $mentoring->descripcion;
+		$object->date = $mentoring->fecha;
+		$object->hour = $mentoring->hora;
+		$object->estado = $mentoring->codigo_estado;
+
+
+		// data entrepreneur
+		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;
+		$object->identificacion_usuario = $mentoring->identificacion_usuario;
+		$object->imagen_usuario_emprendedor = $mentoring->imagen_usuario_emprendedor;
+		$object->nickname_usuario_emprendedor = $mentoring->nickname_usuario_emprendedor;
+        $object->short_name_emprendedor = $mentoring->short_name_emprendedor;
+        $object->ultimo_ingreso_emprendedor = $mentoring->ultimo_ingreso_emprendedor;
+        $object->ultimo_ingreso_emprendedor_ago = $mentoring->ultimo_ingreso_emprendedor ? TuProyecto::timeAgo($mentoring->ultimo_ingreso_emprendedor) : '' ;
+		$object->emprendedor = Auth::user()->codigo_usuario == $mentoring->emprendedor ? true : false;
+
+		// data entrepreneurship
+		$object->nombre_emprendimiento = $mentoring->nombre_emprendimiento;
+		$object->descripcion_emprendimiento = $mentoring->descripcion_emprendimiento;
+		$object->url_emprendimiento = $mentoring->url_emprendimiento;
+
+		$object->nombre_usuario_mentor = $mentoring->nombre_usuario_mentor;
+		$object->imagen_usuario_mentor = $mentoring->imagen_usuario_mentor;
+		$object->nickname_usuario_mentor = $mentoring->nickname_usuario_mentor;
+        $object->short_name_mentor = $mentoring->short_name_mentor;
+        $object->ultimo_ingreso_mentor = $mentoring->ultimo_ingreso_mentor;
+        $object->ultimo_ingreso_mentor_ago = $mentoring->ultimo_ingreso_mentor ? TuProyecto::timeAgo($mentoring->ultimo_ingreso_mentor) : '';
+		$object->evaluation_mentor = $mentoring->evaluation_mentor;
+		$object->mentor = Auth::user()->codigo_usuario == $mentoring->mentor ? true : false;
+
+		$dataobjectives = $mentoring->objetivos()->where('codigo_estado', Estado::getState('active'))->get();
+		$objectives = [];
+		if(count($dataobjectives) > 0) {
+			foreach ($dataobjectives as $objective) {
+				$objetivo = new \stdClass();
+				$objetivo->codigo_objetivo_mentoria = $objective->codigo_objetivo_mentoria;
+				$objetivo->descripcion_objetivo_mentoria = $objective->descripcion_objetivo_mentoria;
+				$objectives[] = $objetivo;
+			}
+		}
+		$object->objetivos = $objectives;
+
+		// $object->url_profile = $mentoring->usuario->getProfileUrl();
+
+		return $object;
+	  }
 
     /**
 	 * Defining Relations
@@ -344,6 +610,11 @@ class Mentoria extends Model {
     {
         return $this->hasOne('App\Usuario','codigo_usuario','codigo_usuario');
     }
+
+	public function mentor()
+    {
+        return $this->hasOne('App\Usuario','codigo_usuario','seg_codigo_usuario');
+	}
 
     public function estado()
     {

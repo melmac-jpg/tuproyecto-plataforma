@@ -268,7 +268,7 @@
 				<div class="panel-section-form gray-light-alt-bg">
 					<div class="row valign-middle">
 						<div class="mobile-5 small-4 medium-3 columns">
-							<?php echo Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']); ?>
+							<?php echo Form::submit(transtp('marketplace.buyProduct'), ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']); ?>
 
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns">

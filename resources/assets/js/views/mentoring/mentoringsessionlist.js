@@ -1,4 +1,4 @@
-/**
+  /**
 * Class MentoringSessionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
 * @link http://TuProyecto.com
@@ -13,6 +13,10 @@ app || (app = {});
 
         el: '#mentoring-process-main',
         template: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
+        events: {
+            'click #button-confirm-sesion': 'onConfirmSesion',
+            'click #button-cancel-sesion': 'onCancelSesion'
+        },
         parameters: {
             rol: '',
             dataFilter: {}
@@ -45,18 +49,13 @@ app || (app = {});
         * Render View Element
         */
         render: function () {
-            attributes = this.collection.toJSON();
-            console.log('SessionListParams', this.parameters);
-            console.log('SessionListData', attributes);
+            attributes = this.collection.toJSON(); d
             var _this = this;
               
-
-           // attributes.rol = this.parameters['rol'];
-       
-            this.$el.html( this.template(attributes) );
-
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
+            this.$wrapperBodySesion = this.$('.body-session-content');
+            this.$el.html( this.template(attributes));
            // this.$wrapperData = this.$('#browse-list-mentoring-sessions');
 
 
@@ -69,23 +68,21 @@ app || (app = {});
         * @param Object MentoringEvaluationModel Model instance
         */
         addOne: function (mentoringModel) {
-            console.log("mentoringModel", mentoringModel);
+
             var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {
                     //rol: this.parameters['rol']
                 }
             });
-            this.$el.append( view.render().el );
-        
-        
+            this.$('.body-session-content').append( view.render().el );
         },
 
         /**
         * Render all view theme of the collection
         */
         addAll: function () {
-           //this.$el.html('');
+            this.$('.body-session-content').html('');
             this.collection.forEach( this.addOne, this );
         },
 

@@ -10,6 +10,8 @@
 				<?php echo $__env->yieldContent('mentoring.content'); ?>
 			</section>
 
+			<section id="prueba"></section>
+
 		</section>
 
 		
@@ -127,6 +129,16 @@
 
 	<script type="text/template" id="mentoring-end-confirm-tpl">
 		<?php echo e(transtp('mentoring.confirmation.end')); ?>
+
+	</script>
+
+	<script type="text/template" id="mentoring-accept-confirm-tpl">
+		<?php echo e(transtp('mentoring.confirmation.accept')); ?>
+
+	</script>
+
+	<script type="text/template" id="mentoring-refuse-confirm-tpl">
+		<?php echo e(transtp('mentoring.confirmation.refuse')); ?>
 
 	</script>
 <?php $__env->stopSection(); ?>

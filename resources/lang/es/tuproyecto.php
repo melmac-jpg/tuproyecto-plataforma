@@ -2,7 +2,7 @@
 
 return [
 	'mail.empodera2020.body' => 'Estimado emprendedor, </br>
-	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.  
+	Confirmamos que tu postulación ha sido recibida. <br><br> Próximamente nos pondremos en contacto contigo para comunicarte el resultado de la evaluación.
 	<br><br>
 	Gracias por tu interés en ser parte de EMPODERA. ¡Eres el motor de nuestra organización!',
     'register' => [
@@ -35,7 +35,7 @@ return [
 		],
 		'terms' => [
 			'text' => 'Acepto los <a href=":terms" target="_blank" class="sky-blue-text bold-text">Términos de Uso</a> y las <a href=":privacy" target="_blank" class="sky-blue-text bold-text">Políticas de Privacidad</a>',
-			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.'
+			'intro' => 'Valoramos tu privacidad como si fuera la nuestra.<br>Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de :institution.'
 		]
 	],
 
@@ -148,6 +148,9 @@ return [
 	// Mentorias
 	'mentoring' => [
 		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
+		'title' => 'Mentorías',
+		'tabMentor' => 'Mentores',
+		'tabProcess' => 'Procesos de mentoria',
 		'create' => [
 			'experience' => 'Mi experiencia',
 			'select' => 'Elige un proyecto',
@@ -158,7 +161,9 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso'	
+			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso',
+			'accept' => 'Estas aceptando la mentoria',
+			'refuse' => 'Estas rechazando la mentoria'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
         'btn-close-mentoring-question'=>'Finalizar Mentoría',
@@ -181,12 +186,27 @@ return [
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
 		],
+		'filters' => [
+			'title' => 'Buscar un mentor'
+		],
 		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
 	],
 
 	// Marketplace
 	'marketplace' => [
+		'purchaseTitle' => 'Compras',
+		'nonePurchase' => 'No tienes compras realizadas.',
 		'products' => 'Mis Productos',
+		'buyProduct' => 'Adquirir',
+		'titleconfirmPurchase' => 'Confirmación de compra',
+		'titleButtonConfirmPurchase' => 'Confirmar compra',
+		'showPurchases' => 'Ver mis compras',
+		'paymentMethods' => 'Medios de pago',
+		'confirmPurchase' => 'confirmanos tu compra',
+		'reviewPurchase' => 'Revisa detalladamente tu compra y confirma',
+		'finishPurchaseReview' => 'Finalizar compra',
+		'numberPurchase' => 'Tu número de compra:',
+		'showSuccessPurchases' => 'Ver mis compras',
         'seller' => 'Vendedor',
         'purchaser' => 'Comprador',
 		'purchaserMessages' => [
@@ -252,7 +272,12 @@ return [
 		'create' => [
 			'products' => 'Crear producto',
 			'promos' => 'Crear promoción',
-			'typeownerentity'=>'Proyecto/Empresa'
+			'typeownerentity'=>'Proyecto/Empresa',
+			'modality' => [
+				'virtual' => 'Virtual',
+				'semipresencial' => 'Semipresencial',
+				'presencial' => 'Presencial'
+			]
 		]
 	],
 
@@ -358,6 +383,23 @@ return [
 		'inscription' => 'Inscribirme a este curso',
 		'filter'=> [
 			'title' => 'Cursos'
+		],
+		'freecourse' => 'Gratis',
+		'relevantcourses'=> 'Cursos Destacados',
+		'sidecourse'=> [
+			'discussion' => [
+				'title' => 'CONVERSACIONES'
+			],
+			'students' => [
+				'title' => 'ESTUDIANTES'
+			],
+			'developer' => [
+				'title' => 'DESARROLLADORES'
+			]
 		]
-    ]
+	],
+	'users' => [
+		'entrepreneurship' => 'Emprendimientos',
+		'program' => 'Convocatorias'
+	]
 ];

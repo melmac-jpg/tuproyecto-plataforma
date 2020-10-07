@@ -2,8 +2,8 @@
 
 namespace App;
 
-use App\Custom\Compensar;
-use App\Usuario;
+use App\Custom\Compensar, Custom\Terpel;
+use App\Usuario, App\PuntajeRegistroFase;
 use Illuminate\Database\Eloquent\Model;
 
 use Validator, SendEmail;
@@ -28,7 +28,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 	public function isValid($data)
 	{
 		$rules = array(
-			'comentario_resultado_evaluacion' => 'required|string'
+			// 'comentario_resultado_evaluacion' => 'required|string'
 		);
 
 		$validator = Validator::make($data, $rules);
@@ -90,6 +90,13 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			case Innpulsa::$evaluation_aldea_20:
 				$score = Innpulsa::scoreEvaluationAldea20($register);
 				if ($score > 0) {
+					$register->codigo_estado = Estado::getState('forward');
+					$register->visualizacion_usuario = true;
+					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
+					$register->notificacion_registro_fase_usuario = true;
+					$register->seg_codigo_usuario = 45352;
+					$register->save();
+
 					$registerPhase = new RegistroFaseUsuario();
 					$registerPhase->codigo_fase = Fase::getIdPhase('moment_3__Aldea20');
 					$registerPhase->codigo_estado = Estado::getState('active');
@@ -97,9 +104,11 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$registerPhase->fecha_registro_fase_usuario = date('Y-m-d');
 					$registerPhase->hora_registro_fase_usuario = date('H:i:s');
 					$registerPhase->codigo_registro_convocatoria = $register->codigo_registro_convocatoria;
+					$registerPhase->notificacion_registro_fase_usuario = false;
+					$registerPhase->visualizacion_usuario = false;
 					$registerPhase->save();
 				} else {
-					$register->codigo_estado = Estado::getState('finalized');
+					$register->codigo_estado = Estado::getState('rejected');
 					$register->visualizacion_usuario = true;
 					$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
 					$register->notificacion_registro_fase_usuario = true;
@@ -113,15 +122,88 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$data['_subject'] = 'Resultados de evaluación';
 					$data['_to'] = $data_user->correo_electronico;
 					$data['_emprendimiento'] = $data_user->emprendimiento;
-					$data['_fecha_aplicacion'] = date("d-m-Y",strtotime($data_user->fecha_registro_convocatoria."+ 12 month"));
+					$data['_fecha_aplicacion'] = date("Y-m-d",strtotime($data_user->fecha_registro_convocatoria."+ 180 days"));
 					$data['_to_name'] = ucwords(strtolower($data_user->nombre_usuario));
 					SendEmail::notification($data);
 				}
 
-				break;
+			break;
+			case Innpulsa::$evaluation_aldea_20_moment_3:
+				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
+				$total_score = Innpulsa::getScoring__Aldea20__Moment__Three($register);
+
+				$scoreRegisterPhase = PuntajeRegistroFase::where('codigo_registro_fase_usuario', '=', $register->codigo_registro_fase_usuario)->first();
+				if($scoreRegisterPhase instanceof PuntajeRegistroFase) {
+					$scoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$scoreRegisterPhase->codigo_estado = Estado::getState('active');
+					$scoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
+					$scoreRegisterPhase->save();
+				} else {
+					$newScoreRegisterPhase = new PuntajeRegistroFase();
+					$newScoreRegisterPhase->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newScoreRegisterPhase->codigo_estado = Estado::getState('active');
+					$newScoreRegisterPhase->valor_puntaje_registro_fase = $total_score;
+					$newScoreRegisterPhase->save();
+				}
+			break;
+			case Innpulsa::$evaluation_aldea_20_moment_4:
+				$register = RegistroFaseUsuario::getRegisterPhase($register->codigo_registro_fase_usuario);
+				$scoring = Innpulsa::getScoring__Aldea20__Moment__Four($register);
+			break;
+			case Terpel::$evaluation_terpel_20_first_moment:
+				$scoring = Terpel::calculateScore__FirstMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+
+				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+				if($registerScore instanceof PuntajeRegistroFase) {
+					$registerScore->valor_puntaje_registro_fase = (int)$scoring;
+					$registerScore->codigo_estado = Estado::getState('active');
+					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$registerScore->save();
+				} else {
+					$newRegisterScore = new PuntajeRegistroFase();
+					$newRegisterScore->codigo_estado = Estado::getState('active');
+					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring;
+					$newRegisterScore->save();
+				}
+			break;
+			case Terpel::$evaluation_terpel_20_second_moment:
+				$scoring = Terpel::calculateScore__SecondMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+
+				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+				if($registerScore instanceof PuntajeRegistroFase) {
+					$registerScore->valor_puntaje_registro_fase = (int)$scoring;
+					$registerScore->codigo_estado = Estado::getState('active');
+					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$registerScore->save();
+				} else {
+					$newRegisterScore = new PuntajeRegistroFase();
+					$newRegisterScore->codigo_estado = Estado::getState('active');
+					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring;
+					$newRegisterScore->save();
+				}
+			break;
+			case Terpel::$evaluation_terpel_20_three_moment:
+				$scoring = Terpel::calculateScore__ThreeMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+
+				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
+				if($registerScore instanceof PuntajeRegistroFase) {
+					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->codigo_estado = Estado::getState('active');
+					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$registerScore->save();
+				} else {
+					$newRegisterScore = new PuntajeRegistroFase();
+					$newRegisterScore->codigo_estado = Estado::getState('active');
+					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->save();
+				}
+			break;
 			default:
 				$score = round(EvaluacionItemEmprendimiento::where('codigo_resultado_evaluacion', $this->codigo_resultado_evaluacion)->avg('puntaje_resul_eval_empren'), 1);
-				break;
+			break;
 		}
 		return $score;
 	}
@@ -142,6 +224,8 @@ class ResultadoEvaluacionEmprendimiento extends Model
 		$keys = 0;
 		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
 			$keys = Innpulsa::keysChallenge_2($register);
+		} else if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_aldea_20_moment_4])) {
+			$keys = Innpulsa::keysMomentFour__Aldea20($register);
 		}
 		return $keys;
 	}

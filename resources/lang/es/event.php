@@ -2,6 +2,12 @@
 
 return array(
 	'event' => 'Evento|Eventos',
+	'mail' =>[
+		'participate' => [
+			'subject' => 'Registro en Evento',
+			'body' => ':institucion te informa que has quedado inscrito satisfactoriamente en el evento: :evento'
+		]
+	],
 
 	'mentoring.name.event' => 'Espacio disponible sesión de mentoría.',
 	'mentoring.description.event' => 'Espacio disponible sesión de mentoría.',

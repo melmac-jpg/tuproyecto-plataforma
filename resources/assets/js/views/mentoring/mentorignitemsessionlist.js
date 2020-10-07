@@ -12,7 +12,7 @@ app || (app = {});
     app.MentoringItemSessionList = Backbone.View.extend({
         template: _.template( ($('#session-mentorig-tpl').html() || '') ),
         events: {
-            'click .goSession': 'onGetSession',
+            //
         },
         parameters: {
             //
@@ -52,18 +52,7 @@ app || (app = {});
             }
 
             return this;
-        },
-
-        onGetSession: function(e) {
-            e.preventDefault();
-            
-            var mentoring = $(e.currentTarget).data('session');
-
-            // Redirect to Content Session
-            url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
-            Backbone.history.navigate(url, { trigger:true });
         }
-
     });
 
 })(jQuery, this, this.document);
