@@ -3,10 +3,10 @@
 		<div id="nav-initial">
 			<div id="container-nav1" class="hide-for-mobile-only">
 				<div class="row full-width" id="container-responsive-1">
-					<div class="small-6 columns pdleft">
+					<div class="small-2 columns right">
 						@if(Auth::guest())
-							<a href="http://ayuda.aldeainnpulsa.com/support/home">
-								<i class="mdi mdi-help-circle-outline">
+							<a href="http://ayuda.aldeainnpulsa.com/support/home" class="">
+								<i class="mdi mdi-help-circle-outline ">
 								</i>
 							</a>
 							<button class="radius">
@@ -26,13 +26,10 @@
 							</div>
 						@endif
 					</div>
-					<div class="small-6 columns">
-						<button class="right radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
-					</div>
 				</div>
 			</div>
 			<nav class="top-bar hide-for-mobile-only" data-topbar role="navigation">
-				<div class="row" style="padding: 0px 140px;position:absolute;">
+				<div class="row" style="padding: 0px 45px;position:absolute;">
 					<div class="small-4 large-4 columns">
 						<a href="{{ App\RegistroSesion::getCommunityRoot() }}">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/innpulsa-logo-header.svg" style=" width: 126px;margin-left: 30px;" alt="">
@@ -45,12 +42,13 @@
 								<li class="has-dropdown">
 									<a href="#" id="hamburger"><i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i></a>
 									<ul class="dropdown center-block" style="background: transparent;">
-										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 320px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'programas']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¿Cómo lo hacemos?</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Locos por el emprendimiento!</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">De pequeñas plantas a ¡Grandes árboles!</a></li>
-											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'inspirate']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Inspírate!</a></li> -->
+										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 400px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Inicio</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'programas']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Convocatorias</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nosotros</a></li>
 											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'impacto']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Contacto</a></li>
+											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'inspirate']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">¡Inspírate!</a></li> -->
 											<!-- <li class="text-center" style="list-style: none;padding: 10px;"><a href="{{ route('landingpage', ['category' => 'pagina', 'slug' => 'dosisemprendimiento']) }}" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Dosis de emprendimiento</a></li> -->
 										</div>
 									</ul>
