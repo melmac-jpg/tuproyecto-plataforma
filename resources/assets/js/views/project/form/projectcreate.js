@@ -301,7 +301,7 @@ app || (app = {});
                                 }
 
 							}else{
-								window.Misc.showAlertBox( conf );
+								window.Misc.showAlertBox( config );
 							}
 						}
 					};
