@@ -340,7 +340,7 @@ class Asesoria extends Model {
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+		// $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		$data = $query->get();
 

@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use TuProyecto;
 use Auth, Log, DB, URL, App, AWS;
 use GuzzleHttp\Client;
-use App\Curso, App\Usuario;
+use App\Curso, App\Usuario, App\Entidad;
 
 class Colabora
 {
