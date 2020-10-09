@@ -7,7 +7,7 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-        {{-- Main menu options --}}
+        {{-- Main menu options --}} 
         @include('layout.mainmenu')
 
 
