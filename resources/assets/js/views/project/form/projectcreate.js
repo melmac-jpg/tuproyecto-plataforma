@@ -160,7 +160,6 @@ app || (app = {});
 					'wrap': _this.$('#class-complementary-container'),
 					'direct': true
 				});
-
 				if( respState ){
 					switch( parseInt(resp.codigo_clase_emprendimiento) ) {
 						case window._tp.getClassEntrepreneurship['company']:
@@ -250,6 +249,7 @@ app || (app = {});
 		* response of the server
 		*/
 		responseServer: function ( model, resp, opts ) {
+
 			// response success or error
 			var type = resp.success ? 'success' : 'alert',
 				text = resp.success ?
