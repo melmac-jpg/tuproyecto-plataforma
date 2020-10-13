@@ -19,7 +19,7 @@
 		{{-- Miga de pan --}}
 
 			<div class="full-width" id="banner-impact-page">
-				<div class="xlage-8 medium-10 small-12 xlarge-offset-2 medium-offset-1 small-offset-0 columns container-breadcum"> 
+				<div class="xlage-8 medium-10 small-12 xlarge-offset-2 medium-offset-1 small-offset-0 columns container-breadcum">
 					<h3 class="title-breadcum-impact-page">
 						Contacto
 					</h3>
@@ -71,10 +71,12 @@
 				</div>
 			</div>
 
-			{{-- Footer --}}
-			<footer class="footer" id="footer-land">
-				{{-- Sitemap footer --}}
-				@include('public.landing.sitemap')
-			</footer>
 		</div>
+
+			{{-- Footer --}}
+		<footer class="footer" id="footer-land">
+			{{-- Sitemap footer --}}
+			@include('public.landing.sitemap')
+		</footer>
+	</div>
 @stop

@@ -5,16 +5,20 @@
     background-repeat: no-repeat;
     @media #{$mobile-only}{
       background-position: center;
-      background-size: inherit;
+      background-size: cover;
     }
 
     #gradient-header-new-design{
+      padding: 0px 40px;
       height: 600px;
+      @media #{$mobile-only}{
+        height: 600px;
+      }
       @media #{$tablet-only}{
         height: 310px;
       }
       @media #{$medium-only}{
-        height: 410px;
+        height: 575px;
       }
       @media #{$large-only}{
         height: 550px;
@@ -28,6 +32,13 @@
         font-size: 55px;
         color: white;
         letter-spacing: -1px;
+        @media #{$medium-only}{
+          font-size: 30px;
+        }
+        @media #{$mobile-only}{
+          margin-top: 300px;
+          font-size: 30px
+        }
         strong{
           color: #FFD535;
         }
@@ -44,6 +55,7 @@
     }
   }
   #section1-new-design{
+    overflow: hidden;
     transform: translateY(-15px);
     .row{
       .slick-slider1-innpulsa-landing2020{
