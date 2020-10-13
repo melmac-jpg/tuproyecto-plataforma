@@ -12,7 +12,7 @@ return [
 		],
 		'payment' => 'Formales',
 		'free' => 'No formales',
-		'inscription' => 'Ingrese al modulo',
+		'inscription' => 'Ingrese',
 		'filter'=> [
 			'title' => 'Cuidadores'
 		],
