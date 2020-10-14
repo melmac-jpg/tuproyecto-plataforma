@@ -27,6 +27,12 @@
 						<button class="left radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
 
 					</div>
+					<div class="small-6 show-for-mobile-only">
+						<h4 class="title-main">Fortalecemos a los emprendedores de <strong>alto impacto</strong> en Colombia</h4>
+
+						<button class="left radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
+
+					</div>
 				</div>
 			</div>
 		</div>
@@ -37,7 +43,7 @@
 
 		<div id="section1-new-design" class="row">
 			<div class="row">
-				<div class="large-8 large-offset-2 tablet-10 tablet-offset-1 small-10 small-offset-2">
+				<div class="large-8 large-offset-2 tablet-10 tablet-offset-1 small-8 small-offset-2">
 					<figure class="slick-slider1-innpulsa-landing2020">
 						<div class="div">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x+(3).png" class="full-width" alt="">
@@ -71,20 +77,20 @@
 				</div>
 			</div>
 		</div>
-		
+
 
 		{{-- seccion2  --}}
 
 
 		<div id="section2-new-design" class="small-12">
 			<div class="row">
-				<div class="small-8 small-offset-2" id="container-section2-main-page">
+				<div class="small-8 small-offset-2 tablet-10 tablet-offset-1 large-8 large-offset-2" id="container-section2-main-page">
 					<div class="small-5 columns">
 						<h3>¡Bienvenidos al siguiente nivel!</h3>
 						<br>
 						<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
 						<br>
-						<div class="row" id="bottom-details">
+						<div class="row hide-for-mobile-only" id="bottom-details">
 							<div class="small-2 columns">
 								<i class="mdi mdi-plus mdi-36px"></i>
 							</div>
@@ -95,13 +101,21 @@
 					</div>
 					<div class="small-7 columns">
 						<iframe class="full-width" height="250" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+						<div class="row show-for-mobile-only" id="bottom-details">
+							<div class="small-2 columns">
+								<i class="mdi mdi-plus mdi-36px"></i>
+							</div>
+							<div class="small-10 columns">
+								<hr>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div> 
+		</div>
 
 
-		
+
 		<div class="full-width" id="section3-new-design">
 			<h2 class="text-center">Nuestros emprendedores</h2>
 		</div>

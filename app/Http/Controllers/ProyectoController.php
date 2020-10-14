@@ -77,6 +77,18 @@ ProyectoController extends Controller {
 					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
 	        		$user->nickname_usuario = $usernickname;
 	        		if( Input::has('identificacion_usuario') && Input::get('identificacion_usuario') != '' ){
+
+						// Valid User
+						$userValid = Usuario::join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+							->where('identificacion_usuario', Input::get('identificacion_usuario'))
+							->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+
+						if($userValid instanceof Usuario) {
+							DB::rollback();
+							Log::error(sprintf('%s:%s', 'ProyectoController:store', 'Ya existe una empresa con esa identificacion'));
+							return Response::json(array('success' => false, 'errors' => 'No se puede crear la empresa, ya existe una con el mismo numero de identificacion'));
+						}
+
 	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
 	        		}
 
