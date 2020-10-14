@@ -151,7 +151,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 				$scoring = Innpulsa::getScoring__Aldea20__Moment__Four($register);
 			break;
 			case Terpel::$evaluation_terpel_20_first_moment:
-				$scoring = Terpel::calculateScore__FirstMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+				$scoring = Terpel::calculateScore__Terpel_2020($register->codigo_registro_fase_usuario);
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
