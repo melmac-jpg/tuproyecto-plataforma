@@ -412,31 +412,45 @@
 								<ul class="inline-list-grid no-spacing align-center">
 									<li>
 										<ul class="list-info-data no-bullet">
-											<li>
-												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- linkedin_usuario %>"> Linkedin </a>
-												</div>
-											</li>
-											<li>
-												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- facebook_usuario %>">Facebook</a>
-												</div>
-											</li>
-											<li>
-												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- instagram_usuario %>">Instagram</a>
-												</div>
-											</li>
-											<li>
-												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- twitter_usuario %>">Twitter</a>
-												</div>
-											</li>
-											<li>
-												<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-													<a href="<%- pagina_web_usuario %>">Pagina Web</a>
-												</div>
-											</li>
+											<% if(!_.isEmpty(linkedin_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- linkedin_usuario %>" target="_blank"> Linkedin </a>
+													</div>
+												</li>
+											<% } %>
+
+											<% if(!_.isEmpty(facebook_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- facebook_usuario %>" target="_blank"> Facebook </a>
+													</div>
+												</li>
+											<% } %>
+
+											<% if(!_.isEmpty(instagram_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- instagram_usuario %>" target="_blank"> Instagram </a>
+													</div>
+												</li>
+											<% } %>
+
+											<% if(!_.isEmpty(twitter_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- twitter_usuario %>" target="_blank"> Twitter </a>
+													</div>
+												</li>
+											<% } %>
+
+											<% if(!_.isEmpty(pagina_web_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- pagina_web_usuario %>" target="_blank"> Pagina Web </a>
+													</div>
+												</li>
+												<% } %>
 										</ul>
 									</li>
 								</ul>
