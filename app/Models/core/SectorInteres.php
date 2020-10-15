@@ -41,7 +41,7 @@ class SectorInteres extends Model {
                  ->where('sector_interes_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
                  ->where('sector_interes_institucion.codigo_estado', '=', Estado::getState('active'));
             });
-            $query->orderby('sector_interes.codigo_sector_interes', 'asc');
+            // $query->orderby('sector_interes.codigo_sector_interes', 'asc');
             $query->orderby('sector_interes.nombre_sector_interes', 'asc');
             $results = $query->get();
                 
@@ -49,7 +49,7 @@ class SectorInteres extends Model {
                 $query = SectorInteres::query();
                 $query->select('sector_interes.codigo_sector_interes', 'sector_interes.nombre_sector_interes');
                 $query->where('sector_interes.clase_sector_interes', self::getClass('children'));
-                $query->orderby('sector_interes.codigo_sector_interes', 'asc');
+                // $query->orderby('sector_interes.codigo_sector_interes', 'asc');
                 $query->orderby('sector_interes.nombre_sector_interes', 'asc');
                 $results = $query->get(); 
             }
