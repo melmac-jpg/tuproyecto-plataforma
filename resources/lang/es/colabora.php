@@ -2,8 +2,8 @@
 
 return [
     'programs' => [
-        'title' => 'Oportunidades',
-        'subheader' => 'Aqui encontraras las ofertas de intercambia y cotiza'
+        'title' => 'Cotizaciones',
+        'subheader' => 'Aqui encontraras las ofertas de cotización'
     ],
     'marketplace' => [
         'purchaseTitle' => 'Intercambios',
