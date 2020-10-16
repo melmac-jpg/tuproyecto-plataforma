@@ -327,7 +327,6 @@ class AsesoriaController extends Controller {
 	 */
 	public function aceptar($id)
 	{
-
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {

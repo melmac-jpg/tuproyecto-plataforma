@@ -88,7 +88,7 @@ app || (app = {});
 		*/
 		stuffType: function ( type, action ) {
 			action = (action = '');
-
+			console.log(type);
 			var _this = this,
 				stuffType = {
 					'principal' : function() {
