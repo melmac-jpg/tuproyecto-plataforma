@@ -2,8 +2,8 @@
 
 return [
     'programs' => [
-        'title' => 'Oportunidades',
-        'subheader' => 'Aqui encontraras las ofertas de intercambia y cotiza'
+        'title' => 'Cotizaciones',
+        'subheader' => 'Aqui encontraras las ofertas de cotización'
     ],
     'marketplace' => [
         'purchaseTitle' => 'Intercambios',
@@ -37,12 +37,28 @@ return [
 		'program' => 'Oportunidades'
     ],
     'mentoring' => [
-        'title' => 'Preguntas de Negocio',
+        'processWith' => 'Proceso con:',
+        'endProcess' => 'Finalizar proceso',
+        'evaluateEntrepreneurship' => 'Empresa',
+        'evaluateTo' => 'Asesor',
+        'requestEntrepreneurship' => 'Empresa',
+        'chooseEntrepreneurship' => 'Elije tu Empresa',
+        'mentoring' => 'Servicios',
+        'requestProcess' => 'Solicitar Servicio',
+        'entrepreneurship' => 'Empresa',
+        'active' => 'Servicios activos',
+        'request' => 'Solicitudes',
+        'title' => 'Servicios',
         'tabMentor' => 'Especialistas',
-        'tabProcess' => 'Procesos',
+        'tabProcess' => 'Histórico',
         'filters' => [
 			'title' => 'Buscar un especialista'
-		],
+        ],
+        'emails' => [
+            'notification' => 'Hemos recibido una solicitud por parte de la empresa :entity por favor ingresa a la plataforma Colabora y revisa los detalles enviados con el tema:',
+        ],
+        'process' => 'Cordialmente te informamos que tu solicitud ha sido aceptada para iniciar el proceso de acompañamiento.',
+        'processRefused' => 'Cordialmente te informamos que tu solicitud no ha sido aceptada. Te invitamos a consultar otros servicios para dar continuidad a tu proceso de acompañamiento.'
     ],
     // Entidades
 	'entities' => [

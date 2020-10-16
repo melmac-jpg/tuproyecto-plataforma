@@ -145,14 +145,14 @@ class MentoriaSessionesController extends Controller
                         SendEmail::notification($data);
 
                         // Broadcasting event
-                        event(new Notification([
-                            'title' => 'Solicitud de mentoría aceptada',
-                            'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-                            'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
-                            'receivedBy' => $advice->emprendedor,
-                            'module' => Modulo::getModule('mentoring'),
-                            'resource' => $advice->codigo_asesoria
-                        ]));
+                        // event(new Notification([
+                        //     'title' => 'Solicitud de mentoría aceptada',
+                        //     'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
+                        //     'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
+                        //     'receivedBy' => $advice->emprendedor,
+                        //     'module' => Modulo::getModule('mentoring'),
+                        //     'resource' => $advice->codigo_asesoria
+                        // ]));
 
 						$message = 'Proceso de mentoria aceptado correctamente';
                     break;

@@ -459,7 +459,6 @@ app || (app = {});
         * Init Main Project
         */
         getProjectMain: function (type, queryString) {
-
             type || ( type = 'principal' );
 
             var queries = this.parseQueryString(queryString);
