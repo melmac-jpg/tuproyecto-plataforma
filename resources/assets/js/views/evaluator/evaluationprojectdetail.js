@@ -274,7 +274,8 @@ app || (app = {});
 				parameters: {
 					'options': this.model.get('options'),
 					'evaluation': this.model.get('evaluation'),
-					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento')
+					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento'),
+					'nombre_evaluacion': this.model.get('nombre_evaluacion')
 				}
 			});
 
