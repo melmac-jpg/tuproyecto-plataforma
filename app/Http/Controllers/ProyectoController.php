@@ -422,17 +422,18 @@ ProyectoController extends Controller {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
-		 		}
+				 }
+				 
 		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
 		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
 		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
 		        break;
-			default:
-				$user = Entidad::getEntityUrl($id);
+			default:				
+				$user = Entidad::getEntityUrl($id);				
 			break;
 		}
-
+		
 		if(!$user instanceof Entidad) {
             if (Request::ajax()) {
                 Log::error(sprintf('%s:%s', 'ProyectoController::showUrl', "No se encuentra la entidad de id: ".$id));
@@ -445,13 +446,12 @@ ProyectoController extends Controller {
 			$response = Response::json(Entidad::buildEntity($user));
 			return $response;
 		}
-
+		
 		$bio = Entidad::buildEntity($user);
 
 		$data = [];
 		$data['entity'] = $user;
 		$data['biografia'] = $bio->biografia_usuario;
-
 		return View::make('core/project/main', $data);
 	}
 
