@@ -147,6 +147,17 @@ return [
 
 	// Mentorias
 	'mentoring' => [
+		'processWith' => 'Proceso de mentoria con:',
+		'endProcess' => 'Finalizar proceso de mentoria',
+		'evaluateTo' => 'Mentor',
+		'evaluateEntrepreneurship' => 'Emprendedor',
+		'requestEntrepreneurship' => 'Emprendimientos',
+		'chooseEntrepreneurship' => 'Elije tu emprendimiento',
+		'mentoring' => 'Mentorías',
+		'requestProcess' => 'Solicitar Proceso de Mentoría',
+		'entrepreneurship' => 'Emprendimiento',
+		'active' => 'Mentorías activas',
+		'request' => 'Solicitudes de Mentoría',
 		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
 		'title' => 'Mentorías',
 		'tabMentor' => 'Mentores',
@@ -189,7 +200,8 @@ return [
 		'filters' => [
 			'title' => 'Buscar un mentor'
 		],
-		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
+		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.',
+		'processRefused' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting de a cuerdo a su criterio de evaluacion no ha sido aceptada. Te invitamos a consultar otros Mentores para dar continuidad a tu proceso de acompañamiento.'
 	],
 
 	// Marketplace

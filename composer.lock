@@ -206,16 +206,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.158.6",
+            "version": "3.158.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "4e912c1ae4d4b3538ada36ac1478f980f9bdf329"
+                "reference": "6f68f8f3b459166e96e2ba46cd720668f14255e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/4e912c1ae4d4b3538ada36ac1478f980f9bdf329",
-                "reference": "4e912c1ae4d4b3538ada36ac1478f980f9bdf329",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/6f68f8f3b459166e96e2ba46cd720668f14255e2",
+                "reference": "6f68f8f3b459166e96e2ba46cd720668f14255e2",
                 "shasum": ""
             },
             "require": {
@@ -287,7 +287,7 @@
                 "s3",
                 "sdk"
             ],
-            "time": "2020-10-09T18:11:48+00:00"
+            "time": "2020-10-16T18:15:17+00:00"
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -1209,16 +1209,16 @@
         },
         {
             "name": "jenssegers/mongodb",
-            "version": "v3.3.1",
+            "version": "v3.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jenssegers/laravel-mongodb.git",
-                "reference": "5454ac96a9748b1e812f7a5b3bcbf304bee80e0d"
+                "reference": "b6f81b84aa861372236d3768cd8e203d59c930bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jenssegers/laravel-mongodb/zipball/5454ac96a9748b1e812f7a5b3bcbf304bee80e0d",
-                "reference": "5454ac96a9748b1e812f7a5b3bcbf304bee80e0d",
+                "url": "https://api.github.com/repos/jenssegers/laravel-mongodb/zipball/b6f81b84aa861372236d3768cd8e203d59c930bc",
+                "reference": "b6f81b84aa861372236d3768cd8e203d59c930bc",
                 "shasum": ""
             },
             "require": {
@@ -1274,7 +1274,7 @@
                 "mongo",
                 "mongodb"
             ],
-            "time": "2017-11-03T15:32:10+00:00"
+            "time": "2020-10-14T19:32:42+00:00"
         },
         {
             "name": "jpgraph/jpgraph",
