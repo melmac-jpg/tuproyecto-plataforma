@@ -77,7 +77,7 @@ class VotoController extends Controller
             if (isset($user_phone)) {
                 if (strlen($user_phone) == 10) {
                     // Ejecutar tarea en la cola de tareas
-                    Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
+                    Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $user_vote_pending->codigo_voto]);
                 }
             }
 
