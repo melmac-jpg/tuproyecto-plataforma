@@ -44,7 +44,7 @@ class Voto extends BaseModel
 			$query->select('codigo_voto');
             $query->where('cor_codigo_usuario_institucion', '=', $user_institution->codigo_usuario_institucion);
 			$query->where('codigo_usuario_institucion', '=', $entity);
-			$query->where('codigo_estado', Estado::getState('pending'));
+			$query->where('codigo_estado', $state);
             return $query->first();
         } else {
 			$query = Voto::query();
