@@ -57,6 +57,21 @@
   #section1-new-design{
     overflow: hidden;
     transform: translateY(-15px);
+      @media #{$mobile-only}{
+        height: 350px;
+      }
+      @media #{$tablet-only}{
+        height: 490px;
+      }
+      @media #{$medium-only}{
+        height: 490px;
+      }
+      @media #{$large-only}{
+        height: 490px;
+      }
+      @media #{$xxlarge-only}{
+        height: 490px;
+      }
     .row{
       .slick-slider1-innpulsa-landing2020{
         .div{

@@ -67,6 +67,7 @@
 
 
   @extend %innpulsa-header !optional;
+  @extend %innpulsa-footer !optional;
   @extend %innpulsa-video-tabs !optional;
 
   #{$main-land} {

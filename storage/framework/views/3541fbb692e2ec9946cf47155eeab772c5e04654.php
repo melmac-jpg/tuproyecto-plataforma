@@ -55,7 +55,7 @@
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x+(2).png" class="full-width" alt="">
 							<div class="panel-body mobile-12 tablet-6 large-8 columns right target-slider">
 								<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
-								<a class="left"></i> CONOCE MÁS</a>
+								<a class="left"><i class="mdi mdi-plus mdi-36px"></i> CONOCE MÁS</a>
 							</div>
 						</div>
 						<div class="div">
@@ -144,11 +144,8 @@
 	</div>
 
 	
-	<footer class="footer" id="footer-land">
-		
-		<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-		
-	</footer>
+	<?php echo $__env->make('public.landing.institutions.innpulsa.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
 </div>
 <?php $__env->stopSection(); ?>
 

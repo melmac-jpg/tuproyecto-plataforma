@@ -19,10 +19,10 @@
 		<div class="full-width" id="banner-us-page">
 			<div class="xlage-8 medium-10 small-12 xlarge-offset-2 medium-offset-1 small-offset-0 columns container-breadcum"> 
 				<h3 class="title-breadcum-impact-page">
-					¿Cómo lo hacemos?
+					Nosotros
 				</h3>
 				<small class="paragraph-breadcum-impact-page">
-					Inicio / Nuestro Impacto
+					Inicio / Nosotros
 				</small>
 			</div>
 		</div>

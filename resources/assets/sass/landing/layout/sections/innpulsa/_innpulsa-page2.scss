@@ -72,6 +72,9 @@
             font-size:18px;
             margin-top: 50px;
           }
+           @media #{$xxlarge_only}{
+            margin-top: 160px;
+          }
         }
         a{
           display: none;
@@ -99,7 +102,7 @@
           height:500px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height:700px;
         }
         @media #{$medium_only}{
           height:400px;
@@ -123,7 +126,7 @@
           height:500px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height:700px;
         }
         @media #{$medium_only}{
           height:400px;
@@ -147,7 +150,7 @@
           height:500px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height:700px;
         }
         @media #{$medium_only}{
           height:400px;
@@ -171,7 +174,7 @@
           height:500px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height:700px;
         }
         @media #{$medium_only}{
           height:400px;
@@ -336,6 +339,11 @@
         }
         @media #{$xlarge-only} {
           height: 655px;
+        }
+        @media #{$xxlarge-only} {
+          height: 730px;
+          top: -150px;
+          background-position: unset;
         }
       }
     }
