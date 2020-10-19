@@ -88,14 +88,6 @@
 								<div class="fx-col-left">
 									<div id="wrapper-filter-bar" class="sticky-filter-top">
 										<div id="side-menu-filter" class="filter-side-nav-left">
-<<<<<<< HEAD
-=======
-										<?php 
-										echo "Hola";
-										?>
-
-
->>>>>>> 6644f68b6a3bd5a0fe0900ff3ad099765f62381b
 											
 										</div>
 									</div>

@@ -72,9 +72,21 @@ class VotoController extends Controller
         }
 
         // Verify if user vote
-		$user_vote = 0;
-        $user_vote = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone);
-        if ($user_vote > 0) {
+        $user_vote_pending = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone, Estado::getState('pending'));
+        if ($user_vote_pending instanceof Voto) {
+            if (isset($user_phone)) {
+                if (strlen($user_phone) == 10) {
+                    // Ejecutar tarea en la cola de tareas
+                    Queue::push('App\Voto@phoneNotification', ['codigo_voto' => $vote->codigo_voto]);
+                }
+            }
+
+            DB::commit();
+			return response()->json(['success' => true, 'message' => 'Voto registrado correctamente', 'vote' => TuProyecto::encryptSrcParams([$user_vote_pending->codigo_voto]) ]);
+        }
+
+        $user_vote_active= Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone, Estado::getState('active'));
+        if ($user_vote_active instanceof Voto) {
             return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
