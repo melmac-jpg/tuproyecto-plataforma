@@ -1598,7 +1598,6 @@ app || (app = {});
         * show view evaluator
         */
         getEvaluationProject: function (evaluation) {
-            console.log('Entry');
             var parameters = {
                 section: 'evaluation',
                 evaluation: evaluation
