@@ -315,7 +315,6 @@
 												<div class="content-header-panel no-border radius-top">
 													<h4 class="hpanel-title clean-header">Preguntas Adicionales - <%- nombre_evaluacion %></h4>
 												</div>
-								
 												<div id="info-calification-evaluation">
 													<% _.each(extraQuestions, function (item) { %>
 														<div class="inner-section-evaluation">
@@ -324,46 +323,31 @@
 																<% var answerQuestion = item.respuesta %>
 																<% if(!_.isNull(item.respuesta) && !_.isUndefined(item.respuesta)) { %>
 																	<% if(item.tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
-								
 																		<?php $__currentLoopData = App\Ciudad::getCities(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $city): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 																			<% if(item.respuesta == '<?php echo e($city->key); ?>') { answerQuestion = "<?php echo e($city->value); ?>"; } %>
 																		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								
 																	<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['date'] || item.tipo_campo_pregunta == window._tp.typeQuestionField['before_date']) {
-								
 																		answerQuestion = window.moment(item.respuesta).format('YYYY-MM-DD');
-								
 																	} else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['number_format']) { %>
-								
 																		answerQuestion = Globalize.formatNumber(parseFloat(item.respuesta));
-								
 																	} else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['ciiu']) { %>
-								
 																		<?php $__currentLoopData = App\SectorInteres::getInterests(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $interest): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 																			<% if(item.respuesta == '<?php echo e($interest->codigo_sector_interes); ?>') { answerQuestion = "<?php echo e($interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes); ?>"; } %>
 																		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								
 																	<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['education_level']) { %>
-								
 																		<?php $__currentLoopData = App\NivelEducacion::getLevels(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $level): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 																			<% if(item.respuesta == '<?php echo e($level->codigo_nivel_educacion); ?>') { answerQuestion = "<?php echo e($level->nombre_nivel_educacion); ?>"; } %>
 																		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								
 																	<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['economic_sector']) { %>
-								
 																		<?php $__currentLoopData = App\SectorEconomico::getSectors(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sector): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 																			<% if(item.respuesta == '<?php echo e($sector->codigo_sector_economico); ?>') { answerQuestion = "<?php echo e($sector->nombre_sector_economico); ?>"; } %>
 																		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-								
 																	<% } else if(item.tipo_campo_pregunta == window._tp.typeQuestionField['currency'] || item.tipo_campo_pregunta == window._tp.typeQuestionField['negative_currency']) {
-								
 																		answerQuestion = Globalize.formatCurrency(parseFloat(question.respuesta), item.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2});
-								
 																	} else {
 																		answerQuestion = item.respuesta;
 																	} %>
 																<% } %>
-								
 																<p class="lighter-text text-md gray-dark-text bold-text"><%= item.texto_pregunta_encuesta %></p>
 																<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 																	<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
@@ -395,48 +379,33 @@
 																						fieldOption.tipo_campo_opcion && (typeField = fieldOption.tipo_campo_opcion);
 																					%>
 																						<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
-								
 																							<td><%- window.moment(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]).format('YYYY-MM-DD') %></td>
-														
 																						<% } else if(typeField == window._tp.typeQuestionField['number_format']) { %>
 																							<td><%- Globalize.formatNumber(parseFloat(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])) %></td>
-														
 																						<% } else if( typeField == window._tp.typeQuestionField['currency'] || typeField == window._tp.typeQuestionField['negative_currency']) { %>
-														
 																							<td class="text-right"><%- Globalize.formatCurrency(parseFloat(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), item.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2}) %></td>
-														
 																						<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
-														
 																							<td class="text-right"><%- Globalize.formatNumber(parseInt(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])/100, { style: "percent", round: 'round', }) %></td>
-														
 																						<% } else if(typeField == window._tp.typeQuestionField['cities']) { %>
-														
 																							<?php $__currentLoopData = App\Ciudad::getCities(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $city): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 																								<% if(item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == '<?php echo e($city->key); ?>') { %>
 																									<p class="text-md"><?php echo e($city->value); ?></p>
 																								<% } %>
 																							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-														
 																						<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
-																						
 																							<td>
 																								<ul class="no-bullet">
 																									<li><span class="text-md"><%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] ? item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] : '' %></span></li>
 																								</ul>
 																							</td>
-														
 																						<% } else if( typeField == window._tp.typeQuestionField['image'] ) { %>
-														
 																							<td>
 																								<div class="field-with-image">
 																									<img id="image-thumb-<%- codigo_pregunta_encuesta +'_'+ option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta %>" src="<%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>" onerror="if (this.src != '<?php echo e(config('tuproyecto.no_image')); ?>') this.src = '<?php echo e(config('tuproyecto.no_image')); ?>';" />
 																								</div>
 																							</td>
-														
 																						<% } else { %>
-														
 																							<td><%- item.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %></td>
-														
 																						<% } %>
 																					<% }); %>
 																			<% }); %>
