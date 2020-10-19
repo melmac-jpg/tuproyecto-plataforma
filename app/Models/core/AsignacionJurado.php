@@ -180,6 +180,7 @@ class AsignacionJurado extends Model
 		$object->linkedin = $evaluation->linkedin;
 		$object->instagram = $evaluation->instagram;
 		$object->pagina = $evaluation->pagina_web;
+		$object->extraQuestions = Innpulsa::getExtraQuestionsEvaluation($evaluation);
 
 		$object->codigo_evaluacion_emprendimiento = $evaluation->codigo_evaluacion_emprendimiento;
 		$object->codigo_registro_fase_usuario = $evaluation->codigo_registro_fase_usuario;

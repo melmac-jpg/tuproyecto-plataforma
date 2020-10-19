@@ -60695,7 +60695,7 @@ app || (app = {});
 		render: function() {
 			var _this = this,
 			attributes = this.model.toJSON();
-			// console.log('Attributes Template', attributes);
+			console.log('Attributes Template', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -63622,7 +63622,6 @@ app || (app = {});
         * show view evaluator
         */
         getEvaluationProject: function (evaluation) {
-            console.log('Entry');
             var parameters = {
                 section: 'evaluation',
                 evaluation: evaluation
