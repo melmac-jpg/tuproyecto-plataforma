@@ -90,7 +90,6 @@ class VotoController extends Controller
             return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
-
 		try {
 			DB::beginTransaction();
 			$vote = new Voto();
@@ -102,7 +101,7 @@ class VotoController extends Controller
 			$vote->correo_electronico_voto = $user_mail;
 			$vote->numero_celular_voto = $user_phone;
 			$vote->numero_voto = mt_rand(100000, 999999);
-			$vote->save();
+            $vote->save();
 
 			if ($vote instanceof Voto) {
 				if (isset($user_phone)) {
