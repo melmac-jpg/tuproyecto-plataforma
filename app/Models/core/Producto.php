@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto', 'descripcion_producto', 'codigo_categoria_prod_insti', 'precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto', 'cantidad_producto', 'imagen_producto', 'domicilio_producto', 'producto_oferta', 'acuerdo_producto', 'modalidad_prestacion_servicio', 'producto_sin_precio'];
+   	protected $fillable = ['nombre_producto', 'codigo_estado', 'descripcion_producto', 'codigo_categoria_prod_insti', 'precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto', 'cantidad_producto', 'imagen_producto', 'domicilio_producto', 'producto_oferta', 'acuerdo_producto', 'modalidad_prestacion_servicio', 'producto_sin_precio'];
 
 	protected $nullable = ['codigo_iva_producto', 'cantidad_producto', 'modalidad_prestacion_servicio'];
 
