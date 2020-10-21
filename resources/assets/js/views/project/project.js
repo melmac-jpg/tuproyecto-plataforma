@@ -897,6 +897,7 @@ app || (app = {});
 					entity: $(e.currentTarget).data('entity')
 				}
 			});
+
 			view.render();
 		}
    });

@@ -16,9 +16,10 @@
 	@endif
 
 	{{-- Google recaptcha --}}
-	@if (Auth::guest())
+	<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	{{-- @if (Auth::guest())
 		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-	@endif
+	@endif --}}
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}

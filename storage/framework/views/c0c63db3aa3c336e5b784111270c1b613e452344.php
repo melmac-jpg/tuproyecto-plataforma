@@ -1,4 +1,4 @@
-<div class="content-form-login">
+<div class="content-form-vote">
 	<div class="row">
         <div class="<?php echo e(App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12'); ?> columns">
 			<div class="content-login-inner">
@@ -74,7 +74,7 @@
 					<div class="row">
 						<div class="small-12 columns">
                             <br><br>
-							<?php echo Form::submit(trans('app.vote'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius widget-login-recaptcha', 'data-key-recaptcha' => App\RegistroSesion::getRecaptchaKey()]); ?>
+							<?php echo Form::submit(trans('app.vote'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius widget-vote-recaptcha', 'data-key-recaptcha' => App\RegistroSesion::getRecaptchaKey()]); ?>
 
 						</div>
 					</div>

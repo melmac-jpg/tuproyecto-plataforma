@@ -11,7 +11,7 @@ app || (app = {});
 
     app.VoteUserView = Backbone.View.extend({
 
-        el: '.content-form-login',
+        el: '.content-form-vote',
         events: {
             'submit #form-user-vote': 'onSendUserVote',
         },
@@ -51,6 +51,7 @@ app || (app = {});
 
             // Init Attribute
             this.$modalUserVote = $('#modal-user-vote');
+            this.googleRecaptchaView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
 
             // Events Listener
 
@@ -62,7 +63,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           this.$modalUserVote.foundation('reveal','open');
+            this.$modalUserVote.foundation('reveal','open');
         },
 
         /**
@@ -83,7 +84,7 @@ app || (app = {});
             e.preventDefault();
             e.stopImmediatePropagation();
             var _this = this;
-            data = window.Misc.formToJson(event.target);
+            data = window.Misc.formToJson(e.target);
             data.entity = this.parameters.entity;
 
             window.Misc.setSpinner( this.$el );

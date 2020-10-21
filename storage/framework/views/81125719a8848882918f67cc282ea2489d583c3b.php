@@ -17,9 +17,8 @@
 	<?php endif; ?>
 
 	
-	<?php if(Auth::guest()): ?>
-		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-	<?php endif; ?>
+	<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	
 
 	
 	<?php echo HTML::script('js/vendor/modernizr.min.js'); ?>

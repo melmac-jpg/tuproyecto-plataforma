@@ -26,7 +26,7 @@ app || (app = {});
             };
 
             // Google recaptcha
-            if( this.$('.widget-login-recaptcha').length && !window.Misc.checkSession(false) ) 
+            if( this.$('.widget-login-recaptcha').length && !this.$('.widget-vote-recaptcha').length && !window.Misc.checkSession(false) )
             {
                 var widgetGRecaptcha = this.$('.widget-login-recaptcha')[0];
                 setTimeout(function() {
@@ -34,6 +34,19 @@ app || (app = {});
                         'sitekey' : $(widgetGRecaptcha).data('key-recaptcha'),
                         'size': 'invisible',
                         'callback' : this.onLogin
+                    })
+                }.bind(this), 100)
+            }
+
+            // Google recaptcha vote
+            if ( this.$('.widget-vote-recaptcha').length ) {
+                console.log('Entra');
+                var widgetGRecaptcha = this.$('.widget-vote-recaptcha')[0];
+                setTimeout(function() {
+                    grecaptcha.render(widgetGRecaptcha, {
+                        'sitekey' : $(widgetGRecaptcha).data('key-recaptcha'),
+                        'size': 'invisible',
+                        'callback' : this.onVote
                     })
                 }.bind(this), 100)
             }
@@ -46,12 +59,20 @@ app || (app = {});
             //
         },
 
-        /*  
+        /*
         * Event onLogin
         */
         onLogin: function(token) {
             // Google recaptcha
             this.$('#form-login-email').submit();
+        },
+
+        /**
+         * Send vote
+         */
+        onVote: function(token) {
+            // Google recaptcha
+            this.$('#form-user-vote').submit();
         }
     });
 
