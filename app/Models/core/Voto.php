@@ -44,7 +44,7 @@ class Voto extends BaseModel
 			$query->select('codigo_voto');
             $query->where('cor_codigo_usuario_institucion', '=', $user_institution->codigo_usuario_institucion);
 			$query->where('codigo_usuario_institucion', '=', $entity);
-			$query->where('correo_electronico_voto', $mail);
+			$query->where('numero_celular_voto', '=', $number);
 			$query->where('codigo_estado', $state);
             return $query->first();
         } else {
@@ -52,7 +52,7 @@ class Voto extends BaseModel
 			$query->select('codigo_voto');
 			$query->where('codigo_usuario_institucion', '=', $entity);
 			$query->where('numero_celular_voto', '=', $number);
-			$query->where('correo_electronico_voto', $mail);
+			$query->Where('correo_electronico_voto', $mail);
 			$query->where('codigo_estado', $state);
             return $query->first();
         }

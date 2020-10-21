@@ -155,7 +155,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -163,7 +163,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;
@@ -172,7 +172,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -180,7 +180,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;
@@ -189,7 +189,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -197,7 +197,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;

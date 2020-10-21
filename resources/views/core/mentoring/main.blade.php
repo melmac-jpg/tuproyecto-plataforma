@@ -30,7 +30,7 @@
 								<div class="row" id="container-bar">
 									<div class="small-1 no-padding columns">
 										<li class="left tab-title disabled">
-											<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+											<a class="text-xlg">{{ transtp('mentoring.mentoring') }}<i class="mdi mdi-presentation"></i></a>
 										</li>
 									</div>
 									<div class="small-4 text-right no-padding right columns">
@@ -39,11 +39,11 @@
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 										</li>
 									</div>
 								</div>
