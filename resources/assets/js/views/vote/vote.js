@@ -86,6 +86,7 @@ app || (app = {});
             var _this = this;
             data = window.Misc.formToJson(e.target);
             data.entity = this.parameters.entity;
+            captchaResponse = grecaptcha.getResponse();
 
             dataAuth =
             {
@@ -97,34 +98,50 @@ app || (app = {});
 
             // console.log('Route', document.url + '/api/login');
 
-            $.post(document.url + '/api/login', dataAuth, function(resp) {
-                if (resp.token) {
-                    var route = document.url + Route.route('api.voto.store') + '?token=' + resp.token;
-                    $.post(route, data, function(resp) {
+            if (captchaResponse != '') {
 
-                        window.Misc.removeSpinner({
-                            'wrap': _this.$el,
-                            'direct': true
-                        });
+                $.post(document.url + '/api/login', dataAuth, function(resp) {
+                    if (resp.token) {
+                        var route = document.url + Route.route('api.voto.store') + '?token=' + resp.token;
+                        $.post(route, data, function(resp) {
 
-                        if (resp.success !== undefined) {
-                            if (resp.success) {
-                                if (resp.vote) {
-                                    window.Misc.redirect( app.AppRouter.navigate( Route.route('voto.verify', { vote: resp.vote }) ) )
+                            window.Misc.removeSpinner({
+                                'wrap': _this.$el,
+                                'direct': true
+                            });
+
+                            if (resp.success !== undefined) {
+                                if (resp.success) {
+                                    if (resp.vote) {
+                                        window.Misc.redirect( app.AppRouter.navigate( Route.route('voto.verify', { vote: resp.vote }) ) )
+                                    }
+                                } else {
+                                    conf = {
+                                        text: resp.error,
+                                        type: 'alert'
+                                    }
+
+                                    confAlert = $.extend({}, _this.configAlert, conf);
+                                    window.Misc.showAlertBox( confAlert );
                                 }
-                            } else {
-                                conf = {
-                                    text: resp.error,
-                                    type: 'alert'
-                                }
-
-                                confAlert = $.extend({}, _this.configAlert, conf);
-                                window.Misc.showAlertBox( confAlert );
                             }
-                        }
-                    });
+                        });
+                    }
+                });
+            } else {
+                window.Misc.removeSpinner({
+                    'wrap': _this.$el,
+                    'direct': true
+                });
+
+                conf = {
+                    text: 'El recaptcha aun no esta cargado, recarga la pagina',
+                    type: 'alert'
                 }
-            });
+
+                confAlert = $.extend({}, _this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }
         }
    });
 })(jQuery, this, this.document);
