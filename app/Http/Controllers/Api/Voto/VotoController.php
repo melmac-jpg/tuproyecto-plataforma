@@ -57,21 +57,17 @@ class VotoController extends Controller
         // Get user institution
         $user_institution = Usuario::getUserMail($user_mail);
 
-		// api credentials
-		$credentials = array(
-			"correo_electronico" => "pedroandl@hotmail.com",
-			"password" => "1280almas"
-		);
-
-        try {
-            if (! $token = JWTAuth::attempt($credentials)) {
-                return response()->json(['success' => false, 'error' => 'invalid_credentials', 'error' => trans('app.exception')], 400);
-            }
-        } catch (JWTException $e) {
-            return response()->json(['success' => false, 'error' => 'could_not_create_token', 'error' => trans('app.exception')], 500);
+        // Verify if user vote
+        $user_vote_mail = Voto::userMailVoteValidate($entity_user->codigo_usuario_institucion, $user_mail);
+        if ($user_vote_mail instanceof Voto) {
+            return  response()->json(['success' => false, 'error' => 'Este correo electronico ya tiene un voto registrado']);
         }
 
-        // Verify if user vote
+        $user_vote_phone = Voto::userPhoneVoteValidate($entity_user->codigo_usuario_institucion, $user_phone);
+        if ($user_vote_phone instanceof Voto) {
+            return  response()->json(['success' => false, 'error' => 'Este celular ya tiene un voto registrado']);
+        }
+
         $user_vote_pending = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone, Estado::getState('pending'));
         if ($user_vote_pending instanceof Voto) {
             if (isset($user_phone)) {
@@ -83,11 +79,6 @@ class VotoController extends Controller
 
             DB::commit();
 			return response()->json(['success' => true, 'message' => 'Voto registrado correctamente', 'vote' => TuProyecto::encryptSrcParams([$user_vote_pending->codigo_voto]) ]);
-        }
-
-        $user_vote_active = Voto::userVote($entity_user->codigo_usuario_institucion, $user_institution, $user_mail, $user_phone, Estado::getState('active'));
-        if ($user_vote_active instanceof Voto) {
-            return  response()->json(['success' => false, 'error' => 'Este usuario ya realizo su voto']);
         }
 
 

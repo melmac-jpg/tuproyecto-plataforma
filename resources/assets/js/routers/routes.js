@@ -1181,6 +1181,23 @@ app || (app = {});
         },
 
         /**
+         * Get specific calendar
+         */
+        getCalendar: function(calendar) {
+            console.log('Parameters', calendar);
+
+            var dataEvents = {
+                type: "calendar"
+            };
+
+            // Render view
+            this.calendarEventsView.render();
+
+            // Fetch data
+            this.calendarEventsView.trigger('getData', dataEvents);
+        },
+
+        /**
         * show view in Calendar Event
         * @param String show
         */
