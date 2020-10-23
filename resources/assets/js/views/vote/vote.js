@@ -51,7 +51,6 @@ app || (app = {});
 
             // Init Attribute
             this.$modalUserVote = $('#modal-user-vote');
-            this.googleRecaptchaView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
 
             // Events Listener
 
@@ -135,7 +134,7 @@ app || (app = {});
                 });
 
                 conf = {
-                    text: 'El recaptcha aun no esta cargado, recarga la pagina',
+                    text: 'El recaptcha es obligatorio !',
                     type: 'alert'
                 }
 

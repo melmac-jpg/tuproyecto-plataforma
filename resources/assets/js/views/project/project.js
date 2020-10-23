@@ -68,6 +68,9 @@ app || (app = {});
 				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
 			};
 
+			// Init google recaptcha
+			// this.googleRecaptchaView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
+
 			this.interestsList = new app.UserInterestsList();
 			this.projectTeamList = new app.ProjectTeamList();
 			this.projectSponsorList = new app.ProjectSponsorList();
@@ -124,7 +127,7 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
-			console.log('Attributes', attributes);
+			console.log('Attributessss', attributes);
 
 			// Initialize attributes
 			this.$likeLink = this.$('.data-post-share.TPlikelink');

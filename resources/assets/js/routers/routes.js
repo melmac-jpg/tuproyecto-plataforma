@@ -60,6 +60,7 @@ app || (app = {});
             'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
+            'calendario/:calendar': 'getCalendar',
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
@@ -89,6 +90,7 @@ app || (app = {});
 
             /*Login Resources*/
             this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
+            this.googleRecaptchaVotoView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
             this.socialRegisterView = new app.GoogleRecaptchaView({
                 el: $('#register-section')
             });
@@ -492,6 +494,8 @@ app || (app = {});
                 dataFilter: {},
                 project: this.projectModel
             };
+
+            console.log('Entra a la vista');
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;

@@ -39,14 +39,14 @@ app || (app = {});
             }
 
             // Google recaptcha vote
+
             if ( this.$('.widget-vote-recaptcha').length ) {
-                console.log('Entra');
-                var widgetGRecaptcha = this.$('.widget-vote-recaptcha')[0];
+                var widgetGRecaptchaVote = this.$('.widget-vote-recaptcha')[0];
                 setTimeout(function() {
-                    grecaptcha.render(widgetGRecaptcha, {
-                        'sitekey' : $(widgetGRecaptcha).data('key-recaptcha'),
-                        'size': 'invisible',
-                        'callback' : this.onVote
+                    grecaptcha.render(widgetGRecaptchaVote, {
+                        'sitekey' : $(widgetGRecaptchaVote).data('key-recaptcha'),
+                        'callback' : this.onVote,
+                        'error-callback': this.onError
                     })
                 }.bind(this), 100)
             }
@@ -65,6 +65,13 @@ app || (app = {});
         onLogin: function(token) {
             // Google recaptcha
             this.$('#form-login-email').submit();
+        },
+
+        /**
+         * Error
+         */
+        onError: function() {
+            console.log('On error');
         },
 
         /**
