@@ -1184,10 +1184,11 @@ app || (app = {});
          * Get specific calendar
          */
         getCalendar: function(calendar) {
-            console.log('Parameters', calendar);
+            var calendar = calendar.toLowerCase().trim();
 
             var dataEvents = {
-                type: "calendar"
+                type: "calendar",
+                calendar: calendar
             };
 
             // Render view
