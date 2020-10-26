@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use TuProyecto;
-use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion;
+use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion, App\Calendario;
 use Input, Auth, Validator, Queue, Lang, App, DB, Log;
 
 class Evento extends Model {
@@ -158,9 +158,8 @@ class Evento extends Model {
 	}
 
 	public static function getEvents(array $filters = [])
-   	{
-
-		   $events = [];
+	{
+		$events = [];
 
 		$query = Evento::query();
         $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
@@ -168,12 +167,12 @@ class Evento extends Model {
 		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
 		DB::raw("( SELECT string_agg(etapa_contenido.nombre_etapa_contenido::text, ',') as etapas
-		 FROM core.etapa_contenido
+			FROM core.etapa_contenido
 		LEFT JOIN param.etapa_conten_insti ON etapa_conten_insti.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
 		LEFT JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
         WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),
 		DB::raw("( SELECT string_agg(categoria_contenido.nombre_categoria_contenido::text, ',') as categorias
-		 FROM core.categoria_contenido
+			FROM core.categoria_contenido
 		LEFT JOIN param.cat_conten_insti ON cat_conten_insti.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
 		LEFT JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
         WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"),
@@ -183,15 +182,15 @@ class Evento extends Model {
                 AND usuario_institucion.codigo_usuario = ".Auth::user()->codigo_usuario."
             JOIN core.usuario_evento ON usuario_institucion.codigo_usuario_institucion = usuario_evento.codigo_usuario_institucion AND
             usuario_evento.codigo_evento =  evento.codigo_evento LIMIT 1 )") : DB::raw('FALSE AS registrado'))
-       );
+		);
 
 
         $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
-       		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
+		});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
 
 		$query->join('core.tipo_evento', 'tipo_evento_calendario.codigo_tipo_evento', '=', 'tipo_evento.codigo_tipo_evento');
@@ -233,7 +232,17 @@ class Evento extends Model {
                 $join->on('usuario_institucion.codigo_usuario_institucion', '=', 'usuario_evento.codigo_usuario_institucion');
                 $join->on('usuario_evento.codigo_evento', '=', 'evento.codigo_evento');
             });
-        }
+		}
+		
+		// Evaluate specific calendar
+		if (isset($filters['calendar']) && !empty($filters['calendar'])) {
+			$calendar = Calendario::where('url_calendario', $filters['calendar'])->first();
+			if (!$calendar instanceof Calendario) {
+				abort(404);
+			}
+
+			$query->where('evento.codigo_calendario', $calendar->codigo_calendario);
+		}
 
 		// Filters
 		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
@@ -241,10 +250,10 @@ class Evento extends Model {
 			// Case calendar module
 
 		    case 'calendar':
-     			if(!empty($filters['month'])) {
+				if(!empty($filters['month'])) {
 					$month = $filters['month'];
-			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
-		 		}
+					$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
+				}
 
 				if(isset($filters['fecha_evento']) && !empty($filters['fecha_evento'])
 					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_evento']) != '' ) {
@@ -362,6 +371,7 @@ class Evento extends Model {
 				$data = $query->take($filters['limit'])->get();
 				break;
 		}
+
 
 		if(count($data) > 0) {
 	   		foreach ($data as $event) {
