@@ -642,7 +642,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="Etapa" placeholder="Etapa">
+								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="{{ transtp('mentoring.slcStage') }}" placeholder="{{ transtp('mentoring.slcStage') }}">
 								</select>
 							</div>
 						</div>

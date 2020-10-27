@@ -147,6 +147,7 @@ return [
 
 	// Mentorias
 	'mentoring' => [
+		'slcStage' => 'Etapa',
 		'processWith' => 'Proceso de mentoria con:',
 		'endProcess' => 'Finalizar proceso de mentoria',
 		'evaluateTo' => 'Mentor',

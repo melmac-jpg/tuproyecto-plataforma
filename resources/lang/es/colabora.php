@@ -37,6 +37,7 @@ return [
 		'program' => 'Oportunidades'
     ],
     'mentoring' => [
+        'slcStage' => 'Servicio',
         'processWith' => 'Proceso con:',
         'endProcess' => 'Finalizar proceso',
         'evaluateEntrepreneurship' => 'Empresa',
