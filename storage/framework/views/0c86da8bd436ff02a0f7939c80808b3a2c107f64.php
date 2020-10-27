@@ -35,7 +35,10 @@
 								<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
 							<ul class="side-nav-slide">
-								<?php $__currentLoopData = App\TipoEvento::getTypes(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<?php
+									$calendar = isset($id) && !empty($id) ? $id : null;
+								?>
+								<?php $__currentLoopData = App\TipoEvento::getTypes('platform', $calendar); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					                <li>
 					                    <input type="checkbox" id="filter_<?php echo e(strtolower($value->nombre_tipo_evento)); ?>" name="categories" class="filters-categories" value="<?php echo e($value->codigo_tipo_evento); ?>">
 					                    <label for="filter_<?php echo e(strtolower($value->nombre_tipo_evento)); ?>" class="check-right">
