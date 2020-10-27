@@ -9,7 +9,7 @@ class Propace
 {
     public static $firstSurveyCourse = 125;
 
-    public static function sendMailFirstSurveyCourse($score, $user) {
+    public static function sendMailFirstSurveyCourse($score, $user, $survey) {
 
         $user = Usuario::find($user);
         if(!$user instanceof Usuario) {
@@ -23,6 +23,7 @@ class Propace
         $data['_to'] = $user->correo_electronico;
         $data['_to_name'] = $user->nombre_usuario;
         $data['_inst'] = RegistroSesion::getInstitution();
+        $data['_survey'] = $survey;
         $data['_score'] = $score;
 
         SendEmail::notification($data);
