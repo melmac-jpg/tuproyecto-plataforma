@@ -411,6 +411,11 @@ return [
 			]
 		]
 	],
+	// Forms
+	'pricing' => [
+		'title' => 'Obtén un plan para acceder a todo nuestro contenido',
+		'subtitle' => 'QUÉ OBTIENES'
+	],
 	'users' => [
 		'entrepreneurship' => 'Emprendimientos',
 		'program' => 'Convocatorias'
