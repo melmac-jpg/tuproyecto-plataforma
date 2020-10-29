@@ -90,7 +90,7 @@ app || (app = {});
 
             /*Login Resources*/
             this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
-            this.googleRecaptchaVotoView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
+
             this.socialRegisterView = new app.GoogleRecaptchaView({
                 el: $('#register-section')
             });
