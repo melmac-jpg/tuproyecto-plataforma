@@ -5,12 +5,13 @@
 	<section id="pricing-main">
 		<div class="row">
 			<div class="small-12 columns">
-				<h4 class="pricing-title">Obtén un plan para acceder a todo nuestro contenido</h4>
+				<h4 class="pricing-title">{!! transtp('pricing.title') !!}</h4>
 
 				<!-- pricing large devices -->
 				<div class="pricing-large-devices">
-					<div class="panel-content radius">
+					<div class="panel-content radius">					
 						<div class="row collapse">
+						@if(isset($plans) && count($plans) > 0)
 							<div class="small-8 columns">
 								<h5 class="pricing-items-list-title">QUÉ OBTIENES</h5>
 								@if(isset($advantages))
@@ -46,15 +47,24 @@
 										@endforeach
 									@endif
 								</div>
+							</div>																																
+						@else
+							<div class="small-12 columns">
+								<div class="text-center white-text block-vpadding-bottom">
+									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/colabora/bloqueo-100.png" />									
+								</div>
+								<h3 class="text-center price-number">{!! transtp('pricing.subtitle') !!}</h3>
 							</div>
-						</div>
-					</div>
+						@endif
+						</div>					
+					</div>					
 				</div>
 
 				<!-- pricing medium-small devices -->
 				<div class="pricing-ms-devices">
 					<div class="row">
 						<div class="small-12 columns">
+						@if(isset($plans) && count($plans) > 0)
 							<ul class="accordion accordion-pricing-plans" data-accordion>
 								@if(isset($plans))
 									@foreach($plans as $plan)
@@ -89,6 +99,12 @@
 									@endforeach
 								@endif
 							</ul>
+						@else
+							<div class="text-center white-text block-vpadding-bottom">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/colabora/bloqueo-100.png" />									
+							</div>
+							<h3 class="text-center price-number">{!! transtp('pricing.subtitle') !!}</h3>
+						@endif
 						</div>
 					</div>
 				</div>
