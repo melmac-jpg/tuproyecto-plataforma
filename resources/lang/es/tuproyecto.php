@@ -147,6 +147,9 @@ return [
 
 	// Mentorias
 	'mentoring' => [
+		'subjectAcceptMentoring' => 'Solicitud de mentoría aceptada',
+		'subjectEvaluateMentor' => 'Evalua a tu mentor',
+		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
 		'slcStage' => 'Etapa',
 		'processWith' => 'Proceso de mentoria con:',
 		'endProcess' => 'Finalizar proceso de mentoria',

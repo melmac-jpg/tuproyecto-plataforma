@@ -37,6 +37,9 @@ return [
 		'program' => 'Oportunidades'
     ],
     'mentoring' => [
+        'subjectAcceptMentoring' => 'Solicitud aceptada',
+        'subjectEvaluateMentor' => 'Evalúa a tu asesor',
+        'subjectRefuseMentoting' => 'Solicitud rechazada',
         'slcStage' => 'Servicio',
         'processWith' => 'Proceso con:',
         'endProcess' => 'Finalizar proceso',

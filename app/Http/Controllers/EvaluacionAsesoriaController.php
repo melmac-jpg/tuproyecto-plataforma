@@ -103,7 +103,7 @@ class EvaluacionAsesoriaController extends Controller
 
 					// values for email is mentor
 					if(Auth::user()->codigo_usuario == $advice->seg_codigo_usuario){
-						$subject = 'Evalua a tu mentor';
+						$subject = transtp('mentoring.subjectEvaluateMentor');
 						$template = 'emails.mentoring.evaluation.sendentrepreneur';
 						$nombre_usuario = $advice->nombre_usuario_emprendedor;
 						$correo_electronico = $advice->correo_usuario_emprendedor;
@@ -140,7 +140,7 @@ class EvaluacionAsesoriaController extends Controller
 							$data['_to'] = $correo_electronico;
 							$data['_to_name'] = ucwords(strtolower($nombre_usuario));
 							$data['_from_name'] = ucwords(strtolower(Auth::user()->nombre_usuario));
-							$data['_url_action'] = route('mentoria.preguntas.evaluacion.mentor.create', ['mentoria' => $request->input('codigo_asesoria')]);
+                            $data['_url_action'] = route('mentoria.preguntas.evaluacion.mentor.create', ['mentoria' => $request->input('codigo_asesoria')]);
 							SendEmail::notification($data);
 						}
 
