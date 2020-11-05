@@ -411,6 +411,9 @@ return [
 			],
 			'developer' => [
 				'title' => 'DESARROLLADORES'
+			],
+			'certificate' => [
+				'title' => 'CERTIFICADO'
 			]
 		]
 	],
