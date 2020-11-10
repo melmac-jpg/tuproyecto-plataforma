@@ -64,7 +64,7 @@ class CartaCompromisoController extends Controller
 			$errormsg = "Error recuperando la carta de compromiso de codigo";
 			Log::error(sprintf('%s:%s: %s', 'App\Http\Controllers\CartaCompromisoController@store',$errormsg, $codigo_carta_compromiso));
 			abort(500);
-		}
+		}		
 
 		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
 		if(!$registrofase instanceof RegistroFaseUsuario) {
@@ -107,6 +107,27 @@ class CartaCompromisoController extends Controller
 					$userInstitution->save();
 
 				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+					
+					$llave_deacceso = DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+						->where('codigo_registro_fase_usuario', '=', $registrofase->codigo_registro_fase_usuario)
+						->where('codigo_estado', '=', Estado::getState('pending'))
+						->first();					
+
+					if(!$llave_deacceso instanceof DetalleVoucher) {
+						throw new \Exception("Error recuperando llave de acceso");
+					}
+
+					$llave_deacceso->codigo_estado = Estado::getState('active');
+					$llave_deacceso->save();
+
+							// Enable term marketplace user
+					$userInstitution = Auth::user()->institucion;
+					$userInstitution->validacion_terminos_marketplace = true;
+					$userInstitution->save();
+					
+
+				break;
 
 			}
 
@@ -115,6 +136,10 @@ class CartaCompromisoController extends Controller
 			DB::commit();
 			switch ($registrofase->codigo_fase) {
 				case Fase::getIdPhase('three_challenge'):
+					return redirect()->route('marketplace.index');
+				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+					
 					return redirect()->route('marketplace.index');
 				break;
 			}
@@ -134,7 +159,7 @@ class CartaCompromisoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function show($id)
-	{
+	{		
 		//Decrypt src-params
 		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
 		//$codigo_carta_compromiso = $id;
@@ -225,7 +250,7 @@ class CartaCompromisoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function edit($id)
-	{
+	{		
 		return view('core.middleware.commitment')->with('compromiso', $id);
 	}
 

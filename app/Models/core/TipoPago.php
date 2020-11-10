@@ -17,6 +17,7 @@ class TipoPago extends Model
 	public static function getTypePayment($payment) {
 		switch ($payment) :
 			case 'voucher': return 2;
+			case 'voucher-aldea': return 3;					
 			default: return 'Not payment identified';
 		endswitch;
 	}
@@ -65,7 +66,7 @@ class TipoPago extends Model
 
 			$query->where('tipo_pago_institucion.codigo_institucion', RegistroSesion::getInstitution());
 			$query->where('tipo_pago_institucion.moneda_virtual', true);
-			$types = $query->pluck('codigo_cat_padre_producto')->toArray();
+ 			$types = $query->pluck('codigo_cat_padre_producto')->toArray();
 		}
 		return $types;
 	}
