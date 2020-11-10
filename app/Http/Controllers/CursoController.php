@@ -199,8 +199,6 @@ class CursoController extends Controller {
 		$data['userName'] = Auth::user()->nombre_usuario.' '.Auth::user()->primer_apellido_usuario_v1;
 		$data['course'] = $course->nombre_curso;
 
-		dd(RegistroSesion::getInstitution());
-
 		$pdf = App::make('dompdf.wrapper');
 		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('a4', 'landscape');
 
