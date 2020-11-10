@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use App\Like;
 use App\RegistroSesion;
-use Request, Response, Auth, Input, DB, TuProyecto;
+use Request, Response, Auth, Input, DB, TuProyecto, App, AWS;
 
 use App\Curso, App\InscripcionCurso;
 
@@ -181,5 +181,41 @@ class CursoController extends Controller {
 			return Response::json(Curso::buildCourse($course));
 		}
 		return view('core/learn/main');
+	}
+
+	/**
+	 * Generate certificate
+	 */
+	public function certificate() {
+		// Decrypt src-params
+		list($codigo_curso) = TuProyecto::decryptSrcParams(Request::get('data'));
+		$course = Curso::find($codigo_curso);
+		if (!$course instanceof Curso) {
+			return Response::json(['success' => false, 'errors' => 'No se encontro el curso']);
+		}
+
+		$data = [];
+		$data['title'] = "Certificado";
+		$data['userName'] = Auth::user()->nombre_usuario.' '.Auth::user()->primer_apellido_usuario_v1;
+		$data['course'] = $course->nombre_curso;
+
+		$pdf = App::make('dompdf.wrapper');
+		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('a4', 'landscape');
+
+		$s3 = AWS::createClient('s3');
+
+		$bucket = 'static.tuproyecto.com';
+
+		$filename = sprintf('%s_%s_%s_%s.pdf', 'certificado_', $course->nombre_curso.'_', Auth::user()->codigo_usuario.'_', RegistroSesion::getInstitution());
+		$key = sprintf('%s/%s/%s/%s', 'documents', 'certificados', 'cursos', $filename);
+
+		$result = $s3->putObject([
+			'Bucket' =>  $bucket,
+			'Key'    =>  $key,
+			'Body'   =>  $pdf->output(),
+			'ACL'    => 'public-read'
+		]);
+
+		return Response::json(['success' => true, 'url' => $result['ObjectURL']]);
 	}
 }
