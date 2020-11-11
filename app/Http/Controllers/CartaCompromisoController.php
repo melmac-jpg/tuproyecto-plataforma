@@ -161,7 +161,7 @@ class CartaCompromisoController extends Controller
 	public function show($id)
 	{		
 		//Decrypt src-params
-		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);		
 		//$codigo_carta_compromiso = $id;
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
@@ -209,7 +209,7 @@ class CartaCompromisoController extends Controller
 
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
-					break;
+				break;
 				case Fase::getIdPhase('empodera2020_1_2'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement') )
@@ -229,14 +229,46 @@ class CartaCompromisoController extends Controller
 
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
-					break;
+				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+					// Allowed users
+					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement', ['module'  => '/marketplace']) )
+					{
+						$data = [];
+						$data['data'] = $dataCommitment;
+						$data['title'] = "Carta de compromiso";
+
+						// Date of aceptation
+						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
+						//dd($dataCommitment);
+						// Get Register phase two for the categories
+						$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('moment_3__Aldea20'))->first();
 
 
+
+						$data['categories'] = CategoriaProducto::getCategoriesListPdf($oldRegister->codigo_registro_fase_usuario);
+						$data['valor_llave_acceso'] = $dataCommitment->valor_asignacion_rfu;
+						$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($dataCommitment->valor_asignacion_rfu, 'PESOS M/CTE');
+
+						// Export pdf
+						$pdf = App::make('dompdf.wrapper');
+						//dd($data);
+						switch ($dataCommitment->codigo_clase_emprendimiento) {
+							case ClaseEmprendimiento::getTypeClass('project'):
+								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());
+							break;
+
+							case ClaseEmprendimiento::getTypeClass('company'):
+								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
+							break;
+						}
+
+						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
+					}
+				break;
 				default:
 					abort(403);
-					break;
-
-
+				break;
 			}
 			abort(403);
 		}

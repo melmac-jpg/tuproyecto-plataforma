@@ -24,7 +24,9 @@ class Commitment
 	 * @var array
 	 */
 	protected $except = [
-		'step/compromiso'
+		'step/compromiso',
+		'step/compromiso/*',
+		'logout'
 	];
 
 	/**
@@ -58,11 +60,11 @@ class Commitment
 					$codigo_carta_compromiso = $dataCommitment->codigo_carta_compormiso_compra;
 				}
 				$dataCommitment2020 = CartaCompromisoCompra::getClosedCommitmentbyPhaseId(Fase::getIdPhase('reto3_aldea20'));
+				// dd($dataCommitment2020);
 				if($dataCommitment2020 instanceof CartaCompromisoCompra){
 					$codigo_estado_carta = $dataCommitment2020->codigo_estado_fase_3;
 					$codigo_carta_compromiso = $dataCommitment2020->codigo_carta_compormiso_compra;
 				}
-
 				if(!$dataCommitment instanceof CartaCompromisoCompra & !$dataCommitment2020 instanceof CartaCompromisoCompra) {
 					abort(403);		
 				}elseif (in_array($codigo_estado_carta, [Estado::getState('no_linked')])) {
