@@ -11088,7 +11088,6 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-            console.log('Attributes', attributes);
             this.$el.html( this.parameters.template != '' ? this[this.parameters['template']](attributes) : this.template(attributes) );
             
             if( _.has($.fn, 'foundation') ){
@@ -21199,7 +21198,7 @@ app || (app = {});
 		* render info description
 		*/
 		renderInfoDescription: function (model, value, opts) {
-			console.log('Model', this.model.get('descripcion_entidad'));
+
 			this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
 			this.ready();
 		},
@@ -62602,6 +62601,8 @@ app || (app = {});
                 dataFilter: {},
                 project: this.projectModel
             };
+
+            console.log('Entra a la vista');
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
