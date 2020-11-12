@@ -368,7 +368,8 @@ return [
 		],
 		'organizers' => [
             'title' => 'Organizdores'
-        ],
+		],
+		'textMeet' => 'Tienes creada una reunion via meet, haz click en el boton para ingresar',
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
 

@@ -11,5 +11,14 @@
 			Ver Evento
 		</a>
 	</p>
+	@if ($_url_meet)
+		<p style="text-align:center">
+			{{ transtp('event.textMeet') }}<br><br>
+			<a href="{{$_url_meet}}" target="_blank"
+			style="display:inline-block; background-color:{{ $_inst_color }}; color:#FFFFFF; padding:15px 10px; text-align:center; text-decoration:none">
+				Ir a la reunion
+			</a>
+		</p>
+	@endif
 </p>
 @stop
