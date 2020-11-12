@@ -196,7 +196,7 @@ class Asesoria extends Model {
 
 		$mentorings = [];
 		$query = Asesoria::query();
-		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'asesoria_institucion.codigo_estado',
+		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.nickname_usuario as nickname_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
@@ -389,6 +389,7 @@ class Asesoria extends Model {
 
 		// data entrepreneurship
 		$object->nombre_emprendimiento = $advice->nombre_emprendimiento;
+		$object->nickname_emprendimiento = $advice->nickname_emprendimiento;
 		$object->descripcion_emprendimiento = $advice->descripcion_emprendimiento;
 		$object->url_emprendimiento = $advice->url_emprendimiento;
 
