@@ -47,7 +47,7 @@ class UsuarioEventoController extends Controller
 			$event = Evento::find($codigo_evento);
 			if(!$event instanceof Evento){
 				abort(404);
-			}			
+			}
 
 			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
 			if(!$user instanceof Usuario) {
@@ -95,6 +95,7 @@ class UsuarioEventoController extends Controller
 				$data['_to'] = $user->correo_electronico;
 				$data['_to_name'] = $user->nombre_usuario;
 				$data['_event_name'] = $event->nombre_evento;
+				$data['_url_meet'] = isset($event->url_meet_evento) ? $event->url_meet_evento : null;
 				$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
 				SendEmail::notification($data);
 
