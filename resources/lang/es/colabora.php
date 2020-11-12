@@ -79,7 +79,7 @@ return [
         ]
     ],
     'pricing' => [
-        'title' => 'Bienvanido, para continuar lo invitamos a inscribirse, por favor ingrese al <span class="sky-blue-text">Centro de ayuda Colabora</span>',
+        'title' => 'Bienvenido, para continuar lo invitamos a inscribirse, por favor ingrese al <span class="sky-blue-text">Centro de ayuda Colabora</span>',
         'subtitle' => 'Aún no cuenta con  <span class="sky-blue-text">acceso</span> a esta sección'
 	]
 ];
