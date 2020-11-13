@@ -495,8 +495,6 @@ app || (app = {});
                 project: this.projectModel
             };
 
-            console.log('Entra a la vista');
-
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
             this.baseProjectView.render();
