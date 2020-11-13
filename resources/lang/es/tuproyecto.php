@@ -176,7 +176,7 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso',
+			'end' => 'Recuerde que solo se puede finalizar si es la última asesoría/mentoría del proceso',
 			'accept' => 'Estas aceptando la mentoria',
 			'refuse' => 'Estas rechazando la mentoria'
 		],
