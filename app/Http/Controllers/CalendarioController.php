@@ -60,7 +60,7 @@ class CalendarioController extends Controller {
 	 */
 	public function show($id)
 	{
-		//
+		return View::make('public/calendar/main');
 	}
 
 

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use TuProyecto, Lang, AWS, Log, URL, SendEmail;
+use TuProyecto, Lang, AWS, Log, URL, SendEmail, DB;
 
 class Voto extends BaseModel
 {
@@ -37,21 +37,47 @@ class Voto extends BaseModel
         }
     }
 
-    public static function userVote($entity, $user_institution, $mail, $number) {
+    public static function userVote($entity, $user_institution, $mail, $number, $state) {
 
         if ($user_institution) {
-            $query = Voto::query();
+			$query = Voto::query();
+			$query->select('codigo_voto');
             $query->where('cor_codigo_usuario_institucion', '=', $user_institution->codigo_usuario_institucion);
 			$query->where('codigo_usuario_institucion', '=', $entity);
-            return $query->count();
+			$query->where('numero_celular_voto', '=', $number);
+			$query->Where('correo_electronico_voto', $mail);
+			$query->where('codigo_estado', $state);
+            return $query->first();
         } else {
-            $query = Voto::query();
+			$query = Voto::query();
+			$query->select('codigo_voto');
 			$query->where('codigo_usuario_institucion', '=', $entity);
 			$query->where('numero_celular_voto', '=', $number);
-            return $query->count();
+			$query->Where('correo_electronico_voto', $mail);
+			$query->where('codigo_estado', $state);
+            return $query->first();
         }
+	}
 
-    }
+	public static function userMailVoteValidate($entity, $mail) {
+		$query = Voto::query();
+		$query->select('codigo_voto');
+		$query->where('codigo_usuario_institucion', '=', $entity);
+		$query->Where('correo_electronico_voto', $mail);
+		$query->where('codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
+
+	public static function userPhoneVoteValidate($entity, $phone) {
+		$query = Voto::query();
+		$query->select('codigo_voto');
+		$query->where('codigo_usuario_institucion', '=', $entity);
+		$query->Where('numero_celular_voto', $phone);
+		$query->where('codigo_estado', Estado::getState('active'));
+
+		return $query->first();
+	}
 
     public static function verifyCode($vote) {
         $query = Voto::query();

@@ -30,7 +30,7 @@
 								<div class="row" id="container-bar">
 									<div class="small-1 no-padding columns">
 										<li class="left tab-title disabled">
-											<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+											<a class="text-xlg">{{ transtp('mentoring.mentoring') }}<i class="mdi mdi-presentation"></i></a>
 										</li>
 									</div>
 									<div class="small-4 text-right no-padding right columns">
@@ -39,11 +39,11 @@
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 										</li>
 									</div>
 								</div>
@@ -115,7 +115,7 @@
 										<div class="large-5 columns">
 											@if(Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
 											<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
-													<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> Solicitar Proceso de Mentoría </button>
+													<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> {{ transtp('mentoring.requestProcess') }} </button>
 											<% }%>
 											@endif
 										</div>
@@ -460,10 +460,10 @@
 		<div class="panel row">
 			<div class="large-11 center-block">
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')) !!}
-				<p class="text-lg">Emprendimientos</p>
+				<p class="text-lg">{{ transtp('mentoring.requestEntrepreneurship') }}</p>
 				<input type="hidden" name="codigo_usuario" id="mentor" value="<%- codigo_usuario %>">
 				<select name="codigo_entidad" id="codigo_entidad" style="display: block;" required >
-					<option selected disabled>Elije tu emprendimiento</option>
+					<option selected disabled>{{ transtp('mentoring.chooseEntrepreneurship') }}</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
 						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
@@ -483,7 +483,7 @@
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="no-padding">
 			<div class="row" id="container-tab-main">
-					<h4 class="text-lg gray-base-text title-main">Mentorías activas</h4>
+					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.active') }}</h4>
 					<div id="container-active-mentoring" class="row no-padding z-depth-1">
 						{{-- Render template active-mentoring --}}
 					</div>
@@ -501,7 +501,7 @@
 				<!-- solicitud de mentoria -->
 
 
-					<h4 class="text-lg gray-base-text title-main">Solicitudes de Mentoría</h4>
+					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.request') }}</h4>
 					<div id="container-mentoring-pending" class="no-padding row z-depth-1">
 						{{-- Render template mentoring-pending --}}
 					</div>
@@ -585,12 +585,12 @@
 				</div>
 
 				<!-- solicitudes de mentoria -->
-				<h4 class="text-lg gray-base-text title-main">Solicitudes de mentoria</h4>
+				<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.request') }}</h4>
 				<div id="container-mentoring-pending-proccess" class="row no-padding z-depth-1">
 					<!-- Render template-->
 				</div>
 
-				<h4 class="text-lg gray-base-text title-main">Mentorías</h4>
+				<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.mentoring') }}</h4>
 				<!-- mentorias -->
 				<div id="container-mentoring-all-proccess" class="row no-padding z-depth-1">
 					<!-- Render template-->
@@ -799,7 +799,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -852,7 +852,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -904,7 +904,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<h4 class="text-md gray-base-text"><%- description %></h4>
-				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<div class="large-3 hide-for-mobile-only columns">
@@ -970,7 +970,7 @@
 				<% } else { %>
 					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
 				<% } %>
-				<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(mentor) { %>
 				<div class="large-3 columns">
@@ -1028,7 +1028,7 @@
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
-						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(mentor) { %>
@@ -1300,7 +1300,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size70 center-block rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-9 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<strong class="text-lg white-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
 							<small class="text-sm white-text">Solicitud aceptada</small>
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
@@ -1311,7 +1311,7 @@
 							{{-- <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small> --}}
 						</div>
 						<div class="large-5 columns">
-							<button class="btn btn-sm full-width conclude__Mentoring radius z-depth-1 white-skyblue"> <i class="mdi mdi-close mdi-18px"></i> Finalizar proceso de mentoria </button>
+							<button class="btn btn-sm full-width conclude__Mentoring radius z-depth-1 white-skyblue"> <i class="mdi mdi-close mdi-18px"></i> {{ transtp('mentoring.endProcess') }} </button>
 						</div>
 					</div>
 				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
@@ -1347,7 +1347,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Finalizado</small>
 					</div>
@@ -1363,7 +1363,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Finalizado</small>
 					</div>
@@ -1379,7 +1379,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Rechazado</small>
 					</div>
@@ -1390,7 +1390,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"><%- nombre_usuario_mentor %></small><br>
 							<small class="text-sm gray-light-text">Solicitud enviada</small>
 						</div>
@@ -1407,7 +1407,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 							<small class="text-sm gray-light-text">Proceso Finalizado</small>
 						</div>
@@ -1418,7 +1418,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 							<small class="text-sm gray-light-text">Proceso Finalizado</small>
 						</div>
@@ -1429,7 +1429,7 @@
 								<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 							</div>
 							<div class="large-6 mobile-12 columns">
-								<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+								<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 								<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 								<small class="text-sm gray-light-text">Proceso Rechazado</small>
 							</div>
@@ -1828,7 +1828,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
@@ -1885,7 +1885,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %> - <%- estado %> </h4>
-						<p class="text-sm gray-base-text">Emprendimiento <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
 						<div class="large-3 hide-for-mobile-only columns">
@@ -2473,7 +2473,7 @@
 							</div>
 
 							<div class="hpanel-title">
-								<span class="text-md thin-text gray-dark-text">Evalúa a tu <%- emprendedor ? 'Mentor' : 'Emprendedor' %></span>
+								<span class="text-md thin-text gray-dark-text">Evalúa a tu <% if(emprendedor) { %> {{ transtp('mentoring.evaluateTo') }} <% } else { %>  {{ transtp('mentoring.evaluateEntrepreneurship') }}  <% } %></span>
 								<h3 class="thin-header clean-bottom dark-text"><%- emprendedor ? nombre_usuario_mentor :  nombre_usuario_emprendedor %></h3>
 							</div>
 						</div>

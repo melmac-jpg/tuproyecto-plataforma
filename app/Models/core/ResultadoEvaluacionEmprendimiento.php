@@ -151,11 +151,11 @@ class ResultadoEvaluacionEmprendimiento extends Model
 				$scoring = Innpulsa::getScoring__Aldea20__Moment__Four($register);
 			break;
 			case Terpel::$evaluation_terpel_20_first_moment:
-				$scoring = Terpel::calculateScore__FirstMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+				$scoring = Terpel::calculateScore__Terpel_2020($register->codigo_registro_fase_usuario);
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -163,16 +163,16 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;
 			case Terpel::$evaluation_terpel_20_second_moment:
-				$scoring = Terpel::calculateScore__SecondMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+				$scoring = Terpel::calculateScore__Terpel_2020($register->codigo_registro_fase_usuario);
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -180,16 +180,16 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;
 			case Terpel::$evaluation_terpel_20_three_moment:
-				$scoring = Terpel::calculateScore__ThreeMoment_Terpel_2020($register->codigo_registro_fase_usuario);
+				$scoring = Terpel::calculateScore__Terpel_2020($register->codigo_registro_fase_usuario);
 
 				$registerScore = PuntajeRegistroFase::where('codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario)->first();
 				if($registerScore instanceof PuntajeRegistroFase) {
-					$registerScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$registerScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$registerScore->codigo_estado = Estado::getState('active');
 					$registerScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 					$registerScore->save();
@@ -197,7 +197,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$newRegisterScore = new PuntajeRegistroFase();
 					$newRegisterScore->codigo_estado = Estado::getState('active');
 					$newRegisterScore->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
-					$newRegisterScore->valor_puntaje_registro_fase = (int)$scoring->total;
+					$newRegisterScore->valor_puntaje_registro_fase = (double)$scoring->total;
 					$newRegisterScore->save();
 				}
 			break;

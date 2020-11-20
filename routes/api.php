@@ -30,7 +30,7 @@ Route::resource('curso', 'CursoController', ['only' => ['index']]);
 Route::resource('blog', 'BlogController', ['only' => ['index']]);
 Route::resource('evento', 'EventoController', ['only' => ['index']]);
 Route::resource('foro', 'ForoController', ['only' => ['index','show']]);
-Route::resource('voto', 'Voto\VotoController', ['only' => ['store']]);
+// Route::resource('voto', 'Voto\VotoController', ['only' => ['store']]);
 Route::group(['prefix' => 'voto', 'as' => 'voto.'], function() {
 	Route::post('resend', ['as' => 'resend', 'uses' => 'Voto\VotoController@resend']);
 	Route::post('verifycode', ['as' => 'verifycode', 'uses' => 'Voto\VotoController@verifycode']);
@@ -38,4 +38,5 @@ Route::group(['prefix' => 'voto', 'as' => 'voto.'], function() {
 
 Route::group(['middleware' => ['jwt.verify']], function() {
 	Route::resource('user', 'User\UserController', ['only' => ['store']]);
+	Route::resource('voto', 'Voto\VotoController', ['only' => ['store']]);
 });

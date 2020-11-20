@@ -1,12 +1,13 @@
 %innpulsa-header {
 	#innpulsa-header{
 		#container-nav1{
-			background: #0D2467;
+			background: #0d246736;
 			width: 100%;
-			height: 35px;
+			height: 70px;
 			#container-responsive-1{
-				padding: 0px 45
-        px;position:absolute;display: block;
+				padding: 0px 140px;position:absolute;display: block;
+				.pdleft{
+				padding-left: 45px;
 				.mdi-power{
 					color: white;
 					font-size: 20px;
@@ -16,15 +17,14 @@
 					font-size : 20px;
 				}
 				.radius{
-          z-index: 1000;
-          background: transparent;
-          padding: 7px 7px;
-          transform: translateX(25px);
+					z-index: 1000;
+					background: transparent;
+					padding: 8px 18px;
+					margin: 16px 0px;
 					a{
 						color: white;
 						font-family: 'Montserrat Medium';
 						font-weight: bold;
-            transform: translateX(70px);
 						font-size: 10px;
 					}
 				}
@@ -45,7 +45,7 @@
 		}
 	}
 	.top-bar{
-		background: transparent;
+		background: #0D2467;
 		.nav2{
 			padding: 0px 320px;
 			#finalComercio{
@@ -56,4 +56,5 @@
 
 		}
 	}
+}
 }

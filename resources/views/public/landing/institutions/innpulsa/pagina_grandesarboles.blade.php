@@ -16,61 +16,35 @@
 		{{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
-		{{-- Miga de pan --}}
-
-			<div class="full-width" id="banner-impact-page">
-				<div class="xlage-8 medium-10 small-12 xlarge-offset-2 medium-offset-1 small-offset-0 columns container-breadcum"> 
-					<h3 class="title-breadcum-impact-page">
-						Contacto
-					</h3>
-					<small class="paragraph-breadcum-impact-page">
-						Inicio / Contacto
-					</small>
+			<div id="header-new-design3" class="rows">
+				<div id="gradient-header-new-design3">
+					<h1 id="title-page3">Crecimiento Extraordinario</h1>
+					<p id="text-page3">“Ayudamos plantas que están naciendo y tienen potencial de convertirse en grandes árboles o hermosas flores. Miramos sus hojas y sus raíces. Cuidamos que la tierra esté abonada, que les llegue suficiente luz y les regamos agua cuando hace falta, teniendo en cuenta que un roble y una orquídea no necesitan lo mismo…”</p>
 				</div>
 			</div>
 
 
-			<div class="row" id="container-contactus-page">
-				<div class="small-12 small-offset-0 large-8 large-offset-2 tablet-12 tablet-offset-0 medium-8 medium-offset-2">
-					<div class="small-4 columns" id="contact-info">
-						<h3>Contáctenos</h3>
-						<p>
-							Oficina principal: <br>
-							Calle 28 No. 13 A 15, piso 37 C.P. 110311 <br>
-							<br>
-							Horario de atención: <br>
-							Lunes a viernes, de 08:00 a.m. a 06:00 p.m. <br>
-							<br>
-							Conmutador: <br>
-							(57-1) 743 79 39 Fax: (57-1) 286 24 51 / (57-1) <br>
-							286 02 37 <br>
-							<br>
-							Línea gratuita para Colombia: <br>
-							01 8000 18 0098 <br>
-							<br>
-							info@innpulsacolombia.com <br>
-						</p>
-					</div>
-					<div class="small-8 columns no-padding" id="contact-form">
-						<div class="small-6 columns">
-							<input type="text" placeholder="Nombres y Apellidos">
-							<input type="text" placeholder="Empresa">
-							<input type="text" placeholder="Ciudad">
-						</div>
-						<div class="small-6 columns">
-							<input type="text" placeholder="Email">
-							<input type="text" placeholder="Teléfono">
-							<input type="text" placeholder="Asunto">
-						</div>
-						<div class="small-12 columns">
-							<textarea rows="7">
-							</textarea>
-							<button> ENVIAR </button>
-						</div>
-					</div>
+			<div class="row" id="contenedor-seccion2-page3">
+				<div class="small-4 columns">
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/innpulsa-3-21%402x.png" alt="">
+					<h2 class="text-center text-seccion2-page3">Ecosistema</h2>
+				</div>
+				<div class="small-4 columns">
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/innpulsa-3-22%402x.png" alt="">
+					<h2 class="text-center text-seccion2-page3">Emprendimiento</h2>
+				</div>
+				<div class="small-4 columns">
+					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/innpulsa-3-20%402x.png" alt="">
+					<h2 class="text-center text-seccion2-page3">Emprendedor</h2>
 				</div>
 			</div>
 
+
+			<div id="contenedor-secion3-page3">
+				<p id="text-section3-page3">Potenciamos emprendedores y sus emprendimientos, a través de programas de aceleración empresarial para que logren alcanzar un crecimiento extraordinario.   Fortalecemos los ecosistemas de emprendimiento regionales, para que los emprendedores tengan un entorno favorable y encuentren el apoyo que necesitan para crecer.</p>
+				<button class="center-block"><a href="/">Volver</a> </button>
+			</div>
+			</div>
 			{{-- Footer --}}
 			<footer class="footer" id="footer-land">
 				{{-- Sitemap footer --}}

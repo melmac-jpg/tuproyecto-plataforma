@@ -173,10 +173,10 @@
 </div>
 
 {{-- Modal user vote --}}
-<div id="modal-user-vote" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
+<div id="modal-user-vote" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
-		<div id="vote-section" class="wrapper-signin">
+		<div id="vote-section" class="wrapper-vote">
 			@include ('core.project.vote.voteform')
 		</div>
 	</div>

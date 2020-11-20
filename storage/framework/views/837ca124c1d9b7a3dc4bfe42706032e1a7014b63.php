@@ -177,10 +177,10 @@
 </div>
 
 
-<div id="modal-user-vote" class="reveal-modal-form <?php echo e(App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny'); ?> clearfix scroll-general-v" data-reveal>
+<div id="modal-user-vote" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
 	
 	<div class="content-modal ">
-		<div id="vote-section" class="wrapper-signin">
+		<div id="vote-section" class="wrapper-vote">
 			<?php echo $__env->make('core.project.vote.voteform', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 		</div>
 	</div>

@@ -16,7 +16,7 @@ class AuthController extends Controller
 {
     public function authenticate(Request $request)
     {
-        $key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';        
+        $key = 'zdk8Q7EzeCHYiyABbVDOgwOvS8b547R1';
         
         $request_correo_electronico = $request->only('correo_electronico');
         $correo_electronico = $request_correo_electronico['correo_electronico'];
@@ -24,7 +24,7 @@ class AuthController extends Controller
         $password = $request_password['password'];
 
         $correo_electronico = $this->my_decrypt($correo_electronico, $key);
-        $password = $this->my_decrypt($password, $key); 
+        $password = $this->my_decrypt($password, $key);
         
         // $credentials = $request->only('correo_electronico', 'password');
         $credentials = array(

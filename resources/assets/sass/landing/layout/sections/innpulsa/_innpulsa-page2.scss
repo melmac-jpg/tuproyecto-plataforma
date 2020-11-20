@@ -3,6 +3,21 @@
     height:70px;
     background:#0D2467;
   }
+  #header-new-design2{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Hero-PROGRAMAS-Innpulsa-AGO.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    #gradient-header-new-design2{
+      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
+      opacity: 1;
+      height: 500px;
+      @media #{$mobile-only}{
+        height: 300px;
+      }
+    }
+  }
   #text-how-do{
     font-family: 'Montserrat Medium';
     color: #002E5B;
@@ -90,15 +105,15 @@
       .container-infoextra-page2{
         .title-infofull1-page2{
           color: #FF0000;
-          font-family: 'Montserrat Light';
-          font-size: 30px;
+          font-family: 'Montserrat Medium';
+          font-size: 25px;
           margin: 40px 0px;
         }
         .text-infofull1-page2{
           font-family: 'Montserrat Medium';
           color: #0D2467;
-          font-size: 18px;
-          padding: 0px 70px;
+          font-size: 15px;
+          padding: 0px 80px;
           @media #{$mobile-only} {
             padding: 0px 40px;
           }
@@ -137,7 +152,7 @@
       }
       #container-img1-page2{
         height: 727px;
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_05+EMPODERA.png);
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+2.png);
         background-repeat: no-repeat;
         background-size: 100%;
         background-position:center;
@@ -168,7 +183,7 @@
         height: 390px;;
       }
       @media #{$xlarge-only} {
-        height: 500px;
+        height: 400px;
       }
       #container-img2-page2{
         height: 583px;
@@ -203,11 +218,11 @@
         height: 382px;
       }
       @media #{$xlarge-only} {
-        height: 550px;
+        height: 420px;
       }
       #container-img3-page2{
         height: 550px;
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/empodera.png);
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Mesa+de+trabajo+4.png);
         background-repeat: no-repeat;
         background-size: 100%;
         background-position:center;
@@ -238,7 +253,7 @@
         height: 315px;
       }
       @media #{$xlarge-only} {
-        height: 480px;
+        height: 360px;
       }
       #container-img4-page2{
         height: 516px;

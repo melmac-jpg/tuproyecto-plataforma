@@ -60,6 +60,7 @@ app || (app = {});
             'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
+            'calendario/:calendar': 'getCalendar',
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
@@ -89,6 +90,7 @@ app || (app = {});
 
             /*Login Resources*/
             this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
+            this.googleRecaptchaVotoView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
             this.socialRegisterView = new app.GoogleRecaptchaView({
                 el: $('#register-section')
             });
@@ -459,7 +461,6 @@ app || (app = {});
         * Init Main Project
         */
         getProjectMain: function (type, queryString) {
-
             type || ( type = 'principal' );
 
             var queries = this.parseQueryString(queryString);
@@ -493,6 +494,8 @@ app || (app = {});
                 dataFilter: {},
                 project: this.projectModel
             };
+
+            console.log('Entra a la vista');
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
@@ -1165,6 +1168,23 @@ app || (app = {});
         * Init Main Calendar
         */
         getCalendarMain: function () {
+
+            var dataEvents = {
+                type: "calendar"
+            };
+
+            // Render view
+            this.calendarEventsView.render();
+
+            // Fetch data
+            this.calendarEventsView.trigger('getData', dataEvents);
+        },
+
+        /**
+         * Get specific calendar
+         */
+        getCalendar: function(calendar) {
+            console.log('Parameters', calendar);
 
             var dataEvents = {
                 type: "calendar"

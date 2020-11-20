@@ -353,7 +353,7 @@ Route::group(['prefix' => 'calendario', 'as' => 'calendario.'], function()
 	});
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });
-Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
+Route::resource('calendario', 'CalendarioController', ['only' => ['index', 'show']]);
 
 /*
 | Prefix Marketplace

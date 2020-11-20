@@ -412,7 +412,7 @@
 							<% if(curso_gratis) { %>
 								<span class="course-price text-md dark-text">{{ transtp('learn.freecourse') }}</span>
 							<% }else{ %>
-								<span class="course-price text-md dark-text">$ <%- precio_curso%></span>
+								<span class="course-price text-md dark-text"><%- precio_curso != null && precio_curso != '' ? '$' + precio_curso : '' %></span>
 							<% } %>
 
 							@if(Auth::check())

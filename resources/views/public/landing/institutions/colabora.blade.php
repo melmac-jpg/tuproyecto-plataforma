@@ -28,7 +28,7 @@
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-4 columns">
-						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza-1"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div  class="small-10 small-offset-1">
@@ -71,7 +71,7 @@
 						<iframe width="560" height="380" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza-1"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="380" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div  class="small-10 small-offset-1">
@@ -112,7 +112,7 @@
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/R22N_wnXmj4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 					<div class="small-12 columns">
-						<a href="convocatoria/cotiza"><button class="full-width button-3">Cotiza</button></a>
+						<a href="convocatoria/cotiza-1"><button class="full-width button-3">Cotiza</button></a>
 						<iframe width="560" height="200" src="https://www.youtube.com/embed/rkNcgAAQC7k" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" class="full-width" allowfullscreen></iframe>
 					</div>
 				</div>

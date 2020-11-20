@@ -66,6 +66,7 @@ app || (app = {});
 			attributes.options = this.parameters['options'];
 			attributes.evaluation = this.parameters['evaluation'];
 			attributes.subgrupos_evaluacion_emprendimiento = this.parameters['subgrupos_evaluacion_emprendimiento'];
+			attributes.nombre_evaluacion = this.parameters['nombre_evaluacion'];
 
 			console.log('Attributes questions', attributes);
 

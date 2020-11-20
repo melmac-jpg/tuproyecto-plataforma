@@ -14,25 +14,20 @@
 
 		{{-- main land  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+		
+		<div id="espaciador" class="hide-for-mobile-only">
 
-		<div class="full-width" style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/Breadc-innpulsa-18%402x.png);
-										background-size: cover;
-										height: 235px;">
-			<div class="small-8 small-offset-2 columns" style="padding: 160px 0px 0px 133px;">
-				<h3 style="font-family: 'Montserrat Bold';
-								color: white;">
-					Convocatorias
-				</h3>
-				<small style="font-family: 'Montserrat Regular';
-								color: white;">
-					Inicio / Convocatorias
-				</small>
+		</div>
+
+		<div id="header-new-design2" class="rows">
+			<div id="gradient-header-new-design2">
+
 			</div>
 		</div>
 
+		<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2>
 
 		{{-- tabs --}}
-
 
 		<div class="row" id="container-tabs">
 
@@ -74,21 +69,17 @@
 					<a class="text-center center-block" href="#panel2-4" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
 				</li>
 			</ul>
+
+
+
 		</div>
 
 		{{-- content tabs --}}
 
 		<div class="tabs-content" id="container-info-tabs">
-
-			{{-- contenedor Emprendimientos de alto impacto --}}
-
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-1">
 				<div class="rows">
-					<div style="background: black; padding: 0px 200px;">
-					<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-					</div>
-					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-					<div id="contain-img1">
+					<div id="contain-img1">	
 						{{-- Contenedor de imagen 1  ---}}
 						<div id="container-img1-page2" class="small-7 columns">
 
@@ -101,73 +92,34 @@
 							</h2>
 						</div>
 					</div>
+					{{-- Contenedor de la informacion 2  ---}}
 
-					{{-- Quienes pueden participar --}}
-
-					<div class="container-infoextra-page2 row full-width">
-						<div class="small-5 small-offset-1 columns">
+					<div class="row container-infoextra-page2">
+						<div class="small-6 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> ✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.ales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
-								<br><br>
+								✔ Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento. <br><br>   ✔ Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).  <br><br> ✔ Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.  <br><br> ✔ Emprendimientos que tengan menos de 7 años de operación comercial. <br><br>  ✔ Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
-
-							</div>
-						</div>
-					</div>
-
-					{{-- Beneficios del programa --}}
-
-					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
-						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
-								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
-							</div>
-						</div>
-						<div class="small-6 columns">
-							<p class="text-infofull1-page2">
+							<h2 class="text-center title-infofull1-page2">
+								Beneficios del programa
+							</h2>
+							<p class="text-infofull2-page2">
 								<strong>✔ Recibir Feedback:</strong> De expertos en el marco del segundo reto del programa. <br><br> <strong>✔ Identificar Obstáculos:</strong> Que impiden el crecimiento.
 								<br><br> <strong>✔ Recibir llaves de acceso:</strong> (voucher) por COP 20, 40 o 60 millones para redimir en asesorías especializadas de nuestro Marketplace.
 								<br><br> <strong>✔ Recibir Asesoría Especializada:</strong> y a la medida de las necesidades o brechas encontradas.
 								<br><br> <strong>✔ Ser parte de la comunidad:</strong> de emprendedores de alto impacto del país. <br><br> <strong>✔ Seleccionar el Asesor:</strong> Según el tipo de servicio habilitado.
 							</p>
 						</div>
-
-						{{-- Boton postulate --}}
-
-						<div class="small-12">
-							<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
-						</div>
 					</div>
-
-
-
-
-
-
-
-
-
-
-
-
 				</div>
 			</section>
-
-			{{-- contenedor Acelera Region --}}
-
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-2">
 				<div class="rows">
-					<div style="background: black; padding: 0px 200px;">
-						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-					</div>
-					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-					<div id="contain-img2">
+					<div id="contain-img2">	
 						<div id="container-img2-page2" class="small-7 columns">
 
 						</div>
@@ -179,13 +131,8 @@
 							</h2>
 						</div>
 					</div>
-
-
-
-					{{-- Quienes pueden participar --}}
-
-					<div class="container-infoextra-page2 row full-width">
-						<div class="small-5 small-offset-1 columns">
+					<div class="row container-infoextra-page2">
+						<div class="small-6 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
@@ -197,21 +144,9 @@
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
-
-							</div>
-						</div>
-					</div>
-
-					{{-- Beneficios del programa --}}
-
-					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
-						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
-								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
-							</div>
-						</div>
-						<div class="small-6 columns">
+							<h2 class="text-center title-infofull1-page2">
+								Beneficios del programa
+							</h2>
 							<p class="text-infofull2-page2">
 								✔ Alistamiento financiero
 								<br><br> ✔ Asesoría estratégica en Modelo de negocio
@@ -220,119 +155,51 @@
 								<br><br> ✔ Entrenamiento: Valientes Liderazgo extremo
 							</p>
 						</div>
-
-						{{-- Boton postulate --}}
-
-						<div class="small-12">
-							<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
-						</div>
 					</div>
 				</div>
 			</section>
-
-			{{-- contenedor Empodera --}}
-
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-3">
 				<div class="rows">
-
-					{{-- Video en youtube --}}
-
-					<div style="background: black; padding: 0px 200px;">
-						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-					</div>
-
-					{{-- Como lo hacemos --}}
-
-					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-					<div id="contain-img3">
+					<div id="contain-img3">	
 						<div id="container-img3-page2" class="small-7 columns">
 
 						</div>
-						<div class="small-5 columns container-img-info-page2" style="background: #DD2E37 !important;">
+						<div class="small-5 columns container-img-info-page2" style="background: #49B5C9 !important;">
 							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" class="center-block" alt="">
 							<h2 class="white-text text-info-page2">
 								Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
 							</h2>
 						</div>
 					</div>
-
-					{{-- Quienes pueden participar --}}
-
-					<div class="container-infoextra-page2 row full-width">
-						<div class="small-5 small-offset-1 columns">
-							<h2 class="text-center title-infofull1-page2">
-								Quienes pueden participar
-							</h2>
-							<p class="text-infofull1-page2">
-								-Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento.
-								<br><br>
-								-Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).
-								<br><br>
-								-Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.
-								<br><br>
-								-Emprendimientos que tengan menos de 7 años de operación comercial.
-								<br><br>
-								-Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
-								<br><br>
-							</p>
-						</div>
-						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
-
-							</div>
-						</div>
-					</div>
-
-					{{-- Beneficios del programa --}}
-
-					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
-						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
-								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
-							</div>
-						</div>
+					<div class="row container-infoextra-page2">
 						<div class="small-6 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
 							<p class="text-infofull1-page2">
-								-Emprendimientos con un modelo de negocio innovador y con alto potencial de crecimiento.
-								<br><br>
-								-Equipo emprendedor con mínimo dos personas (preferiblemente heterogéneo).
-								<br><br>
-								-Emprendimientos con potencial de escala. Es decir, que proyectan vender en mercados nacionales e internacionales.
-								<br><br>
-								-Emprendimientos que tengan menos de 7 años de operación comercial.
-								<br><br>
-								-Emprendimientos con ventas iguales o superiores a COP 100 millones durante el año de la postulación o acumulados en el último año de cierre financiero.
-								<br><br>
+								✔ Diferencial en el mercado: Emprendimientos innovadores.
+								<br><br>✔ Equipo heterogéneo: Equipo directivo de por lo menos 2 personas. Potencial de escala: Llegar a nuevos mercados.
+								<br><br>✔ Tracción Comercial: Tener ventas al momento de postularse.
+								<br><br>✔ Tiempo Operación: Máximo 7 años
 							</p>
 						</div>
-
-						{{-- Boton postulate --}}
-
-						<div class="small-12">
-							<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
+						<div class="small-6 columns">
+							<h2 class="text-center title-infofull1-page2">
+								Beneficios del programa
+							</h2>
+							<p   class="text-infofull2-page2">
+								✔ Potencializar el liderazgo de equipos directivos donde participan mujeres.
+								<br><br>✔ conexión con ecosistemas internacionales para networking y escalamiento a nuevos mercados.
+								<br><br>✔ Maximiza las habilidades gerenciales y blandas para el crecimiento sostenible.
+								<br><br>✔ Aportamos en el fortalecimiento empresarial, financiero y comercial.
+							</p>
 						</div>
 					</div>
-
 				</div>
 			</section>
-
-			{{-- contenedor Atipicos --}}
-
 			<section role="tabpanel" aria-hidden="false" class="content" id="panel2-4">
 				<div class="rows">
-					<div style="background: black; padding: 0px 200px;">
-						<iframe class="full-width" height="600" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-					</div>
-					<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-
-
-					{{-- Convocatoria atipico --}}
-
-
-					<div id="contain-img4">
+					<div id="contain-img4">	
 						<div class="small-7 columns" id="container-img4-page2">
 						</div>
 						<div class="small-5 columns container-img-info-page2" style="background: #F5E130 !important;">
@@ -342,11 +209,8 @@
 							</h2>
 						</div>
 					</div>
-						
-					{{-- Quienes pueden participar --}}
-
-					<div class="container-infoextra-page2 row full-width">
-						<div class="small-5 small-offset-1 columns">
+					<div class="row container-infoextra-page2">
+						<div class="small-6 columns">
 							<h2 class="text-center title-infofull1-page2">
 								Quienes pueden participar
 							</h2>
@@ -362,21 +226,9 @@
 							</p>
 						</div>
 						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png); height:650px;transform: translateX(15px);">
-
-							</div>
-						</div>
-					</div>
-
-					{{-- Beneficios del programa --}}
-
-					<div class="container-infoextra-page2 row full-width col-equal-height" style="background: #EBEBEB;">
-						<div class="small-6 columns">
-							<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);background-size:cover;background-position: center; height:560px;transform: translateX(-15px);">
-								<h2 id="text-how-do" class="text-right">Beneficios <br> del programa</h2>
-							</div>
-						</div>
-						<div class="small-6 columns">
+							<h2 class="text-center title-infofull1-page2">
+								Beneficios del programa
+							</h2>
 							<p   class="text-infofull2-page2">
 								✔ Ser parte de espacios de conexión con clientes reales a nivel nacional. <br><br>
 
@@ -388,16 +240,10 @@
 								<br><br>
 							</p>
 						</div>
-
-						{{-- Boton postulate --}}
-
-						<div class="small-12">
-							<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
-						</div>
 					</div>
-
-				</div>
 			</section>
+		</div>
+
 		</div>
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">

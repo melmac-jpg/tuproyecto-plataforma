@@ -234,8 +234,7 @@ class VotoController extends Controller
 
 		$voto = Voto::buildVoto( Voto::find($codigo_voto));
 		$entidad = Usuario::select('usuario.nombre_usuario','usuario.nickname_usuario')->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', 'usuario.codigo_usuario')
-		->where('usuario_institucion.codigo_usuario_institucion', '=', $voto->codigo_usuario_institucion)->first();
-
+        ->where('usuario_institucion.codigo_usuario_institucion', '=', $voto->codigo_usuario_institucion)->first();
 
         return view('core.project.vote.verify', compact('voto','entidad'));
     }
