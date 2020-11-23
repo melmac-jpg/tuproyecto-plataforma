@@ -64,7 +64,7 @@ app || (app = {});
         render: function () {
 
             var attributes = {};
-
+            // console.log('Attributes', attributes);s
             this.$el.html( this.template(attributes) );
 
             // Reset filters

@@ -35,7 +35,10 @@
 								<i class="mdi mdi-tune mdi-18 gray-light vcenter"></i>
 							</h6>
 							<ul class="side-nav-slide">
-								@foreach(App\TipoEvento::getTypes() as $value)
+								@php
+									$calendar = isset($id) && !empty($id) ? $id : null;
+								@endphp
+								@foreach(App\TipoEvento::getTypes('platform', $calendar) as $value)
 					                <li>
 					                    <input type="checkbox" id="filter_{{ strtolower($value->nombre_tipo_evento) }}" name="categories" class="filters-categories" value="{{ $value->codigo_tipo_evento }}">
 					                    <label for="filter_{{ strtolower($value->nombre_tipo_evento) }}" class="check-right">

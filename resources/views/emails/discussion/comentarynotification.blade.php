@@ -7,5 +7,5 @@
 		{{ transtp('mentoring.emails.discution', ['owner_mail' => $_owner_mail, 'title' => $_title]) }}
 	</p>
 
-	@include('emails.calltoaction', ['label' => 'Ver proceso', 'action' => "$url_discusion", 'color' => $_inst_color])
+	@include('emails.calltoaction', ['label' => 'Ver mensaje', 'action' => "$url_discusion", 'color' => $_inst_color])
 @stop

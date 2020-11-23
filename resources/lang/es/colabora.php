@@ -22,6 +22,10 @@ return [
             'seller' => 'Datos',
             'success' => '¡Felicitaciones, has finalizado tu solicitud!',
             'instructions' => 'Solo debes comunicarte con la persona indicada para acordar el pago y el envío.',
+            'mail' => [
+                'subject' => 'Noticias de tu producto :product',
+				'titleMailConfirm' => 'Un empresario está interesado en tu producto'
+			]
         ],
         'create' => [
             'typeownerentity' => 'Empresa',
@@ -37,6 +41,10 @@ return [
 		'program' => 'Oportunidades'
     ],
     'mentoring' => [
+        'subjectAcceptMentoring' => 'Solicitud aceptada',
+        'subjectEvaluateMentor' => 'Evalúa a tu asesor',
+        'subjectRefuseMentoting' => 'Solicitud rechazada',
+        'slcStage' => 'Servicio',
         'processWith' => 'Proceso con:',
         'endProcess' => 'Finalizar proceso',
         'evaluateEntrepreneurship' => 'Empresa',
@@ -44,6 +52,9 @@ return [
         'requestEntrepreneurship' => 'Empresa',
         'chooseEntrepreneurship' => 'Elije tu Empresa',
         'mentoring' => 'Servicios',
+        'mentor-role' => 'Tu rol es asesor',
+		'newRequestProcess' => 'Nueva solicitud de asesoría',
+		'entrepreneurship-role' => 'Tu rol es empresario',
         'requestProcess' => 'Solicitar Servicio',
         'entrepreneurship' => 'Empresa',
         'active' => 'Servicios activos',
@@ -73,5 +84,9 @@ return [
             'courses' => 'Consultorias',
             'mycontent'=>'Mis consultorias'
         ]
-    ]
+    ],
+    'pricing' => [
+        'title' => 'Bienvenido, para continuar lo invitamos a inscribirse, por favor ingrese al <span class="sky-blue-text">Centro de ayuda Colabora</span>',
+        'subtitle' => 'Aún no cuenta con  <span class="sky-blue-text">acceso</span> a esta sección'
+	]
 ];

@@ -90,7 +90,7 @@ app || (app = {});
 
             /*Login Resources*/
             this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
-            this.googleRecaptchaVotoView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
+
             this.socialRegisterView = new app.GoogleRecaptchaView({
                 el: $('#register-section')
             });
@@ -494,8 +494,6 @@ app || (app = {});
                 dataFilter: {},
                 project: this.projectModel
             };
-
-            console.log('Entra a la vista');
 
             // Render view marketplace base
             this.baseProjectView.parameters = parameters;
@@ -1184,10 +1182,11 @@ app || (app = {});
          * Get specific calendar
          */
         getCalendar: function(calendar) {
-            console.log('Parameters', calendar);
+            var calendar = calendar.toLowerCase().trim();
 
             var dataEvents = {
-                type: "calendar"
+                type: "calendar",
+                calendar: calendar
             };
 
             // Render view

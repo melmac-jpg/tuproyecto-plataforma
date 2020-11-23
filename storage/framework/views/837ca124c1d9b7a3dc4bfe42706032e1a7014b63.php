@@ -141,7 +141,7 @@
 						<img src="<?php echo e(Auth::user() ? Auth::user()->imagen_usuario : ''); ?>"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 					</div>
 					<div class="large-10 mobile-9 columns">
-						<small class="text-md white-text">Solicitud de mentoria</small><br>
+						<small class="text-md white-text">Solicitud de asesoría/mentoría</small><br>
 						<?php if(isset($mentorUser) && $mentorUser ): ?>
 							<small class="text-xlg white-text"><?php echo e($mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona); ?></small><br>
 							<input type="hidden" name="codigo_usuario" id="mentor" value="<?php echo e(TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario])); ?>">

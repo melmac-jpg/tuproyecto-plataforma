@@ -685,7 +685,7 @@ class Encuesta extends Model {
 			$score = Innpulsa::changePhaseFour($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Propace::$firstSurveyCourse])) {
 			$score = $this->generalScore($userSurvey);
-			Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario);
+			Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
 		} else {
 			$score = $this->generalScore($userSurvey);
 		}

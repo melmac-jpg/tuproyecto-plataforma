@@ -642,7 +642,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="Etapa" placeholder="Etapa">
+								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="{{ transtp('mentoring.slcStage') }}" placeholder="{{ transtp('mentoring.slcStage') }}">
 								</select>
 							</div>
 						</div>
@@ -799,7 +799,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -852,7 +852,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -904,7 +904,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<h4 class="text-md gray-base-text"><%- description %></h4>
-				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<div class="large-3 hide-for-mobile-only columns">
@@ -970,7 +970,7 @@
 				<% } else { %>
 					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
 				<% } %>
-				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(mentor) { %>
 				<div class="large-3 columns">
@@ -1028,7 +1028,7 @@
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
-						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(mentor) { %>
@@ -1037,11 +1037,11 @@
 							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 							</span>
-								&nbsp;Tu rol es mentor
+								&nbsp;{{ transtp('mentoring.mentor-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_mentor_ago  %></small></h4>
 							<% } else { %>
@@ -1054,11 +1054,11 @@
 							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 							</span>
-								&nbsp;Tu rol es emprendedor
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_emprendedor_ago  %></small></h4>
 							<% } else { %>
@@ -1828,7 +1828,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
@@ -1885,7 +1885,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %> - <%- estado %> </h4>
-						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
 						<div class="large-3 hide-for-mobile-only columns">

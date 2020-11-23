@@ -147,6 +147,10 @@ return [
 
 	// Mentorias
 	'mentoring' => [
+		'subjectAcceptMentoring' => 'Solicitud de mentoría aceptada',
+		'subjectEvaluateMentor' => 'Evalua a tu mentor',
+		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
+		'slcStage' => 'Etapa',
 		'processWith' => 'Proceso de mentoria con:',
 		'endProcess' => 'Finalizar proceso de mentoria',
 		'evaluateTo' => 'Mentor',
@@ -154,6 +158,9 @@ return [
 		'requestEntrepreneurship' => 'Emprendimientos',
 		'chooseEntrepreneurship' => 'Elije tu emprendimiento',
 		'mentoring' => 'Mentorías',
+		'mentor-role' => 'Tu rol es mentor',
+		'newRequestProcess' => 'Nueva solicitud de mentoría',
+		'entrepreneurship-role' => 'Tu rol es emprendedor',
 		'requestProcess' => 'Solicitar Proceso de Mentoría',
 		'entrepreneurship' => 'Emprendimiento',
 		'active' => 'Mentorías activas',
@@ -172,7 +179,7 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso',
+			'end' => 'Recuerde que solo se puede finalizar si es la última asesoría/mentoría del proceso',
 			'accept' => 'Estas aceptando la mentoria',
 			'refuse' => 'Estas rechazando la mentoria'
 		],
@@ -185,6 +192,8 @@ return [
 					'text' => 'Te invitamos a realizar la evaluación del mentor asignado a tu proceso de acompañamiento.'
 				],
 				'mentor' => [
+					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
+					'bodyMentorEvaluation' => 'Descubre el comentario de tu emprendedor <b> :emprendedor </b>',
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
@@ -259,6 +268,10 @@ return [
             'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.',
             'store' => [
 				'confirmation' => '¿Estás seguro que deseas realizar esta compra?'
+			],
+			'mail' => [
+				'subject' => 'Vendiste :product',
+				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!'
 			]
 		],
 
@@ -364,7 +377,8 @@ return [
 		],
 		'organizers' => [
             'title' => 'Organizdores'
-        ],
+		],
+		'textMeet' => 'Tienes creada una reunion via meet, haz click en el boton para ingresar',
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
 
@@ -390,6 +404,12 @@ return [
             'certificates'=>'Certificados',
 			'mycontent'=>'Mi contenido'
 		],
+		'certificate' => [
+			'to' => '<p style="font-size: 20px">Certifica a </p>',
+			'subject' => '<p style="font-size: 20px"> Por participar y aprobar el </p>',
+			'nameFirm' => 'Nombre de la persona',
+			'occupationFirm' => 'Ocupacion de la persona'
+		],
 		'payment' => 'De pago',
 		'free' => 'Gratis',
 		'inscription' => 'Inscribirme a este curso',
@@ -407,8 +427,16 @@ return [
 			],
 			'developer' => [
 				'title' => 'DESARROLLADORES'
+			],
+			'certificate' => [
+				'title' => 'CERTIFICADO'
 			]
 		]
+	],
+	// Forms
+	'pricing' => [
+		'title' => 'Obtén un plan para acceder a todo nuestro contenido',
+		'subtitle' => 'QUÉ OBTIENES'
 	],
 	'users' => [
 		'entrepreneurship' => 'Emprendimientos',

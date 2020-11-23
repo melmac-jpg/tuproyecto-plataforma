@@ -566,6 +566,11 @@
 							<li class="tab-title text-center">
 								<a href="#side-course-developer">{{ transtp('learn.sidecourse.developer.title')}}</a>
 							</li>
+							<% if( porcentaje_progreso === 100 ) { %>
+								<li class="tab-title text-center">
+									<a href="#side-course-certificate">{{ transtp('learn.sidecourse.certificate.title')}}</a>
+								</li>
+							<% } %>
 							<li class="tab-title spacing show-only-for-medium-up">
 							</li>
 						</ul>
@@ -588,6 +593,19 @@
 								<ul id="students-course-wrap" class="list-separator list-ordering no-bullet">
 									{{-- Render Tasks template --}}
 								</ul>
+							</div>
+							<div class="content" id="side-course-certificate">
+								<div class="sponsors-course">
+									<ul class="list-separator list-ordering list-sponsors-course">
+										<li>
+											<ul class="inline-list-grid align-center">
+												<li class="text-left">
+													<a class="mdi mdi-download course-certificate" href="" title="Descargar"> Descarga tu certificado aquí </a>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</div>
 							</div>
 							<div class="content" id="side-course-developer">
 								<% if(organizadores.length) { %>

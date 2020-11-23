@@ -19,8 +19,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 	protected $signature = 'googleapi:makementorconference
 							{mentoringID : Id of the mentoring process}
 							{sessionID : Id of the  mentoring session event}
-							{institution : codigo of the institution}
-							}';
+							{institution : codigo of the institution}';
 
     /**
      * The console command description.
@@ -79,10 +78,10 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			// Print the next 10 events on the user's calendar.
 			$calendarId = 'comunicaciones@tuproyecto.com';
 			$optParams = array(
-			'maxResults' => 10,
-			'orderBy' => 'startTime',
-			'singleEvents' => true,
-			'timeMin' => date('c'),
+				'maxResults' => 10,
+				'orderBy' => 'startTime',
+				'singleEvents' => true,
+				'timeMin' => date('c'),
 			);
 
 
@@ -110,11 +109,10 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
 			$eventAtendee->setEmail($mentoring->mentor->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
-
+			
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
-			$eventAtendee->setEmail('sebastians@me.com');
+			$eventAtendee->setEmail($mentoring->usuario->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
-
 
 			$events = [];
 
@@ -127,7 +125,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 			// $event
 			$event =  Google::make('Calendar_Event');
-			$event->setSummary('VideoConference start at ' . $start);
+			$event->setSummary('Evento virtual del ' . $start);
 			$event->setLocation('VideoConference');
 			$event->setDescription("VideoConference");
 			$event->setStart($eventDateTimeStart);

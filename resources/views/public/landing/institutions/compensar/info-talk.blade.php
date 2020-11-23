@@ -16,7 +16,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 8 de octubre de 2020</h5>
+                            <h5>viernes, 6 de noviembre de 2020</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>jueves, 12 de noviembre de 2020</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,19 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 16 de octubre de 2020</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>miércoles, 21 de octubre de 2020</h5>
+                            <h5>miércoles, 18 de noviembre de 2020</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,8 +52,8 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 29 de octubre de 2020</h5>
-							<p class="talk-time">9:00 am a 10:30 am</p>
+							<h5>jueves, 26 de noviembre de 2020</h5>
+							<p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>

@@ -101,7 +101,6 @@ class MentoriaSessionesController extends Controller
     {
         if($request->ajax()) {
 			try {
-
                 list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
                 $action = $request->get('action');
 
@@ -137,7 +136,7 @@ class MentoriaSessionesController extends Controller
                         $data = [];
                         $data['_template'] = 'emails.mentoring.acceptadvice';
                         $data['_inst'] = RegistroSesion::getInstitution();
-                        $data['_subject'] = 'Solicitud de mentoría aceptada';
+                        $data['_subject'] = transtp('mentoring.subjectAcceptMentoring');
                         $data['_to'] = $advice->correo_emprendedor;
                         $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                         $data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);
@@ -145,19 +144,18 @@ class MentoriaSessionesController extends Controller
                         SendEmail::notification($data);
 
                         // Broadcasting event
-                        // event(new Notification([
-                        //     'title' => 'Solicitud de mentoría aceptada',
-                        //     'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
-                        //     'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
-                        //     'receivedBy' => $advice->emprendedor,
-                        //     'module' => Modulo::getModule('mentoring'),
-                        //     'resource' => $advice->codigo_asesoria
-                        // ]));
+                        event(new Notification([
+                            'title' => 'Solicitud de mentoría aceptada',
+                            'content' => sprintf('Tu solicitud realizada al mentor %s ha sido aceptada para iniciar el proceso de acompañamiento.', ucwords(strtolower($advice->short_name_mentor))),
+                            'url' => route('mentoria.mentores.procesos.show', ['procesos' => $codigo_asesoria ]),
+                            'receivedBy' => $advice->emprendedor,
+                            'module' => Modulo::getModule('mentoring'),
+                            'resource' => $advice->codigo_asesoria
+                        ]));
 
 						$message = 'Proceso de mentoria aceptado correctamente';
                     break;
 					case 'refuse':
-
 					if($advice->mentor == Auth::user()->codigo_usuario){
 							$advice->codigo_estado = Estado::getState('rejected');
 							$advice->save();
@@ -170,7 +168,7 @@ class MentoriaSessionesController extends Controller
                         $data = [];
                         $data['_template'] = 'emails.mentoring.rejectadvice';
                         $data['_inst'] = RegistroSesion::getInstitution();
-                        $data['_subject'] = 'Solicitud de mentoría rechazada';
+                        $data['_subject'] = transtp('mentoring.subjectRefuseMentoting');
                         $data['_to'] = $advice->correo_emprendedor;
                         $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                         $data['_url_action'] = route('mentoria.index');

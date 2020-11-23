@@ -39,10 +39,9 @@ class ProductoController extends Controller {
 			if(Request::has('user')){
 				return Response::json(Producto::productsByUser());
 			}
-			if(Request::has('list') || Request::has('dataId')){
+			if(Request::has('list') || Request::has('dataId')){				
 				return Response::json(Producto::productsList());
-			}
-
+			}			
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
@@ -230,8 +229,6 @@ class ProductoController extends Controller {
 
 			// Get all data
 			$data = Input::all();
-
-			Producto::where('codigo_producto', $codigo_producto)->update([ 'nombre_producto' => $data['nombre_producto'] ]);
 
 			// Validate users update product
 			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {

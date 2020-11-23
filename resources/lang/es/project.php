@@ -65,11 +65,11 @@ return array(
     'mail.create.group.view' => 'Ver Grupo',
     'mail.create.company.view' => 'Ver Empresa',
 
-    'mail.group.project.subject' => 'te han invitado a ser parte del emprendimiento :entity',
-    'mail.group.project.body' => 'Te han invitado a ser  parte del equipo del emprendimiento.',
+    'mail.group.project.subject' => 'te han invitado a ser parte de la empresa/proyecto :entity',
+    'mail.group.project.body' => 'Te han invitado a ser  parte del equipo de la empresa/proyecto.',
     'mail.group.project.confirm' => 'Has clic en el siguiente enlace para confirmar.',
     
-    'group.success' => 'Se ha enviado la invitación a :user (:mail) para ser parte de tu emprendimiento. Será oficialmente miembro de tu emprendimiento cuando acepte tu invitación.',
+    'group.success' => 'Se ha enviado la invitación a :user (:mail) para ser parte de tu empresa/proyecto. Será oficialmente miembro de tu empresa/proyecto cuando acepte tu invitación.',
 
     'mail.comment.subject' => ':user también comentó el proyecto de :owner.‏',
 	'mail.comment.subject.owner' => ':user comentó tu emprendimiento.‏',

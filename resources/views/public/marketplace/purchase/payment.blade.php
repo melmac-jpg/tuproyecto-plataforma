@@ -31,7 +31,7 @@
 						<label for="payment-{{ $type->codigo_tipo_pago }}" class="">
 							<span class="text-md dark-text lighter-text">{{ $type->nombre_tipo_pago }} <span class="light-text">{{ $type->descripcion_tipo_pago ? '('.$type->descripcion_tipo_pago.')' : '' }}</span></span>
 						</label>
-						@if($type->codigo_tipo_pago == App\TipoPago::getTypePayment('voucher'))
+						@if($type->codigo_tipo_pago == App\TipoPago::getTypePayment('voucher') || $type->codigo_tipo_pago == App\TipoPago::getTypePayment('voucher-aldea'))
 							@if(isset($totalvoucher)) ${{ number_format($totalvoucher,0,',','.') }} @endif
 						@endif
 					</div>
