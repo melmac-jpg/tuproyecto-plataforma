@@ -158,6 +158,9 @@ return [
 		'requestEntrepreneurship' => 'Emprendimientos',
 		'chooseEntrepreneurship' => 'Elije tu emprendimiento',
 		'mentoring' => 'Mentorías',
+		'mentor-role' => 'Tu rol es mentor',
+		'newRequestProcess' => 'Nueva solicitud de mentoría',
+		'entrepreneurship-role' => 'Tu rol es emprendedor',
 		'requestProcess' => 'Solicitar Proceso de Mentoría',
 		'entrepreneurship' => 'Emprendimiento',
 		'active' => 'Mentorías activas',
@@ -176,7 +179,7 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso',
+			'end' => 'Recuerde que solo se puede finalizar si es la última asesoría/mentoría del proceso',
 			'accept' => 'Estas aceptando la mentoria',
 			'refuse' => 'Estas rechazando la mentoria'
 		],
@@ -265,6 +268,10 @@ return [
             'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.',
             'store' => [
 				'confirmation' => '¿Estás seguro que deseas realizar esta compra?'
+			],
+			'mail' => [
+				'subject' => 'Vendiste :product',
+				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!'
 			]
 		],
 

@@ -2,7 +2,7 @@
 
 @section('content')
 	<p>
-		<h1>Vendiste ¡Buen trabajo!<h1>
+		<h1>{!! transtp('marketplace.purchase.mail.titleMailConfirm') !!}<h1>
 		<br>
 		 	<img src="{{{ $_image_product }}}" alt="" style=" width: 70px; height: 70px;"/>
 		<br>

@@ -6,28 +6,28 @@
 		<div id="container-slider-1">
 			<div class="large-3 tablet-6 mobile-12 columns">
 				<div class="position-bottom text-center">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/1.png" alt="">
+					<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/1test-vocacional.png" alt="">
 					<label class="line-yellow">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</label>
 					<br><br><h3>TEST VOCACIONAL</h3><br>
 				</div>
 			</div>
 			<div class="large-3 tablet-6 mobile-12 columns">
 				<div class="position-bottom text-center">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/2.png" alt="">
+					<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/2simulacro-power.png" alt="">
 					<label class="line-yellow">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</label>
 					<br><br><h3>4 MASTERCLASS <br> GRATUITAS A LA SEMANA</h3><br>
 				</div>
 			</div>
 			<div class="large-3 tablet-6 mobile-12 columns">
 				<div class="position-bottom text-center">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/3.png" alt="">
+					<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/3videos-guia.png" alt="">
 					<label class="line-yellow">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</label>
 					<br><br><h3>700+ VIDEOGUÍAS</h3><br>
 				</div>
 			</div>
 			<div class="large-3 tablet-6 mobile-12 columns">
 				<div class="position-bottom text-center">
-					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/4.png" alt="">
+					<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/4preguntas-interactivas.png" alt="">
 					<label class="line-yellow">&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;</label>
 					<br><br><h3>MÁS DE 500 <br> PREGUNTAS INTERACTIVAS</h3><br>
 				</div>

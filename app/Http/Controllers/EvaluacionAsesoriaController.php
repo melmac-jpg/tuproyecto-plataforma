@@ -151,7 +151,7 @@ class EvaluacionAsesoriaController extends Controller
                         $dataMentor['_emprendedor'] = $advice->nombre_usuario_emprendedor;
                         $dataMentor['_commentary'] = ucwords(trim($request->input('comentario_evaluacion_asesoria')));
                         $dataMentor['_type_commentary'] = TipoComentarioEvaluacion::find($request->input('tipo_comentario_evaluacion'))->nombre_tipo_come_eval;
-                        $dataMentor['_to'] = $advice->correo_usuario_mentor;
+                        $dataMentor['_to'] = $advice->correo_usuario_emprendedor;
                         SendEmail::notification($dataMentor);
 
                         // Commit Transaction

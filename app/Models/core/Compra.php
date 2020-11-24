@@ -422,7 +422,7 @@ class Compra extends Model
 
        	// Mail notification
 		$data = [];
-		$data['_subject'] = Lang::get('purchase.confirm.sale.subject', ['product' => $product->nombre_producto]);
+		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
         $data['_template'] = 'emails.purchase.notificationsale';
 
 

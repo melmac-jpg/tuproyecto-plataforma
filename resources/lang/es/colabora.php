@@ -22,6 +22,10 @@ return [
             'seller' => 'Datos',
             'success' => '¡Felicitaciones, has finalizado tu solicitud!',
             'instructions' => 'Solo debes comunicarte con la persona indicada para acordar el pago y el envío.',
+            'mail' => [
+                'subject' => 'Noticias de tu producto :product',
+				'titleMailConfirm' => 'Un empresario está interesado en tu producto'
+			]
         ],
         'create' => [
             'typeownerentity' => 'Empresa',
@@ -48,6 +52,9 @@ return [
         'requestEntrepreneurship' => 'Empresa',
         'chooseEntrepreneurship' => 'Elije tu Empresa',
         'mentoring' => 'Servicios',
+        'mentor-role' => 'Tu rol es asesor',
+		'newRequestProcess' => 'Nueva solicitud de asesoría',
+		'entrepreneurship-role' => 'Tu rol es empresario',
         'requestProcess' => 'Solicitar Servicio',
         'entrepreneurship' => 'Empresa',
         'active' => 'Servicios activos',

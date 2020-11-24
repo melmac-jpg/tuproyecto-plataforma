@@ -1037,11 +1037,11 @@
 							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 							</span>
-								&nbsp;Tu rol es mentor
+								&nbsp;{{ transtp('mentoring.mentor-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_mentor_ago  %></small></h4>
 							<% } else { %>
@@ -1054,11 +1054,11 @@
 							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 							</span>
-								&nbsp;Tu rol es emprendedor
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_emprendedor_ago  %></small></h4>
 							<% } else { %>

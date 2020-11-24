@@ -6,5 +6,5 @@
 		{{{ transtp('mentoring.atachment.notification') }}}
 	</p>
 
-	@include('emails.calltoaction', ['label' => 'Ver proceso', 'action' => "$url_discusion", 'color' => $_inst_color])
+	@include('emails.calltoaction', ['label' => 'Ver adjunto', 'action' => "$url_discusion", 'color' => $_inst_color])
 @stop

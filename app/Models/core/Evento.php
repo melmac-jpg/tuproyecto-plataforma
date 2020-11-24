@@ -653,7 +653,7 @@ class Evento extends Model {
 			$event->save();
 
 			// Mail notification Confirm
-			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento, 'codigo_institucion' => $mentoring->codigo_institucion]);
 			return Lang::get('mentoring.notification.schedule.confirm');
 		}
 		throw new \Exception('Mentoring not found');

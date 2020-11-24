@@ -10,19 +10,19 @@
             <ul class="mobile-block-grid-2 medium-block-grid-4 target-items-list text-center">
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/cube-icon.png" />
-                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">6257</strong><br> Orientados en Emprendimiento.</p>
+                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">7890</strong><br> Orientados en Emprendimiento.</p>
                 </li>
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/cubes-icon.png" />
-                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">5001</strong><br> Emprendedores capacitados.</p>
+                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">7535</strong><br> Emprendedores capacitados.</p>
                 </li>
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/cog-icon.png" />
-                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">1930</strong><br> Emprendedores que estructuran modelo de negocio.</p>
+                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">2946</strong><br> Emprendedores que estructuran modelo de negocio.</p>
                 </li>
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/person-icon.png" />
-                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">638</strong><br> Emprendimientos en marcha.</p>
+                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">998</strong><br> Emprendimientos en marcha.</p>
                 </li>
             </ul>
         </div>
