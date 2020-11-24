@@ -795,7 +795,7 @@
 	<script type="text/template" id="active-mentoring-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 mobile-3 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
@@ -848,7 +848,7 @@
 	<script type="text/template" id="rejected-mentoring-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 mobile-3 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
@@ -960,7 +960,7 @@
 	<script type="text/template" id="mentoring-finished-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size60 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 columns">
 				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
@@ -1024,7 +1024,7 @@
 	<script type="text/template" id="mentoring-pending-tpl">
 			<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 column">
-						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
