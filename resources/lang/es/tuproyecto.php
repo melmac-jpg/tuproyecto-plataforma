@@ -198,7 +198,7 @@ return [
 				]
 			],
 			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:',
-			'discution' => 'El usuario :owner_mail creó :title',
+			'discution' => 'El usuario :owner_mail :title',
 		],
 		'comment' => [
 			'notification' => 'Se ha registrado un nuevo comentario en el siguiente proceso: '
@@ -325,16 +325,16 @@ return [
 		],
 		'discussion' => [
 			'title' => [
-				'general' => 'una discusión.',
-				'wall' => 'una discusión para una publicación tuya.',
-				'article' => 'una discusión para un artículo tuyo.',
-				'event' => 'una discusión para un evento tuyo.',
-				'forum' => 'una discusión para un foro tuyo.',
-				'mentoring' => 'una discusión para una mentoría tuya.',
-				'call' => 'una discusión para una convocatoria.',
-				'entity' => 'una discusión para un emprendimiento tuyo.',
-				'marketplace' => 'una discusión para un producto tuyo en marketplace.',
-				'course' => 'una discusión para aprende.'
+				'general' => 'creó una discusión.',
+				'wall' => 'creó una discusión para una publicación tuya.',
+				'article' => 'creó una discusión para un artículo tuyo.',
+				'event' => 'creó una discusión para un evento tuyo.',
+				'forum' => 'creó una discusión para un foro tuyo.',
+				'mentoring' => 'creó una discusión para una mentoría tuya.',
+				'call' => 'creó una discusión para una convocatoria.',
+				'entity' => 'creó una discusión para un emprendimiento tuyo.',
+				'marketplace' => 'creó una discusión para un producto tuyo en marketplace.',
+				'course' => 'creó una discusión para aprende.'
 			],
 			'titleAlt' => [
 				'general' => 'una discusión.',
