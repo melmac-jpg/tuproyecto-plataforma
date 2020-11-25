@@ -193,7 +193,7 @@ return [
 				],
 				'mentor' => [
 					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
-					'bodyMentorEvaluation' => 'Descubre el comentario de tu emprendedor <b> :emprendedor </b>',
+					'bodyMentorEvaluation' => 'Descubre el comentario de tu mentor <b> :mentor </b>',
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
