@@ -74,6 +74,7 @@ class MentoriaSessionesController extends Controller
         }
 
         if($request->ajax()){
+            // dd(Asesoria::buildAdvice($advice));
             return Response::json(Asesoria::buildAdvice($advice));
         }
         return View::make('core/mentoring/main');

@@ -68,7 +68,6 @@ app || (app = {});
         * @param Object MentoringEvaluationModel Model instance
         */
         addOne: function (mentoringModel) {
-
             var view = new app.MentoringSessionListItemView({
                 model: mentoringModel,
                 parameters: {

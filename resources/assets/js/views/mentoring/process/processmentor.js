@@ -78,8 +78,6 @@ app || (app = {});
 
             this.mentoringTaskList = new app.MentoringTaskList();
 
-
-
             this.mentoringSessionModel =   new app.MentoringModel;
 
 
