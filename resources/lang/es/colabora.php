@@ -93,5 +93,12 @@ return [
         'title' => [
             'entity' => 'te ha enviado un mensaje.'
         ]
+    ],
+    'notifications' => [
+        'discussion' => [
+			'title' => [
+				'mentoring' => 'enviado un mensaje.'
+            ]
+        ]
     ]
 ];
