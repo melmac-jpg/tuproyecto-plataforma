@@ -429,8 +429,8 @@ ProyectoController extends Controller {
 		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
 		        break;
-			default:				
-				$user = Entidad::getEntityUrl($id);				
+			default:
+				$user = Entidad::getEntityUrl($id);
 			break;
 		}
 		
