@@ -14,6 +14,8 @@ use TuProyecto;
 
 use App\Estado;
 use App\DetalleVoucher;
+use App\UsuarioInstitucion;
+use App\Institucion;
 
 use Auth, URL, DB, Input, Queue, Log;
 
@@ -683,11 +685,18 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
-		} else if(in_array($this->codigo_encuesta, [Propace::$firstSurveyCourse])) {
-			$score = $this->generalScore($userSurvey);
-			Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
 		} else {
 			$score = $this->generalScore($userSurvey);
+
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario', $userSurvey->codigo_usuario)
+				->where('codigo_institucion', RegistroSesion::getInstitution())
+				->first();
+
+			switch ($userInstitution->codigo_institucion) {
+				case Institucion::getInstitution('propace'):
+					Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
+				break;
+			}
 		}
 
 		return $score;
