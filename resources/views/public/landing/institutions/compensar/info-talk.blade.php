@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 6 de noviembre de 2020</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <h5>viernes, 4 de diciembre de 2020</h5>
+                            <p class="talk-time">11:00 am a 12:30 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 12 de noviembre de 2020</h5>
+                            <h5>jueves, 10 de diciembre de 2020</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 18 de noviembre de 2020</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <h5>miércoles, 16 de diciembre de 2020</h5>
+                            <p class="talk-time">11:00 am a 12:30 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,7 +52,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 26 de noviembre de 2020</h5>
+							<h5>miércoles, 23 de diciembre de 2020</h5>
 							<p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
