@@ -76,7 +76,8 @@ return [
         'main' => 'Empresas',
         'filters' => [
 			'project' => 'Nombre de la empresa'
-		]
+        ],
+        'createentity' => 'Crear empresa',
     ],
     // Aprende
     'learn' => [
