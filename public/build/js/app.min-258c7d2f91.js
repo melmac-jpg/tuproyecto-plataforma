@@ -13164,6 +13164,8 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
+
+            console.log('Session Attributes', attributes);
          
             this.$el.html( this.template(attributes) );
 
