@@ -32,59 +32,16 @@
 
 			
 
-			<div id="container-section1-page5">
+			
 
-				{{-- Cifras --}}
-
-				<div class="row" id="numers-page5">
-					<div class="large-10 tablet-12 medium-10 large-offset-1 tablet-offset-0 medium-offset-1 no-padding">
-						<div class="small-3 large-3 columns">
-							<h2 class="text-center text1-page5">28</h2>
-							<h4 class="text-center text2-page5">Departamentos cubiertos</h4>
-						</div>
-						<div class="small-3 large-3 columns">
-							<h2 class="text-center text1-page5">800+</h2>
-							<h4 class="text-center text2-page5">Emprendimientos atendidos</h4>
-						</div>
-						<div class="small-3 large-3 columns">
-							<h2 class="text-center text1-page5">+30.000</h2>
-							<h4 class="text-center text2-page5">Millones invertidos en emprendimientos y aliados</h4>
-						</div>
-						<div class="small-3 large-3 columns">
-							<h2 class="text-center text1-page5">+5.000</h2>
-							<h4 class="text-center text2-page5">Millones otorgados en capital semilla</h4>
-						</div>
-					</div>
+			<div class="row show-for-small-down" style="background:white;transform: translateY(-6px);">
+				<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
+					<img class="center-block" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/IMG1.png" alt="">
 				</div>
-
-				{{-- Porcentajes --}}
-
-				<div class="row" id="container-percentage">
-					<div class="small-10 small-offset-1">
-						<div class="small-6 large-6 columns">
-							<small class="title-percentage">EXPANSIÓN A NUEVOS MERCADOS</small>
-							<div class="progress radius">
-								<span class="meter meter1"></span>
-							</div>
-							<p class="text-percentage-page5 right text-right">76%</p>
-							<small class="title-percentage">CRECIMIENTO EN VENTAS PROMEDIO</small>
-							<div class="progress radius">
-								<span class="meter meter2"></span>
-							</div>
-							<p class="text-percentage-page5 right text-right">11%</p>
-						</div>
-						<div class="small-6 large-6 columns">
-						<small class="title-percentage">CRECIMIENTO EN EMPLEOS</small>
-							<div class="progress radius">
-								<span class="meter meter2"></span>
-							</div>
-							<p class="text-percentage-page5 right text-right">20%</p>
-						</div>
-					</div>
+				<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
+					<img class="center-block" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/IMG2.png" alt="">
 				</div>
 			</div>
-
-
 			@include('public.landing.institutions.innpulsa.stats')
 
 

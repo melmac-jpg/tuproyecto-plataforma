@@ -1,10 +1,14 @@
 %innpulsa-page2{
   #text-how-do{
-    font-family: 'Montserrat Medium';
-    color: #002E5B;
-    font-weight: bold;
-    font-size: 50px;
-    margin: 40px 0px 0px 0px;
+    font-family: 'Montserrat Regular';
+    color: #FF0000;
+    font-size: 18px;
+    line-height: 33px;
+    width: 50%;
+    display: block;
+    margin: auto;
+    padding: 20px 0px;
+    font-weight: 400;
   }
   #benefits-programs-title{
     font-family: 'Montserrat Medium';
@@ -31,6 +35,7 @@
     font-size: 10px;
   }
   #container-tabs{
+    background: #383838;
     ul{
       overflow: hidden;
       li {
@@ -72,120 +77,94 @@
             font-size:18px;
             margin-top: 50px;
           }
+           @media #{$xxlarge_only}{ 
+            margin-top: 160px;
+          }
         }
         a{
-          display: none;
-          background-color: #DC2E38 !important;
-          width: 126px;padding: 10px;
-          font-family: 'Montserrat Regular';
-          color: white;font-weight: bold;
-          font-size: 13px;
+          background: #101010 !important;
+          opacity: 0.2;
           &:focus{
-          background-color: #0D2467 !important;
+          background-color: transparent !important;
+          opacity: 1;
          }
         }
         &:hover{
-          background: #0D2467;
-          a{
-            display: block;
-          }
+          background-color: transparent !important;
+          opacity: 1;
         }
       }
       #tb1{
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_Hero-aldea%402x.png);
-        background-size: cover;
-        height: 515px;
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/aldea.png);
+        background-size: contain;
+        background-repeat: no-repeat;
         @media #{$xlarge_only}{
-          height:500px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$medium_only}{
-          height:400px;
+          height: 110px;
+          margin-top: 30px;
         }
-        #contain-reverse1{
-          display: none;
-        }
-        &:hover{
-          background: #0D2467;
-          #contain-reverse1{
-            display: block;
-            z-index: 1000;
-          }
-        }
+        
       }
       #tb2{
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-acelera%402x.png);
-        background-size: cover;
-        height: 515px;
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/region.png);
+        background-size: contain;
+        background-repeat: no-repeat;
         @media #{$xlarge_only}{
-          height:500px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$medium_only}{
-          height:400px;
+          height: 110px;
+          margin-top: 30px;
         }
-        #contain-reverse2{
-          display: none;
-        }
-        &:hover{
-          background: #0D2467;
-          #contain-reverse2{
-            display: block;
-            z-index: 1000;
-          }
-        }
+        
       }
       #tb3{
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-empodera%402x.png);
-        background-size: cover;
-        height: 515px;
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/empodera.png);
+        background-size: contain;
+        background-repeat: no-repeat;
         @media #{$xlarge_only}{
-          height:500px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$medium_only}{
-          height:400px;
+          height: 110px;
+          margin-top: 30px;
         }
-        #contain-reverse3{
-          display: none;
-        }
-        &:hover{
-          background: #0D2467;
-          #contain-reverse3{
-            display: block;
-            z-index: 1000;
-          }
-        }
+        
       }
       #tb4{
-        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-atipicos%402x.png);
-        background-size: cover;
-        height: 515px;
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/atipicos.png);
+        background-size: contain;
+        background-repeat: no-repeat;
         @media #{$xlarge_only}{
-          height:500px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$xxlarge_only}{
-          height:650px;
+          height: 110px;
+          margin-top: 30px;
         }
         @media #{$medium_only}{
-          height:400px;
+          height: 110px;
+          margin-top: 30px;
         }
-        #contain-reverse4{
-          display: none;
-        }
-        &:hover{
-          background: #0D2467;
-          #contain-reverse4{
-            display: block;
-            z-index: 1000;
-          }
-        }
+        
       }
     }
   }
@@ -336,6 +315,11 @@
         }
         @media #{$xlarge-only} {
           height: 655px;
+        }
+        @media #{$xxlarge-only} {
+          height: 730px;
+          top: -150px;
+          background-position: unset;
         }
       }
     }

@@ -1,18 +1,9 @@
 %innpulsa-stats {
   #innpulsa-stats {
     // background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/innpulsa/landing-octubre-2018/stats/stats-bg.png');
-    padding-top: rem-calc(80);
     background-color: #EBEBEB;
     overflow: hidden;
     position: relative;
-
-    @media #{$mobile-only}, #{$small-only} {
-      padding-top: rem-calc(30);
-    }
-
-    @media #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-      padding-top: rem-calc(50);
-    }
 
     @media #{$tablet-up} {
       &:before {
@@ -96,16 +87,12 @@
 
       #map-content-box, .map-content-box {
         padding: 10px;
-        border: 5px solid #0D2467;
         background-color: $white;
-        margin-top: 100px;
-        width: 85%;
-        @include radius(30px);
+        width: 100%;
 
         @media #{$tablet-only} {
           width: 85%;
           padding: 20px 10px;
-          @include radius(20px);
         }
 
         .region-list {
@@ -114,9 +101,9 @@
 
         .achievements-region-name {
           color: #0D2467;
-          font-weight: 900;
-          font-size: rem-calc(35);
-          font-family: 'Montserrat Bold';
+          font-weight: 500;
+          font-size: 40px;
+          font-family: 'Montserrat Medium';
           line-height: 30px;
 
           @media #{$tablet-only} {

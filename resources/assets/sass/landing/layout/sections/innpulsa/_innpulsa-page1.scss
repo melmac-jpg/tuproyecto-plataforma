@@ -54,9 +54,158 @@
       }
     }
   }
+  #container-tabs{
+    background: #383838;
+    ul{
+      overflow: hidden;
+      li {
+        .container-items{
+          height:150px;
+          padding:30px;
+          @media  #{$medium_only}{
+            height: 140px;
+          }
+          @media #{$tablet-only}{
+            height: 180px;
+          }
+          @media #{$mobile-only}{
+            height: 200px;
+          }
+        }
+        .container-items2{
+          height:150px;
+          padding: 50px 30px;
+          @media  #{$medium_only}{
+            height: 140px;
+          }
+          @media #{$tablet-only}{
+            height: 140px;
+            padding: 30px 0px;
+          }
+        }
+        p{
+          font-family:'Montserrat Medium';
+          font-size:18px;
+          height:110px;
+          color: white;
+          margin-top: 100px;
+          @media #{$medium_only}{
+            font-size:15px;
+            margin-top: 50px;
+          }
+          @media #{$tablet_only}{
+            font-size:18px;
+            margin-top: 50px;
+          }
+           @media #{$xxlarge_only}{ 
+            margin-top: 160px;
+          }
+        }
+        a{
+          background: #101010 !important;
+          opacity: 0.2;
+          &:focus{
+          background-color: transparent !important;
+          opacity: 1;
+         }
+        }
+        &:hover{
+          background-color: transparent !important;
+          opacity: 1;
+        }
+      }
+      #tb1{
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/aldea.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        @media #{$xlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$xxlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$medium_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        
+      }
+      #tb2{
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/region.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        @media #{$xlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$xxlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$medium_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        
+      }
+      #tb3{
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/empodera.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        @media #{$xlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$xxlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$medium_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        
+      }
+      #tb4{
+        background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/atipicos.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        @media #{$xlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$xxlarge_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        @media #{$medium_only}{
+          height: 110px;
+          margin-top: 30px;
+        }
+        
+      }
+    }
+  }
   #section1-new-design{
     overflow: hidden;
     transform: translateY(-15px);
+      @media #{$mobile-only}{
+        height: 350px;
+      }
+      @media #{$tablet-only}{
+        height: 490px;
+      }
+      @media #{$medium-only}{
+        height: 490px;
+      }
+      @media #{$large-only}{
+        height: 490px;
+      }
+      @media #{$xxlarge-only}{
+        height: 490px;
+      }
     .row{
       .slick-slider1-innpulsa-landing2020{
         .div{
