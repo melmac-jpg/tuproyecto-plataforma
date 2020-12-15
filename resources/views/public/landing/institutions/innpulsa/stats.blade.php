@@ -43,16 +43,25 @@
     </div>
 	-}}
 	{{-- map --}}
-	<div id="innpulsa-achievements" class="section-land block-vpadding-both">
-		<div class="row ">
-			<div class="small-7 columns">
-				<div id="innpulsa-colombia-map" class="innpulsa-colombia-map-box">
-					{{-- map render --}}
-				</div>
+	<div id="innpulsa-achievements" class="section-land no-padding" style="background:#fbfbfb;">
+		<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+		<div class="row" style="background:white;transform: translateY(-6px);">
+			<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
+				<img class="center-block" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/IMG1.png" alt="">
 			</div>
-			<div class="small-5 columns">
+			<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
+				<img class="center-block" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/IMG2.png" alt="">
+			</div>
+		</div>
+		<div class="row" style="background:white;transform: translateY(-6px);">
+			<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
 				<div id="map-content-box" class="map-content-box">
 					{{-- department info render --}}
+				</div>
+			</div>
+			<div class="small-12 tablet-10 medium-6 small-offset-0 tablet-offset-1 medium-offset-0 columns no-padding">
+				<div id="innpulsa-colombia-map" class="innpulsa-colombia-map-box" style="background:#0C216A;">
+					{{-- map render --}}
 				</div>
 			</div>
 		</div>
@@ -61,37 +70,51 @@
 	{{-- javascript template --}}
 	<script type="text/template" id="department-map-tpl">
 
-		<ul class="inline-list-grid align-center region-list">
+		<ul style="list-style:none;">
+			<li>
+				<img src="<%- imgdep %>"  style="padding-left:80px;" 
+												alt="">
+			</li>
+		</ul>
+		
+		<ul class="" style="list-style:none;padding-left:80px;">
 			<li class="has-image">
-				<i class="mdi mdi-map-marker region-map-marker"></i>
+				<h3 style="font-family: 'Montserrat Bold';
+				color: #FF0000;
+				font-size: 14px;
+				letter-spacing: 6px;
+				margin-top: 20px;
+				line-height: 30px;">BENEFICIOS DEL PROGRAMA EN:</h3><br>
 			</li>
 			<li>
 				<h4 class="achievements-region-name"><%- region %></h4>
 			</li>
-		</ul>
-
-
-		<ul class="inline-list-grid align-top map-content-first-list">
+			<li>
+				<h5 class="benefited-companies-number" style="font-family: 'Montserrat Regular';
+				font-size: 30px;
+				color: #0C216A;
+				margin-top: 55px;"><%- benefitedCompanies %></h5>
+			</li>
+			<li>
+				<p class="benefited-companies-text" style="font-family: 'Montserrat Medium';
+				font-size: 18px;
+				color: #888888;
+				width: 240px;">Empresas beneficiadas en el Departamento</p>
+			</li>
 			<li class="has-image">
-				<i class="mdi mdi-city region-icon"></i>
+				<h5 class="benefited-projects-number" style="font-family: 'Montserrat Regular';
+				font-size: 30px;
+				color: #0C216A;
+				margin-top: 55px;"><%- benefitedProjects %></h5>
 			</li>
 			<li>
-				<h5 class="benefited-companies-number"><%- benefitedCompanies %></h5>
-			</li>
-			<li>
-				<p class="benefited-companies-text">Empresas beneficiadas</p>
+				<p class="benefited-projects-text" style="font-family: 'Montserrat Medium';
+				font-size: 18px;
+				color: #888888;
+				width: 240px;">Recursos invertidos en Emprendimiento</p>
 			</li>
 		</ul>
 
-		<ul class="inline-list-grid align-top map-content-second-list">
-			<li class="has-image">
-				<i class="mdi mdi-coin region-icon"></i>
-			</li>
-			<li>
-				<h5 class="benefited-projects-number"><%- benefitedProjects %></h5>
-				<p class="benefited-projects-text">Recursos invertidos</p>
-			</li>
-		</ul>
 	</script>
 </section>
 

@@ -31,52 +31,35 @@
 
 			{{-- tabs con imagenes --}}
 			<div class="rows" id="container-tabs">
-				<ul class="tabs" data-tab>
-					<li class="small-3 tablet-6 medium-3 columns tab-title active" role="presentation" id="tb1">
-						<div id="contain-reverse1">
-							<div class="container-items tablet-10 medium-12 center-block">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea%402x.png" alt="">
-							</div>
-							<p class="text-center">
-								Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.
-							</p>
-						</div>
-						<a class="text-center center-block button-know-more" href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
-					</li>
-					<li class="small-3 tablet-6 medium-3 columns tab-title" role="presentation"  id="tb2">
-						<div id="contain-reverse2">
-							<div class="container-items2 tablet-10 medium-12 center-block">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-acelera%402x.png" alt="">
-							</div>
-							<p class="text-center">
-								Habilidades gerenciales, blandas y liderazgo para acelerar tu crecimiento.
-							</p>
-						</div>
-						<a class="text-center center-block button-know-more" href="#panel2-2" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
-					</li>
-					<li class="small-3 tablet-6 medium-3 columns tab-title" role="presentation"  id="tb3">
-						<div id="contain-reverse3">
-							<div class="container-items2 tablet-10 medium-12 center-block">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-empodera%402x.png" alt="">
-							</div>
-							<p class="text-center">
-								Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.
-							</p>
-						</div>
-						<a class="text-center center-block button-know-more" href="#panel2-3" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
-					</li>
-					<li class="small-3 tablet-6 medium-3 columns tab-title" role="presentation"  id="tb4">
-						<div id="contain-reverse4">
-							<div class="container-items2 tablet-10 medium-12 center-block">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-atipicos%402x.png" alt="">
-							</div>
-							<p class="text-center">
-								Conexiones de valor para crecer de manera extraordinaria.
-							</p>
-						</div>
-						<a class="text-center center-block button-know-more" href="#panel2-4" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">Conoce más</a>
-					</li>
-				</ul>
+				<div class="large-6 large-offset-3">
+					<ul class="tabs" data-tab>
+						<li class="small-3 columns tab-title active no-padding" role="presentation">
+							<a class="text-center center-block button-know-more" href="#panel2-1" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">
+								<div id="tb1">
+								</div>
+							</a>
+						</li>
+						<li class="small-3 columns tab-title no-padding" role="presentation" >
+							<a class="text-center center-block button-know-more" href="#panel2-2" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">
+								<div id="tb2">
+								</div>
+							</a>
+						</li>
+						<li class="small-3 columns tab-title no-padding" role="presentation" >
+							<a class="text-center center-block button-know-more" href="#panel2-3" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">
+								<div id="tb3">
+								</div>
+							</a>
+						</li>
+						<li class="small-3 columns tab-title no-padding" role="presentation" >
+							<a class="text-center center-block button-know-more" href="#panel2-4" role="tab" tabindex="0" aria-selected="true" aria-controls="panel2-4">
+								<div id="tb4">
+								</div>
+							</a>
+						</li>
+					</ul>
+				</div>
+				
 			</div>
 
 
@@ -87,28 +70,19 @@
 				{{-- contenedor Emprendimientos de alto impacto --}}
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-1">
+					<div class="full-width" style="background:#DD2E37;padding:40px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" style="display:block;margin:auto;" alt="">
+					</div>
 					<div class="rows">
-						<div class="container-youtube hide-for-mobile-only">
-							<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-						</div>
-						<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-						<div id="contain-img1">
-							{{-- Contenedor de imagen 1  ---}}
-							<div id="container-img1-page2" class="small-7 columns">
-
-							</div>
-							{{-- Contenedor de la informacion 1  ---}}
-							<div class="small-5 columns container-img-info-page2">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/logo-aldea-blanco%402x.png" class="center-block" alt="">
-								<h2 class="white-text text-info-page2">
-									ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de  tres etapas en las que pueden superar los obstáculos que les impiden crecer.
-								</h2>
-							</div>
-						</div>
+						
+						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+						
+						<h2 id="text-how-do" class="text-center">ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de tres etapas en las que pueden superar los obstáculos que les impiden crecer.</h2><br><br>
+						
 
 						{{-- Quienes pueden participar --}}
 
-						<div class="container-infoextra-page2 row full-width col-equal-height">
+						<div class="container-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="row">
 									<div class="small-10 small-offset-2 columns">
@@ -136,7 +110,7 @@
 
 						{{-- Beneficios del programa --}}
 
-						<div class="container2-infoextra-page2 row full-width col-equal-height">
+						<div class="container2-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="img-benefits">
 									<h2 id="benefits-programs-title" class="text-right">Beneficios <br> del programa</h2>
@@ -165,29 +139,20 @@
 				{{-- contenedor Acelera Region --}}
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-2">
+					<div class="full-width" style="background:#DD2E37;padding:40px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" style="display:block;margin:auto;" alt="">
+					</div>
 					<div class="rows">
-						<div class="container-youtube hide-for-mobile-only">
-							<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-						</div>
-						<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-						<div id="contain-img2">
-							{{-- Contenedor de imagen 1  ---}}
-							<div id="container-img2-page2" class="small-7 columns">
-
-							</div>
-							{{-- Contenedor de la informacion 1  ---}}
-							<div class="small-5 columns container-img-info-page2">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" class="center-block" alt="">
-								<h2 class="white-text text-info-page2">
-									Es el programa que busca acelerar el crecimiento de emprendimientos
-									innovadores en etapa temprana en las regiones de Colombia. Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.
-								</h2>
-							</div>
-						</div>
+						
+						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+						
+						<h2 id="text-how-do" class="text-center">ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de tres etapas en las que pueden superar los obstáculos que les impiden crecer.</h2><br><br>
+						
+					
 
 						{{-- Quienes pueden participar --}}
 
-						<div class="container-infoextra-page2 row full-width col-equal-height">
+						<div class="container-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="row">
 									<div class="small-10 small-offset-2 columns">
@@ -217,7 +182,7 @@
 
 						{{-- Beneficios del programa --}}
 
-						<div class="container2-infoextra-page2 row full-width col-equal-height">
+						<div class="container2-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="img-benefits">
 									<h2 id="benefits-programs-title" class="text-right">Beneficios <br> del programa</h2>
@@ -246,33 +211,21 @@
 				{{-- contenedor Empodera --}}
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-3">
+					<div class="full-width" style="background:#DD2E37;padding:40px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" style="display:block;margin:auto;" alt="">
+					</div>
 					<div class="rows">
 
-						{{-- Video en youtube --}}
 
-
-						<div class="container-youtube hide-for-mobile-only">
-							<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-						</div>
-						<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-						<div id="contain-img3">
-							{{-- Contenedor de imagen 1  ---}}
-							<div id="container-img3-page2" class="small-7 columns">
-
-							</div>
-							{{-- Contenedor de la informacion 1  ---}}
-							<div class="small-5 columns container-img-info-page2">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" class="center-block" alt="">
-								<h2 class="white-text text-info-page2">
-									Potenciamos emprendimientos innovadores, con equipos heterogéneos , a través de contenidos en liderazgo, finanzas, estrategia comercial y negociación, que permitirán elevar el potencial directivo de las mujeres en las empresas.
-								</h2>
-							</div>
-						</div>
+						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+						<h2 id="text-how-do" class="text-center">ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de tres etapas en las que pueden superar los obstáculos que les impiden crecer.</h2><br><br>
+						
+						
 
 						{{-- Quienes pueden participar --}}
 
 
-						<div class="container-infoextra-page2 row full-width col-equal-height">
+						<div class="container-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="row">
 									<div class="small-10 small-offset-2 columns">
@@ -310,7 +263,7 @@
 						{{-- Beneficios del programa --}}
 
 
-						<div class="container2-infoextra-page2 row full-width col-equal-height">
+						<div class="container2-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="img-benefits">
 									<h2 id="benefits-programs-title" class="text-right">Beneficios <br> del programa</h2>
@@ -344,30 +297,18 @@
 				{{-- contenedor Atipicos --}}
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-4">
+					<div class="full-width" style="background:#DD2E37;padding:40px;">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" style="display:block;margin:auto;" alt="">
+					</div>
 					<div class="rows">
-
-
-						<div class="container-youtube hide-for-mobile-only">
-							<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-						</div>
-						<h2 id="text-how-do" class="text-center">¿Cómo lo hacemos?</h2><br><br>
-						<div id="contain-img4">
-							{{-- Contenedor de imagen 1  ---}}
-							<div id="container-img4-page2" class="small-7 columns">
-
-							</div>
-							{{-- Contenedor de la informacion 1  ---}}
-							<div class="small-5 columns container-img-info-page2">
-								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" class="center-block" alt="">
-								<h2 class="white-text text-info-page2">
-									Comunidad que genera conexiones y conocimiento para apalancar el crecimiento de los emprendedores innovadores en Colombia. La puerta a las conexiones y la colaboración.
-								</h2>
-							</div>
-						</div>
+						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+						<h2 id="text-how-do" class="text-center">ALDEA busca el crecimiento de emprendedores para que se conviertan en los grandes empresarios de Colombia por medio de tres etapas en las que pueden superar los obstáculos que les impiden crecer.</h2><br><br>
+						
+						
 
 						{{-- Quienes pueden participar --}}
 
-						<div class="container-infoextra-page2 row full-width col-equal-height">
+						<div class="container-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="row">
 									<div class="small-10 small-offset-2 columns">
@@ -402,7 +343,7 @@
 						{{-- Beneficios del programa --}}
 
 
-						<div class="container2-infoextra-page2 row full-width col-equal-height">
+						<div class="container2-infoextra-page2 row col-equal-height" style="background:white;">
 							<div class="small-6 columns">
 								<div class="img-benefits">
 									<h2 id="benefits-programs-title" class="text-right">Beneficios <br> del programa</h2>
@@ -431,7 +372,10 @@
 					</div>
 				</section>
 			</div>
-			<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
+			<div class="full-width" style="background: #0C216A;padding:10px;">
+				<button class="center-block radius btn-postulate"><a href="{{ URL::route('convocatoria.index') }}">!POSTÚLATE AHORA!</a></button>
+			</div>
+			
 		</div>
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
