@@ -539,9 +539,11 @@
 												<i class="mdi mdi-vote  vcenter mdi-21 gutter-right  gray-base-text"></i>
 												<em><%- contador_votos %></em>
 											</span>
-											<div class="text-left">
-												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar </button>
-											</div>
+											@if (Carbon\Carbon::now()->format('Y-m-d') <= App\RegistroSesion::getCierreVotation())
+												<div class="text-left">
+													<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar </button>
+												</div>
+											@endif
 										</li>
 									@endif
 									<li class="no-wrap">

@@ -70,6 +70,7 @@ class RegistroSesion extends Model {
         Session::put('_google_analytics', $institution->google_analytics);
 		Session::put('_login_social', $institution->login_social);
 		Session::put('_votacion_entidad', $institution->votacion_entidades);
+		Session::put('_fecha_cierre_votaciones', $institution->fecha_cierre_votaciones);
 
 		if ($type_payment instanceof TipoPagoInstitucion) {
 			Session::put('_inst_coin', $type_payment->coin);
@@ -126,6 +127,10 @@ class RegistroSesion extends Model {
 
 	public static function getVotation() {
 		return Session::get( '_votacion_entidad', Cookie::get('_votacion_entidad') );
+	}
+
+	public static function getCierreVotation() {
+		return Session::get( '_fecha_cierre_votaciones', Cookie::get('_fecha_cierre_votaciones') );
 	}
 
 	public static function getValidateIdentification() {
