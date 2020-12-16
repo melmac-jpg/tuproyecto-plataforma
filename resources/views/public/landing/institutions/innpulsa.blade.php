@@ -18,38 +18,58 @@
 		{{-- banner  --}}
 
 		
-			<figure class="slick-slider-terpel">
+			<figure class="slick-slider-terpel" style="margin:0;overflow:hidden;">
 				<div class="wrap-img-slider">
 
-			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/carousel-main1.png);height:600px;background-size:cover;    padding: 160px 0px;">
-						<h4 class="text-center" style="font-family: 'Montserrat Regular';
-						color: white;
-						font-size: 40px;
-						width: 60%;
-						display: block;
-						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+					<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/carousel-main1.png);height:600px;background-size:cover;">
+						<div class="full-width" style="height:700px;background:rgba(0,0,0,0.4);">
+							<h4 class="text-center" style="font-family: 'Montserrat Regular';
+							color: white;
+							font-size: 40px;
+							width: 60%;
+							display: block;
+							margin: auto;
+							padding: 380px 0px;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+						</div>
+						
+					</div>
+					
+					
+				</div>
+				<div class="wrap-img-slider">
+					
+					<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);height:600px;background-size:cover;">
+						<div class="full-width" style="height:700px;background:rgba(0,0,0,0.4);">
+							<h4 class="text-center" style="font-family: 'Montserrat Regular';
+							color: #FFD535;
+							font-size: 40px;
+							width: 60%;
+							display: block;
+							margin: auto;
+							padding: 100px 0px;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+						</div>
+						
+					</div>
+					<div>
+
 					</div>
 				</div>
 				<div class="wrap-img-slider">
 					
-			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);height:600px;background-size:cover;    padding: 160px 0px;">
-						<h4 class="text-center" style="font-family: 'Montserrat Regular';
-						color: #FFD535;
-						font-size: 40px;
-						width: 60%;
-						display: block;
-						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+					<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa3.png);height:600px;background-size:cover;">
+						<div class="full-width" style="height:700px;background:rgba(0,0,0,0.4);">
+							<h4 class="text-center" style="font-family: 'Montserrat Regular';
+							color: #fff;
+							font-size: 40px;
+							width: 60%;
+							display: block;
+							margin: auto;
+							padding: 190px 0px;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+						</div>
+						
 					</div>
-				</div>
-				<div class="wrap-img-slider">
-					
-			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);height:600px;background-size:cover;    padding: 160px 0px;">
-						<h4 class="text-center" style="font-family: 'Montserrat Regular';
-						color: #FFD535;
-						font-size: 40px;
-						width: 60%;
-						display: block;
-						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+					<div>
+
 					</div>
 				</div>
 				
@@ -124,6 +144,28 @@
 					<div class="large-6 columns" style="background: #383838;height:100px;">
 						
 					</div>
+					<div class="row full-width" style="background:#000000;">
+						<div class="small-3 columns no-padding">
+							<a href="pagina/programas">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_Hero-aldea%402x.png" class="full-width" alt="">
+							</a> 
+						</div>
+						<div class="small-3 columns no-padding">
+							<a href="pagina/programas">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-acelera%402x.png" class="full-width" alt="">
+							</a> 
+						</div>
+						<div class="small-3 columns no-padding">
+							<a href="pagina/programas">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-empodera%402x.png" class="full-width" alt="">
+							</a> 
+						</div>
+						<div class="small-3 columns no-padding">
+							<a href="pagina/programas">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-atipicos%402x.png" class="full-width" alt="">
+							</a> 
+						</div>
+					</div>
 				  </div>
 				</div>
 				<div class="content no-padding" id="panel2">
@@ -137,7 +179,20 @@
 							font-size: 15px;
 							margin-top: 40px;" class="text-center">EMPRENDIMIENTO PARA TODOS</h4>
 						</div>
-					  </div>
+						<div class="row full-width" style="background:#000000;">
+							<div class="small-8 small-offset-2">
+								<div class="small-4 columns no-padding">
+									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/AFEP.png" class="full-width" alt="">
+								</div>
+								<div class="small-4 columns no-padding">
+									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/ModaInn.png" class="full-width" alt="">
+								</div>
+								<div class="small-4 columns no-padding">
+									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/nucleoE.png" class="full-width" alt="">
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
 			  </div>
 			
