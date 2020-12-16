@@ -22,7 +22,7 @@
 				<div class="wrap-img-slider">
 
 			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/carousel-main1.png);height:600px;background-size:cover;    padding: 160px 0px;">
-						<h4 class="text-center" style="    font-family: 'Montserrat Regular';
+						<h4 class="text-center" style="font-family: 'Montserrat Regular';
 						color: white;
 						font-size: 40px;
 						width: 60%;
@@ -67,26 +67,80 @@
 
 		
 		<div class="rows">
-			<div class="large-6 columns">
-				<ul class="accordion" data-accordion>
-					<li class="accordion-navigation">
-					  <a href="#panel1a">Accordion 1</a>
-					  <div id="panel1a" class="content full-width">
-						Panel 1. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+			<ul class="tabs" data-tab style="list-style: none;">
+				<li class="tab-titles small-6 columns no-padding">
+					<a href="#panel1">
+						<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/Optimizada+Alto+Impacto.jpg);
+									height: 350px;
+									background-size: cover;
+									padding: 50px;" class="text-right">
+							<h5 style="font-family: 'Montserrat Regular';
+										font-size: 12px;
+										letter-spacing: 4px;
+										color: white;">EMPRENDIMIENTO DE</h5>
+							<h2 style="font-family: 'Montserrat Regular';
+										font-size: 35px;
+										color: white;
+										margin: 15px 0px;">ALTO IMPACTO</h2>
+							<small style="font-size: 13px;
+										font-family: 'Montserrat Regular';
+										color: white;">Potenciamos el crecimiento de emprendedores innovadores <br> y sus entornos, fortaleciendo las capacidades de <br> aceleración en las regiones de Colombia.</small><br>
+										<i class="mdi mdi-arrow-left white-text mdi-18px"></i>
+						</div>
+					</a>
+				</li>
+				<li class="tab-titles small-6 columns no-padding">
+					<a href="#panel2">
+						<div style="background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/Optimizada-Social.jpg);
+									height: 350px;
+									background-repeat: no-repeat;
+									background-size: cover;
+									padding: 50px;" class="text-left">
+							<h5 style="font-family: 'Montserrat Regular';
+										font-size: 12px;
+										letter-spacing: 4px;
+										color: white;">EMPRENDIMIENTO DE</h5>
+							<h2 style="font-family: 'Montserrat Regular';
+										font-size: 35px;
+										color: white;
+										margin: 15px 0px;">SOCIAL</h2>
+							<small style="font-size: 13px;
+										font-family: 'Montserrat Regular';
+										color: white;">Contribuimos a la sostenibilidad y sofisticación de <br> emprendimientos para la población vulnerable, aportando al <br> desarrollo social y económico del país.</small><br>
+										<i class="mdi mdi-arrow-right white-text mdi-18px"></i>		
+						</div>
+					</a>
+				</li>
+			  </ul>
+			<div class="tabs-content" style="margin:0;">
+				<div class="content no-padding" id="panel1">
+				  <div class="rows">
+					<div class="large-6 columns" style="background: #222222;height:100px;">
+						<h4 style="font-family: 'Montserrat Regular';
+						color: #FFD535;
+						font-size: 15px;
+						margin-top: 40px;" class="text-center">PROGRAMAS DE CONVOCATORIA ABIERTA O CERRADA:</h4>
+					</div>
+					<div class="large-6 columns" style="background: #383838;height:100px;">
+						
+					</div>
+				  </div>
+				</div>
+				<div class="content no-padding" id="panel2">
+					<div class="rows">
+						<div class="large-6 columns" style="background: #383838;height:100px;">
+							
+						</div>
+						<div class="large-6 columns" style="background: #222222;height:100px;">
+							<h4 style="font-family: 'Montserrat Regular';
+							color: #FFD535;
+							font-size: 15px;
+							margin-top: 40px;" class="text-center">EMPRENDIMIENTO PARA TODOS</h4>
+						</div>
 					  </div>
-					</li>
-				</ul>
-			</div>
-			<div class="large-6 columns">
-				<ul class="accordion" data-accordion>
-					<li class="accordion-navigation">
-					  <a href="#panel2a">Accordion 1</a>
-					  <div id="panel2a" class="content">
-						Panel 1. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-					  </div>
-					</li>
-				</ul>
-			</div>
+				</div>
+			  </div>
+			
 		</div>
 		
 
@@ -94,35 +148,43 @@
 		{{-- seccion2  --}}
 
 
-		<div id="section2-new-design" class="small-12">
-			<div class="row">
+		<div id="section2-new-design" class="row full-width">
+			
 				
-					<div class="small-4 column">
+					<div class="small-4 column no-padding">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/img-main.png"alt="">
 					</div>
-					<div class="small-8 column">
-						<h3>¡Bienvenidos al siguiente nivel!</h3>
+					<div class="small-8 column" style="padding: 80px 50px;">
+						<h3 style="font-family: 'Montserrat Light';
+						font-size: 53px;
+						color: #0C216A;
+						width: 400px;">¡Bienvenidos al siguiente nivel!</h3>
+						<hr style="width: 115px;
+						border: 2px solid #FFD535;">
 						<br>
-						<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
-						<br>
-						<div class="row hide-for-mobile-only" id="bottom-details">
-							<div class="small-2 columns">
-								<i class="mdi mdi-plus mdi-36px"></i>
-							</div>
-							<div class="small-10 columns">
-								<hr>
-							</div>
-						</div>
+						<p style="font-family: 'Montserrat Regular';
+						font-size: 13px;
+						width: 500px;">Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
+						<p style="font-family: 'Montserrat Regular';
+						font-size: 13px;
+						width: 500px;
+						color:#0C216A;">Encuentra esta y otras herramientas en <br> www.youtube.com/innpulsacolombia</p>
+						<hr style="width:100px;">
 					</div>
 		
-			</div>
+			
 		</div>
 
 
 
 
-		<div id="section4-new-design" class="small-12">
-			<div class="row">
+		<div id="section4-new-design">
+			<div class="row" style="margin-bottom: 90px;">
+				<h4 class="text-center" style="    font-family: 'Montserrat Light';
+				font-size: 40px;
+				font-weight: 400;
+				color: #B4B4B4;
+				margin: 30px">Nuestros emprendedores</h4>
 				<div class="small-8 small-offset-2">
 					<figure class="slick-slider2-innpulsa-landing2020">
 						<div class="">
