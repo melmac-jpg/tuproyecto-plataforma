@@ -48,11 +48,11 @@
 									<a href="#" id="hamburger"><i class="mdi mdi-menu" style="color: white;font-size: 30px;"></i></a>
 									<ul class="dropdown center-block" style="background: transparent;">
 										<div id="contenedor" style="width: 330px;display: block;margin: auto;height: 400px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;margin: -6px -135px;">
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Inicio</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'programas'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Convocatorias</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nosotros</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'impacto'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
-											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Contacto</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Inicio</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'programas'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Convocatorias</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Nosotros</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'impacto'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Nuestro impacto</a></li>
+											<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Contacto</a></li>
 										</div>
 									</ul>
 								</li>
@@ -80,11 +80,11 @@
 					<!-- Right Nav Section -->
 					<ul class="right">
 						<div id="contenedor" class="full-width" style="display: block;margin: auto;height: 400px;z-index: 1000;background: #0D2467;opacity: 0.8;overflow: hidden;">
-							<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Inicio</a></li>
-							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'programas'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Convocatorias</a></li>
-							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nosotros</a></li>
-							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'impacto'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Nuestro impacto</a></li>
-							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">Contacto</a></li>
+							<li class="text-center" style="list-style: none;padding: 10px;"><a href="" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Inicio</a></li>
+							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'programas'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Convocatorias</a></li>
+							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'locosemprendimiento'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Nosotros</a></li>
+							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'impacto'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Nuestro impacto</a></li>
+							<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(route('landingpage', ['category' => 'pagina', 'slug' => 'grandesarboles'])); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;text-transform:capitalize;">Contacto</a></li>
 						<?php if(Auth::guest()): ?>
 						<li class="text-center" style="list-style: none;padding: 10px;"><a href="<?php echo e(URL::route('login')); ?>" style="color: #FFD535;font-family: 'Montserrat Medium';font-weight: bold;font-size: 12px;">INICIAR SESION <i class="mdi mdi-login"></i> </a></li>
 						<?php else: ?>

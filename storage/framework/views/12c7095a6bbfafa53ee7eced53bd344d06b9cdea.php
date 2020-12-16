@@ -16,75 +16,90 @@
 
 		
 
+		
+			<figure class="slick-slider-terpel">
+				<div class="wrap-img-slider">
 
-		<div id="header-new-design" class="rows">
-			<div id="gradient-header-new-design">
-				<div class="row">
-					<div class="small-6 show-for-medium-up">
-						<h4 class="title-main">Fortalecemos a los emprendedores de <strong>alto impacto</strong> en Colombia</h4>
-
-						<button class="left radius btn-postulate"><a href="<?php echo e(URL::route('convocatoria.index')); ?>">!POSTÚLATE AHORA!</a></button>
-
-					</div>
-					<div class="small-6 show-for-mobile-only">
-						<h4 class="title-main">Fortalecemos a los emprendedores de <strong>alto impacto</strong> en Colombia</h4>
-
-						<button class="left radius btn-postulate"><a href="<?php echo e(URL::route('convocatoria.index')); ?>">!POSTÚLATE AHORA!</a></button>
-
+			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/carousel-main1.png);height:600px;background-size:cover;    padding: 160px 0px;">
+						<h4 class="text-center" style="    font-family: 'Montserrat Regular';
+						color: white;
+						font-size: 40px;
+						width: 60%;
+						display: block;
+						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
 					</div>
 				</div>
-			</div>
-		</div>
-
-
+				<div class="wrap-img-slider">
+					
+			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);height:600px;background-size:cover;    padding: 160px 0px;">
+						<h4 class="text-center" style="font-family: 'Montserrat Regular';
+						color: #FFD535;
+						font-size: 40px;
+						width: 60%;
+						display: block;
+						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+					</div>
+				</div>
+				<div class="wrap-img-slider">
+					
+			<div class="slider-img full-width" style="background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);height:600px;background-size:cover;    padding: 160px 0px;">
+						<h4 class="text-center" style="font-family: 'Montserrat Regular';
+						color: #FFD535;
+						font-size: 40px;
+						width: 60%;
+						display: block;
+						margin: auto;">Creemos en el poder del emprendimiento para potenciar el crecimiento de Colombia</h4>
+					</div>
+				</div>
+				
+			</figure>
 		
 
-
-		<div id="section1-new-design" class="row">
-			<div class="row">
-				<div class="large-8 large-offset-2 tablet-10 tablet-offset-1 small-8 small-offset-2">
-					<figure class="slick-slider1-innpulsa-landing2020">
-						<div class="div">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x+(3).png" class="full-width" alt="">
-							<div class="panel-body mobile-12 tablet-6 large-8 columns right target-slider">
-								<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
-								<a class="left"><i class="mdi mdi-plus mdi-36px"></i> CONOCE MÁS</a>
-							</div>
-						</div>
-						<div class="div">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x+(2).png" class="full-width" alt="">
-							<div class="panel-body mobile-12 tablet-6 large-8 columns right target-slider">
-								<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
-								<a class="left"></i> CONOCE MÁS</a>
-							</div>
-						</div>
-						<div class="div">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x.png" class="full-width" alt="">
-							<div class="panel-body mobile-12 tablet-6 large-8 columns right target-slider">
-								<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
-								<a class="left"><i class="mdi mdi-plus mdi-36px"></i> CONOCE MÁS</a>
-							</div>
-						</div>
-						<div class="div">
-							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Innpulsa+final-14%402x+(1).png" class="full-width" alt="">
-							<div class="panel-body mobile-12 tablet-6 large-8 columns right target-slider">
-								<p>Conexiones de valor para crecer de manera extraordinaria.</p>
-								<a class="left"><i class="mdi mdi-plus mdi-36px"></i> CONOCE MÁS</a>
-							</div>
-						</div>
-					</figure>
-				</div>
-			</div>
+		<div class="row" style="padding:50px;">
+			<h3 style="font-family: 'Montserrat Regular';
+			color: #0C216A;
+			width: 60%;
+			line-height:2;
+			display: block;
+			margin: auto;" class="text-center">Seleccione un tipo de emprendimiento y conozca todo lo que podemos hacer por usted:</h3>
 		</div>
 
+		
+		<div class="rows">
+			<div class="large-6 columns">
+				<ul class="accordion" data-accordion>
+					<li class="accordion-navigation">
+					  <a href="#panel1a">Accordion 1</a>
+					  <div id="panel1a" class="content full-width">
+						Panel 1. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+					  </div>
+					</li>
+				</ul>
+			</div>
+			<div class="large-6 columns">
+				<ul class="accordion" data-accordion>
+					<li class="accordion-navigation">
+					  <a href="#panel2a">Accordion 1</a>
+					  <div id="panel2a" class="content">
+						Panel 1. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+					  </div>
+					</li>
+				</ul>
+			</div>
+		</div>
+		
 
+		
 		
 
 
 		<div id="section2-new-design" class="small-12">
 			<div class="row">
-				<div class="small-8 small-offset-2 tablet-10 tablet-offset-1 large-8 large-offset-2" id="container-section2-main-page">
-					<div class="small-5 columns">
+				
+					<div class="small-4 column">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/img-main.png"alt="">
+					</div>
+					<div class="small-8 column">
 						<h3>¡Bienvenidos al siguiente nivel!</h3>
 						<br>
 						<p>Herramientas clave para potenciar tu modelo de negocio y desarrollar un plan de crecimiento ganador.</p>
@@ -98,26 +113,11 @@
 							</div>
 						</div>
 					</div>
-					<div class="small-7 columns">
-						<iframe class="full-width" height="250" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
-						<div class="row show-for-mobile-only" id="bottom-details">
-							<div class="small-2 columns">
-								<i class="mdi mdi-plus mdi-36px"></i>
-							</div>
-							<div class="small-10 columns">
-								<hr>
-							</div>
-						</div>
-					</div>
-				</div>
+		
 			</div>
 		</div>
 
 
-
-		<div class="full-width" id="section3-new-design">
-			<h2 class="text-center">Nuestros emprendedores</h2>
-		</div>
 
 
 		<div id="section4-new-design" class="small-12">
@@ -144,11 +144,8 @@
 	</div>
 
 	
-	<footer class="footer" id="footer-land">
-		
-		<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-		
-	</footer>
+	<?php echo $__env->make('public.landing.institutions.innpulsa.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
 </div>
 <?php $__env->stopSection(); ?>
 
