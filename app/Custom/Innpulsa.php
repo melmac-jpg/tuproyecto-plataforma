@@ -1894,7 +1894,7 @@ class Innpulsa
 			$date_response = new DateTime($date__4284->texto_respuesta_encuesta);
 			$today = new DateTime();
 			$diff__years = $today->diff($date_response);
-			if ($diff__years->y >= 1 && $diff__years->y <= 7) {
+			if ($diff__years->y <= 7) {
 				$scoring_date = 10;
 			}
 		}
@@ -3246,10 +3246,10 @@ class Innpulsa
 		switch($title) {
 			case 'laboral':
 				$query->select('pregunta_encuesta.texto_pregunta_encuesta', 'opcion_encuesta.texto_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta',
-					DB::raw(DB::raw("( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 7
+					DB::raw(DB::raw("( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER >= 7
 					THEN 1.00
 					ELSE
-						( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER > 3 AND nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER < 6
+						( CASE WHEN nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER >= 3 AND nullif(respuesta_encuesta.texto_respuesta_encuesta,'')::INTEGER <= 6
 						THEN 0.50
 						ELSE 0.0
 						END)
