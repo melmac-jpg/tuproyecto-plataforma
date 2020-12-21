@@ -112,8 +112,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div class="lado frente"> 
-                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_Hero-aldea%402x.png" class="full-width" alt="">
+                                <div id="img-announciement1" class="lado frente"> 
+                                    
                                 </div>
                         
                                 <div class="lado atras">
@@ -133,8 +133,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div class="lado frente"> 
-                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-acelera%402x.png" class="full-width" alt="">
+                                <div id="img-announciement2" class="lado frente"> 
+                                    
                                 </div>
                         
                                 <div class="lado atras">
@@ -155,12 +155,12 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div class="lado frente"> 
-                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-empodera%402x.png" class="full-width" alt="">
+                                <div id="img-announciement3" class="lado frente"> 
+                                    
                                 </div>
                         
                                 <div class="lado atras">
-                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
+                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
                                     <a href="pagina/programas">
                                         <button class="btn center-block">
@@ -171,15 +171,12 @@
                         
                             </div>
                         </div>
-                        <a href="pagina/programas">
-                            <img src="" class="full-width" alt="">
-                        </a> 
                     </div>
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div class="lado frente"> 
-                                    <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-atipicos%402x.png" class="full-width" alt="">
+                                <div id="img-announciement4" class="lado frente"> 
+                                    
                                 </div>
                         
                                 <div class="lado atras">
@@ -193,10 +190,7 @@
                                 </div>	 
                         
                             </div>
-                        </div>
-                        <a href="pagina/programas">
-                            <img src="" class="full-width" alt="">
-                        </a> 
+                        </div> 
                     </div>
                 </div>
             </div>

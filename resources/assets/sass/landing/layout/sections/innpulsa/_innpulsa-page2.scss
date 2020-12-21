@@ -216,6 +216,33 @@
         }
       }
     }
+    .background-logo-green{ 
+      background:#96D23A ;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .background-logo-blue{ 
+      background:#49B5C9;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .background-logo-yellow{ 
+      background:#F5E130;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
     .bg-fb{
       background: #fbfbfb;
     }
