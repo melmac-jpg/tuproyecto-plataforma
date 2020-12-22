@@ -149,17 +149,9 @@
         }
         .container-box-announciements{
           background:#030446;
-          height: 560px;
-          @media #{$tablet-only}{
-            height: 280px;
-          }
-          @media #{$medium-only},#{$large-only}{
-            height: 630px;
-          }
           .contenedor {
-            height: 250px;
+            height: 44vw;
             margin: auto;
-            -webkit-perspective: 700;
             @media #{$mobile-only}{
               height: 570px;
             }
@@ -174,6 +166,31 @@
             &:hover{
               transform: rotateY(180deg);
             }
+            #img-announciement1{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_Hero-aldea%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+            #img-announciement2{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-acelera%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }  
+            #img-announciement3{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-empodera%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+            #img-announciement4{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-atipicos%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+
           }
           .lado{
             position: absolute;
@@ -185,7 +202,6 @@
           
           
           .atras{
-            height: 600px;
             width: 100%;
             transform: rotateY(180deg);
             padding: 80px 30px;

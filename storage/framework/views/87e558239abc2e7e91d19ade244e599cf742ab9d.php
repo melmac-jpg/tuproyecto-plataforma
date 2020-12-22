@@ -138,8 +138,8 @@
 				
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-2">
-					<div class="full-width background-logo-red">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" alt="">
+					<div class="full-width background-logo-green">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-acelera.png" alt="">
 					</div>
 					<div class="rows bg-fb">
 						
@@ -210,8 +210,8 @@
 				
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-3">
-					<div class="full-width background-logo-red">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" alt="">
+					<div class="full-width background-logo-blue">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-empodera.png" alt="">
 					</div>
 					<div class="rows bg-fb">
 						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
@@ -291,8 +291,8 @@
 				
 
 				<section role="tabpanel" aria-hidden="false" class="content no-padding" id="panel2-4">
-					<div class="full-width background-logo-red">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" alt="">
+					<div class="full-width background-logo-yellow">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-atipicos.png" alt="">
 					</div>
 					<div class="rows bg-fb">
 						<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
