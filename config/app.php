@@ -174,7 +174,6 @@ return [
         Collective\Html\HtmlServiceProvider::class,
 		Laravel\Socialite\SocialiteServiceProvider::class,
 		Intervention\Image\ImageServiceProvider::class,
-		Jenssegers\Mongodb\MongodbServiceProvider::class,
 		Lord\Laroute\LarouteServiceProvider::class,
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
