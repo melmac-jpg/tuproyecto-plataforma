@@ -1,14 +1,19 @@
 %innpulsa-page2{
   #text-how-do{
+    background: white;
     font-family: 'Montserrat Regular';
     color: #FF0000;
     font-size: 18px;
     line-height: 33px;
-    width: 50%;
+    width: 100%;
     display: block;
     margin: auto;
-    padding: 20px 0px;
+    padding: 50px 0px;
     font-weight: 400;
+    @media #{$medium_only}{
+      line-height: 25px;
+      font-size: 15px;
+    }
   }
   #benefits-programs-title{
     font-family: 'Montserrat Medium';
@@ -23,17 +28,21 @@
       margin: 0px;
     }
   }
-  .btn-postulate{
-    z-index: 1000;
-    background: #FFD535;
-    padding: 8px 18px;
-    color: #0D2467;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    font-family: 'Montserrat Medium';
-    font-weight: bold;
-    font-size: 10px;
+  #container-button-postulate{
+    background: #0C216A;padding:10px;
+    .btn-postulate{
+      z-index: 1000;
+      background: #FFD535;
+      padding: 8px 18px;
+      color: #0D2467;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      font-family: 'Montserrat Medium';
+      font-weight: bold;
+      font-size: 10px;
+    }
   }
+  
   #container-tabs{
     background: #383838;
     ul{
@@ -98,17 +107,24 @@
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/aldea.png);
         background-size: contain;
         background-repeat: no-repeat;
+        height:10vh;
+        display: block;
+        width: 40%;
+        margin: auto;
         @media #{$xlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$xxlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$medium_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         
       }
@@ -116,17 +132,24 @@
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/region.png);
         background-size: contain;
         background-repeat: no-repeat;
+        height:10vh;
+        display: block;
+        width: 40%;
+        margin: auto;
         @media #{$xlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$xxlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$medium_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         
       }
@@ -134,17 +157,24 @@
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/empodera.png);
         background-size: contain;
         background-repeat: no-repeat;
+        height:10vh;
+        display: block;
+        width: 40%;
+        margin: auto;
         @media #{$xlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$xxlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$medium_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         
       }
@@ -152,17 +182,24 @@
         background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/atipicos.png);
         background-size: contain;
         background-repeat: no-repeat;
+        height:10vh;
+        display: block;
+        width: 40%;
+        margin: auto;
         @media #{$xlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$xxlarge_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         @media #{$medium_only}{
           height: 110px;
           margin-top: 30px;
+          width: 100%;
         }
         
       }
@@ -170,6 +207,45 @@
   }
   #container-info-tabs{
     margin: 0px;
+    .background-logo-red{ 
+      background:#DD2E37;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .background-logo-green{ 
+      background:#96D23A ;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .background-logo-blue{ 
+      background:#49B5C9;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .background-logo-yellow{ 
+      background:#F5E130;padding:40px;
+      img{
+        display:block;margin:auto;width:30%;
+        @media #{$small_only}{
+          width: 70%;
+        }
+      }
+    }
+    .bg-fb{
+      background: #fbfbfb;
+    }
     .content{
       .container-youtube{
         background: black;
@@ -200,27 +276,28 @@
       }
 
       .container-infoextra-page2{
+        background:white;
         .container-img-people{
           .img-people{
             background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/IMG_04+MASAI.png);
             height:650px;
             background-size: cover;
-            transform: translateX(15px);
             @media #{$tablet-only}{
               height: 570px;
             }
           }
         }
         .title-infofull1-page2{
-          color: #FF0000;
+          color: #0C216A;
           font-family: 'Montserrat Light';
           font-size: 30px;
           margin: 40px 0px;
+          text-transform: uppercase;
 
         }
         .text-infofull2-page2 {
           font-family: 'Montserrat Medium';
-          color: #0D2467;
+          color:#5D5D5D;
           font-size: 15px;
           padding: 0px 60px 0px 100px;
           @media #{$mobile-only} {
@@ -236,7 +313,7 @@
         }
         .text-infofull1-page2{
           font-family: 'Montserrat Medium';
-          color: #0D2467;
+          color:#5D5D5D;
           font-size: 15px;
           @media #{$mobile-only} {
             padding: 0px 40px;
@@ -248,28 +325,31 @@
         }
       }
       .container2-infoextra-page2{
-        background: #EBEBEB;
+        background:white;
         .img-benefits{
-          background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-asesoria%402x.png);
+          background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/IMG_05+EMPODERA.png);
           background-size:cover;
           background-position: center;
-          height:450px;
-          transform: translateX(-15px);
+          height:600px;
           @media #{$mobile-only} {
             transform: translateX(0px);
           }
         }
         .spacing-top-benefits{
-          margin-top: 80px;
-          @media #{$mobile-only} {
+          
             margin-top: 0px;
+          
+          .title-infofull1-page2{
+            color: #0C216A;
+            font-family: 'Montserrat Light';
+            font-size: 30px;
+            margin: 40px 0px;
+            text-transform: uppercase;
+  
           }
-          i{
-            color: #FF0000;
-          }
-          p{
+          .text-infofull1-page2{
             font-family: 'Montserrat Medium';
-            color: #0D2467;
+            color:#5D5D5D;
             font-size: 15px;
             @media #{$mobile-only} {
               padding: 0px 40px;
