@@ -2327,7 +2327,56 @@ var app = app || {};
                         ]
 
                         // pauseOnDotsHover: true
-                    }
+                    },
+                    '.slick-slider-innpulsa2020': {
+                        dots: true,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        autoplay: true,
+                        autoplaySpeed: 14000,
+                        centerMode: false,
+                        infinite: true,
+                        speed: 350,
+                        cssEase: 'ease',
+                        adaptiveHeight: false,
+                        fade:true,
+                        arrows: true,
+                        centerPadding: '0px',
+                        verticalSwiping: false,
+                        prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                        nextArrow: '<button type="button" class="slick-next">Next</button>',
+                        responsive: [
+                            // {
+                            //     breakpoint: 1440,
+                            //     settings: {
+                            //         slidesToShow: 4
+                            //     }
+                            // },
+                            // {
+                            //     breakpoint: 1200,
+                            //     settings: {
+                            //         slidesToShow: 3
+                            //     }
+                            // },
+                            // {
+                            //     breakpoint: 980,
+                            //     settings: {
+                            //         slidesToShow: 2,
+                            //         centerPadding: '0px'
+                            //     }
+                            // },
+                            {
+                                breakpoint: 640,
+                                settings: {
+                                    arrows: false
+                                }
+                            }
+                            // You can unslick at a given breakpoint now by adding:
+                            // settings: "unslick"
+                            // instead of a settings object
+                        ]
+                        // pauseOnDotsHover: true
+                    },
 
             };
 
