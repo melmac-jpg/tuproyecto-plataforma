@@ -243,7 +243,7 @@
     {{-- parrafo  --}}
 
     <div class="small-8 column" id="container-welcome">
-        <h3>¡Bienvenidos al siguiente nivel!</h3>
+        <h3>¡Herramientas para tu crecimiento!</h3>
         <hr id="hr1">
         <br>
         <p id="text-1">Herramientas clave para potenciar tu modelo de negocio y <br> desarrollar un plan de crecimiento ganador.</p>
@@ -256,7 +256,7 @@
 
 <div id="section4-new-design">
     <div class="row">
-        <h4 class="text-center">Nuestros emprendedores</h4>
+        <h4 class="text-center">Nuestros asesores</h4>
 
             {{-- Empresas --}}
 

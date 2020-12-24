@@ -94,9 +94,6 @@
 		
 	</div>
 	{{-- Footer --}}
-	<footer class="footer" id="footer-land">
-		{{-- Sitemap footer --}}
-		@include('public.landing.sitemap')
-	</footer>
+	@include('public.landing.institutions.innpulsa.footer')
 </div>
 @stop

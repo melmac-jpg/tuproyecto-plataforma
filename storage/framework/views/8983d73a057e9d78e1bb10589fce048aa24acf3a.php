@@ -93,10 +93,7 @@
 		
 	</div>
 	
-	<footer class="footer" id="footer-land">
-		
-		<?php echo $__env->make('public.landing.sitemap', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-	</footer>
+	<?php echo $__env->make('public.landing.institutions.innpulsa.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 </div>
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layout.landing.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
