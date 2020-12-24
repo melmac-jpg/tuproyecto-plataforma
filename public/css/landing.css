@@ -66335,8 +66335,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-family: 'Montserrat Light';
       font-size: 30px;
       margin: 40px 0px;
-      text-transform: uppercase;
-      font-weight: bold; }
+      text-transform: uppercase; }
     /* line 298, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-page2.scss */
     #wrapper-land.wrapper-innpulsa #main-land #container-info-tabs .content .container-infoextra-page2 .text-infofull2-page2 {
       font-family: 'Montserrat Medium';

@@ -334,9 +334,6 @@
 				</div>
 			</section>
 		</div>
-
-		
-		
 	</div>
 	
 	<?php echo $__env->make('public.landing.institutions.innpulsa.footer', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
