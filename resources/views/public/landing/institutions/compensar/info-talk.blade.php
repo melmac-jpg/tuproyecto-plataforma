@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 4 de diciembre de 2020</h5>
-                            <p class="talk-time">11:00 am a 12:30 pm</p>
+                            <h5>martes, 12 de enero de 2021</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 10 de diciembre de 2020</h5>
+                            <h5>jueves, 21 de enero de 2021</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 16 de diciembre de 2020</h5>
-                            <p class="talk-time">11:00 am a 12:30 pm</p>
+                            <h5>jueves, 28 de enero de 2021</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,12 +52,48 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 23 de diciembre de 2020</h5>
+							<h5>miércoles, 3 de febrero de 2021</h5>
 							<p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
-                </li>                
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 11 de febrero de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 18 de febrero de 2021</h5>
+							<p class="talk-time">3:30 pm a 05:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>miércoles, 24 de febrero de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
