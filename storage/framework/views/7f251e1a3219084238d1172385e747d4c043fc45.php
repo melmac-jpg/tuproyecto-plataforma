@@ -263,16 +263,10 @@
             <div class="small-8 small-offset-2">
                 <figure class="slick-slider2-innpulsa-landing2020">
                     <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+1.png" alt="">
-                    </div>
-                    <div class="">
                         <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+2.png" alt="">
                     </div>
                     <div class="">
                         <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+3.png" alt="">
-                    </div>
-                    <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+4.png" alt="">
                     </div>
                 </figure>
             </div>
