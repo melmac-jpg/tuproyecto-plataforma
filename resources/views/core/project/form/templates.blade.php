@@ -310,6 +310,21 @@
 
 </script>
 
+<script type="text/template" id="edit-project-mail-contact-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ) !!}
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<textarea name="correo_contacto" rows="4" placeholder="Ingresa un correo" class="edit-field-text-mail-contact materialize-textarea" required data-abide-validator="maxWords" data-maxlen="200"><%- typeof correo_contacto != 'undefined' ? correo_contacto : '' %></textarea>
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
+
 <script type="text/template" id="edit-project-documents-form-tpl">
 
 	{!! Form::open(array('route' => 'adjunto.usuario.index', 'data-abide' => '', 'id' => 'form-edit-project-documents')) !!}
@@ -629,6 +644,23 @@
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
 				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(biografia_usuario) && biografia_usuario.length ? biografia_usuario : '' %>  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
+</script>
+
+{{-- Info mail contact template --}}
+<script type="text/template" id="info-mail-contact-project-tpl">
+	<div class="content-mail-contact-project field-for-edit edit-field clearfix" data-edit-template="mailContact">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p class="text-mail-contact-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(correo_contacto) && correo_contacto.length ? correo_contacto : '' %>  <%= !_.isNull(correo_contacto) && !correo_contacto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un correo de contacto</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>

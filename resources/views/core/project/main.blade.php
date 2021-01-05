@@ -455,6 +455,12 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
+									<li>
+										<h6 class="dark-text bold-header">Correo de contacto</h6>
+										<div id="project-mail-contact" class="editable-item">
+											{{-- Render mail contact --}}
+										</div>
+									</li>
 									<% if( !_.isEmpty(cargo_entidad) &&  !_.isNull(cargo_entidad) ) { %>
 										<li>
 											<h6 class="dark-text bold-header">{{ transtp('entities.project.appointment') }}</h6>
