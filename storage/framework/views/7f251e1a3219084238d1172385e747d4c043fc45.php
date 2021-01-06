@@ -133,10 +133,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement2" class="lado frente"> 
-                                    
+                                <div id="img-announciement2" class="lado frente">                                    
                                 </div>
-                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -145,12 +143,9 @@
                                             conoce Mas
                                         </button>
                                     </a>
-                                </div>	 
-                        
+                                </div>
                             </div>
                         </div>
-
-                        
                     </div>
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
