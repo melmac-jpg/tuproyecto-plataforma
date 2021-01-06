@@ -112,10 +112,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement1" class="lado frente"> 
-                                    
-                                </div>
-                        
+                                <div id="img-announciement1" class="lado frente">                                    
+                                </div>                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -160,8 +158,7 @@
                                             conoce Mas
                                         </button>
                                     </a>
-                                </div>	 
-                        
+                                </div>                        
                             </div>
                         </div>
                     </div>
