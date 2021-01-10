@@ -96,7 +96,6 @@ class Subscription
 					// 	default:
 					// 		return redirect()->route('comprar.index', $request);
 					// }
-					return redirect()->route('comprar.index', $request);
 				break;
 
 				// Individual purchase
