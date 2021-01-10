@@ -29,11 +29,11 @@ class PaymentsController extends Controller
 	public function index(Request $request)
 	{
 		$data['key'] = 'pk_test_PusmBBxmdVmMBWs42wQvDa2q';
-		if($request->has('course')) {
+		//if($request->has('course')) {
 			$data['title'] = 'Programación de Android desde Cero +35 horas';
 			$data['pricing'] = '289900';
 			$data['detail'] = '1 hora de video bajo demanda';
-		}
+		//}
 
 		$user = $request->user();
 

@@ -6,7 +6,7 @@ use Closure;
 
 use Custom\Propace, Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft, App\Custom\Colabora;
 
-use App\RegistroSesion, App\Institucion;
+use App\RegistroSesion, App\Institucion, App\Pago;
 
 class Subscription
 {
@@ -61,15 +61,15 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 						break;
-						case Institucion::getInstitution('propace'):							
-		    				$response = Propace::subscription($request, $request->user());
-		    				if(!$response->success) {
-					            if ($request->ajax()) {
-					            	abort(402);
-					            }
-								return redirect()->route('precios');
-		    				}
-	    				break;
+						// case Institucion::getInstitution('propace'):							
+		    			// 	$response = Propace::subscription($request, $request->user());
+		    			// 	if(!$response->success) {
+					    //         if ($request->ajax()) {
+					    //         	abort(402);
+					    //         }
+						// 		return redirect()->route('precios');
+		    			// 	}
+	    				// break;
 	    				default:
 							return redirect()->route('precios');
 						
@@ -79,6 +79,24 @@ class Subscription
 				// Subscription
 				case Institucion::getTypeMembership('subscription'):
 					return redirect()->route('comprar.index');
+				break;
+
+				// Purchase
+				case Institucion::getTypeMembership('purchase'):
+					// switch ($institucion->codigo_institucion) {
+					// 	case Institucion::getInstitution('propace'):							
+					// 		$response = Pago::validatePayment($request, $request->user());
+		    		// 		if(!$response->success) {
+					//             if ($request->ajax()) {
+					//             	abort(402);
+					//             }
+					// 			return redirect()->route('comprar.index', $request);
+		    		// 		}
+					// 	break;
+					// 	default:
+					// 		return redirect()->route('comprar.index', $request);
+					// }
+					return redirect()->route('comprar.index', $request);
 				break;
 
 				// Individual purchase
