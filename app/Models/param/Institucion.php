@@ -90,7 +90,8 @@ class Institucion extends Model {
     	switch ($type) :
 		    case 'subscription': return 1;
 		    case 'plans': return 2;
-		    case 'purchase': return 3;
+			case 'non-plan': return 3;
+			case 'purchase': return 4;
 			default: return 'Not type identified';
 		endswitch;
     }

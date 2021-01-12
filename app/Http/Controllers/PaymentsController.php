@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Log;
 
-use App\BeneficioPlan, App\Plan;
+use App\BeneficioPlan, App\Plan, App\Curso;
 
 class PaymentsController extends Controller
 {
@@ -29,11 +29,12 @@ class PaymentsController extends Controller
 	public function index(Request $request)
 	{
 		$data['key'] = 'pk_test_PusmBBxmdVmMBWs42wQvDa2q';
-		//if($request->has('course')) {
-			$data['title'] = 'Programación de Android desde Cero +35 horas';
-			$data['pricing'] = '289900';
-			$data['detail'] = '1 hora de video bajo demanda';
-		//}
+		if(in_array($request->segment(1), ['aprende'])) {			
+			$course = Curso::getCourseUrl($request->segment(3));
+			$data['title'] = $course->nombre_curso;
+			$data['pricing'] = $course->precio_curso;
+			$data['detail'] = $course->descripcion_curso;
+		}
 
 		$user = $request->user();
 
