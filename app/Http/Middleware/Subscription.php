@@ -61,15 +61,15 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 						break;
-						// case Institucion::getInstitution('propace'):							
-		    			// 	$response = Propace::subscription($request, $request->user());
-		    			// 	if(!$response->success) {
-					    //         if ($request->ajax()) {
-					    //         	abort(402);
-					    //         }
-						// 		return redirect()->route('precios');
-		    			// 	}
-	    				// break;
+						case Institucion::getInstitution('propace'):							
+		    				$response = Propace::subscription($request, $request->user());
+		    				if(!$response->success) {
+					            if ($request->ajax()) {
+					            	abort(402);
+					            }
+								return redirect()->route('precios');
+		    				}
+	    				break;
 	    				default:
 							return redirect()->route('precios');
 						
