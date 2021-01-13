@@ -34,6 +34,10 @@ class PaymentsController extends Controller
 			$data['title'] = $course->nombre_curso;
 			$data['pricing'] = $course->precio_curso;
 			$data['detail'] = $course->descripcion_curso;
+		} else {
+			$data['title'] = "Titulo de prueba";
+			$data['pricing'] = "200000";
+			$data['detail'] = "Este es el detalle";
 		}
 
 		$user = $request->user();
