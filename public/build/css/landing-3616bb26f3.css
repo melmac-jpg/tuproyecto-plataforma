@@ -26940,92 +26940,98 @@ span.linear-span {
   max-width: 100vw !important; }
 
 /* line 11, ../../resources/assets/sass/material/base/_utilities.scss */
+.video-center {
+  width: 100% !important;
+  max-width: 100vw !important;
+  text-align: center; }
+
+/* line 17, ../../resources/assets/sass/material/base/_utilities.scss */
 .disabled {
   opacity: .8;
   pointer-events: none;
   cursor: default !important; }
 
-/* line 18, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 24, ../../resources/assets/sass/material/base/_utilities.scss */
 .as-block {
   display: block; }
 
-/* line 21, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 27, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.no-margin {
   margin: 0; }
-/* line 26, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 32, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.success {
   border-color: #5EB741; }
-/* line 29, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 35, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.alert {
   border-color: #F44336; }
-/* line 32, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 38, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.warning {
   border-color: #E2AC00; }
-/* line 35, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 41, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.info {
   border-color: #a0d3e8; }
-/* line 38, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 44, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.secondary {
   border-color: #21c1dc; }
-/* line 41, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 47, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.light-purple-blue {
   border-color: #646F93; }
-/* line 44, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 50, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.purple-blue {
   border-color: #2A3670; }
-/* line 47, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 53, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.sky-blue {
   border-color: #000000; }
-/* line 50, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 56, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-base {
   border-color: #8D8D8D; }
-/* line 53, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 59, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-light {
   border-color: #F7F7F7; }
-/* line 56, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 62, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-dark {
   border-color: #5c5c5c; }
 
-/* line 61, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 67, ../../resources/assets/sass/material/base/_utilities.scss */
 .vertical-separator {
   display: inline-block;
   vertical-align: middle;
   padding: 0 0.3125rem;
   font-size: 1.3em; }
 
-/* line 69, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 75, ../../resources/assets/sass/material/base/_utilities.scss */
 .slah-separator {
   display: inline-block;
   vertical-align: middle;
   margin: 0 0.3125rem;
   font-size: inherit; }
 
-/* line 77, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 83, ../../resources/assets/sass/material/base/_utilities.scss */
 .divider {
   border: 1px;
   overflow: hidden;
   background-color: #DDDDDD;
   padding: 0px !important; }
 
-/* line 83, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 89, ../../resources/assets/sass/material/base/_utilities.scss */
 .vdivider {
   width: 1px;
   height: 100%;
   overflow: hidden;
   background-color: #DDDDDD; }
 
-/* line 92, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 98, ../../resources/assets/sass/material/base/_utilities.scss */
 .h-hollow-top, .h-hollow-both {
   position: relative;
   border-top: 1px solid #e0e0e0; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 92, ../../resources/assets/sass/material/base/_utilities.scss */
+    /* line 98, ../../resources/assets/sass/material/base/_utilities.scss */
     .h-hollow-top, .h-hollow-both {
       margin-left: -10px;
       margin-right: -10px;
       padding-left: 10px;
       padding-right: 10px; } }
-  /* line 103, ../../resources/assets/sass/material/base/_utilities.scss */
+  /* line 109, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-top:before, .h-hollow-both:before {
     content: "";
     position: absolute;
@@ -27035,18 +27041,18 @@ hr.gray-dark {
     width: 100%;
     border-top: 1px solid #FFFFFF; }
 
-/* line 113, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 119, ../../resources/assets/sass/material/base/_utilities.scss */
 .h-hollow-bottom, .h-hollow-both {
   position: relative;
   border-bottom: 1px solid #FFFFFF; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 113, ../../resources/assets/sass/material/base/_utilities.scss */
+    /* line 119, ../../resources/assets/sass/material/base/_utilities.scss */
     .h-hollow-bottom, .h-hollow-both {
       margin-left: -10px;
       margin-right: -10px;
       padding-left: 10px;
       padding-right: 10px; } }
-  /* line 124, ../../resources/assets/sass/material/base/_utilities.scss */
+  /* line 130, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-bottom:after, .h-hollow-both:after {
     content: "";
     position: absolute;
@@ -27056,7 +27062,7 @@ hr.gray-dark {
     width: 100%;
     border-bottom: 1px solid #e0e0e0; }
 
-/* line 139, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 145, ../../resources/assets/sass/material/base/_utilities.scss */
 .no-change {
   cursor: default; }
 
@@ -51424,7 +51430,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.6.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -51434,7 +51440,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.6.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -51444,7 +51450,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.6.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -51454,7 +51460,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.6.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -56165,7 +56171,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.7.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.6.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -65816,7 +65822,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   list-style: none; }
   /* line 83, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-page1.scss */
   #wrapper-land.wrapper-innpulsa #main-land #section1-new-design ul li #p1 div {
-    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/Optimizada+Alto+Impacto.jpg);
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/alto-impacto.jpg);
     height: 350px;
     background-size: cover;
     padding: 50px; }
@@ -65839,7 +65845,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       color: white; }
   /* line 108, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-page1.scss */
   #wrapper-land.wrapper-innpulsa #main-land #section1-new-design ul li #p2 div {
-    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/Optimizada-Social.jpg);
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/social.jpg);
     height: 350px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -66011,7 +66017,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #wrapper-land.wrapper-innpulsa #main-land #text-how-do {
   background: white;
   font-family: 'Montserrat Regular';
-  color: #FF0000;
+  color: #5D5D5D;
   font-size: 18px;
   line-height: 33px;
   width: 100%;

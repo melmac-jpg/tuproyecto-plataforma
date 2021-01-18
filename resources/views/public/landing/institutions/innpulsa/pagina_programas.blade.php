@@ -69,7 +69,9 @@
 				</div>
 				<div class="rows bg-fb">
 					<h2 id="text-how-do" class="text-center">ALDEA busca el crecimiento de emprendedores para que se conviertan <br> en los grandes empresarios de Colombia por medio de tres etapas en <br> las que pueden superar los obstáculos que les impiden crecer.</h2>
-					<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+					<div class="video-center">
+						<iframe width="62%" height="350" src="https://www.youtube.com/embed/UBwy4PlaQRw"  frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>></iframe>
+					</div>					
 					{{-- Quienes pueden participar --}}
 					<div class="container-infoextra-page2 row col-equal-height">
 						<div class="small-6 no-padding columns">
@@ -135,7 +137,9 @@
 				</div>
 				<div class="rows bg-fb">
 					<h2 id="text-how-do" class="text-center">Es el programa que busca acelerar el crecimiento de emprendimientos innovadores en etapa temprana en las regiones de Colombia.<br> Se enfoca en emprendimientos con potencial de crecimiento rápido, rentable y sostenido.<br> Esta iniciativa nace bajo el liderazgo del Ministerio de Comercio, Industria y Turismo a través de iNNpulsa Colombia, en alianza con la Cámara de Comercio de Cali<br> para la transferencia metodológica de su programa de emprendimiento: Valle E.</h2>
-					<iframe class="full-width" height="450" src="https://www.youtube.com/embed/UBwy4PlaQRw"  allowfullscreen></iframe>
+					<div class="video-center">
+						<iframe width="62%" height="350" src="https://www.youtube.com/embed/UBwy4PlaQRw"  frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>></iframe>
+					</div>
 					{{-- Quienes pueden participar --}}
 	
 					<div class="container-infoextra-page2 row col-equal-height">
@@ -201,7 +205,9 @@
 				</div>
 				<div class="rows bg-fb">
 					<h2 id="text-how-do" class="text-center">Es el programa que nace bajo el liderazgo del Ministerio de Comercio, Industria y Turismo a través de iNNpulsa Colombia que potencia emprendimientos innovadores,<br> con equipos heterogéneos para el fortalecimiento de capacidades gerenciales de los emprendedores, a través de contenidos especializados enfocados en liderazgo,<br> finanzas, estrategia comercial, negociación y autoconocimiento, que permitirán elevar la participación y el potencial directivo de las mujeres en las empresas y visibilizar<br> el rol que desempeñan dentro de las mismas.</h2>
-					<iframe class="full-width" height="450" src="https://www.youtube.com/embed/HlUrUNuzIW8"  allowfullscreen></iframe>
+					<div class="video-center">
+						<iframe width="62%" height="350" src="https://www.youtube.com/embed/HlUrUNuzIW8"  frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>></iframe>
+					</div>
 					{{-- Quienes pueden participar --}}
 					<div class="container-infoextra-page2 row col-equal-height">
 						<div class="small-6 columns">
@@ -275,8 +281,9 @@
 				</div>
 				<div class="rows bg-fb">
 					<h2 id="text-how-do" class="text-center">A T Í P I C O S es una comunidad para los Emprendedores en Crecimiento, para aquellos capaces de romper los esquemas tradicionales<br> y cuestionar los límites de lo posible para lograr lo atípico.</h2>
-					<iframe class="full-width" height="450" src="https://www.youtube.com/embed/TmjwLzCk0WE"  allowfullscreen></iframe>
-						
+					<div class="video-center">
+						<iframe width="62%" height="350" src="https://www.youtube.com/embed/TmjwLzCk0WE"  frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>></iframe>
+					</div>	
 					{{-- Quienes pueden participar --}}
 
 					<div class="container-infoextra-page2 row col-equal-height">
