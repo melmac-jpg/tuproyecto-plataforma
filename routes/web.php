@@ -471,6 +471,7 @@ Route::resource('messaging', 'MessagingController', ['only' => ['index']]);
 | Prefix payments
 */
 Route::get('precios', ['as' => 'precios', 'uses' => 'PaymentsController@pricing']);
+Route::get('reserva', ['as' => 'reserva', 'uses' => 'PaymentsController@reserve']);
 Route::resource('comprar', 'PaymentsController', ['only' => ['index', 'store']]);
 
 /*

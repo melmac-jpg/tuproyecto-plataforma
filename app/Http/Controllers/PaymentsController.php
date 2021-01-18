@@ -169,4 +169,9 @@ class PaymentsController extends Controller
 
 		return view('public.payments.pricing', compact('advantages', 'plans'));
 	}
+
+	public function reserve()
+	{
+		return view('public.payments.reserve');
+	}
 }

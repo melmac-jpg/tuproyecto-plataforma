@@ -85,18 +85,18 @@ class Subscription
 				case Institucion::getTypeMembership('purchase'):
 					switch ($institucion->codigo_institucion) {
 						case Institucion::getInstitution('propace'):
-							// $response = Pago::validatePayment($request, $request->user());
-		    				// if(!$response->success) {
-					        //     if ($request->ajax()) {
-					        //     	abort(402);
-					        //     }
-							// 	return redirect()->route('comprar.index', $request);
-							// }
-							//dd($request->all());
-							return redirect()->route('comprar.index', []);
+							$response = Pago::validatePayment($request, $request->user());
+							if(!$response->success) {
+					            if ($request->ajax()) {
+									if(!$request->codigo_curso){
+										abort(402);
+									}										
+					            }
+								return redirect()->route('reserva');
+							}
 						break;
 						default:
-							return redirect()->route('comprar.index', []);
+						return redirect()->route('reserva');
 					}
 				break;
 

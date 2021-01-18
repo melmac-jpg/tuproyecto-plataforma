@@ -438,6 +438,10 @@ return [
 		'title' => 'Obtén un plan para acceder a todo nuestro contenido',
 		'subtitle' => 'QUÉ OBTIENES'
 	],
+	'reserve' => [
+        'title' => 'Bienvenido, para continuar lo invitamos a inscribirse, por favor ingrese al <span class="sky-blue-text">Centro de ayuda Propace</span>',
+        'subtitle' => 'Aún no cuenta con  <span class="sky-blue-text">acceso</span> a esta sección.'
+	],
 	'users' => [
 		'entrepreneurship' => 'Emprendimientos',
 		'program' => 'Convocatorias'

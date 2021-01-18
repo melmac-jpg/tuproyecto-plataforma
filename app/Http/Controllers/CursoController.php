@@ -21,7 +21,6 @@ class CursoController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'showUrl']]);
 		$this->middleware('intended', ['only' => ['index', 'showUrl']]);
-		$this->middleware('subscription', ['only' => ['showUrl']]);
     }
 
 	/**
