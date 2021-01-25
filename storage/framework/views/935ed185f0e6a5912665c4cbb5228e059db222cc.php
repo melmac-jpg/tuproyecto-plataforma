@@ -64,7 +64,7 @@
 				<div class="small-12 columns">
 					<ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
 						<li class="tab-title left" id="button-hide" >
-							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
+							<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
 						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
@@ -90,7 +90,7 @@
 			<div class="row collapse">
 				<div class="small-12 columns">
 					<dl class="sub-nav">
-						<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter">Volver</i></a>
+						<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter">Volver</i></a>
 						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
 						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
