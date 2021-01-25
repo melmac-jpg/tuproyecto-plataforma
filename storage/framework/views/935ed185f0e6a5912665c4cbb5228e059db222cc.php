@@ -269,7 +269,7 @@
                         <img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.no_project_image')); ?>')" />
                     </a>
                 <% }else{ %>
-                    <a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
+                    <a href="<%= window.Misc.urlFull( Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso})) %>" title="<%- nombre_curso %>" class="mask-thumb">
                         <img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
                     </a>
                 <% } %>
@@ -280,7 +280,7 @@
                         <% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
                             <a  href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
                         <% }else{ %>
-                            <a  href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
+                            <a  href="<%= window.Misc.urlFull( Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso})) %>"><%- nombre_curso %></a>
                         <% } %>
                     </h5>
                     <p class="text-xmd description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
