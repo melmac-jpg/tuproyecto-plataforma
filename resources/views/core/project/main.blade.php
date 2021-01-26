@@ -679,7 +679,7 @@
 										<div class="panel-info radius <%- owner ? 'editable' : '' %>">
 											<div id="project-description-container" class="editable-item">
 												<h5 class="title-panel-single dark-text text-left clearfix">
-													<span class="field-text">Descripción general</span>
+													<span class="field-text">{{ transtp('entities.project.description') }}</span>
 													<button class="edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="wrapper-description-project project-bottom-info-item">
