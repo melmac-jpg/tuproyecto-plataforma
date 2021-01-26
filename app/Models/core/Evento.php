@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use TuProyecto;
-use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion, App\Calendario;
+use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion, App\TemaPrincipalEvento, App\Calendario, App\Asesoria;
 use Input, Auth, Validator, Queue, Lang, App, DB, Log;
 
 class Evento extends Model {
@@ -590,7 +590,58 @@ class Evento extends Model {
 			return;
 		}
 		throw new \Exception($event->errors);
-   	}
+	}
+	   
+	public static function createMentoring(Evento $event) {
+		DB::beginTransaction();
+		try {
+			$mentoring = new Mentoria;
+			$event->codigo_estado = Estado::getState('confirm');
+			$event->save();
+
+			$advisory = Asesoria::select('usuario.codigo_usuario')
+				->join('core.entidad', 'entidad.codigo_entidad', '=', 'asesoria.codigo_entidad')
+				->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
+				->where('codigo_asesoria', '=', Input::get('codigo_asesoria'))
+				->first();
+
+			$mentoring->codigo_usuario = $advisory->codigo_usuario;
+			$mentoring->codigo_estado = Estado::getState('pending');
+			$mentoring->descripcion_mentoria = Input::get('descripcion_evento');
+			$mentoring->fecha_mentoria = date('Y-m-d');
+			$mentoring->hora_mentoria = date('H:i:s');
+			$mentoring->codigo_evento = $event->codigo_evento;
+			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
+			$mentoring->codigo_asesoria = Input::get('codigo_asesoria');
+			$mentoring->save();
+
+			$mentoringInstitution = new MentoriaInstitucion;
+			$mentoringInstitution->codigo_mentoria = $mentoring->codigo_mentoria;
+			$mentoringInstitution->codigo_institucion = RegistroSesion::getInstitution();
+			$mentoringInstitution->codigo_estado = Estado::getState('active');
+			$mentoringInstitution->save();
+
+			$themeEvent = TemaPrincipalEvento::find(Input::get('codigo_tema_principal_evento'));
+
+			$omentoring = new ObjetivoMentoria;
+			$omentoring->codigo_estado = Estado::getState('active');
+			$omentoring->codigo_mentoria = $mentoring->codigo_mentoria;
+			$omentoring->descripcion_objetivo_mentoria = $themeEvent->nombre_tema_principal_evento;
+			$omentoring->save();
+
+   			// Mail notification
+			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
+			'codigo_evento' => $event->codigo_evento ]);
+
+			// Commit Transaction
+			DB::commit();
+			return Lang::get('mentoring.notification.schedule');
+		} catch (\Exception $e) {
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'EventoController store', $mentoring->errors));
+			throw new \Exception($mentoring->errors);
+		}
+	}
 
    	public static function scheduleMentoring(Evento $event)
    	{
@@ -600,14 +651,15 @@ class Evento extends Model {
 			$event->codigo_estado = Estado::getState('confirm');
 			$event->save();
 
-   			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
+			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
 			$mentoring->codigo_estado = Estado::getState('pending');
 			$mentoring->descripcion_mentoria = Input::get('descripcion_mentoria');
-   			$mentoring->fecha_mentoria = date('Y-m-d');
-   			$mentoring->hora_mentoria = date('H:i:s');
-   			$mentoring->codigo_evento = $event->codigo_evento;
-   			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
-   			$mentoring->save();
+			$mentoring->fecha_mentoria = date('Y-m-d');
+			$mentoring->hora_mentoria = date('H:i:s');
+			$mentoring->codigo_evento = $event->codigo_evento;
+			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
+			$mentoring->codigo_asesoria = Input::get('codigo_asesoria');
+			$mentoring->save();
 
 			$mentoringInstitution = new MentoriaInstitucion;
 			$mentoringInstitution->codigo_mentoria = $mentoring->codigo_mentoria;

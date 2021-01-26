@@ -48,8 +48,7 @@ class Pago extends Model
                 if(!$codigo_usuario_institucion instanceof UsuarioInstitucion){
                     return $response;
                 }
-                $registro_pago = Pago::validatePaymentResource($course->codigo_curso, Pago::typeResource('course'), $codigo_usuario_institucion->codigo_usuario_institucion);
-                
+                $registro_pago = Pago::validatePaymentResource($course->codigo_curso, Pago::typeResource('course'), $codigo_usuario_institucion->codigo_usuario_institucion);                
                 if($registro_pago instanceof Pago) {				
                     $response->success = true;
                     return $response;
