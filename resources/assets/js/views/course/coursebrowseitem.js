@@ -36,6 +36,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
             attributes.dataFilter = this.parameters['dataFilter'];
             attributes.type = this.parameters['type'];
+            console.log('Attributes', attributes);
             this.$el.html( this.template(attributes));
             // trigger plugins
             if( typeof window.initComponent.configEllipsis == 'function' )

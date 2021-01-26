@@ -116,7 +116,7 @@ app || (app = {});
             }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
 
-             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
+             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length && data.codigo_asesoria) ){
                  this.model.save(data, {patch:true});
             } else {
 
@@ -131,7 +131,6 @@ app || (app = {});
 
                 this.render();
             }
-
         },
 
         /**
