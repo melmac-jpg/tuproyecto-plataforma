@@ -406,7 +406,8 @@ app || (app = {});
             }
         },
         onback: function (e) {
-            e.preventDefault();
+			e.preventDefault();
+
             history.back(1);
         }
 	});

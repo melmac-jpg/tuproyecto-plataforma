@@ -16,7 +16,7 @@ app || (app = {});
             'submit #form-create-calendar-event': 'onCreate',
             'click .on-remove-event': 'onRemove',
             'change #start-event': 'onDate',
-            'click #cancel-mentoring': 'onRemoveMentoring'
+            'click #cancel-mentoring': 'onRemoveMentoring',
         },
 
         /**
@@ -242,7 +242,7 @@ app || (app = {});
                 minDate: initDate,
                 singleDatePicker: true
             });
-        }
+        },
     });
 
 })(jQuery, this, this.document);

@@ -874,6 +874,16 @@
 				</div>
 			</div>
 			<div class="row">
+				<div class="small-12 columns input-field">
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
+						<option value="0" selected> Selecciona </option>
+						<?php $__currentLoopData = App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</select>
+				</div>
+			</div>
+			<div class="row">
 				<div class="small-6 columns">
 					<label for="start-event">Fecha Inicio</label>
 					<input type="text" name="fecha_inicio" id="start-event" value="<%- typeof start !== 'undefined' ? start : '' %>" class="datetimepk" required>

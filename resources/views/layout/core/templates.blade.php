@@ -883,6 +883,16 @@
 				</div>
 			</div>
 			<div class="row">
+				<div class="small-12 columns input-field">
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
+						<option value="0" selected> Selecciona </option>
+						@foreach (App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario) as $item)
+							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
+						@endforeach
+					</select>
+				</div>
+			</div>
+			<div class="row">
 				<div class="small-6 columns">
 					<label for="start-event">Fecha Inicio</label>
 					<input type="text" name="fecha_inicio" id="start-event" value="<%- typeof start !== 'undefined' ? start : '' %>" class="datetimepk" required>

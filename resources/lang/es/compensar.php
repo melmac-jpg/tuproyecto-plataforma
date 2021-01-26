@@ -25,6 +25,7 @@ return [
 	'entities' => [
 		'entity' => 'Empresa',
 		'project' => [
+			'description' => 'Descripción general ( Propuesta de valor )',
 			'city' => 'Ciudad de la empresa',
 			'city_entrepreneurship' => 'Ciudad del proyecto'
 		]
@@ -39,7 +40,7 @@ return [
 		'emails' => [
 			'discution' => ':owner_mail ha realizado un comentario relacionado con tu proceso de acompañamiento en la ruta de emprendimiento.'
 		]
-		],
+	],
 
 	// Marketplace
 	'marketplace' => [
