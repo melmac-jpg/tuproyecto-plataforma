@@ -246,7 +246,7 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-last-article">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
 				</a>
 			</div>
