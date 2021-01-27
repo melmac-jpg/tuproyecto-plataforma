@@ -38,7 +38,7 @@ class Pago extends Model
     public static function validatePayment($request, Usuario $user) {
 		$response = new \stdClass();
         $response->success = false;
-		if(in_array($request->segment(1), ['aprende'])) {			
+		if(in_array($request->segment(1), ['aprende'])) {		
 			$course = Curso::getCourseUrl($request->segment(4));
             if($course->curso_gratis) {				
 				$response->success = true;
@@ -54,7 +54,9 @@ class Pago extends Model
                     return $response;
                 }
             }            
-		}
+		} else{
+            $response->success = true;
+        }
 
 		return $response;
 	}
