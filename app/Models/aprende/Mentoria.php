@@ -368,8 +368,7 @@ class Mentoria extends Model {
 	    $job->delete();
 	  }
 
-	  public static function getMentors(array $filter = null) {
-
+	public static function getMentors(array $filter = null) {
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(
@@ -420,6 +419,10 @@ class Mentoria extends Model {
 		});
 
 		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
+
+		if (isset($filter['codigo_asesoria']) && !empty($filter['codigo_asesoria'])) {
+			$query->where('codigo_asesoria', $filter['codigo_asesoria']);
+		}
 
 		//filter state
 

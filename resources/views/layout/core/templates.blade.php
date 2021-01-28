@@ -890,6 +890,7 @@
 							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
 						@endforeach
 					</select>
+					<label> Emprendimiento </label>
 				</div>
 			</div>
 			<div class="row">
