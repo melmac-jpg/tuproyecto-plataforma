@@ -482,7 +482,7 @@ class Asesoria extends Model {
 		$object->url_profile = $advice->usuario->getProfileUrl();
 
 		// Data sessions
-		$object->sessions = Mentoria::getMentors();
+		$object->sessions = Mentoria::getMentors([ 'codigo_asesoria' => $advice->codigo_asesoria ]);
 
 		return $object;
 	}
