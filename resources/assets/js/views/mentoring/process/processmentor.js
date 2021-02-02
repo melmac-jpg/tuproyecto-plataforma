@@ -103,12 +103,13 @@ app || (app = {});
         var attributes = {};
 
         var attributes = this.model.toJSON();
+
         this.$wrapperRenderSession = this.$('#mentoring-session');
 
         this.$wrapperRenderSession.html( this.template(attributes) );
         this.$wrapperBodySesion = this.$('.body-session-content');
 
-        this.mentoringSessionList.fetch({reset:true});
+        this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
 
 
         this.referenceView();
