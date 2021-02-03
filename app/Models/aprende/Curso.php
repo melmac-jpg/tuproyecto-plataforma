@@ -47,7 +47,7 @@ class Curso extends Model {
 	{
 		$query = Curso::query();
 		$query->select('curso.precio_curso','curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*', 'certificado_curso',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -124,7 +124,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'certificado_curso',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -300,6 +300,7 @@ class Curso extends Model {
 
 		$object->inscripcion = $course->inscripcion;
 		$object->porcentaje_progreso = $course->porcentaje_progreso;
+		$object->certificado_curso = $course->certificado_curso;
 		$object->srcparams = TuProyecto::encryptSrcParams([$course->codigo_curso, Recurso::getResource('aprende.gestion')]);
 		return $object;
    	}

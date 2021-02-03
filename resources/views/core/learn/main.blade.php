@@ -566,10 +566,13 @@
 							<li class="tab-title text-center">
 								<a href="#side-course-developer">{{ transtp('learn.sidecourse.developer.title')}}</a>
 							</li>
-							<% if( porcentaje_progreso === 100 ) { %>
+							
+							<% if( certificado_curso) { %>
+								<% if( porcentaje_progreso === 100 ) { %>
 								<li class="tab-title text-center">
 									<a href="#side-course-certificate">{{ transtp('learn.sidecourse.certificate.title')}}</a>
 								</li>
+								<% } %>
 							<% } %>
 							<li class="tab-title spacing show-only-for-medium-up">
 							</li>
@@ -827,9 +830,9 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-            <video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto" style="width: 100%; height: 100%;">
+            <!-- <video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto" style="width: 100%; height: 100%;">
                 <source type="video/vimeo" src="<%- src %>" />
-                <object class="" type="application/x-shockwave-flash"
+                <object class="" style="width: 100%; height: 100%;" type="application/x-shockwave-flash"
                     data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
                     <param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
                     <param name="allowfullscreen" value="true" />
@@ -839,9 +842,11 @@
                     <param name="bgcolor" value="#000000">
                     <param name="flashvars" value="" />
 
-                    {{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
                 </object>
-            </video>
+            </video> -->
+			<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+			<!-- <iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe> -->
+			<!-- <iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 100%"></iframe> -->
         <% } %>
 	</script>
 	{{-- Item course theme class list --}}
