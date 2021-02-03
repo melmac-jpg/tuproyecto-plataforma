@@ -799,13 +799,9 @@
 	
 	<script type="text/template" id="course-lecture-video-tpl">
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>
-			<div style="padding:56.25% 0 0 0;position:relative;">
-				<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
-			</div>
+			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 600px"></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-			<div style="padding:56.25% 0 0 0;position:relative;">
-            	<iframe id="player-video-lecture" src="<%- src %>?iframe=1" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
-			</div>
+            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 700px;"></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
@@ -822,8 +818,22 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-		<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-		<% } %>
+            <video id="player-video-lecture" class=" mejs-vimeo-player" controls preload="auto" style="width: 100%; height: 100%;">
+                <source type="video/vimeo" src="<%- src %>" />
+                <object class="" type="application/x-shockwave-flash"
+                    data="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>">
+                    <param name="movie" value="<?php echo asset('js/vendor/flashmediaelement.swf'); ?>" />
+                    <param name="allowfullscreen" value="true" />
+                    <param name="allowScriptAccess" value="always">
+                    <param name="allowNetworking" value="all">
+                    <param name="wmode" value="opaque">
+                    <param name="bgcolor" value="#000000">
+                    <param name="flashvars" value="" />
+
+                    
+                </object>
+            </video>
+        <% } %>
 	</script>
 	
 	<script type="text/template" id="course-theme-class-item-list-tpl">
