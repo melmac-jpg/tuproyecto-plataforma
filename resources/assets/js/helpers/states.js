@@ -144,7 +144,8 @@
 		        'three_challenge': 138,
 		        'four_challenge': 139,
 				'challenge_1.2': 150,
-				'empodera2020_two':250
+				'empodera2020_two':250,
+                'aldea_20__challenge_1_3': 255
 		    },
 
 		    getProgram: {
