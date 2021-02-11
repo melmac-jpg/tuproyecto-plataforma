@@ -308,7 +308,7 @@ app || (app = {});
 
         getProcess: function(){
 
-             if ( this.mentoringProccessView instanceof Backbone.View ){
+            if ( this.mentoringProccessView instanceof Backbone.View ){
                 this.mentoringProccessView.stopListening();
                 this.mentoringProccessView.undelegateEvents();
                 this.mentoringProccessView.remove();

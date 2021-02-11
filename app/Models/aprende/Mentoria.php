@@ -420,7 +420,9 @@ class Mentoria extends Model {
 
 		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
 
-		$query->where('mentoria.codigo_asesoria', $filter['codigo_asesoria']);
+		if(isset($filter['codigo_asesoria']) && !empty($filter['codigo_asesoria']) ){
+			$query->where('mentoria.codigo_asesoria', $filter['codigo_asesoria']);
+		}
 
 		//filter state
 
