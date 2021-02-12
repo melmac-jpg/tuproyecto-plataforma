@@ -60,6 +60,8 @@ class Innpulsa
 
 	public static $evaluation_aldea_20_moment_4 = 24;
 
+	public static $program_aldea_20 = 504;
+
 	public static function getRegion__Moment_Four__Aldea20($type) {
 		switch($type) {
 			case 'bajo':
@@ -2465,6 +2467,41 @@ class Innpulsa
 			$data['_to'] = self::$email_user_institution;
 			$data['_to_name'] = 'Darlin Rodriguez';
 			$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$agreement]);
+			SendEmail::notification($data);
+		}
+	}
+
+	public static function sendEmailsDocumentsToResponsables($code) {
+		$user = Usuario::find($code);
+		if (!$user instanceof Usuario) {
+			abort(500);
+			Log::error(sprintf('%s:%s', 'Usuario not found', $e->getMessage()));
+		}
+
+		$program = RegistroConvocatoria::select('numero_registro_convocatoria')
+			->where('codigo_usuario', $code)
+			->where('codigo_convocatoria', self::$program_aldea_20)
+			->first();
+
+		if (!$program instanceof RegistroConvocatoria) {
+			abort(500);
+			Log::error(sprintf('%s:%s', 'RegistroConvocatoria not found', $e->getMessage()));
+		}
+
+		$recipients = [
+			'roberto.manrique@innpulsacolombia.com', 'julian.rocha@innpulsacolombia.com',
+			'ruben.gantiva@innpulsacolombia.com', 'Maria.Soler@innpulsacolombia.com'
+		];
+
+		$data = [];
+		$data['_subject'] = 'Vinculacion de Documentos';
+		$data['_template'] = 'emails.letter.letterDocumentsAceptation';
+		$data['_register'] = $program->numero_registro_convocatoria;
+		$data['_name'] = $user->nombre_usuario;
+		$data['_inst'] = RegistroSesion::getInstitution();
+
+		foreach ($recipients as $recipient) {
+			$data['_to'] = $recipient;
 			SendEmail::notification($data);
 		}
 	}
