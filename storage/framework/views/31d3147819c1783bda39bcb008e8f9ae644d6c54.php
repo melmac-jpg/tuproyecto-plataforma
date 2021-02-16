@@ -881,7 +881,7 @@
 							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</select>
-					<label> Emprendimientosss </label>
+					<label> Emprendimiento </label>
 				</div>
 			</div>
 			<div class="row">
