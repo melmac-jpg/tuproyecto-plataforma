@@ -30,6 +30,7 @@ class MentoriaSessionesController extends Controller
         }
 
         if ($request->ajax()) {
+            // dd(Mentoria::getMentors($data));
             return Response::json(Mentoria::getMentors($data));
         }
     }

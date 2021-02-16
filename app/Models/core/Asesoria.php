@@ -85,6 +85,8 @@ class Asesoria extends Model {
 
 		$query->where('mentor.identificacion_usuario', $user);
 
+		$query->where('asesoria_institucion.codigo_estado', Estado::getState('active'));
+
 		return $query->get();
 	}
 
@@ -118,6 +120,8 @@ class Asesoria extends Model {
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
 
 		$query->where('emprendedor.identificacion_usuario', $user);
+
+		$query->where('asesoria_institucion.codigo_estado', Estado::getState('active'));
 
 		return $query->get();
 	}
