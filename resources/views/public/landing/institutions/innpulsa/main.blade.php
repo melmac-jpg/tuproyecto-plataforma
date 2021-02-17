@@ -208,7 +208,9 @@
                             <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/ModaInn.png" class="full-width" alt="">
                         </div>
                         <div class="small-4 columns no-padding">
-                            <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/nucleoE.png" class="full-width" alt="">
+                            <a href="/convocatoria/nucleo-e-mujer">
+                                <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/nucleoE.png" class="full-width" alt="">
+                            </a>
                         </div>
                     </div>
                 </div>
