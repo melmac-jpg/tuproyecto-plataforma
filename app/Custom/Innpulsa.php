@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Entidad, App\Ciudad, App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Entidad, App\OrientacionConvocatoria, App\Ciudad, App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -61,6 +61,8 @@ class Innpulsa
 	public static $evaluation_aldea_20_moment_4 = 24;
 
 	public static $program_aldea_20 = 504;
+
+	public static $program_nucleo = 164;
 
 	public static function getRegion__Moment_Four__Aldea20($type) {
 		switch($type) {
@@ -179,6 +181,57 @@ class Innpulsa
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
 		}
 	}
+
+	public function notificationNucleo($job, $parameters)
+	{
+		$program_aplication_number = "";
+        $program_aplication_date = "";
+   		try {
+            // Data User
+            $query = Usuario::query();
+            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){
+                $query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+                $query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+                $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+                $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+                $query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }else{
+                $query->select('usuario.nombre_usuario as nombre_usuario', 'usuario.correo_electronico as correo_electronico');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }
+            $user = $query->first();
+
+            $program_register = RegistroConvocatoria::getUsersPrograms($parameters['codigo_convocatoria'], $parameters['codigo_usuario']);
+
+            if($program_register instanceof RegistroConvocatoria){
+                $program_aplication_number = $program_register->numero_registro_convocatoria;
+                $program_aplication_date = $program_register->fecha_registro_convocatoria;
+             	$nombre_aplicante = $program_register->nombre_usuario.' '.$program_register->primer_apellido_persona;
+            }
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.program');
+			$data['_template'] = 'emails.custom.innpulsa.nucleo';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+            $data['program_name'] = $parameters['nombre_convocatoria'];
+            $data['program_aplication_number'] = $program_aplication_number;
+            $data['program_aplication_date'] = $program_aplication_date;
+			$data['nombre_aplicante'] = $nombre_aplicante;
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Notification general', $e->getMessage()));
+		}
+	}
+
 
    	/**
 	 * Custom valid create survey first challenge.
