@@ -309,7 +309,7 @@
 
 	{{-- Identification template --}}
 	<script type="text/template" id="identification-user-tpl">
-		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" pattern=".{4,}" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
+		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" pattern=".{4,}" maxlength="12" required>
         <label for="identificacion_usuario">Número de identificación (*)</label>
         <small class="error">¡Mínimo 4 caracteres!</small>
 	</script>
