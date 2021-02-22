@@ -488,7 +488,7 @@ class Entidad extends BaseModel {
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
 		$object->institution = RegistroSesion::getInstitution();
 		$object->url_nickname = $entity->nickname_usuario;
-		$object->correo_contacto = $entity->correo_electronico;
+		// $object->correo_contacto = $entity->correo_electronico;
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');

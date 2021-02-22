@@ -122,7 +122,7 @@ ProyectoController extends Controller {
 					}
 
 					if ( Input::has('correo_contacto') && Input::has('correo_contacto') != '' ) {
-						$user->correo_electronico = Input::get('correo_contacto');
+						// $user->correo_electronico = Input::get('correo_contacto');
 					}
 
 		   			$user->save();
@@ -295,7 +295,7 @@ ProyectoController extends Controller {
 					}
 
 					if (Input::has('correo_contacto')) {
-						$user->correo_electronico = Input::get('correo_contacto');
+						// $user->correo_electronico = Input::get('correo_contacto');
 					}
 
 					// user Institution
