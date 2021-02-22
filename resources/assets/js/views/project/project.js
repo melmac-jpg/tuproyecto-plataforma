@@ -844,6 +844,7 @@ app || (app = {});
 		renderMailContact: function (model, value, opts) {
 
 			var attributes = this.model.toJSON();
+			console.log('Attributes', attributes);
 			var mail_contact = attributes.correo_contacto || '';
 
 			attributes.mail_contact = mail_contact.replace(/<\/?[^>]+(>|$)/g, "");
