@@ -1459,6 +1459,20 @@
 									</div>
 									<!-- renderizar item de sesiones -->
 								</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="large-11 columns">
+												<% if (mentor) { %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+												<% } else { %>
+													<% if(estado === window._tp.getState['active']) { %>
+														<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+													<% } %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+												<% } %>
+										</div>
+									</div>
+								</div>
 								<% } else { %>
 									<div class="panel-body">
 										<div class="row">
