@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 12 de enero de 2021</h5>
+                            <h5>jueves, 4 de marzo de 2021</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,8 +28,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 21 de enero de 2021</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <h5>viernes, 12 de marzo de 2021</h5>
+                            <p class="talk-time">3:30 pm a 5:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 28 de enero de 2021</h5>
+                            <h5>jueves, 18 de marzo de 2021</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,8 +52,8 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 3 de febrero de 2021</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
+							<h5>viernes, 26 de marzo de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
@@ -64,7 +64,19 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 11 de febrero de 2021</h5>
+							<h5>miércoles, 7 de abril de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>viernes, 16 de abril de 2021</h5>
 							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
@@ -76,8 +88,8 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 18 de febrero de 2021</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
+							<h5>jueves, 22 de abril de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
@@ -88,8 +100,8 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 24 de febrero de 2021</h5>
-							<p class="talk-time">9:00 am a 10:30 am</p>
+							<h5>viernes, 30 de abril de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
