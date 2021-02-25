@@ -12,7 +12,7 @@ return [
 	],
 	'steps' => [
 		'terms' => [
-			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad</a> y politicas del <a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/documents/compensar/tycmarketplacecompensar.pdf" target="_blank" class="sky-blue-text bold-text">marketplace</a>',
+			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad</a> y politicas del <a href="https://corporativo.compensar.com/agencia-empleo/Documents/Terminos_y_politicas_de_marketplace.pdf" target="_blank" class="sky-blue-text bold-text">marketplace</a>',
 			'intro' => '
 			<p class="text-center">Bienvenido a Emprende Virtual Compensar</p>
 			<p class="text-center">Si eres comprador de nuestra vitrina virtual, acepta los términos de uso, políticas de privacidad y políticas del marketplace</p>
@@ -48,5 +48,8 @@ return [
 			'typeownerentity'=>'Proyecto/Empresa'
 		]
 	],
-
+	// Pricing
+	'pricing' => [
+		'title' => 'Para acceder a este servicio, debes estar activo en nuestro programa de emprendimiento. Ingresa  <a href="https://corporativo.compensar.com/agencia-empleo/emprendimiento" target="_blank" class="sky-blue-text bold-text">aquí</a> para mayor información y acompáñanos en una de nuestras charlas informativas. Si estas interesado, escríbenos a <span class="sky-blue-text bold-text">emprendimiento@compensar.com</span>',
+	]
 ];
