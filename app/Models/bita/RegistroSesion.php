@@ -29,6 +29,7 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_slug', $institution->slug_institucion));
 			Cookie::queue(Cookie::forever('_inst_name', $institution->nombre_institucion));
 			Cookie::queue(Cookie::forever('_inst_img', $institution->logo_institucion));
+			Cookie::queue(Cookie::forever('_inst_url_homepage', $institution->url_homepage));
 
 			// Social Links
 			$social_links = Institucion::getSocialLinks($institution->codigo_institucion);
@@ -66,6 +67,7 @@ class RegistroSesion extends Model {
 		Session::put('_inst_voucher_encuesta_general', self::voucherGeneralEvaluation($institution->codigo_institucion) ?: NULL );
 		Session::put('_inst_validate_identification', $institution->validacion_identificacion);
 		Session::put('_inst_evaluation_temp', null);
+		Session::put('_inst_url_homepage', $institution->url_homepage);
 
         Session::put('_google_analytics', $institution->google_analytics);
 		Session::put('_login_social', $institution->login_social);
@@ -113,8 +115,12 @@ class RegistroSesion extends Model {
 		return is_object($data) ?  $data->url_encuesta : NULL;
 	}
 
+	public static function getUrlHomePage() {
+		return Session::get( '_inst_url_homepage', Cookie::get('_inst_url_homepage'));
+	}
+
 	public static function getInstitutionEvalTem() {
-		return Session::get( '_inst_evaluation_temp', 'Prueba Brahian');
+		return Session::get( '_inst_evaluation_temp', 'Prueba');
 	}
 
 	public static function getIntitutionTypeCoin() {

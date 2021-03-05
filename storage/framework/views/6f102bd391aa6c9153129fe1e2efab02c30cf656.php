@@ -6,7 +6,7 @@
 				<li class="left-nav-top-bar">
 					
 					<div class="left  wrap-inst-logo">
-						<a href="<?php echo e(App\RegistroSesion::getCommunityRoot()); ?>" class="left inst-logo" title="<?php echo e(Lang::get('app.home')); ?>">
+						<a href="<?php echo e(App\RegistroSesion::getUrlHomePage() != null ? App\RegistroSesion::getUrlHomePage() : App\RegistroSesion::getCommunityRoot()); ?>" class="left inst-logo" title="<?php echo e(Lang::get('app.home')); ?>">
 							<?php echo HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()); ?>
 
 						</a>
