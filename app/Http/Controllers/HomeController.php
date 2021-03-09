@@ -32,7 +32,7 @@ class HomeController extends Controller {
     public function index()
     {
         $institution = Institucion::find(RegistroSesion::getInstitution());
-        
+
         if($institution instanceof Institucion) {
             // Compile style institution
             Institucion::compileStyleLanding($institution);
@@ -41,6 +41,11 @@ class HomeController extends Controller {
             RegistroSesion::dataPrepare($institution);
 
             $data = Institucion::getLandingData($institution);
+
+            // Redirect another landing
+            if ($institution->landing_externo) {
+                return Redirect::to($institution->landing_externo);
+            }
 
             // Landing page personalization
             if($institution->personalizacion_landing) {
@@ -56,7 +61,7 @@ class HomeController extends Controller {
     public function show($slug)
     {
         $institution = Institucion::getInstitutionSlug($slug);
-        
+
         if($institution instanceof Institucion) {
             // Compile style institution
             Institucion::compileStyleLanding($institution);
@@ -64,6 +69,11 @@ class HomeController extends Controller {
             RegistroSesion::dataPrepare($institution);
 
             $data = Institucion::getLandingData($institution);
+
+            // Redirect another landing
+            if ($institution->landing_externo) {
+                return Redirect::to($institution->landing_externo);
+            }
 
             // Landing page personalization
             if($institution->personalizacion_landing) {
