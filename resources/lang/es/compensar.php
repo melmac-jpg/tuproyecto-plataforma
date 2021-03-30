@@ -51,5 +51,9 @@ return [
 	// Pricing
 	'pricing' => [
 		'title' => 'Para acceder a este servicio, debes estar activo en nuestro programa de emprendimiento. Ingresa  <a href="https://corporativo.compensar.com/agencia-empleo/emprendimiento" target="_blank" class="sky-blue-text bold-text">aquí</a> para mayor información y acompáñanos en una de nuestras charlas informativas. Si estas interesado, escríbenos a <span class="sky-blue-text bold-text">emprendimiento@compensar.com</span>',
+	],
+	// Programas
+	'programs' => [
+		'descriptionprogram' => 'Descripción',
 	]
 ];
