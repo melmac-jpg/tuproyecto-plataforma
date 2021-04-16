@@ -145,7 +145,12 @@
 													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
 													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
+												<br>
+												@if ($certificate)
+													<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+												@endif
 											</div>
+
 											{{-- course content main items --}}
 											<div class="medium-12 large-7 columns">
 												<div id="contentnav-course-list" class="content-data-list">
