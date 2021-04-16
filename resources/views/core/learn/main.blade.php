@@ -146,8 +146,10 @@
 													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
 												<br>
-												@if ($certificate)
-													<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+												@if (isset($certificate))
+													@if ($certificate)
+														<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+													@endif
 												@endif
 											</div>
 
