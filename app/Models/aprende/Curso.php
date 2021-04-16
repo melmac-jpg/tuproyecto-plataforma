@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use App\Institucion;
+
 use TuProyecto;
 
 use DB, Auth, Cookie;
@@ -318,6 +320,45 @@ class Curso extends Model {
    		}
    		return $this->url_externa_curso;
    	}
+
+	/*  Function to Show get certificate */
+
+	public static function getTotalCertificate() {
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('propace'):
+				$query = Curso::query();
+				$query->select();
+				$query->join('aprende.curso_institucion', function($join){
+					$join->on('curso_institucion.codigo_curso', '=', 'curso.codigo_curso')
+						->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				});
+				$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
+				$countCourses = $query->count();
+
+				$queryCompleted = Curso::query();
+				$queryCompleted->select();
+				$queryCompleted->join('aprende.curso_institucion', function($join){
+					$join->on('curso_institucion.codigo_curso', '=', 'curso.codigo_curso')
+						->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				});
+				$queryCompleted->join('aprende.inscripcion_curso', 'inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso');
+				$queryCompleted->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
+				$queryCompleted->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
+				$queryCompleted->where('inscripcion_curso.porcentaje_progreso', '=', '100');
+				$countCoursesCompleted = $queryCompleted->count();
+
+				if ($countCourses === $countCoursesCompleted) {
+					return true;
+				} else {
+					return false;
+				}
+
+			break;
+			default:
+				return false;
+			break;
+		}
+	}
 
     /**
 	 * Defining Relations

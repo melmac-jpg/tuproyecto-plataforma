@@ -136,7 +136,12 @@
 													<input id="payment-courses" type="checkbox"><label for="payment-courses"><?php echo e(transtp('learn.payment')); ?></label><br><br>
 													<input id="free-courses" type="checkbox"><label for="free-courses"><?php echo e(transtp('learn.free')); ?></label>
 												</form>
+												<br>
+												<?php if($certificate): ?>
+													<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+												<?php endif; ?>
 											</div>
+
 											
 											<div class="medium-12 large-7 columns">
 												<div id="contentnav-course-list" class="content-data-list">
