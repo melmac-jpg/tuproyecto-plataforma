@@ -330,8 +330,10 @@ class Curso extends Model {
 				$query->select();
 				$query->join('aprende.curso_institucion', function($join){
 					$join->on('curso_institucion.codigo_curso', '=', 'curso.codigo_curso')
-						->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+						->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+						->where('curso_institucion.codigo_estado', '=', Estado::getState('active'));
 				});
+				$query->where('curso.codigo_estado', '=', Estado::getState('active'));
 				$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 				$countCourses = $query->count();
 
@@ -339,6 +341,7 @@ class Curso extends Model {
 				$queryCompleted->select();
 				$queryCompleted->join('aprende.curso_institucion', function($join){
 					$join->on('curso_institucion.codigo_curso', '=', 'curso.codigo_curso')
+						->where('curso_institucion.codigo_estado', Estado::getState('active'))
 						->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
 				});
 				$queryCompleted->join('aprende.inscripcion_curso', 'inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso');
