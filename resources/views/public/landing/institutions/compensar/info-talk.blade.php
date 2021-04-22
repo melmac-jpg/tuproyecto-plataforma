@@ -29,7 +29,7 @@
                         </li>
                         <li>
                             <h5>viernes, 16 de abril de 2021</h5>
-                            <p class="talk-time">9:00 pm a 10:30 pm</p>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -41,7 +41,7 @@
                         </li>
                         <li>
                         <h5>jueves, 22 de abril de 2021</h5>
-                            <p class="talk-time">9:00 pm a 10:30 pm</p>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
