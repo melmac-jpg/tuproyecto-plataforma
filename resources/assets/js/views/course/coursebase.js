@@ -221,7 +221,6 @@ app || (app = {});
 		*/
 		onGetBrowse: function () {
 
-
             if( this.courseNotedListView instanceof Backbone.View ) {
                 this.courseNotedListView.stopListening();
                 this.courseNotedListView.undelegateEvents();

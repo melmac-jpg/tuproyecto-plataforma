@@ -30,11 +30,12 @@ class CursoController extends Controller {
 	 */
 	public function index()
 	{
+		$certificate = Curso::getTotalCertificate();
 
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
 		}
-		return view('core/learn/main');
+		return view('core/learn/main', compact('certificate'));
 	}
 
 
@@ -206,6 +207,34 @@ class CursoController extends Controller {
 		$bucket = 'static.tuproyecto.com';
 
 		$filename = sprintf('%s_%s_%s_%s.pdf', 'certificado_', $course->nombre_curso.'_', Auth::user()->codigo_usuario.'_', RegistroSesion::getInstitution());
+		$key = sprintf('%s/%s/%s/%s', 'documents', 'certificados', 'cursos', $filename);
+
+		$result = $s3->putObject([
+			'Bucket' =>  $bucket,
+			'Key'    =>  $key,
+			'Body'   =>  $pdf->output(),
+			'ACL'    => 'public-read'
+		]);
+
+		return Response::json(['success' => true, 'url' => $result['ObjectURL']]);
+	}
+
+	/* Certificate Total| */
+
+	public function certificateTotal() {
+		$data = [];
+		$data['title'] = "Certificado";
+		$data['userName'] = Auth::user()->nombre_usuario.' '.Auth::user()->primer_apellido_usuario_v1;
+		$data['course'] = transtp('learn.type.courses');
+
+		$pdf = App::make('dompdf.wrapper');
+		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('a4', 'landscape');
+
+		$s3 = AWS::createClient('s3');
+
+		$bucket = 'static.tuproyecto.com';
+
+		$filename = sprintf('%s_%s_%s_%s.pdf', 'certificado_', transtp('learn.type.courses').'_', Auth::user()->codigo_usuario.'_', RegistroSesion::getInstitution());
 		$key = sprintf('%s/%s/%s/%s', 'documents', 'certificados', 'cursos', $filename);
 
 		$result = $s3->putObject([
