@@ -405,6 +405,11 @@ return [
             'certificates'=>'Certificados',
 			'mycontent'=>'Mi contenido'
 		],
+		'desc' => [
+            'courses' => 'Cursos Destacados',
+            'webinars'=> 'Webinars destacados',
+            'conferences'=>'Conferencias destacadas'
+		],
 		'certificate' => [
 			'to' => '<p style="font-size: 20px">Certifica a </p>',
 			'subject' => '<p style="font-size: 20px"> Por participar y aprobar el </p>',

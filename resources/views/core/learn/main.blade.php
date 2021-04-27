@@ -235,7 +235,7 @@
 												<div id="contentnav-noted-list" class="content-data-list">
 													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-														<span class="bold-text black-text text-md vtop title-panel-list">Conferencias destacadas</span>
+														<span class="bold-text black-text text-md vtop title-panel-list">{{transtp('learn.desc.conferences')}}</span>
 													</h6>
 													<ul id='course-content-noted-lectures' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
