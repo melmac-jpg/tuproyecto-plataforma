@@ -67,7 +67,12 @@
 				<ul id="nav-menus-grid" class="inline-list-grid">
 					<li class="left-nav-top-bar">
 						
+						<div class="left wrap-inst-logo show-for-medium-up">
+							<a href="<?php echo e(URL::route('comunidad.index')); ?>" class="left inst-logo" title="<?php echo e(Lang::get('app.home')); ?>">
+								<?php echo HTML::image( (isset($parameters['imagen_header']) ? $parameters['imagen_header'] : App\RegistroSesion::getInstitutionImg()), App\RegistroSesion::getInstitutionName()); ?>
 
+							</a>
+						</div>
 						<ul class="left-top-menu inline-list-grid">
 							<li>&nbsp;</li>
 							
