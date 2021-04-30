@@ -112,10 +112,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement1" class="lado frente"> 
-                                    
-                                </div>
-                        
+                                <div id="img-announciement1" class="lado frente">                                    
+                                </div>                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/logo-aldea-blanco.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -133,10 +131,8 @@
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement2" class="lado frente"> 
-                                    
+                                <div id="img-announciement2" class="lado frente">                                    
                                 </div>
-                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/acelera.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -145,20 +141,15 @@
                                             conoce Mas
                                         </button>
                                     </a>
-                                </div>	 
-                        
+                                </div>
                             </div>
                         </div>
-
-                        
                     </div>
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement3" class="lado frente"> 
-                                    
-                                </div>
-                        
+                                <div id="img-announciement3" class="lado frente">                                    
+                                </div>                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Empodera.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -167,18 +158,15 @@
                                             conoce Mas
                                         </button>
                                     </a>
-                                </div>	 
-                        
+                                </div>                        
                             </div>
                         </div>
                     </div>
                     <div class="small-3 columns no-padding">
                         <div class="contenedor">
                             <div class="carta">
-                                <div id="img-announciement4" class="lado frente"> 
-                                    
+                                <div id="img-announciement4" class="lado frente">                                    
                                 </div>
-                        
                                 <div class="lado atras">
                                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/ati%CC%81picos.png" class="center-block show-for-medium-up" alt="">
                                     <p class="text-center show-for-medium-up">Acompañamiento a la medida para superar las barreras que frenan tu crecimiento.</p>
@@ -187,8 +175,7 @@
                                             conoce Mas
                                         </button>
                                     </a>
-                                </div>	 
-                        
+                                </div>                        
                             </div>
                         </div> 
                     </div>
@@ -221,7 +208,9 @@
                             <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/ModaInn.png" class="full-width" alt="">
                         </div>
                         <div class="small-4 columns no-padding">
-                            <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/nucleoE.png" class="full-width" alt="">
+                            <a href="/convocatoria/nucleo-e-mujer">
+                                <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/nucleoE.png" class="full-width" alt="">
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -237,7 +226,7 @@
     
         
     <div class="small-4 column no-padding">
-        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/img-main.png"alt="">
+        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/herramientas-crecimiento.jpg"alt="">
     </div>
 
     
@@ -256,23 +245,41 @@
 
 <div id="section4-new-design">
     <div class="row">
-        <h4 class="text-center">Nuestros asesores</h4>
+        <h4 class="text-center">Nuestros emprendedores</h4>
 
             
 
             <div class="small-8 small-offset-2">
                 <figure class="slick-slider2-innpulsa-landing2020">
                     <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+1.png" alt="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_innvestock.jpg" alt="">
                     </div>
                     <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+2.png" alt="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_ofihogar.jpg" alt="">
                     </div>
                     <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+3.png" alt="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_PerfilTIC.jpg" alt="">
                     </div>
                     <div class="">
-                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announcement+component+page/Mesa+de+trabajo+4.png" alt="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_taxia.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_workia.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_4-0-robotics.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_bomba-beach-club.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_c-space.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_CardonaMartens.jpg" alt="">
+                    </div>
+                    <div class="">
+                        <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/emprendimientos/innpulsa_genovas-santaferenas.jpg" alt="">
                     </div>
                 </figure>
             </div>

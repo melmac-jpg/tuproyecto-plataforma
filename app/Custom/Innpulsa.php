@@ -1878,16 +1878,16 @@ class Innpulsa
 	}
 
 	public static function getScoring__4336__Aldea20($usuario) {
-		$query = RespuestaEncuesta::query();
-		$query->select('respuesta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta');
-		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
-		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4336);
-		$query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7146, 7147]);
-		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
-		$query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::BIGINT >= 100000000');
+        $query = RespuestaEncuesta::query();
+        $query->select('respuesta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta');
+        $query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
+        $query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4336);
+        $query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7146, 7147]);
+        $query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
+        $query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::BIGINT BETWEEN 300000000 AND 2000000000');
 
-		return $query->first();
-	}
+        return $query->first();
+    }
 
 	public static function getScoring__4342__Aldea20($usuario) {
 		$query = RespuestaEncuesta::query();

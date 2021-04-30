@@ -688,6 +688,8 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
+		} else if (in_array($this->codigo_encuesta, [Propace::$surveySelectedCourses])) {
+			Propace::notificationSelectedCourses($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
 		} else {
 			$score = $this->generalScore($userSurvey);
 
