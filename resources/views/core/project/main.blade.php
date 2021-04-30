@@ -246,7 +246,7 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-last-article">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
 				</a>
 			</div>
@@ -453,6 +453,12 @@
 										<h6 class="dark-text bold-header">Descripción breve</h6>
 										<div id="project-summary-container" class="editable-item">
 											{{-- Render info summary --}}
+										</div>
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">Correo de contacto</h6>
+										<div id="project-mail-contact" class="editable-item">
+											{{-- Render mail contact --}}
 										</div>
 									</li>
 									<% if( !_.isEmpty(cargo_entidad) &&  !_.isNull(cargo_entidad) ) { %>
@@ -673,7 +679,7 @@
 										<div class="panel-info radius <%- owner ? 'editable' : '' %>">
 											<div id="project-description-container" class="editable-item">
 												<h5 class="title-panel-single dark-text text-left clearfix">
-													<span class="field-text">Descripción general</span>
+													<span class="field-text">{{ transtp('entities.project.description') }}</span>
 													<button class="edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="wrapper-description-project project-bottom-info-item">

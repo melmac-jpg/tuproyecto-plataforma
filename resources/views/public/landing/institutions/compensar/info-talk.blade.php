@@ -16,19 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 4 de diciembre de 2020</h5>
-                            <p class="talk-time">11:00 am a 12:30 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>jueves, 10 de diciembre de 2020</h5>
+                            <h5>miércoles, 7 de abril de 2021</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,8 +28,20 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 16 de diciembre de 2020</h5>
-                            <p class="talk-time">11:00 am a 12:30 pm</p>
+                            <h5>viernes, 16 de abril de 2021</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                        <h5>jueves, 22 de abril de 2021</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,12 +52,60 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>miércoles, 23 de diciembre de 2020</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <h5>viernes, 30 de abril de 2021</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
-                </li>                
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>martes, 4 de mayo de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+                            <h5>jueves, 13 de mayo de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>viernes, 21 de mayo de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 27 de mayo de 2021</h5>
+							<p class="talk-time">3:30 pm a 5:00 pm</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>

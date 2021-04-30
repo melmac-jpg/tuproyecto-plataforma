@@ -46,7 +46,8 @@
 								</p>
 								<ul>
 									<li>
-										Estar cesante, (sin ningún tipo de ingresos, pensión o renta mensual y no estar afiliado como cotizante a una EPS.
+                                    Personas cesantes*, con un (1) año de aportes durante los últimos 3 años a caja de compensación, que cuentan con una iniciativa empresarial y buscan hacer realidad el sueño de ser empresario.
+                                    *Cesante: Aquella persona desempleada y que por ende se encuentra inactiva a EPS.
 									</li>
 									<li>
 								   		Haber realizado aportes continuos o discontinuos a cualquier Caja de Compensación Familiar durante los últimos tres (3) años así:

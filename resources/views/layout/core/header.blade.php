@@ -6,7 +6,7 @@
 				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
 					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
-						<a href="{{ App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+						<a href="{{ App\RegistroSesion::getUrlHomePage() != null ? App\RegistroSesion::getUrlHomePage() : App\RegistroSesion::getCommunityRoot() }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 						</a>
 					</div>

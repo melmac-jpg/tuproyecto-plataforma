@@ -221,7 +221,6 @@ app || (app = {});
 		*/
 		onGetBrowse: function () {
 
-
             if( this.courseNotedListView instanceof Backbone.View ) {
                 this.courseNotedListView.stopListening();
                 this.courseNotedListView.undelegateEvents();
@@ -406,7 +405,8 @@ app || (app = {});
             }
         },
         onback: function (e) {
-            e.preventDefault();
+			e.preventDefault();
+
             history.back(1);
         }
 	});

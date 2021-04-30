@@ -42,6 +42,8 @@ app || (app = {});
 		render: function(){
 
 			var attributes = this.model.toJSON();
+
+			console.log('Attributes', attributes);
 			
 			this.$el.html(
 				this.parameters.dataFilter.v == 'list' ? this.templateViewList(attributes)

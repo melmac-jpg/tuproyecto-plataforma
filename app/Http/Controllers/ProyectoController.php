@@ -117,10 +117,9 @@ ProyectoController extends Controller {
 					}
 
 
-		   			if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
-
+					if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
-	        		}
+					}
 
 		   			$user->save();
 
@@ -142,6 +141,11 @@ ProyectoController extends Controller {
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
+
+					if ( Input::has('correo_contacto') && Input::has('correo_contacto') != '' ) {
+						$entity->correo_contacto_entidad = Input::get('correo_contacto');
+					}
+
 		   			$entity->save();
 
 		   			//Data Entity
@@ -289,6 +293,10 @@ ProyectoController extends Controller {
 					}
 					if (Input::has('nombre_usuario')) {
 						$user->nombre_usuario = Input::get('nombre_usuario');
+					}
+
+					if (Input::has('correo_contacto')) {
+						$entity->correo_contacto_entidad = Input::get('correo_contacto');
 					}
 
 					// user Institution

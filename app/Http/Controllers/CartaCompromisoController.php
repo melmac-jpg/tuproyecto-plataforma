@@ -7,11 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use DB, Lang, Log, Auth, App;
+use DB, Lang, Log, Auth, App, SendEmail;
 
 use TuProyecto;
 
-use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\Usuario, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\DetalleVoucher, App\Estado;
+use App\CartaCompromisoCompra, App\RegistroSesion, App\RegistroConvocatoria, App\ClaseEmprendimiento, App\Usuario, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\DetalleVoucher, App\Estado;
 
 class CartaCompromisoController extends Controller
 {
@@ -64,7 +64,7 @@ class CartaCompromisoController extends Controller
 			$errormsg = "Error recuperando la carta de compromiso de codigo";
 			Log::error(sprintf('%s:%s: %s', 'App\Http\Controllers\CartaCompromisoController@store',$errormsg, $codigo_carta_compromiso));
 			abort(500);
-		}		
+		}
 
 		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
 		if(!$registrofase instanceof RegistroFaseUsuario) {
@@ -108,11 +108,11 @@ class CartaCompromisoController extends Controller
 
 				break;
 				case Fase::getIdPhase('reto3_aldea20'):
-					
+
 					$llave_deacceso = DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
 						->where('codigo_registro_fase_usuario', '=', $registrofase->codigo_registro_fase_usuario)
 						->where('codigo_estado', '=', Estado::getState('pending'))
-						->first();					
+						->first();
 
 					if(!$llave_deacceso instanceof DetalleVoucher) {
 						throw new \Exception("Error recuperando llave de acceso");
@@ -121,11 +121,37 @@ class CartaCompromisoController extends Controller
 					$llave_deacceso->codigo_estado = Estado::getState('active');
 					$llave_deacceso->save();
 
-							// Enable term marketplace user
+					// Enable term marketplace user
 					$userInstitution = Auth::user()->institucion;
 					$userInstitution->validacion_terminos_marketplace = true;
 					$userInstitution->save();
-					
+
+					// Send Mails
+
+					$recipients = [
+						'roberto.manrique@innpulsacolombia.com', 'julian.rocha@innpulsacolombia.com',
+						'ruben.gantiva@innpulsacolombia.com', 'Maria.Soler@innpulsacolombia.com'
+					];
+
+					$registerProgram = RegistroConvocatoria::find($registrofase->codigo_registro_convocatoria);
+					if (!$registerProgram instanceof RegistroConvocatoria) {
+						$errormsg = "Error recuperando el registro de la convocatoria";
+						Log::error(sprintf('%s:%s: %s', 'App\Http\Controllers\CartaCompromisoController@store',$errormsg, $registrofase->codigo_usuario));
+						abort(500);
+					}
+
+					$data = [];
+					$data['_subject'] = 'Aceptacion carta de compromiso';
+					$data['_template'] = 'emails.letter.letterAceptation';
+					$data['_register'] = $registerProgram->numero_registro_convocatoria;
+					$data['_name'] = $project->nombre_usuario;
+					$data['_inst'] = RegistroSesion::getInstitution();
+
+					foreach ($recipients as $recipient) {
+						$data['_to'] = $recipient;
+						SendEmail::notification($data);
+					}
+
 
 				break;
 

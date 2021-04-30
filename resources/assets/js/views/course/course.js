@@ -217,7 +217,9 @@ app || (app = {});
                 if(resp.inscripcion){
                     // Redirect to Content Course
                     url = Route.route('aprende.contenido', {type: this.attributes.type, category: this.model.get('url_categoria_curso'), course: this.model.get('url_curso') }) ;
+                    // url = window.Misc.urlFull( Route.route('aprende.contenido', {type: this.attributes.type, category: this.model.get('url_categoria_curso'), course: this.model.get('url_curso') }) );
                     Backbone.history.navigate(url, { trigger:true });
+                    // window.Misc.redirect(url);
                 }
             }else{
                 window.Misc.showAlertBox( this.configAlert );

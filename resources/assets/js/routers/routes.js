@@ -806,6 +806,7 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product, queryString) {
+
             var queries = {},
                 data = {
                     'url_producto': product

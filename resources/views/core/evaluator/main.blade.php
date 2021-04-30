@@ -288,6 +288,11 @@
 										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
 									</li>
 								<% } %>
+								<% if(codigo_fase === window._tp.getPhases['aldea_20__challenge_1_3']) { %>
+									<li class="tab-title">
+										<a href="#response-application-13" title="Respuestas" aria-controls="response-application-13">Respuestas</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -494,6 +499,51 @@
 												<li><%- categoryProduct %></li>
 											<% }) %>
 										</ol>
+									</div>
+								</div>
+							<% } %>
+							<% if (codigo_fase === window._tp.getPhases['aldea_20__challenge_1_3']) { %>
+								<div id="response-application-13" class="content">
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Respuestas - <%- nombre_evaluacion %></h4>
+										</div>
+										<div id="info-calification-evaluation">
+											<div class="inner-section-evaluation">
+												<table class="table-content">
+													<thead>
+														<tr>
+															<th class="dark-text" style="width:30%">Nombre</th>
+															<th class="dark-text" style="width:30%">Factor</th>
+															<th class="dark-text" style="width:30%">Puntaje</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td> Innovacion </td>
+															<td> 30% </td>
+															<td><%- respuestas.total_innovacion %></td>
+														</tr>
+														<tr>
+															<td> Potencial de escalabilidad </td>
+															<td> 15% </td>
+															<td><%- respuestas.total_escalabilidad %></td>
+														</tr>
+														<tr>
+															<td> Tracción de mercado </td>
+															<td> 10% </td>
+															<td><%- respuestas.total_traccion %></td>
+														</tr>
+														<tr>
+															<td> Equipo emprendedor </td>
+															<td> 45% </td>
+															<td><%- respuestas.total_equipo %></td>
+														</tr>
+													</tbody>
+												</table>
+												<p> Total: <b> <%- respuestas.total %> - Minimo para pasar a momento 4 60 / 100 </b> </p>
+											</div>
+										</div>
 									</div>
 								</div>
 							<% } %>

@@ -69,7 +69,7 @@
 				<div class="small-12 columns">
 					<ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
 						<li class="tab-title left" id="button-hide" >
-							<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
+							<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
 						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
@@ -99,7 +99,7 @@
 			<div class="row collapse">
 				<div class="small-12 columns">
 					<dl class="sub-nav">
-						<a href="<%- Route.route('aprende.curso.index', { 'type': 'cursos'})%>" id="onback" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter">Volver</i></a>
+						<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter">Volver</i></a>
 						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
 						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
@@ -145,7 +145,14 @@
 													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
 													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
+												<br>
+												@if (isset($certificate))
+													@if ($certificate)
+														<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+													@endif
+												@endif
 											</div>
+
 											{{-- course content main items --}}
 											<div class="medium-12 large-7 columns">
 												<div id="contentnav-course-list" class="content-data-list">
@@ -228,7 +235,7 @@
 												<div id="contentnav-noted-list" class="content-data-list">
 													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
 														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
-														<span class="bold-text black-text text-md vtop title-panel-list">Conferencias destacadas</span>
+														<span class="bold-text black-text text-md vtop title-panel-list">{{transtp('learn.desc.conferences')}}</span>
 													</h6>
 													<ul id='course-content-noted-lectures' class="browse-list-learn browse-list-mask responsive-browse">
 														<!-- Render courses list -->
@@ -278,7 +285,7 @@
                         <img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')" />
                     </a>
                 <% }else{ %>
-                    <a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
+                    <a href="<%= window.Misc.urlFull( Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso})) %>" title="<%- nombre_curso %>" class="mask-thumb">
                         <img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
                     </a>
                 <% } %>
@@ -289,7 +296,7 @@
                         <% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
                             <a  href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_curso %></a>
                         <% }else{ %>
-                            <a  href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>"><%- nombre_curso %></a>
+                            <a  href="<%= window.Misc.urlFull( Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso})) %>"><%- nombre_curso %></a>
                         <% } %>
                     </h5>
                     <p class="text-xmd description-list-item gray-dark-text ellipsis is-truncated show-for-tablet-up"><%- descripcion_curso %></p>
@@ -566,10 +573,13 @@
 							<li class="tab-title text-center">
 								<a href="#side-course-developer">{{ transtp('learn.sidecourse.developer.title')}}</a>
 							</li>
-							<% if( porcentaje_progreso === 100 ) { %>
+							
+							<% if( certificado_curso) { %>
+								<% if( porcentaje_progreso === 100 ) { %>
 								<li class="tab-title text-center">
 									<a href="#side-course-certificate">{{ transtp('learn.sidecourse.certificate.title')}}</a>
 								</li>
+								<% } %>
 							<% } %>
 							<li class="tab-title spacing show-only-for-medium-up">
 							</li>
@@ -808,9 +818,9 @@
 	{{-- Player for course lecture --}}
 	<script type="text/template" id="course-lecture-video-tpl">
 		<% if(codigo_tipo_adjunto == window._tp.getTypeAttached['flash'] || codigo_tipo_adjunto == window._tp.getTypeAttached['html'] || codigo_tipo_adjunto == window._tp.getTypeAttached['imagen'] ) {  %>
-			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
+			<iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 600px"></iframe>
         <% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) { %>
-            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block;width: -webkit-fill-available;height:-webkit-fill-available;"></iframe>
+            <iframe id="player-video-lecture" src="<%- src %>?iframe=1" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 700px;"></iframe>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['youtube']) { %>
 			<video id="player-video-lecture" class="{{-- mejs-player --}}" controls preload="auto" style="width: 100%;height: 100%;">
 				<source type="video/youtube" src="<%- src %>" />
@@ -827,8 +837,24 @@
 				</object>
 			</video>
 		<% }else if(codigo_tipo_adjunto == window._tp.getTypeAttached['vimeo']) { %>
-		<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-		<% } %>
+            <!-- <video id="player-video-lecture" class="{{-- mejs-player --}} mejs-vimeo-player" controls preload="auto" style="width: 100%; height: 100%;">
+                <source type="video/vimeo" src="<%- src %>" />
+                <object class="" style="width: 100%; height: 100%;" type="application/x-shockwave-flash"
+                    data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+                    <param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+                    <param name="allowfullscreen" value="true" />
+                    <param name="allowScriptAccess" value="always">
+                    <param name="allowNetworking" value="all">
+                    <param name="wmode" value="opaque">
+                    <param name="bgcolor" value="#000000">
+                    <param name="flashvars" value="" />
+
+                </object>
+            </video> -->
+			<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+			<!-- <iframe src="<%- src %>?color=ffffff&title=0&byline=0&portrait=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe> -->
+			<!-- <iframe id="player-video-lecture" src="<%- src %>" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen style="display:block; width: 100%; height: 100%"></iframe> -->
+        <% } %>
 	</script>
 	{{-- Item course theme class list --}}
 	<script type="text/template" id="course-theme-class-item-list-tpl">

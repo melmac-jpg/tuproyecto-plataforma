@@ -5,7 +5,7 @@
         </div>
         <div class="mobile-12 tablet-5 columns">
             <div class="flex-video widescreen vimeo about-video">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/P3OS992rcUU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/8XqASSzbVI0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>

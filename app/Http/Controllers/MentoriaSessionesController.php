@@ -24,7 +24,13 @@ class MentoriaSessionesController extends Controller
     {
         $data = $request->all();
 
+        if ($request->has('advisory')) {
+            list($codigo_asesoria) = TuProyecto::decryptSrcParams($data['advisory']);
+            $data['codigo_asesoria'] = $codigo_asesoria;
+        }
+
         if ($request->ajax()) {
+            // dd(Mentoria::getMentors($data));
             return Response::json(Mentoria::getMentors($data));
         }
     }

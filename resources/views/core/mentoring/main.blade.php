@@ -1459,6 +1459,20 @@
 									</div>
 									<!-- renderizar item de sesiones -->
 								</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="large-11 columns">
+												<% if (mentor) { %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+												<% } else { %>
+													<% if(estado === window._tp.getState['active']) { %>
+														<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+													<% } %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+												<% } %>
+										</div>
+									</div>
+								</div>
 								<% } else { %>
 									<div class="panel-body">
 										<div class="row">
@@ -2357,6 +2371,19 @@
 					<% } %>
 				</div>
 			</div>
+			<% if(!owner){ %>
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required>
+							<option value="0" selected> Selecciona </option>
+							@foreach (App\Asesoria::getAdvisoryEnterpreneur(Auth::user()->identificacion_usuario) as $item)
+							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
+							@endforeach
+						</select>
+						<label> Emprendimiento </label>
+					</div>
+				</div>
+			<% } %>
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
 					<div class="small-12 columns">
@@ -2388,7 +2415,7 @@
 				<% if(stateEvent == 'confirm'){ %>
 					<% if(owner){ %>
 						<div class="small-12 medium-3 medium-offset-9 columns">
-							{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
+							{!! Form::submit('Confirma', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 						</div>
 					<% } else { %>
 						<div class="small-12 columns">

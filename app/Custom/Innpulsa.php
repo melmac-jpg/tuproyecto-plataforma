@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
-use App\Entidad, App\Ciudad, App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
+use App\Entidad, App\OrientacionConvocatoria, App\Ciudad, App\Usuario, App\Encuesta, App\SectorInteres, App\AgrupacionItemEval, App\RespuestaEncuesta, App\AgrupacionPreguntasEval, App\PreguntaEncuesta, App\OpcionPreguntaEncuesta, App\PuntajeRegistroFase, App\EvaluacionItemEmprendimiento, App\ItemEvaluacionEmprendimiento, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto, App\ClaseProducto, App\Institucion, App\TipoPago, App\DetalleCompra, App\DetalleVoucher;
 
 class Innpulsa
 {
@@ -59,6 +59,10 @@ class Innpulsa
 	public static $evaluation_aldea_20_moment_3 = 23;
 
 	public static $evaluation_aldea_20_moment_4 = 24;
+
+	public static $program_aldea_20 = 504;
+
+	public static $program_nucleo = 164;
 
 	public static function getRegion__Moment_Four__Aldea20($type) {
 		switch($type) {
@@ -177,6 +181,57 @@ class Innpulsa
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
 		}
 	}
+
+	public function notificationNucleo($job, $parameters)
+	{
+		$program_aplication_number = "";
+        $program_aplication_date = "";
+   		try {
+            // Data User
+            $query = Usuario::query();
+            if($parameters['codigo_orientacion_convocatoria'] == OrientacionConvocatoria::getOrientation('entity')){
+                $query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
+
+                $query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+                $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+                $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+                $query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }else{
+                $query->select('usuario.nombre_usuario as nombre_usuario', 'usuario.correo_electronico as correo_electronico');
+                $query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+            }
+            $user = $query->first();
+
+            $program_register = RegistroConvocatoria::getUsersPrograms($parameters['codigo_convocatoria'], $parameters['codigo_usuario']);
+
+            if($program_register instanceof RegistroConvocatoria){
+                $program_aplication_number = $program_register->numero_registro_convocatoria;
+                $program_aplication_date = $program_register->fecha_registro_convocatoria;
+             	$nombre_aplicante = $program_register->nombre_usuario.' '.$program_register->primer_apellido_persona;
+            }
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.program');
+			$data['_template'] = 'emails.custom.innpulsa.nucleo';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+            $data['program_name'] = $parameters['nombre_convocatoria'];
+            $data['program_aplication_number'] = $program_aplication_number;
+            $data['program_aplication_date'] = $program_aplication_date;
+			$data['nombre_aplicante'] = $nombre_aplicante;
+
+			SendEmail::notification($data);
+
+			// Delete Job
+			$job->delete();
+
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Notification general', $e->getMessage()));
+		}
+	}
+
 
    	/**
 	 * Custom valid create survey first challenge.
@@ -2469,6 +2524,41 @@ class Innpulsa
 		}
 	}
 
+	public static function sendEmailsDocumentsToResponsables($code) {
+		$user = Usuario::find($code);
+		if (!$user instanceof Usuario) {
+			abort(500);
+			Log::error(sprintf('%s:%s', 'Usuario not found', $e->getMessage()));
+		}
+
+		$program = RegistroConvocatoria::select('numero_registro_convocatoria')
+			->where('codigo_usuario', $code)
+			->where('codigo_convocatoria', self::$program_aldea_20)
+			->first();
+
+		if (!$program instanceof RegistroConvocatoria) {
+			abort(500);
+			Log::error(sprintf('%s:%s', 'RegistroConvocatoria not found', $e->getMessage()));
+		}
+
+		$recipients = [
+			'roberto.manrique@innpulsacolombia.com', 'julian.rocha@innpulsacolombia.com',
+			'ruben.gantiva@innpulsacolombia.com', 'Maria.Soler@innpulsacolombia.com'
+		];
+
+		$data = [];
+		$data['_subject'] = 'Vinculacion de Documentos';
+		$data['_template'] = 'emails.letter.letterDocumentsAceptation';
+		$data['_register'] = $program->numero_registro_convocatoria;
+		$data['_name'] = $user->nombre_usuario;
+		$data['_inst'] = RegistroSesion::getInstitution();
+
+		foreach ($recipients as $recipient) {
+			$data['_to'] = $recipient;
+			SendEmail::notification($data);
+		}
+	}
+
 	public static function sendEmailLinkingDocuments(Usuario $user)
 	{
 		// Institution
@@ -3635,6 +3725,104 @@ class Innpulsa
 			$total_score_res = $total_score * 10;
 
 			return $total_score_res;
+		} catch (\Exception $e) {
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+	public static function get__Aldea20__IndicatorsTotalScore_1_3(RegistroFaseUsuario $register) {
+		try {
+			$userSurvey = UsuarioEncuesta::select('usuario_encuesta.codigo_usuario_encuesta')->join('core.registro_convocatoria', 'registro_convocatoria.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta')->where('registro_convocatoria.codigo_registro_convocatoria', '=', $register->codigo_registro_convocatoria)->first();
+			if(!$userSurvey instanceof UsuarioEncuesta) {
+				abort(404);
+				Log::error(sprintf('%s:%s', 'Usuario Encuesta not found', $e->getMessage()));
+			}
+
+			// Innovacion
+			$propiedad_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'propiedad');
+			$motivo_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'motivo');
+			$tipo_innovacion = Innpulsa::getResponseEvaluationAldea20__three__moment__innovacion($userSurvey->codigo_usuario_encuesta, 'tipo');
+			$calificacion_innovacion = Innpulsa::Calificacion__Aldea20__three_moment__innovacion($register->codigo_registro_fase_usuario);
+			$total_innovacion = ( ( isset($propiedad_innovacion->propiedad_score) ? $propiedad_innovacion->propiedad_score : 0 ) + ( isset($motivo_innovacion->motivo_score) ? $motivo_innovacion->motivo_score : 0 ) + ( isset($tipo_innovacion->tipo_score) ? $tipo_innovacion->tipo_score : 0 ) );
+
+			$total_cal_innovacion = 0;
+			if (count($calificacion_innovacion) > 0) {
+				foreach($calificacion_innovacion as $cal) {
+					$total_cal_innovacion = $total_cal_innovacion + $cal->total_scoring;
+				}
+			}
+
+			$total_innovacion = $total_innovacion + ($total_cal_innovacion * 0.6);
+			$total_innovacion_res = $total_innovacion * 0.3;
+
+			// Escalabilidad
+
+			$idioma_escalabilidad = Innpulsa::getResponseEvaluationAldea20__three__moment__escalabilidad($userSurvey->codigo_usuario_encuesta, 'idioma');
+			$metas_escalabilidad = Innpulsa::getResponseEvaluationAldea20__three__moment__escalabilidad($userSurvey->codigo_usuario_encuesta, 'metas');
+			$calificacion_escalabilidad = Innpulsa::Calificacion__potential__Aldea20__three_moment__equipo($register->codigo_registro_fase_usuario);
+			$total_escalabilidad = ( ( isset($idioma_escalabilidad->idioma_score) ? $idioma_escalabilidad->idioma_score : 0 ) + ( isset($metas_escalabilidad->metas_score) ? $metas_escalabilidad->metas_score : 0 ) );
+
+			$total_cal_escalabilidad = 0;
+			if (count($calificacion_escalabilidad) > 0) {
+				foreach($calificacion_escalabilidad as $cal) {
+					$total_cal_escalabilidad = $total_cal_escalabilidad + $cal->total_score;
+				}
+			}
+
+			$total_escalabilidad = $total_escalabilidad + ($total_cal_escalabilidad * 0.8);
+			$total_escalabilidad_res = $total_escalabilidad * 0.15;
+
+			 // Traccion
+
+			$alcance_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'alcance');
+			$cuentas_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'cuentas');
+			$estados_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'estados');
+			$indicadores_traccion = Innpulsa::getResponseEvaluationAldea20__three__moment__traccion($userSurvey->codigo_usuario_encuesta, 'indicadores');
+			$calificacion_traccion = Innpulsa::Calificacion__Aldea20__three_moment__traccion($register->codigo_registro_fase_usuario);
+			$total_traccion = ( ( isset($alcance_traccion->alcance_score) ? $alcance_traccion->alcance_score : 0 ) + ( isset($cuentas_traccion->cuentas_score) ? $cuentas_traccion->cuentas_score : 0 ) + ( isset($estados_traccion->estados_score) ? $estados_traccion->estados_score : 0 ) + ( isset($indicadores_traccion->indicadores_score) ? $indicadores_traccion->indicadores_score : 0 ) );
+
+			$total_cal_traccion = 0;
+			if (count($calificacion_traccion) > 0) {
+				foreach($calificacion_traccion as $cal_t) {
+					$total_cal_traccion += (double)$cal_t->total_scoring;
+				}
+			}
+
+			$total_traccion = $total_traccion + ( round($total_cal_traccion * 0.45, 2) );
+			$total_traccion_res = $total_traccion * 0.1;
+
+			// Equipo
+			$experiencia_laboral_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'laboral');
+			$experiencia_sector_equipo = Innpulsa::getSectorExprerienceAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$experiencia_emprendedora_equipo = Innpulsa::getEmprendorExprerienceAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$roles_equipo = Innpulsa::getRolesAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$genero_equipo = Innpulsa::getGenderAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta);
+			$riesgo_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'riesgo');
+			$decisiones_equipo = Innpulsa::getResponseEvaluationAldea20__three__moment__equipo($userSurvey->codigo_usuario_encuesta, 'decisiones');
+			$calificacion_equipo = Innpulsa::Calificacion__Aldea20__three_moment__equipo($register->codigo_registro_fase_usuario);
+			$total_equipo = ( ( isset($experiencia_laboral_equipo->laboral_score) ? $experiencia_laboral_equipo->laboral_score : 0 ) + ( isset($experiencia_sector_equipo['sector_scoring']) ? $experiencia_sector_equipo['sector_scoring'] : 0 ) + ( isset($experiencia_emprendedora_equipo['emprendor_scoring']) ? $experiencia_emprendedora_equipo['emprendor_scoring'] : 0 ) + ( isset($roles_equipo) ? $roles_equipo : 0 ) + ( isset($genero_equipo) ? $genero_equipo : 0 ) + ( isset($riesgo_equipo->riesgo_score) ? $riesgo_equipo->riesgo_score : 0 ) + ( isset($decisiones_equipo->decisiones_score) ?  $decisiones_equipo->decisiones_score : 0 ) );
+
+			$total_cal_equipo= 0;
+			if (count($calificacion_equipo) > 0) {
+				foreach($calificacion_equipo as $cal) {
+					$total_cal_equipo = $total_cal_equipo + (int)$cal->total_scoring;
+				}
+			}
+
+			$total_equipo = $total_equipo + ($total_cal_equipo * 0.3);
+			$total_equipo_res = $total_equipo * 0.45;
+
+			$total_score = ( $total_equipo_res + $total_traccion_res + $total_escalabilidad_res + $total_innovacion_res );
+			$total_score_res = $total_score * 10;
+
+			$object = new \stdClass();
+			$object->total_equipo = round($total_equipo_res, 3);
+			$object->total_traccion = round($total_traccion_res, 3);
+			$object->total_escalabilidad = round($total_escalabilidad_res, 3);
+			$object->total_innovacion = round($total_innovacion_res, 3);
+			$object->total = round($total_score_res, 3);
+
+			return $object;
 		} catch (\Exception $e) {
 			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
 		}

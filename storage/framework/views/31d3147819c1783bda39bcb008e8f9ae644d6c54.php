@@ -307,7 +307,7 @@
         <small class="description-field-form">
         	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
 			<br>
-			<span>El tamaño optimo de la imagen es de 365px X 240px</span>
+			<!-- <span>El tamaño optimo de la imagen es de 365px X 240px</span> -->
 			<br>
             <div class="qq-upload-button-selector qq-upload-btn-picture">
 	            <div><?php echo e(transtp('programs.uploadimgprogram')); ?></div>
@@ -871,6 +871,17 @@
 						<option value="<?php echo e(App\TipoEvento::getTypeEvent('mentoring')); ?>"  selected> Sesión de mentoría</option>
 					</select>
 					<label>Tipo:</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns input-field">
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
+						<option value="0" selected> Selecciona </option>
+						<?php $__currentLoopData = App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</select>
+					<label> Emprendimiento </label>
 				</div>
 			</div>
 			<div class="row">
@@ -1824,6 +1835,13 @@
 			</div>
 		</div>
 		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
+				<label for="correo_contacto">Correo de contacto</label>
+				<small class="error">¡El correo es obligatorio!</small>
+			</div>
+		</div>
+		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa (*)</label>
@@ -2033,7 +2051,7 @@
 
 	
 	<script type="text/template" id="identification-type-tpl">
-		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
+		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="13" required>
 		<label for="identificacion_usuario">Número de identificación (*)</label>
 		<small class="error">¡El numero de identificación es obligatorio!</small>
 	</script>

@@ -6,7 +6,7 @@ use Closure;
 
 use Custom\Propace, Custom\RedCoomeva, App\Custom\Compensar, App\Custom\Cenisoft, App\Custom\Colabora;
 
-use App\RegistroSesion, App\Institucion;
+use App\RegistroSesion, App\Institucion, App\Pago;
 
 class Subscription
 {
@@ -70,7 +70,7 @@ class Subscription
 								return redirect()->route('precios');
 		    				}
 	    				break;
-	    				default:
+						default:
 							return redirect()->route('precios');
 						
 					}
@@ -79,6 +79,25 @@ class Subscription
 				// Subscription
 				case Institucion::getTypeMembership('subscription'):
 					return redirect()->route('comprar.index');
+				break;
+
+				// Purchase
+				case Institucion::getTypeMembership('purchase'):
+					switch ($institucion->codigo_institucion) {
+						case Institucion::getInstitution('propace'):
+							$response = Pago::validatePayment($request, $request->user());
+							if(!$response->success) {
+					            if ($request->ajax()) {
+									if(!$request->codigo_curso){
+										abort(402);
+									}										
+					            }
+								return redirect()->route('reserva');
+							}
+						break;
+						default:
+						return redirect()->route('reserva');
+					}
 				break;
 
 				// Individual purchase

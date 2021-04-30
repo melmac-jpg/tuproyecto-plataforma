@@ -311,6 +311,7 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
 		Route::post('certificado', ['as' => 'certificado', 'uses' => 'CursoController@certificate']);
+		Route::post('certificadoTotal', ['as' => 'certificadoTotal', 'uses' => 'CursoController@certificateTotal']);
 
 		//Prefix tema
 		Route::group(['prefix' => 'tema', 'as' => 'tema.'], function()
@@ -471,6 +472,7 @@ Route::resource('messaging', 'MessagingController', ['only' => ['index']]);
 | Prefix payments
 */
 Route::get('precios', ['as' => 'precios', 'uses' => 'PaymentsController@pricing']);
+Route::get('reserva', ['as' => 'reserva', 'uses' => 'PaymentsController@reserve']);
 Route::resource('comprar', 'PaymentsController', ['only' => ['index', 'store']]);
 
 /*
