@@ -62,6 +62,8 @@ class Institucion extends Model {
             return 'dinamiza';
         }elseif (strpos(Request::getHost(), 'comunidademprendepais') !== false) {
             return 'bolivar';
+		}elseif (strpos(Request::getHost(), 'lms') !== false) {
+			return 'muy';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
@@ -82,8 +84,6 @@ class Institucion extends Model {
 			return 'tureto';
 		}elseif (strpos(Request::getHost(), 'hogarescomunidad') !== false) {
 			return 'hogarescomunidad';
-		}elseif (strpos(Request::getHost(), 'lms') !== false) {
-			return 'muy';
 		}
 
 		return 'tuproyecto';
