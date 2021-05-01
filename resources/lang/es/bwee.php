@@ -14,7 +14,7 @@ return [
         'desc' => [
             'courses' => 'Cursos Destacados',
             'webinars'=> 'Webinars destacados',
-            'conferences'=>'Libros destacadas'
+            'conferences'=>'Libros destacados'
 		],
 		'certificate' => [
 			'to' => '<p style="font-size: 20px">Certifica a </p>',
