@@ -919,7 +919,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" value="virtual" required class="validate" readonly>
+					<input type="text" name="lugar_evento" id="lugar_evento" required class="validate">
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
