@@ -156,7 +156,6 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$this->info(sprintf('Conference created: %s', $url_conference ));
 			Log::info(sprintf('Conference created: %s',$url_conference));
 
-
 			// User Mail Notification
 			$data = [];
 			$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
@@ -165,6 +164,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
+			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 			$data['_to'] = $mentoring->usuario->correo_electronico;
@@ -179,6 +179,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
+			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($session->hora_inicio_evento));
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($session->hora_fin_evento));
 			$data['_to'] = $mentoring->mentor->correo_electronico;
