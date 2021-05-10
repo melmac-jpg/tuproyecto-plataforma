@@ -372,7 +372,7 @@ class Mentoria extends Model {
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(
-			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
+			'mentoria.codigo_mentoria', 'mentoria.objetivo_mentor', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
 			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
@@ -602,6 +602,7 @@ class Mentoria extends Model {
 			}
 		}
 		$object->objetivos = $objectives;
+		$object->general_objetive = $mentoring->objetivo_mentor;
 
 		// $object->url_profile = $mentoring->usuario->getProfileUrl();
 
