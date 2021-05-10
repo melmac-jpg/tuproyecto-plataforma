@@ -65,7 +65,7 @@ class TagsMentoria extends Model
 		if(count($data) > 0) {
 			foreach ($data as $tags) {
 				$tarea = new \stdClass();
-				$tarea->codigo_tags_mentoria = TuProyecto::encryptSrcParams([$tags->codigo_tag_sesion_mentoria]);
+				$tarea->codigo_tag_sesion_mentoria = TuProyecto::encryptSrcParams([$tags->codigo_tag_sesion_mentoria]);
                 $tarea->codigo_mentoria = $tags->codigo_mentoria;
 				$tarea->nombre_tag_sesion_mentoria = $tags->nombre_tag_sesion_mentoria;
                 $tarea->valor_tag_sesion_mentoria = $tags->valor_tag_sesion_mentoria;

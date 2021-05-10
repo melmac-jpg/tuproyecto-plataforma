@@ -305,8 +305,8 @@ class MentoriaSessionesController extends Controller
             return Response::json(array('success' => false, 'errors' => $errormsg));
         }
 
-        $asesorias = Mentoria::where('codigo_asesoria', $codigo_mentoria)->get();
-        if (!count($asesorias)) {
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
             $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $errormsg));
             return Response::json(array('success' => false, 'errors' => $errormsg));
@@ -315,8 +315,8 @@ class MentoriaSessionesController extends Controller
         try {
             DB::beginTransaction();
 
-            foreach ($asesorias as $asesoria) {
-                Mentoria::where('codigo_asesoria', $asesoria->codigo_asesoria)
+            foreach ($mentorias as $mentoria) {
+                Mentoria::where('codigo_asesoria', $mentoria->codigo_asesoria)
                     ->update(['objetivo_mentor' => trim($request->objetive)]);
             }
 

@@ -18,7 +18,9 @@ app || (app = {});
         defaults: {
             'codigo_mentoria': 0,
             'nombre_tag_sesion_mentoria': '',
-            'valor_tag_sesion_mentoria': ''
+            'valor_tag_sesion_mentoria': '',
+            'mentor': false,
+            'item': 0
         },
 
         /**

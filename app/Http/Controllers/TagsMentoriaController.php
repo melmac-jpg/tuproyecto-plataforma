@@ -6,7 +6,7 @@ use App\Http\Requests;
 
 use TuProyecto;
 
-use Request, Input, Response, Lang, Log, App, DB;
+use Request, Input, Response, Lang, Log, App, DB, Auth;
 
 use App\TagsMentoria, App\Estado, App\Mentoria;
 
@@ -137,7 +137,6 @@ class TagsMentoriaController extends Controller
     public function destroy($id)
     {
         if (Request::ajax()) {
-
 			// Decrypt src-params
 	        list($codigo_tags_mentoria) = TuProyecto::decryptSrcParams(Input::get('codigo_tags_mentoria'));
 	        if(!$codigo_tags_mentoria || !is_numeric($codigo_tags_mentoria)) {
@@ -146,8 +145,8 @@ class TagsMentoriaController extends Controller
 				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 	        }
 			$tagsMentoring = TagsMentoria::find($codigo_tags_mentoria);
-			if(!$tagsMentoring instanceof TareaMentoria) {
-				$errormsg = "No se encuentra tags de mentoria de codigo " + $codigo_tarea_mentoria;
+			if(!$tagsMentoring instanceof TagsMentoria) {
+				$errormsg = "No se encuentra tags de mentoria de codigo " + $codigo_tags_mentoria;
 				Log::error(sprintf('%s:%s', 'TagsMentoriaController destroy', $errormsg));
 				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 			}
@@ -181,7 +180,7 @@ class TagsMentoriaController extends Controller
 				DB::beginTransaction();
 				try {
 					// Set removed state
-					TagsMentoria::where('codigo_tag_sesion_mentoria', '=', $taskMentoring->codigo_tarea_mentoria)
+					TagsMentoria::where('codigo_tag_sesion_mentoria', '=', $tagsMentoring->codigo_tag_sesion_mentoria)
 						->update(array('codigo_estado' => Estado::getState('removed')));
 
 					DB::commit();

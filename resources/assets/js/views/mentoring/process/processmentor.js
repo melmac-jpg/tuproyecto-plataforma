@@ -611,7 +611,7 @@ app || (app = {});
 
             if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
             {
-
+                console.log('TaskModel', taskModel.toJSON());
                 taskModel.destroy({
                     processData: true,
                     wait: true,
@@ -620,7 +620,7 @@ app || (app = {});
                         'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
                     },
                     success: function(model, resp) {
-                                console.log('sucess', resp);
+                            console.log('sucess', resp);
                             _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
 
                             var text = resp.success ? resp.message : resp.errors,
@@ -709,43 +709,43 @@ app || (app = {});
                 wait: true,
                 data: {
                     '_token': $('meta[name="csrf-token"]').attr('content'),
-                    'codigo_tags_mentoria': tagsModel.get('codigo_tags_mentoria')
+                    'codigo_tags_mentoria': tagsModel.get('codigo_tag_sesion_mentoria')
                 },
                 success: function(model, resp) {
-                        console.log('sucess', resp);
-                        _this.mentoringTagsList.reset(_this.mentoringTagsList.toJSON());
+                    console.log('sucess', resp);
+                    _this.mentoringTagsList.reset(_this.mentoringTagsList.toJSON());
 
-                        // var text = resp.success ? resp.message : resp.errors,
-                        //                 type = resp.success ? 'success' : 'alert';
+                    var text = resp.success ? resp.message : resp.errors,
+                        type = resp.success ? 'success' : 'alert';
 
-                        //             if( _.isObject(resp.errors) ){
+                    if( _.isObject(resp.errors) ){
 
-                        //                 var listError = '<ul>';
+                        var listError = '<ul>';
 
-                        //                 $.each(resp.errors, function(field, item) {
-                        //                     listError += '<li>'+ item[0] +'</li>';
-                        //                 });
-                        //                 listError += '</ul>';
+                        $.each(resp.errors, function(field, item) {
+                            listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
 
-                        //                 text = listError;
-                        //             }
+                        text = listError;
+                    }
 
-                        //             var config = {
-                        //                 'text': text,
-                        //                 'type': type
-                        //             };
-                        //             _.extend( _this.configAlert, config );
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+                    _.extend( _this.configAlert, config );
 
-                        //             window.Misc.removeSpinner({
-                        //                 'wrap': _this.$el,
-                        //                 'direct': false
-                        //             });
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
 
-                        // if( resp.success ){
-                        //     li.remove();
-                        // }else{
-                        //     window.Misc.showAlertBox( _this.configAlert );
-                        // }
+                    if( resp.success ){
+                        li.remove();
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }
                 },
                 error: function (model, resp) {
                     console.log('errorResp!',resp );
@@ -878,7 +878,7 @@ app || (app = {});
         fieldGeneralObjetiveInput = fieldGeneralObjetiveInput.trim();
         var data = {
             'objetive': fieldGeneralObjetiveInput,
-            'mentoria': this.model.get('codigo_mentoria')
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
         }
 
         $.post(document.url + Route.route('mentoria.sesiones.objetivo'), data, function(resp) {
