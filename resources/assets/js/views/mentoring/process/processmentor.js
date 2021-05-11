@@ -17,6 +17,7 @@ app || (app = {});
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
         templateTaskItem: _.template( ($('#mentoring-task-session-item-tpl').html() || '') ),
+        templateTagsItem: _.template( ($('#mentoring-tags-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
         events: {
@@ -30,6 +31,10 @@ app || (app = {});
             'click .add-mentoring-task-session': 'onAddTask',
             'keypress #mentoring-task-session': 'onAddTask',
             'click .remove-mentoring-task-session': 'onRemoveTask',
+            'click .remove-mentoring-tags-session': 'onRemoveTags',
+            'click .add-mentoring-tags-session': 'onAddTag',
+            'keypress #mentoring-tags-title': 'onAddTag',
+            'click .add-mentoring-objetive-general-session': 'onAddGeneralObjetive',
         },
         parameters: {
         	//
@@ -71,12 +76,15 @@ app || (app = {});
 
             this.$wrapperData = this.$('.body-session-content');
             this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.listTagsWrapper = this.$('.body-session-content').find('#mentoring-tags-session-list');
             this.$noResults = this.$('.no-results-filter');
             this.discussionList = new app.DiscussionList();
 
             this.mentoringSessionList = new app.MentoringSessionList();
 
             this.mentoringTaskList = new app.MentoringTaskList();
+
+            this.mentoringTagsList = new app.MentoringTagsList();
 
             this.mentoringSessionModel =   new app.MentoringModel;
 
@@ -94,6 +102,11 @@ app || (app = {});
             this.listenTo( this.mentoringTaskList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringTaskList, 'sync', this.responseServer );
             this.listenTo( this.mentoringTaskList, 'remove', this.responseItemDelete );
+            this.listenTo( this.mentoringTagsList, 'add', this.addOneTags );
+            this.listenTo( this.mentoringTagsList, 'reset', this.addAllTags );
+            this.listenTo( this.mentoringTagsList, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringTagsList, 'sync', this.responseServer );
+            this.listenTo( this.mentoringTagsList, 'remove', this.responseItemDelete );
         },
 
        /*
@@ -391,8 +404,14 @@ app || (app = {});
 
         addOneTask: function (taskModel) {
 
-            this.listTaskWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
-            this.listTaskWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+            this.listTaksWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
+            this.listTaksWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+
+        },
+
+        addOneTags: function (tagsModel) {
+            this.listTagsWrapper = this.$('.body-session-content').find('#mentoring-tags-session-list');
+            this.listTagsWrapper.append(this.templateTagsItem(tagsModel.toJSON()));
 
         },
 
@@ -401,12 +420,15 @@ app || (app = {});
             e.stopPropagation();
             _this = this;
             this.mentoringTaskList.reset();
+            this.mentoringTagsList.reset();
             this.listTaskWrapper.html("");
+            this.listTagsWrapper.html("");
             var id = $(e.target).data('id') || null;
             this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
 
             var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
+
             /* if was passed mentoring code */
             if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
             {
@@ -416,11 +438,15 @@ app || (app = {});
                     _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
                     _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
                 } } );
+                this.mentoringTagsList.fetch(this.confCollection, { success: function(model, response) {
+                    attributes.tags = _this.mentoringTagsList.toJSON();
+                    // _this.$('.body-session-content').find('#mentoring-tags-session-list').html('Prueba');
+                } });
 
             }
 
-                this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
-                this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
         },
 
         /**
@@ -477,10 +503,20 @@ app || (app = {});
 
         },
 
-          /**
+        /**
+         * Render all view of Sessions
+         */
+
+         addAllTags: function() {
+            this.listTagsWrapper.html("");
+            this.mentoringTagsList.forEach( this.addOneTags, this );
+
+        },
+
+        /**
         * add a new target to the adviser schedule
         */
-       onAddTask: function (e) {
+        onAddTask: function (e) {
 
         var codeKey = e.keyCode || e.which;
         var _this = this;
@@ -575,7 +611,7 @@ app || (app = {});
 
             if(typeof taskModel !== 'undefined' &&  taskModel instanceof Backbone.Model )
             {
-
+                console.log('TaskModel', taskModel.toJSON());
                 taskModel.destroy({
                     processData: true,
                     wait: true,
@@ -584,7 +620,7 @@ app || (app = {});
                         'codigo_tarea_mentoria': taskModel.get('codigo_tarea_mentoria')
                     },
                     success: function(model, resp) {
-                                console.log('sucess', resp);
+                            console.log('sucess', resp);
                             _this.mentoringTaskList.reset(_this.mentoringTaskList.toJSON());
 
                             var text = resp.success ? resp.message : resp.errors,
@@ -654,8 +690,224 @@ app || (app = {});
 
             } else {
                     li.remove();
+            }
+    },
+
+    onRemoveTags: function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var id = $(e.currentTarget).data('id') || null;
+        var li =   $(e.target).parents('li');
+
+        var tagsModel = this.mentoringTagsList.findWhere({item: id});
+
+        if(typeof tagsModel !== 'undefined' &&  tagsModel instanceof Backbone.Model )
+        {
+            console.log('TagsModel', tagsModel);
+            tagsModel.destroy({
+                processData: true,
+                wait: true,
+                data: {
+                    '_token': $('meta[name="csrf-token"]').attr('content'),
+                    'codigo_tags_mentoria': tagsModel.get('codigo_tag_sesion_mentoria')
+                },
+                success: function(model, resp) {
+                    console.log('sucess', resp);
+                    _this.mentoringTagsList.reset(_this.mentoringTagsList.toJSON());
+
+                    var text = resp.success ? resp.message : resp.errors,
+                        type = resp.success ? 'success' : 'alert';
+
+                    if( _.isObject(resp.errors) ){
+
+                        var listError = '<ul>';
+
+                        $.each(resp.errors, function(field, item) {
+                            listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+                    _.extend( _this.configAlert, config );
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
+
+                    if( resp.success ){
+                        li.remove();
+                    }else{
+                        window.Misc.showAlertBox( _this.configAlert );
+                    }
+                },
+                error: function (model, resp) {
+                    console.log('errorResp!',resp );
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false
+                    });
+
+                    _this.mentoringTagsList.reset(_this.mentoringTagsList.toJSON());
+
+                    var text = resp.errors ? resp.errors : '' ,
+                        type =  'alert';
+
+                    if( _.isObject(resp.errors) ){
+
+                        var listError = '<ul>';
+
+                        $.each(resp.errors, function(field, item) {
+                            listError += '<li>'+ item[0] +'</li>';
+                        });
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+                    _.extend( _this.configAlert, config );
+
+                    window.Misc.showAlertBox( _this.configAlert );
+            }});
+
+        } else {
+            li.remove();
+        }
+    },
+
+    /**
+    ** Add logic to Add Task Mentoring
+    */
+    onAddTag: function (e) {
+        var codeKey = e.keyCode || e.which;
+        var _this = this;
+        if( e.type == 'keypress' ){
+            if( codeKey !== 13 )
+                return;
+        }else{
+            e.preventDefault();
+            e.stopImmediatePropagation();
+        }
+
+        this.listTagWrapper = this.$('.body-session-content').find('#mentoring-tags-list');
+        var $fieldTagTitleInput =  this.$('.body-session-content').find('#mentoring-tags-title'),
+            $fieldTagValueInput = this.$('.body-session-content').find('#mentoring-tags-value');
+
+        var fieldTagTitleInput = $fieldTagTitleInput.val() || '';
+            fieldTagTitleInput = fieldTagTitleInput.trim(),
+            fieldTagValueInput = $fieldTagValueInput.val() || '',
+            fieldTagValueInput = fieldTagValueInput.trim();
+
+        if( fieldTagTitleInput.length && fieldTagValueInput.length ){
+
+            var tagsModel = new app.MentoringTagsModel({
+                nombre_tag_sesion_mentoria: fieldTagTitleInput,
+                valor_tag_sesion_mentoria: fieldTagValueInput,
+                codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
+            });
+
+            window.Misc.setSpinner( this.$el );
+
+            tagsModel.save({
+                data: {
+                    '_token': $('meta[name="csrf-token"]').attr('content')}
+            },{success: function(model, resp) {
+
+                window.Misc.removeSpinner({
+                    'wrap': _this.$el,
+                    'direct': false
+                });
+
+                _this.mentoringTagsList.reset(_this.mentoringTagsList.toJSON());
+
+                var text = resp.success ? resp.message : resp.errors,
+                                type = resp.success ? 'success' : 'alert';
+
+                            if( _.isObject(resp.errors) ){
+
+                                var listError = '<ul>';
+
+                                $.each(resp.errors, function(field, item) {
+                                    listError += '<li>'+ item[0] +'</li>';
+                                });
+                                listError += '</ul>';
+
+                                text = listError;
+                            }
+
+                            var config = {
+                                'text': text,
+                                'type': type
+                            };
+                            _.extend( _this.configAlert, config );
+
+                if( resp.success ){
+
+                    _this.mentoringTagsList.add(model);
+                    $fieldTagTitleInput.val('');
+                    $fieldTagValueInput.val('');
+
+                }else{
+                    window.Misc.showAlertBox( _this.configAlert );
                 }
-        },
+            }});
+        }
+
+        // if( codeKey === 13 ) return false;
+    },
+
+    /**
+     * Function to create General Objetive
+     */
+    onAddGeneralObjetive: function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldGeneralObjetiveInput =  this.$('.body-session-content').find('#mentoring-objetive-general');
+        var fieldGeneralObjetiveInput = $fieldGeneralObjetiveInput.val() || '',
+        fieldGeneralObjetiveInput = fieldGeneralObjetiveInput.trim();
+        var data = {
+            'objetive': fieldGeneralObjetiveInput,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        $.post(document.url + Route.route('mentoria.sesiones.objetivo'), data, function(resp) {
+            window.Misc.setSpinner( this.$el );
+
+            var text = resp.success ? resp.message : resp.errors,
+            type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                    listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( _this.configAlert, config );
+
+            window.Misc.showAlertBox( _this.configAlert );
+        });
+    },
 
 
     loadSpinner: function(target, xhr, opts) {

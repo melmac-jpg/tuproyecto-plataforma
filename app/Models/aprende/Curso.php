@@ -126,7 +126,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'certificado_curso',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'curso_institucion.contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'certificado_curso',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -234,7 +234,7 @@ class Curso extends Model {
 			$query->orderBy('curso.fecha_registro_curso', 'desc');
 		}
 		$data = $query->skip(isset($filters['offset']) && !empty($filters['offset']) ? $filters['offset'] : '')->take($filters['limit'])->get();
-
+		//dd($data);
 		if(count($data) > 0) {
 			foreach ($data as $course) {
 				$course->url_externa_curso = $course->parseExternalURL();

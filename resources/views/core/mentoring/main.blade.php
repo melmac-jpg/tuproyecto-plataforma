@@ -2328,6 +2328,31 @@
 				<ul id="mentoring-task-session-list">
 				</ul>
 			</div>
+			<strong>Tags</strong><br><br>
+			<div class="row">
+				<div class="large-5 columns">
+					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui"> &nbsp;
+				</div>
+				<div class="large-5 columns">
+					<input type="text"  id="mentoring-tags-value" placeholder="Agrega un valor aqui"> &nbsp;
+				</div>
+				<div class="large-2 columns">
+					<button class="btn radius add-mentoring-tags-session"><i class="mdi mdi-plus text-center" ></i></button>
+				</div>
+			</div>
+			<div class="row">
+				<ul id="mentoring-tags-session-list">
+				</ul>
+			</div>
+			<strong>Objetivo general</strong><br><br>
+			<div class="row">
+				<div class="large-10 columns">
+					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate"><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+				</div>
+				<div class="large-2 columns">
+					<button class="btn radius add-mentoring-objetive-general-session"><i class="mdi mdi-plus text-center" ></i></button>
+				</div>
+			</div>
 		</div>
 	</script>
 
@@ -2340,6 +2365,16 @@
 				<hr class="gray-dark">
 			</div>
 
+		</li>
+	</script>
+
+	<script type="text/template" id="mentoring-tags-session-item-tpl">
+		<li>
+			<div class="center-block">
+				<small class="gray-dark-text text-md"> <b> <%- nombre_tag_sesion_mentoria %>: </b> <%- valor_tag_sesion_mentoria %> </small>
+				<a href=""><i class="mdi mdi-close right remove-mentoring-tags-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>"></i></a>
+				<hr class="gray-dark">
+			</div>
 		</li>
 	</script>
 

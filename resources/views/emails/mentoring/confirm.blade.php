@@ -13,13 +13,8 @@
 		<br>
 			{{{ Lang::get('mentoring.mail.body.time.zone') }}}
 		<br>
-		@if(isset($lugar_evento) && !empty($lugar_evento))
 		{{{ Lang::get('mentoring.mail.body.site') }}}
-			  {{{$lugar_evento}}}
-		@else
-		{{{ Lang::get('mentoring.mail.body.site') }}}
-				virtual
-		@endif
+		{{{$_lugar_evento}}}
 		<br>
 	</p>
 	@if(isset($_url) && !empty($_url))
