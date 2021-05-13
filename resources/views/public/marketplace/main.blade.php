@@ -631,7 +631,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio)? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%></span>
+							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : '' %></span>
 						</li>
 						<li>
 							<span class="right">
