@@ -2267,13 +2267,13 @@
 				<ul id="mentoring-task-session-list">
 				</ul>
 			</div>
-			<strong>Tags</strong><br><br>
+			<strong>Informacion del emprendimiento</strong><br><br>
 			<div class="row">
 				<div class="large-5 columns">
 					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui"> &nbsp;
 				</div>
 				<div class="large-5 columns">
-					<input type="text"  id="mentoring-tags-value" placeholder="Agrega un valor aqui"> &nbsp;
+					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui"> &nbsp;
 				</div>
 				<div class="large-2 columns">
 					<button class="btn radius add-mentoring-tags-session"><i class="mdi mdi-plus text-center" ></i></button>

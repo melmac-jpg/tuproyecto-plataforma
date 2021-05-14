@@ -21,7 +21,7 @@ class TagsMentoria extends Model
         $rules = array(
             'codigo_mentoria' => 'required',
             'nombre_tag_sesion_mentoria' => 'required|string|words:1,200',
-            'valor_tag_sesion_mentoria' => 'required|string|words:1,200'
+            'valor_tag_sesion_mentoria' => 'required|regex:[^[0-9]*$]|numeric'
         );
 
         $validator = Validator::make($data, $rules);

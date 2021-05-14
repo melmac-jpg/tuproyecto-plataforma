@@ -92,6 +92,8 @@ class TagsMentoriaController extends Controller
                 return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
             }
         }
+
+        return Response::json(array('success' => false, 'errors' => $tagsMentoring->errors));
 }
 
     /**
