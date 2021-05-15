@@ -84,6 +84,8 @@ class Institucion extends Model {
 			return 'tureto';
 		}elseif (strpos(Request::getHost(), 'hogarescomunidad') !== false) {
 			return 'hogarescomunidad';
+		}elseif (strpos(Request::getHost(), 'ninojesus') !== false) {
+			return 'ninojesus';
 		}
 
 		return 'tuproyecto';
@@ -131,6 +133,7 @@ class Institucion extends Model {
 			case 'tureto': return 77;
 			case 'hogarescomunidad': return 58;
 			case 'muy': return 47;
+			case 'ninojesus': return 59;
 			default: return 'Not institution identified';
 		endswitch;
     }
