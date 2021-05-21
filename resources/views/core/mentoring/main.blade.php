@@ -2309,7 +2309,7 @@
 				<label for="textarea1"><%- typeof description != 'undefined' ?  description : ''%></label>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
-				<strong>Objetivos</strong><br><br>
+				<strong>Tema</strong><br><br>
 				<% _.each(objetivos, function (objetivo, num) { %>
 					<p class="gray-dark-text text-md"> <%- num %>. <%- typeof objetivo.descripcion_objetivo_mentoria != 'undefined' ?  objetivo.descripcion_objetivo_mentoria : ''%></p>
 					<hr class="gray-dark">
@@ -2344,7 +2344,7 @@
 				<ul id="mentoring-tags-session-list">
 				</ul>
 			</div>
-			<strong>Objetivo general</strong><br><br>
+			<strong>Descripcion general</strong><br><br>
 			<div class="row">
 				<div class="large-10 columns">
 					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate"><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
