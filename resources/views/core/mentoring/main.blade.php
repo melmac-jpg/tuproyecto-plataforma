@@ -1822,7 +1822,8 @@
 
 				<div class="panel">
 					<li><a href="#" class="modify__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
-					<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesion<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
+					<li><a href="#" class="modify__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
+					<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
 				</div>
 
 			</ul>
@@ -2303,10 +2304,17 @@
 
 	<script type="text/template" id="form-session-development">
 		<div class="rows">
-			<strong>Descripcion de sesion</strong>
-			<div class="input-field">
-				<textarea id="textarea1" class="materialize-textarea" disabled></textarea>
-				<label for="textarea1"><%- typeof description != 'undefined' ?  description : ''%></label>
+			<div class="row">
+				<div class="large-10 columns">
+					<strong>Descripcion de sesion</strong>
+					<div class="input-field">
+						<textarea id="mentoring-description" class="materialize-textarea"><%- typeof description != 'undefined' ?  description : ''%></textarea>
+						<label for="mentorign-description"></label>
+					</div>
+				</div>
+				<div class="large-2 columns">
+					<button class="btn radius add-mentoring-description-session"><i class="mdi mdi-plus text-center" ></i></button>
+				</div>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
 				<strong>Tema</strong><br><br>

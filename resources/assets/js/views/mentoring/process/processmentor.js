@@ -29,6 +29,7 @@ app || (app = {});
             'click .refuse__Mentoring': 'onRefuse',
             'click .cancel__Mentoring': 'onRefuse',
             'click .add-mentoring-task-session': 'onAddTask',
+            'click .add-mentoring-description-session': 'onAddDescription',
             'keypress #mentoring-task-session': 'onAddTask',
             'click .remove-mentoring-task-session': 'onRemoveTask',
             'click .remove-mentoring-tags-session': 'onRemoveTags',
@@ -596,6 +597,46 @@ app || (app = {});
 
 
             if( codeKey === 13 ) return false;
+    },
+
+    onAddDescription: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldDescriptionMentoring =  this.$('.body-session-content').find('#mentoring-description');
+        var fieldDescriptionMentoring = $fieldDescriptionMentoring.val() || '',
+        fieldDescriptionMentoring = fieldDescriptionMentoring.trim();
+        var data = {
+            'description': fieldDescriptionMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        $.post(document.url + Route.route('mentoria.sesiones.descripcion'), data, function(resp) {
+            window.Misc.setSpinner( this.$el );
+
+            var text = resp.success ? resp.message : resp.errors,
+            type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                    listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( _this.configAlert, config );
+
+            window.Misc.showAlertBox( _this.configAlert );
+        });
     },
 
     /**
