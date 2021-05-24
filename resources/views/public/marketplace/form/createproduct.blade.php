@@ -56,9 +56,9 @@
 			<div class="tablet-4 columns input-field">
 				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
 					<option value="" disabled selected>Elige una modalidad</option>
-					<option value="1">Virtual</option>
-					<option value="2">Semipresencial</option>
-					<option value="3">Presencial</option>
+					<option value="1">{{ transtp('marketplace.create.modality.virtual') }}</option>
+					<option value="2">{{ transtp('marketplace.create.modality.semipresencial') }}</option>
+					<option value="3">{{ transtp('marketplace.create.modality.presencial') }}</option>
 				</select>
 				<label>Modalidad:</label>
 			</div>
@@ -85,10 +85,10 @@
 				<input name="acuerdo_producto" id="acuerdo_producto" type="checkbox" value="true" class="filled-in">
 				<label for="acuerdo_producto" class="thin-text">Acuerdo de servicio</label>
 			</div> --}}
-            {{-- <div class="tablet-3 columns">
+            <div class="tablet-3 columns">
 				<input name="producto_sin_precio" id="producto_sin_precio" type="checkbox" value="true" class="filled-in">
 				<label for="producto_sin_precio" class="thin-text">Producto sin precio</label>
-			</div> --}}
+			</div>
 		</div>
 		<br>
 		<div class="row">

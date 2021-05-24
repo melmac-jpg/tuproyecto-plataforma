@@ -54,8 +54,8 @@ class AdjuntoUsuarioController extends Controller {
 	public function store()
 	{
 		if (Request::ajax()) {
-		 	$data = Input::all();
-		 	// Decrypt src-params
+			$data = Input::all();
+			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				abort(403);
@@ -71,7 +71,7 @@ class AdjuntoUsuarioController extends Controller {
 				DB::beginTransaction();
 	        	try {
 
-					$codigo_documento = (int) $data['codigo_documento'];
+				$codigo_documento = (int) $data['codigo_documento'];
 
 				// Evaluate if unique file already exists
 				$query = Documento::query();
@@ -168,6 +168,13 @@ class AdjuntoUsuarioController extends Controller {
 									Innpulsa::sendEmailLinkingDocuments($user);
 								break;
 							}
+						}
+
+						$totalDocuments = AdjuntoUsuario::query();
+						$totalDocuments->where('codigo_usuario', $user->codigo_usuario);
+						$totalDocuments->whereIn('codigo_documento', [ Documento::getTypeDocument('rut'), Documento::getTypeDocument('photocopy'), Documento::getTypeDocument('chamberCommerce') ]);
+						if ($totalDocuments->count() === 3 ) {
+							Innpulsa::sendEmailsDocumentsToResponsables($codigo_usuario);
 						}
 
 						// Commit Transaction

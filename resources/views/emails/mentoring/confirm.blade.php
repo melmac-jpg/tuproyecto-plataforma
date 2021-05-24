@@ -13,19 +13,14 @@
 		<br>
 			{{{ Lang::get('mentoring.mail.body.time.zone') }}}
 		<br>
-		@if(isset($lugar_evento) && !empty($lugar_evento))
 		{{{ Lang::get('mentoring.mail.body.site') }}}
-			  {{{$lugar_evento}}}
-		@else
-		{{{ Lang::get('mentoring.mail.body.site') }}}
-				virtual
-		@endif
+		{{{$_lugar_evento}}}
 		<br>
 	</p>
-	@if(isset($_url) && !empty($_url))
+	{{-- @if(isset($_url) && !empty($_url))
 		<p style="text-align:justify">
 			Se agendó una reunión, puedes ingresar mediante el siguiente link:
 		</p>
 		@include('emails.calltoaction', ['label' => (isset($label_action) ? $label_action : 'Conectarse'), 'action' => "$_url", 'color' => $_inst_color])
-	@endif
+	@endif --}}
 @stop

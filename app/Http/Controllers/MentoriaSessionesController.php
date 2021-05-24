@@ -24,7 +24,13 @@ class MentoriaSessionesController extends Controller
     {
         $data = $request->all();
 
+        if ($request->has('advisory')) {
+            list($codigo_asesoria) = TuProyecto::decryptSrcParams($data['advisory']);
+            $data['codigo_asesoria'] = $codigo_asesoria;
+        }
+
         if ($request->ajax()) {
+            // dd(Mentoria::getMentors($data));
             return Response::json(Mentoria::getMentors($data));
         }
     }
@@ -74,6 +80,7 @@ class MentoriaSessionesController extends Controller
         }
 
         if($request->ajax()){
+            // dd(Asesoria::buildAdvice($advice));
             return Response::json(Asesoria::buildAdvice($advice));
         }
         return View::make('core/mentoring/main');
@@ -101,7 +108,6 @@ class MentoriaSessionesController extends Controller
     {
         if($request->ajax()) {
 			try {
-
                 list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
                 $action = $request->get('action');
 
@@ -137,7 +143,7 @@ class MentoriaSessionesController extends Controller
                         $data = [];
                         $data['_template'] = 'emails.mentoring.acceptadvice';
                         $data['_inst'] = RegistroSesion::getInstitution();
-                        $data['_subject'] = 'Solicitud de mentoría aceptada';
+                        $data['_subject'] = transtp('mentoring.subjectAcceptMentoring');
                         $data['_to'] = $advice->correo_emprendedor;
                         $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                         $data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);
@@ -157,7 +163,6 @@ class MentoriaSessionesController extends Controller
 						$message = 'Proceso de mentoria aceptado correctamente';
                     break;
 					case 'refuse':
-
 					if($advice->mentor == Auth::user()->codigo_usuario){
 							$advice->codigo_estado = Estado::getState('rejected');
 							$advice->save();
@@ -170,7 +175,7 @@ class MentoriaSessionesController extends Controller
                         $data = [];
                         $data['_template'] = 'emails.mentoring.rejectadvice';
                         $data['_inst'] = RegistroSesion::getInstitution();
-                        $data['_subject'] = 'Solicitud de mentoría rechazada';
+                        $data['_subject'] = transtp('mentoring.subjectRefuseMentoting');
                         $data['_to'] = $advice->correo_emprendedor;
                         $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                         $data['_url_action'] = route('mentoria.index');
@@ -290,4 +295,37 @@ class MentoriaSessionesController extends Controller
             }
 		}
 	}
+
+    public function generalObjetive(Request $request) {
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            foreach ($mentorias as $mentoria) {
+                Mentoria::where('codigo_asesoria', $mentoria->codigo_asesoria)
+                    ->update(['objetivo_mentor' => trim($request->objetive)]);
+            }
+
+            DB::commit();
+            return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Objetivo general agregado correctamente']);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
+        }
+    }
 }

@@ -18,6 +18,7 @@ app || (app = {});
 		templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
 		templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
+		templateMailContact: _.template( ($('#info-mail-contact-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         templateStage: _.template( ($('#info-stage-project-tpl').html() || '') ),
@@ -68,6 +69,9 @@ app || (app = {});
 				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
 			};
 
+			// Init google recaptcha
+			// this.googleRecaptchaView = new app.GoogleRecaptchaView({ el: '.content-form-vote' });
+
 			this.interestsList = new app.UserInterestsList();
 			this.projectTeamList = new app.ProjectTeamList();
 			this.projectSponsorList = new app.ProjectSponsorList();
@@ -106,6 +110,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
+			this.listenTo( this.model, 'change:correo_contacto', this.renderMailContact );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
@@ -124,6 +129,7 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
+			console.log('Attributessss', attributes);
 
 			// Initialize attributes
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
@@ -153,6 +159,7 @@ app || (app = {});
 				this.renderInfoTag();
 				this.renderInfoDescription();
 				this.renderInfoSummary();
+				this.renderMailContact();
 			}
 
 		},
@@ -814,7 +821,7 @@ app || (app = {});
 		* render info description
 		*/
 		renderInfoDescription: function (model, value, opts) {
-
+			console.log('Model', this.model.get('descripcion_entidad'));
 			this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
 			this.ready();
 		},
@@ -828,6 +835,20 @@ app || (app = {});
 
             attributes.biografia_usuario = biografia.replace(/<\/?[^>]+(>|$)/g, "");
 			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary( this.model.toJSON() ) );
+			this.ready();
+		},
+
+		/**
+		 * Render Mail Contact
+		 */
+		renderMailContact: function (model, value, opts) {
+
+			var attributes = this.model.toJSON();
+			console.log('Attributes', attributes);
+			var mail_contact = attributes.correo_contacto || '';
+
+			attributes.mail_contact = mail_contact.replace(/<\/?[^>]+(>|$)/g, "");
+			this.$('#project-mail-contact').removeClass('editing').html( this.templateMailContact( this.model.toJSON() ) );
 			this.ready();
 		},
 
@@ -896,6 +917,7 @@ app || (app = {});
 					entity: $(e.currentTarget).data('entity')
 				}
 			});
+
 			view.render();
 		}
    });

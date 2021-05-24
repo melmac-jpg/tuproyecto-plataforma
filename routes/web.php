@@ -95,6 +95,8 @@ Route::group(['middleware' => 'auth'], function()
 		Route::resource('mentores', 'MentorController', ['only' => ['index', 'show', 'create', 'store', 'update']]);
 		Route::group(['prefix' => 'sesiones', 'as' => 'sesiones.'], function() {
 			Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store', 'destroy','update']]);
+			Route::resource('tags', 'TagsMentoriaController', ['only' => ['index','store', 'destroy','update']]);
+			Route::post('objetivo', ['as' => 'objetivo', 'uses' => 'MentoriaSessionesController@generalObjetive']);
 		});
 		Route::resource('sessiones', 'MentoriaSessionesController', ['except' => ['edit']]);
 	});
@@ -310,6 +312,8 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 		Route::resource('inscripcioncurso', 'InscripcionCursoController', ['only' => ['index','store','update','destroy']]);
 		Route::resource('adjunto', 'AdjuntoCursoController', ['only' => ['index']]);
 		Route::resource('notausuario', 'NotaUsuarioController', ['only' => ['index','store','destroy']]);
+		Route::post('certificado', ['as' => 'certificado', 'uses' => 'CursoController@certificate']);
+		Route::post('certificadoTotal', ['as' => 'certificadoTotal', 'uses' => 'CursoController@certificateTotal']);
 
 		//Prefix tema
 		Route::group(['prefix' => 'tema', 'as' => 'tema.'], function()
@@ -353,7 +357,7 @@ Route::group(['prefix' => 'calendario', 'as' => 'calendario.'], function()
 	});
 	Route::resource('evento', 'EventoController', ['only' => ['index','show','update','store','destroy']]);
 });
-Route::resource('calendario', 'CalendarioController', ['only' => ['index']]);
+Route::resource('calendario', 'CalendarioController', ['only' => ['index', 'show']]);
 
 /*
 | Prefix Marketplace
@@ -470,6 +474,7 @@ Route::resource('messaging', 'MessagingController', ['only' => ['index']]);
 | Prefix payments
 */
 Route::get('precios', ['as' => 'precios', 'uses' => 'PaymentsController@pricing']);
+Route::get('reserva', ['as' => 'reserva', 'uses' => 'PaymentsController@reserve']);
 Route::resource('comprar', 'PaymentsController', ['only' => ['index', 'store']]);
 
 /*

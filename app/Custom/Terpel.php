@@ -16,6 +16,10 @@ class Terpel
 
 	public static $evaluation_terpel_20_first_moment = 25;
 
+	public static $evaluation_terpel_20_second_moment = 26;
+
+	public static $evaluation_terpel_20_three_moment = 27;
+
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
             case 'entrepreneurship': return 3;
@@ -208,22 +212,8 @@ class Terpel
 	}
 
 	public static function calculateScore__Terpel_2020($register) {
-		$score = self::getScore__Groups__Terpel_2020($register, 'Prueba');
-		
-		return $score;
-	}
-
-	public static function getScore__Groups__Terpel_2020($register, $group) {
 		$query = ResultadoEvaluacionEmprendimiento::query();
-        switch ($variable) {
-			case 'SIENTE':
-				$query->select();
-				$query->whereIn('evaluacion_item_emprendimiento.codigo_item_evaluacion', [197, 198, 199]);
-			break;
-			default:
-				# code...
-				break;
-		}
+        $query->select(DB::raw('SUM ( evaluacion_item_emprendimiento.puntaje_resul_eval_empren ) AS total'));
         $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
         $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
         $query->where('asignacion_jurado.codigo_registro_fase_usuario', '=', $register);

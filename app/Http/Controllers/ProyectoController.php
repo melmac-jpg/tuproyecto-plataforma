@@ -77,6 +77,18 @@ ProyectoController extends Controller {
 					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
 	        		$user->nickname_usuario = $usernickname;
 	        		if( Input::has('identificacion_usuario') && Input::get('identificacion_usuario') != '' ){
+
+						// Valid User
+						$userValid = Usuario::join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+							->where('identificacion_usuario', Input::get('identificacion_usuario'))
+							->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+
+						if($userValid instanceof Usuario) {
+							DB::rollback();
+							Log::error(sprintf('%s:%s', 'ProyectoController:store', 'Ya existe una empresa con esa identificacion'));
+							return Response::json(array('success' => false, 'errors' => 'No se puede crear la empresa, ya existe una con el mismo numero de identificacion'));
+						}
+
 	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
 	        		}
 
@@ -105,10 +117,9 @@ ProyectoController extends Controller {
 					}
 
 
-		   			if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
-
+					if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
-	        		}
+					}
 
 		   			$user->save();
 
@@ -130,6 +141,11 @@ ProyectoController extends Controller {
 		   			if(Input::has('codigo_categoria_clase_espacio') && Input::get('codigo_categoria_clase_espacio')!=0){
 	        			$entity->codigo_categoria_clase_espacio = Input::get('codigo_categoria_clase_espacio');
 	        		}
+
+					if ( Input::has('correo_contacto') && Input::has('correo_contacto') != '' ) {
+						$entity->correo_contacto_entidad = Input::get('correo_contacto');
+					}
+
 		   			$entity->save();
 
 		   			//Data Entity
@@ -279,6 +295,10 @@ ProyectoController extends Controller {
 						$user->nombre_usuario = Input::get('nombre_usuario');
 					}
 
+					if (Input::has('correo_contacto')) {
+						$entity->correo_contacto_entidad = Input::get('correo_contacto');
+					}
+
 					// user Institution
 					$userInstitution = UsuarioInstitucion::getUserInstitution($entity->codigo_usuario);
 
@@ -410,7 +430,8 @@ ProyectoController extends Controller {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
-		 		}
+				 }
+				 
 		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
 		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
 		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
@@ -420,7 +441,7 @@ ProyectoController extends Controller {
 				$user = Entidad::getEntityUrl($id);
 			break;
 		}
-
+		
 		if(!$user instanceof Entidad) {
             if (Request::ajax()) {
                 Log::error(sprintf('%s:%s', 'ProyectoController::showUrl', "No se encuentra la entidad de id: ".$id));
@@ -433,13 +454,12 @@ ProyectoController extends Controller {
 			$response = Response::json(Entidad::buildEntity($user));
 			return $response;
 		}
-
+		
 		$bio = Entidad::buildEntity($user);
 
 		$data = [];
 		$data['entity'] = $user;
 		$data['biografia'] = $bio->biografia_usuario;
-
 		return View::make('core/project/main', $data);
 	}
 

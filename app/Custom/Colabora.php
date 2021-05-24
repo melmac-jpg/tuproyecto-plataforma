@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use TuProyecto;
 use Auth, Log, DB, URL, App, AWS;
 use GuzzleHttp\Client;
-use App\Curso;
+use App\Curso, App\Usuario, App\Entidad;
 
 class Colabora
 {
@@ -44,13 +44,23 @@ class Colabora
 	public static function subscription($request, Usuario $user) {
 		$response = new \stdClass();
 		$response->success = false;
-
-		if(in_array($request->segment(1), ['aprende'])) {
+		if(in_array($request->segment(1), ['aprende'])) {			
 			$course = Curso::getCourseUrl($request->segment(3));
-			if($course->curso_gratis) {
+			if($course->curso_gratis) {				
 				$response->success = true;
 				return $response;
 			}
+		}
+
+		if(in_array($request->segment(1), ['proyecto'])) {
+			if($request->segment(2)!="create" && $request->segment(2)!=""){
+				$proyecto = Entidad::getEntityUrl($request->segment(2));
+				if($proyecto->seg_codigo_usuario == Auth::user()->codigo_usuario){
+					if( $user->hasRole('seller') ){
+						$response->success = true;
+					}
+				}
+			}			
 		}
 
 		if( $user->hasRole('asociado') ){

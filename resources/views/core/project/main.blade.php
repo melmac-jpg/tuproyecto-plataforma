@@ -246,7 +246,7 @@
 	<script type="text/template" id="project-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb">
+				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-last-article">
 					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
 				</a>
 			</div>
@@ -283,7 +283,7 @@
 									</li>
 								@else
 									<li class="no-wrap">
-										<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+										<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
 										<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
 										<span class="data-count-likes text-xsm"><%- contador_like %></span>
 										</a>
@@ -335,7 +335,7 @@
 									</ul>
 									<ul class="social-box-icons">
 										<li class="no-wrap">
-											<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+											<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
 											<span class="data-count-likes text-xsm"><%- contador_like %></span>
 											</a>
@@ -433,7 +433,7 @@
 														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 													</li>
 												</ul>
-												<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
+												<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
 													<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 													<span class="data-count-likes text-xmd"><%- contador_like %></span>
 												</a>
@@ -453,6 +453,12 @@
 										<h6 class="dark-text bold-header">Descripción breve</h6>
 										<div id="project-summary-container" class="editable-item">
 											{{-- Render info summary --}}
+										</div>
+									</li>
+									<li>
+										<h6 class="dark-text bold-header">Correo de contacto</h6>
+										<div id="project-mail-contact" class="editable-item">
+											{{-- Render mail contact --}}
 										</div>
 									</li>
 									<% if( !_.isEmpty(cargo_entidad) &&  !_.isNull(cargo_entidad) ) { %>
@@ -539,9 +545,11 @@
 												<i class="mdi mdi-vote  vcenter mdi-21 gutter-right  gray-base-text"></i>
 												<em><%- contador_votos %></em>
 											</span>
-											<div class="text-left">
-												<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar </button>
-											</div>
+											@if (Carbon\Carbon::now()->format('Y-m-d') <= App\RegistroSesion::getCierreVotation())
+												<div class="text-left">
+													<button class="left button tiny sky-blue radius btn-shadow btn-lowerc user-vote" data-entity="<%- id_entidad %>" type="button">Votar </button>
+												</div>
+											@endif
 										</li>
 									@endif
 									<li class="no-wrap">
@@ -671,7 +679,7 @@
 										<div class="panel-info radius <%- owner ? 'editable' : '' %>">
 											<div id="project-description-container" class="editable-item">
 												<h5 class="title-panel-single dark-text text-left clearfix">
-													<span class="field-text">Descripción general</span>
+													<span class="field-text">{{ transtp('entities.project.description') }}</span>
 													<button class="edit-field-button edit-field" data-edit-template="description"><i class="mdi mdi-pencil"></i></button>
 												</h5>
 												<div class="wrapper-description-project project-bottom-info-item">

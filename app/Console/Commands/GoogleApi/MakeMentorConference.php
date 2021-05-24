@@ -19,8 +19,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 	protected $signature = 'googleapi:makementorconference
 							{mentoringID : Id of the mentoring process}
 							{sessionID : Id of the  mentoring session event}
-							{institution : codigo of the institution}
-							}';
+							{institution : codigo of the institution}';
 
     /**
      * The console command description.
@@ -79,10 +78,10 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			// Print the next 10 events on the user's calendar.
 			$calendarId = 'comunicaciones@tuproyecto.com';
 			$optParams = array(
-			'maxResults' => 10,
-			'orderBy' => 'startTime',
-			'singleEvents' => true,
-			'timeMin' => date('c'),
+				'maxResults' => 10,
+				'orderBy' => 'startTime',
+				'singleEvents' => true,
+				'timeMin' => date('c'),
 			);
 
 
@@ -110,11 +109,10 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
 			$eventAtendee->setEmail($mentoring->mentor->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
-
+			
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
-			$eventAtendee->setEmail('sebastians@me.com');
+			$eventAtendee->setEmail($mentoring->usuario->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
-
 
 			$events = [];
 
@@ -127,7 +125,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 			// $event
 			$event =  Google::make('Calendar_Event');
-			$event->setSummary('VideoConference start at ' . $start);
+			$event->setSummary('Evento virtual del ' . $start);
 			$event->setLocation('VideoConference');
 			$event->setDescription("VideoConference");
 			$event->setStart($eventDateTimeStart);
@@ -158,7 +156,6 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$this->info(sprintf('Conference created: %s', $url_conference ));
 			Log::info(sprintf('Conference created: %s',$url_conference));
 
-
 			// User Mail Notification
 			$data = [];
 			$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
@@ -167,6 +164,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
+			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
 			$data['_to'] = $mentoring->usuario->correo_electronico;
@@ -181,6 +179,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
+			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($session->hora_inicio_evento));
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($session->hora_fin_evento));
 			$data['_to'] = $mentoring->mentor->correo_electronico;

@@ -14,7 +14,8 @@ app || (app = {});
 		template: _.template( ($('#course-contentcourse-tpl').html() || '') ),
         template_navbar: _.template( ($('#learn-navbar-button').html() || '') ),
 		events: {
-			'click .on-unsubscribe-course': 'onUnsubscribe'
+			'click .on-unsubscribe-course': 'onUnsubscribe',
+			'click .course-certificate' : 'onCertificate'
 		},
 
 		/**
@@ -69,6 +70,7 @@ app || (app = {});
 			if( _.isObject(this.attributes) && this.attributes.type !== undefined ){
 				attributes.type = this.attributes.type;
 			}
+
             this.$el.html( this.template_navbar(attributes) );
 			this.$el.append( this.template(attributes) );
 
@@ -166,6 +168,40 @@ app || (app = {});
 			this.registrationcourseModel.set('codigo_usuario', this.model.get('codigo_usuario'), {silent:true});
 
 			this.confirmUnsubscribe.render();
+		},
+
+		/**
+		 * Generate Certificate
+		 */
+		onCertificate: function(e) {
+			e.preventDefault();
+
+			var course = this.model.get('codigo_curso'),
+			_this = this;
+
+			window.Misc.setSpinner( this.$el );
+
+			$.post( window.Misc.urlFull( Route.route('aprende.curso.certificado') ), {
+                '_token': $('meta[name=csrf-token]').attr('content'),
+                data: course
+            }).success( function (resp){
+				if (resp.success) {
+					window.Misc.removeSpinner({
+						'wrap': _this.$el,
+						'direct': true
+					});
+
+					window.Misc.redirect(resp.url)
+				} else {
+					var config = {
+						'text': resp.error,
+						'type': 'alert'
+					};
+					_.extend( _this.configAlert, config );
+
+					window.Misc.showAlertBox( conf );
+				}
+			});
 		},
 
 		/**

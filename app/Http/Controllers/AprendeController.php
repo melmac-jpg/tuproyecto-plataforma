@@ -18,8 +18,8 @@ class AprendeController extends Controller {
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']]);
-        $this->middleware('intended', ['only' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']]);
-        // $this->middleware('subscription', ['only' => ['showContentCourse']]);
+		$this->middleware('intended', ['only' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']]);
+		$this->middleware('subscription', ['only' => ['showCategoryCourse']]);
     }
 
 	/**
@@ -161,15 +161,14 @@ class AprendeController extends Controller {
 	}
 
 	public function showContentCourse($type, $category, $course)
-	{  
-
+	{
 		$dataCourse = Curso::getCourseUrl($course, $category);
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);
 		}
 
 		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
-		if(!$registrationCourse instanceof InscripcionCurso) {
+		if(!$registrationCourse instanceof InscripcionCurso) {			
 			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
 		}
 

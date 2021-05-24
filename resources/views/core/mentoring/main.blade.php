@@ -30,7 +30,7 @@
 								<div class="row" id="container-bar">
 									<div class="small-1 no-padding columns">
 										<li class="left tab-title disabled">
-											<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+											<a class="text-xlg">{{ transtp('mentoring.mentoring') }}<i class="mdi mdi-presentation"></i></a>
 										</li>
 									</div>
 									<div class="small-4 text-right no-padding right columns">
@@ -39,11 +39,11 @@
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+											<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 										</li>
 
 										<li class="tab-title ">
-											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+											<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 										</li>
 									</div>
 								</div>
@@ -115,7 +115,7 @@
 										<div class="large-5 columns">
 											@if(Auth::check() && App\Institucion::getMentoringDirectRequest(App\RegistroSesion::getInstitution()) )
 											<% if(typeof mentor !=='undefined' && mentor && !owner) { %>
-													<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> Solicitar Proceso de Mentoría </button>
+													<button id="request-advisory" class="full-width btn-sm radius z-depth-1 white-text"><i class="mdi mdi-presentation white-text"></i> {{ transtp('mentoring.requestProcess') }} </button>
 											<% }%>
 											@endif
 										</div>
@@ -297,7 +297,7 @@
 												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 													<i class="mdi mdi-lightbulb white-text"></i>
 												</span>
-												&nbsp;Tu rol es emprendedor
+												&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 											</h5>
 										</td>
 										<td>
@@ -336,7 +336,7 @@
 							<div class="row" id="container-bar">
 								<div class="small-1 no-padding columns">
 									<li class="left tab-title disabled">
-										<a class="text-xlg">Mentorías<i class="mdi mdi-presentation"></i></a>
+										<a class="text-xlg">{{ transtp('mentoring.title') }}<i class="mdi mdi-presentation"></i></a>
 									</li>
 								</div>
 								<div class="small-4 text-right no-padding right columns">
@@ -345,11 +345,11 @@
 									</li>
 
 									<li class="tab-title <%- tab == 'mentores' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">Mentores</a>
+										<a href="<%- Route.route('mentoria.mentores.index') %>" title="Mentores" aria-controls="mentoring-mentors">{{ transtp('mentoring.tabMentor') }}</a>
 									</li>
 
 									<li class="tab-title <%- tab == 'process' || tab === 'sesiones' ? 'active' : '' %>">
-										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">Procesos de mentoria</a>
+										<a href="<%- Route.route('mentoria.mentores.procesos.index') %>" title="Procesos" aria-controls="mentoring-process-main">{{ transtp('mentoring.tabProcess') }}</a>
 									</li>
 								</div>
 							</div>
@@ -460,10 +460,10 @@
 		<div class="panel row">
 			<div class="large-11 center-block">
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentor-advisory')) !!}
-				<p class="text-lg">Emprendimientos</p>
+				<p class="text-lg">{{ transtp('mentoring.requestEntrepreneurship') }}</p>
 				<input type="hidden" name="codigo_usuario" id="mentor" value="<%- codigo_usuario %>">
 				<select name="codigo_entidad" id="codigo_entidad" style="display: block;" required >
-					<option selected disabled>Elije tu emprendimiento</option>
+					<option selected disabled>{{ transtp('mentoring.chooseEntrepreneurship') }}</option>
 					@foreach( App\Entidad::getEntitysList() as $value)
 						<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 					@endforeach
@@ -483,7 +483,7 @@
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="no-padding">
 			<div class="row" id="container-tab-main">
-					<h4 class="text-lg gray-base-text title-main">Mentorías activas</h4>
+					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.active') }}</h4>
 					<div id="container-active-mentoring" class="row no-padding z-depth-1">
 						{{-- Render template active-mentoring --}}
 					</div>
@@ -501,7 +501,7 @@
 				<!-- solicitud de mentoria -->
 
 
-					<h4 class="text-lg gray-base-text title-main">Solicitudes de Mentoría</h4>
+					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.request') }}</h4>
 					<div id="container-mentoring-pending" class="no-padding row z-depth-1">
 						{{-- Render template mentoring-pending --}}
 					</div>
@@ -585,12 +585,12 @@
 				</div>
 
 				<!-- solicitudes de mentoria -->
-				<h4 class="text-lg gray-base-text title-main">Solicitudes de mentoria</h4>
+				<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.request') }}</h4>
 				<div id="container-mentoring-pending-proccess" class="row no-padding z-depth-1">
 					<!-- Render template-->
 				</div>
 
-				<h4 class="text-lg gray-base-text title-main">Mentorías</h4>
+				<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.mentoring') }}</h4>
 				<!-- mentorias -->
 				<div id="container-mentoring-all-proccess" class="row no-padding z-depth-1">
 					<!-- Render template-->
@@ -615,7 +615,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<input type="text" id="mentoring-name" name="q" placeholder="Buscar un mentor" >
+							<input type="text" id="mentoring-name" name="q" placeholder="{{ transtp('mentoring.filters.title') }}" >
 								<span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
 							</div>
 						</div>
@@ -642,7 +642,7 @@
 
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="Etapa" placeholder="Etapa">
+								<select  name="level" id="level" class="browser-default  choice-select-autocomplete change-choice"  data-ajax--url="<%= window.Misc.urlFull( Route.route('proyecto.etapa.index') ) %>" data-initial-value="<%- typeof(level) !== 'undefined' ? level : '' %>" required data-placeholder="{{ transtp('mentoring.slcStage') }}" placeholder="{{ transtp('mentoring.slcStage') }}">
 								</select>
 							</div>
 						</div>
@@ -795,11 +795,11 @@
 	<script type="text/template" id="active-mentoring-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 mobile-3 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -807,7 +807,7 @@
 						<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 						</span>
-						&nbsp;Tu rol es emprendedor
+						&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 					</h5>
 				</div>
 					<div class="large-3 mobile-12 columns">
@@ -824,7 +824,7 @@
 						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 						</span>
-						&nbsp;Tu rol es mentor
+						&nbsp;{{ transtp('mentoring.mentor-role') }}
 					</h5>
 				</div>
 					<div class="large-3 mobile-12 columns">
@@ -848,11 +848,11 @@
 	<script type="text/template" id="rejected-mentoring-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 mobile-3 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
 				<div class="large-3 columns hide-for-mobile-only">
@@ -860,7 +860,7 @@
 						<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 						</span>
-						&nbsp;Tu rol es emprendedor
+						&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 					</h5>
 				</div>
 				<div class="large-3 mobile-12 columns">
@@ -877,7 +877,7 @@
 						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 						</span>
-						&nbsp;Tu rol es mentor
+						&nbsp;{{ transtp('mentoring.mentor-role') }}
 					</h5>
 				</div>
 				<div class="large-3 mobile-12 columns">
@@ -904,7 +904,7 @@
 			</div>
 			<div class="large-4 mobile-9 columns">
 				<h4 class="text-md gray-base-text"><%- description %></h4>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_usuario_emprendedor}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 				<% if(typeof mentor !== 'undefined' && mentor) { %>
 					<div class="large-3 hide-for-mobile-only columns">
@@ -912,7 +912,7 @@
 						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 						</span>
-						&nbsp;Tu rol es mentor
+						&nbsp;{{ transtp('mentoring.mentor-role') }}
 						</h5>
 					</div>
 					<div class="large-3 mobile-12 columns">
@@ -929,7 +929,7 @@
 						<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 						</span>
-						&nbsp;Tu rol es emprendedor
+						&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 						</h5>
 					</div>
 					<div class="large-3 mobile-12 columns">
@@ -960,7 +960,7 @@
 	<script type="text/template" id="mentoring-finished-tpl">
 		<div class="large-12 columns container-targets">
 			<div class="large-1 columns">
-				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size60 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size60 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 			</div>
 			<div class="large-4 columns">
 				<% if( codigo_estado == window._tp.getState['closed'] && mentor && !evaluation_mentor ||  codigo_estado == window._tp.getState['closed'] && emprendedor && !evaluation_entrepreneur ){ %>
@@ -970,7 +970,7 @@
 				<% } else { %>
 					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
 				<% } %>
-				<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(mentor) { %>
 				<div class="large-3 columns">
@@ -978,7 +978,7 @@
 						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 						</span>
-						&nbsp;Tu rol es mentor
+						&nbsp;{{ transtp('mentoring.mentor-role') }}
 						</h5>
 				</div>
 				<div class="large-3 columns">
@@ -995,7 +995,7 @@
 					<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 						<i class="mdi mdi-lightbulb white-text"></i>
 					</span>
-					&nbsp;Tu rol es emprendedor
+					&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 					</h5>
 				</div>
 				<div class="large-3 columns">
@@ -1024,11 +1024,11 @@
 	<script type="text/template" id="mentoring-pending-tpl">
 			<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 column">
-						<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
+						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(mentor) { %>
@@ -1037,11 +1037,11 @@
 							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-tie white-text"></i>
 							</span>
-								&nbsp;Tu rol es mentor
+								&nbsp;{{ transtp('mentoring.mentor-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_mentor_ago  %></small></h4>
 							<% } else { %>
@@ -1054,11 +1054,11 @@
 							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 							</span>
-								&nbsp;Tu rol es emprendedor
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 column">
-							<p class="text-sm gray-base-text hide-for-mobile-only">Nueva solicitud de mentoría</p>
+							<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
 							<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
 								<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_emprendedor_ago  %></small></h4>
 							<% } else { %>
@@ -1300,7 +1300,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size70 center-block rounded-img" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-9 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<strong class="text-lg white-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
 							<small class="text-sm white-text">Solicitud aceptada</small>
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
@@ -1311,7 +1311,7 @@
 							{{-- <small class="text-sm gray-base-text">Ultima actividad de <strong> usuario </strong> hace <strong> 5 dias </strong> </small> --}}
 						</div>
 						<div class="large-5 columns">
-							<button class="btn btn-sm full-width conclude__Mentoring radius z-depth-1 white-skyblue"> <i class="mdi mdi-close mdi-18px"></i> Finalizar proceso de mentoria </button>
+							<button class="btn btn-sm full-width conclude__Mentoring radius z-depth-1 white-skyblue"> <i class="mdi mdi-close mdi-18px"></i> {{ transtp('mentoring.endProcess') }} </button>
 						</div>
 					</div>
 				 <% } else if (estado === window._tp.getState['pending'] && mentor) { %>
@@ -1347,7 +1347,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Finalizado</small>
 					</div>
@@ -1363,7 +1363,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Finalizado</small>
 					</div>
@@ -1379,7 +1379,7 @@
 						<small class="text-md white-text"><%- descripcion_emprendimiento %></small>
 					</div>
 					<div class="large-5 columns">
-						<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+						<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 						<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- short_name_emprendedor %></strong></small><br>
 						<small class="text-sm gray-light-text">Proceso Rechazado</small>
 					</div>
@@ -1390,7 +1390,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"><%- nombre_usuario_mentor %></small><br>
 							<small class="text-sm gray-light-text">Solicitud enviada</small>
 						</div>
@@ -1407,7 +1407,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 							<small class="text-sm gray-light-text">Proceso Finalizado</small>
 						</div>
@@ -1418,7 +1418,7 @@
 							<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</div>
 						<div class="large-6 mobile-12 columns">
-							<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+							<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 							<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 							<small class="text-sm gray-light-text">Proceso Finalizado</small>
 						</div>
@@ -1429,7 +1429,7 @@
 								<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size80 rounded-img center block-center" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 							</div>
 							<div class="large-6 mobile-12 columns">
-								<small class="text-sm white-text">Proceso de mentoria con:</small><br>
+								<small class="text-sm white-text">{{ transtp('mentoring.processWith') }}</small><br>
 								<small class="text-lg white-text"> <strong class="text-mb gray-light-text"><%- nombre_usuario_mentor %></strong></small><br>
 								<small class="text-sm gray-light-text">Proceso Rechazado</small>
 							</div>
@@ -1458,6 +1458,20 @@
 										</div>
 									</div>
 									<!-- renderizar item de sesiones -->
+								</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="large-11 columns">
+												<% if (mentor) { %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+												<% } else { %>
+													<% if(estado === window._tp.getState['active']) { %>
+														<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+													<% } %>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+												<% } %>
+										</div>
+									</div>
 								</div>
 								<% } else { %>
 									<div class="panel-body">
@@ -1515,7 +1529,7 @@
 											</div>
 										</div>
 									</div>
-									<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
+									{{-- <% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
 									<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 										<div class="row">
 											<div class="large-1 mobile-2 columns">
@@ -1527,7 +1541,7 @@
 												<p class="text-md gray-light-text">El proceso de mentoría finalizó</p>
 											</div>
 										</div>
-									</div>
+									</div> --}}
 									<% } else { %>
 									<section id="wrap-documents" class="">
 										{{-- Render Documents --}}
@@ -1558,7 +1572,7 @@
 									</div>
 								</div>
 							</div>
-							<% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
+							{{-- <% } else if(estado == window._tp.getState['closed'] || estado == window._tp.getState['finalized'] ){ %>
 								<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 									<div class="row">
 										<div class="large-1 mobile-2 columns">
@@ -1570,7 +1584,7 @@
 											<p class="text-md gray-light-text">El proceso de mentoría finalizó</p>
 										</div>
 									</div>
-								</div>
+								</div> --}}
 							<% } else if(estado === window._tp.getState['rejected']) { %>
 
 								<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
@@ -1594,7 +1608,7 @@
 
 							<div class="panel radius z-depth-1" id="wrapper-posts-discussion">
 								@if(Auth::check())
-									<% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) && (estado != window._tp.getState['finalized'])  ){ %>
+									{{-- <% if( (estado != window._tp.getState['closed']) && (estado != window._tp.getState['rejected']) && (estado != window._tp.getState['finalized'])  ){ %> --}}
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-advice') ) !!}
 									<div class="textarea-post-discussion clearfix">
 										<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
@@ -1609,7 +1623,7 @@
 									{{-- Render Tasks template --}}
 								</section>
 								</div>
-								<% } %>
+								{{-- <% } %> --}}
 							<% } %>
 						</div>
 					</div>
@@ -1828,7 +1842,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
@@ -1837,7 +1851,7 @@
 								<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 									<i class="mdi mdi-tie white-text"></i>
 								</span>
-								&nbsp;Tu rol es mentor
+								&nbsp;{{ transtp('mentoring.mentor-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 columns">
@@ -1854,7 +1868,7 @@
 								<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 									<i class="mdi mdi-lightbulb white-text"></i>
 								</span>
-								&nbsp;Tu rol es emprendedor
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 columns">
@@ -1885,7 +1899,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %> - <%- estado %> </h4>
-						<p class="text-sm gray-base-text">Creado por <a class="sky-blue-text">@<%- nickname_usuario_emprendedor %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
 						<div class="large-3 hide-for-mobile-only columns">
@@ -1893,7 +1907,7 @@
 								<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
 								<i class="mdi mdi-tie white-text"></i>
 								</span>
-									&nbsp;Tu rol es mentor
+									&nbsp;{{ transtp('mentoring.mentor-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 columns">
@@ -1910,7 +1924,7 @@
 							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es emprendedor" data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 							</span>
-								&nbsp;Tu rol es emprendedor
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
 							</h5>
 						</div>
 						<div class="large-3 mobile-12 columns">
@@ -2295,7 +2309,7 @@
 				<label for="textarea1"><%- typeof description != 'undefined' ?  description : ''%></label>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
-				<strong>Objetivos</strong><br><br>
+				<strong>Tema</strong><br><br>
 				<% _.each(objetivos, function (objetivo, num) { %>
 					<p class="gray-dark-text text-md"> <%- num %>. <%- typeof objetivo.descripcion_objetivo_mentoria != 'undefined' ?  objetivo.descripcion_objetivo_mentoria : ''%></p>
 					<hr class="gray-dark">
@@ -2314,6 +2328,31 @@
 				<ul id="mentoring-task-session-list">
 				</ul>
 			</div>
+			<strong>Informacion del emprendimiento</strong><br><br>
+			<div class="row">
+				<div class="large-5 columns">
+					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui"> &nbsp;
+				</div>
+				<div class="large-5 columns">
+					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui"> &nbsp;
+				</div>
+				<div class="large-2 columns">
+					<button class="btn radius add-mentoring-tags-session"><i class="mdi mdi-plus text-center" ></i></button>
+				</div>
+			</div>
+			<div class="row">
+				<ul id="mentoring-tags-session-list">
+				</ul>
+			</div>
+			<strong>Descripcion general</strong><br><br>
+			<div class="row">
+				<div class="large-10 columns">
+					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate"><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+				</div>
+				<div class="large-2 columns">
+					<button class="btn radius add-mentoring-objetive-general-session"><i class="mdi mdi-plus text-center" ></i></button>
+				</div>
+			</div>
 		</div>
 	</script>
 
@@ -2326,6 +2365,16 @@
 				<hr class="gray-dark">
 			</div>
 
+		</li>
+	</script>
+
+	<script type="text/template" id="mentoring-tags-session-item-tpl">
+		<li>
+			<div class="center-block">
+				<small class="gray-dark-text text-md"> <b> <%- nombre_tag_sesion_mentoria %>: </b> <%- valor_tag_sesion_mentoria %> </small>
+				<a href=""><i class="mdi mdi-close right remove-mentoring-tags-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>"></i></a>
+				<hr class="gray-dark">
+			</div>
 		</li>
 	</script>
 
@@ -2357,6 +2406,19 @@
 					<% } %>
 				</div>
 			</div>
+			<% if(!owner){ %>
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required>
+							<option value="0" selected> Selecciona </option>
+							@foreach (App\Asesoria::getAdvisoryEnterpreneur(Auth::user()->identificacion_usuario) as $item)
+							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
+							@endforeach
+						</select>
+						<label> Emprendimiento </label>
+					</div>
+				</div>
+			<% } %>
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
 					<div class="small-12 columns">
@@ -2388,7 +2450,7 @@
 				<% if(stateEvent == 'confirm'){ %>
 					<% if(owner){ %>
 						<div class="small-12 medium-3 medium-offset-9 columns">
-							{!! Form::submit('Confirmar', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
+							{!! Form::submit('Confirma', array('class' => 'button small sky-blue btn-bold radius btn-clean-margin expand')) !!}
 						</div>
 					<% } else { %>
 						<div class="small-12 columns">
@@ -2473,7 +2535,7 @@
 							</div>
 
 							<div class="hpanel-title">
-								<span class="text-md thin-text gray-dark-text">Evalúa a tu <%- emprendedor ? 'Mentor' : 'Emprendedor' %></span>
+								<span class="text-md thin-text gray-dark-text">Evalúa a tu <% if(emprendedor) { %> {{ transtp('mentoring.evaluateTo') }} <% } else { %>  {{ transtp('mentoring.evaluateEntrepreneurship') }}  <% } %></span>
 								<h3 class="thin-header clean-bottom dark-text"><%- emprendedor ? nombre_usuario_mentor :  nombre_usuario_emprendedor %></h3>
 							</div>
 						</div>

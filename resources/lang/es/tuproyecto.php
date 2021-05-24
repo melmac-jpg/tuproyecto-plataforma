@@ -91,6 +91,7 @@ return [
 		'placecholder' => 'Selecciona una entidad',
 
 		'project' => [
+			'description' => 'Descripción general',
 			'stage' => 'Etapa',
 			'category'=>'Categoría',
 			'industry' => 'Industria',
@@ -147,7 +148,28 @@ return [
 
 	// Mentorias
 	'mentoring' => [
+		'subjectAcceptMentoring' => 'Solicitud de mentoría aceptada',
+		'subjectEvaluateMentor' => 'Evalua a tu mentor',
+		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
+		'slcStage' => 'Etapa',
+		'processWith' => 'Proceso de mentoria con:',
+		'endProcess' => 'Finalizar proceso de mentoria',
+		'evaluateTo' => 'Mentor',
+		'evaluateEntrepreneurship' => 'Emprendedor',
+		'requestEntrepreneurship' => 'Emprendimientos',
+		'chooseEntrepreneurship' => 'Elije tu emprendimiento',
+		'mentoring' => 'Mentorías',
+		'mentor-role' => 'Tu rol es mentor',
+		'newRequestProcess' => 'Nueva solicitud de mentoría',
+		'entrepreneurship-role' => 'Tu rol es emprendedor',
+		'requestProcess' => 'Solicitar Proceso de Mentoría',
+		'entrepreneurship' => 'Emprendimiento',
+		'active' => 'Mentorías activas',
+		'request' => 'Solicitudes de Mentoría',
 		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
+		'title' => 'Mentorías',
+		'tabMentor' => 'Mentores',
+		'tabProcess' => 'Procesos de mentoria',
 		'create' => [
 			'experience' => 'Mi experiencia',
 			'select' => 'Elige un proyecto',
@@ -158,7 +180,7 @@ return [
 			'terms2' => '<span>de mentoría de la plataforma.</span>'
 		],
 		'confirmation' => [
-			'end' => 'Recuerde que solo se puede finalizar si es la última mentoría del proceso',
+			'end' => 'Recuerde que solo se puede finalizar si es la última asesoría/mentoría del proceso',
 			'accept' => 'Estas aceptando la mentoria',
 			'refuse' => 'Estas rechazando la mentoria'
 		],
@@ -171,11 +193,13 @@ return [
 					'text' => 'Te invitamos a realizar la evaluación del mentor asignado a tu proceso de acompañamiento.'
 				],
 				'mentor' => [
+					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
+					'bodyMentorEvaluation' => 'Descubre el comentario de tu mentor <b> :mentor </b>',
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
 			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:',
-			'discution' => 'El usuario :owner_mail creó :title',
+			'discution' => 'El usuario :owner_mail :title',
 		],
 		'comment' => [
 			'notification' => 'Se ha registrado un nuevo comentario en el siguiente proceso: '
@@ -183,7 +207,11 @@ return [
 		'atachment' => [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
 		],
-		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.'
+		'filters' => [
+			'title' => 'Buscar un mentor'
+		],
+		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.',
+		'processRefused' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting de a cuerdo a su criterio de evaluacion no ha sido aceptada. Te invitamos a consultar otros Mentores para dar continuidad a tu proceso de acompañamiento.'
 	],
 
 	// Marketplace
@@ -241,6 +269,10 @@ return [
             'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.',
             'store' => [
 				'confirmation' => '¿Estás seguro que deseas realizar esta compra?'
+			],
+			'mail' => [
+				'subject' => 'Vendiste :product',
+				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!'
 			]
 		],
 
@@ -266,7 +298,12 @@ return [
 		'create' => [
 			'products' => 'Crear producto',
 			'promos' => 'Crear promoción',
-			'typeownerentity'=>'Proyecto/Empresa'
+			'typeownerentity'=>'Proyecto/Empresa',
+			'modality' => [
+				'virtual' => 'Virtual',
+				'semipresencial' => 'Semipresencial',
+				'presencial' => 'Presencial'
+			]
 		]
 	],
 
@@ -289,16 +326,16 @@ return [
 		],
 		'discussion' => [
 			'title' => [
-				'general' => 'una discusión.',
-				'wall' => 'una discusión para una publicación tuya.',
-				'article' => 'una discusión para un artículo tuyo.',
-				'event' => 'una discusión para un evento tuyo.',
-				'forum' => 'una discusión para un foro tuyo.',
-				'mentoring' => 'una discusión para una mentoría tuya.',
-				'call' => 'una discusión para una convocatoria.',
-				'entity' => 'una discusión para un emprendimiento tuyo.',
-				'marketplace' => 'una discusión para un producto tuyo en marketplace.',
-				'course' => 'una discusión para aprende.'
+				'general' => 'creó una discusión.',
+				'wall' => 'creó una discusión para una publicación tuya.',
+				'article' => 'creó una discusión para un artículo tuyo.',
+				'event' => 'creó una discusión para un evento tuyo.',
+				'forum' => 'creó una discusión para un foro tuyo.',
+				'mentoring' => 'creó una discusión para una mentoría tuya.',
+				'call' => 'creó una discusión para una convocatoria.',
+				'entity' => 'creó una discusión para un emprendimiento tuyo.',
+				'marketplace' => 'creó una discusión para un producto tuyo en marketplace.',
+				'course' => 'creó una discusión para aprende.'
 			],
 			'titleAlt' => [
 				'general' => 'una discusión.',
@@ -341,7 +378,8 @@ return [
 		],
 		'organizers' => [
             'title' => 'Organizdores'
-        ],
+		],
+		'textMeet' => 'Tienes creada una reunion via meet, haz click en el boton para ingresar',
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
 
@@ -367,6 +405,17 @@ return [
             'certificates'=>'Certificados',
 			'mycontent'=>'Mi contenido'
 		],
+		'desc' => [
+            'courses' => 'Cursos Destacados',
+            'webinars'=> 'Webinars destacados',
+            'conferences'=>'Conferencias destacadas'
+		],
+		'certificate' => [
+			'to' => '<p style="font-size: 20px">Certifica a </p>',
+			'subject' => '<p style="font-size: 20px"> Por participar y aprobar el </p>',
+			'nameFirm' => 'Nombre de la persona',
+			'occupationFirm' => 'Ocupacion de la persona'
+		],
 		'payment' => 'De pago',
 		'free' => 'Gratis',
 		'inscription' => 'Inscribirme a este curso',
@@ -384,8 +433,20 @@ return [
 			],
 			'developer' => [
 				'title' => 'DESARROLLADORES'
+			],
+			'certificate' => [
+				'title' => 'CERTIFICADO'
 			]
 		]
+	],
+	// Forms
+	'pricing' => [
+		'title' => 'Obtén un plan para acceder a todo nuestro contenido',
+		'subtitle' => 'QUÉ OBTIENES'
+	],
+	'reserve' => [
+        'title' => 'Bienvenido, para continuar lo invitamos a inscribirse, por favor ingrese al <span class="sky-blue-text">Centro de ayuda Propace</span>',
+        'subtitle' => 'Aún no cuenta con  <span class="sky-blue-text">acceso</span> a esta sección.'
 	],
 	'users' => [
 		'entrepreneurship' => 'Emprendimientos',

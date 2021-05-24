@@ -7,11 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use DB, Lang, Log, Auth, App;
+use DB, Lang, Log, Auth, App, SendEmail;
 
 use TuProyecto;
 
-use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\Usuario, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\DetalleVoucher, App\Estado;
+use App\CartaCompromisoCompra, App\RegistroSesion, App\RegistroConvocatoria, App\ClaseEmprendimiento, App\Usuario, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\DetalleVoucher, App\Estado;
 
 class CartaCompromisoController extends Controller
 {
@@ -107,6 +107,53 @@ class CartaCompromisoController extends Controller
 					$userInstitution->save();
 
 				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+
+					$llave_deacceso = DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+						->where('codigo_registro_fase_usuario', '=', $registrofase->codigo_registro_fase_usuario)
+						->where('codigo_estado', '=', Estado::getState('pending'))
+						->first();
+
+					if(!$llave_deacceso instanceof DetalleVoucher) {
+						throw new \Exception("Error recuperando llave de acceso");
+					}
+
+					$llave_deacceso->codigo_estado = Estado::getState('active');
+					$llave_deacceso->save();
+
+					// Enable term marketplace user
+					$userInstitution = Auth::user()->institucion;
+					$userInstitution->validacion_terminos_marketplace = true;
+					$userInstitution->save();
+
+					// Send Mails
+
+					$recipients = [
+						'roberto.manrique@innpulsacolombia.com', 'julian.rocha@innpulsacolombia.com',
+						'ruben.gantiva@innpulsacolombia.com', 'Maria.Soler@innpulsacolombia.com'
+					];
+
+					$registerProgram = RegistroConvocatoria::find($registrofase->codigo_registro_convocatoria);
+					if (!$registerProgram instanceof RegistroConvocatoria) {
+						$errormsg = "Error recuperando el registro de la convocatoria";
+						Log::error(sprintf('%s:%s: %s', 'App\Http\Controllers\CartaCompromisoController@store',$errormsg, $registrofase->codigo_usuario));
+						abort(500);
+					}
+
+					$data = [];
+					$data['_subject'] = 'Aceptacion carta de compromiso';
+					$data['_template'] = 'emails.letter.letterAceptation';
+					$data['_register'] = $registerProgram->numero_registro_convocatoria;
+					$data['_name'] = $project->nombre_usuario;
+					$data['_inst'] = RegistroSesion::getInstitution();
+
+					foreach ($recipients as $recipient) {
+						$data['_to'] = $recipient;
+						SendEmail::notification($data);
+					}
+
+
+				break;
 
 			}
 
@@ -115,6 +162,10 @@ class CartaCompromisoController extends Controller
 			DB::commit();
 			switch ($registrofase->codigo_fase) {
 				case Fase::getIdPhase('three_challenge'):
+					return redirect()->route('marketplace.index');
+				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+					
 					return redirect()->route('marketplace.index');
 				break;
 			}
@@ -134,9 +185,9 @@ class CartaCompromisoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function show($id)
-	{
+	{		
 		//Decrypt src-params
-		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);		
 		//$codigo_carta_compromiso = $id;
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
@@ -184,7 +235,7 @@ class CartaCompromisoController extends Controller
 
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
-					break;
+				break;
 				case Fase::getIdPhase('empodera2020_1_2'):
 					// Allowed users
 					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement') )
@@ -204,14 +255,46 @@ class CartaCompromisoController extends Controller
 
 						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 					}
-					break;
+				break;
+				case Fase::getIdPhase('reto3_aldea20'):
+					// Allowed users
+					if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement', ['module'  => '/marketplace']) )
+					{
+						$data = [];
+						$data['data'] = $dataCommitment;
+						$data['title'] = "Carta de compromiso";
+
+						// Date of aceptation
+						list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
+						//dd($dataCommitment);
+						// Get Register phase two for the categories
+						$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('moment_3__Aldea20'))->first();
 
 
+
+						$data['categories'] = CategoriaProducto::getCategoriesListPdf($oldRegister->codigo_registro_fase_usuario);
+						$data['valor_llave_acceso'] = $dataCommitment->valor_asignacion_rfu;
+						$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($dataCommitment->valor_asignacion_rfu, 'PESOS M/CTE');
+
+						// Export pdf
+						$pdf = App::make('dompdf.wrapper');
+						//dd($data);
+						switch ($dataCommitment->codigo_clase_emprendimiento) {
+							case ClaseEmprendimiento::getTypeClass('project'):
+								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());
+							break;
+
+							case ClaseEmprendimiento::getTypeClass('company'):
+								$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
+							break;
+						}
+
+						return @$pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
+					}
+				break;
 				default:
 					abort(403);
-					break;
-
-
+				break;
 			}
 			abort(403);
 		}
@@ -225,7 +308,7 @@ class CartaCompromisoController extends Controller
 	 * @return \Illuminate\Http\Response
 	 */
 	public function edit($id)
-	{
+	{		
 		return view('core.middleware.commitment')->with('compromiso', $id);
 	}
 

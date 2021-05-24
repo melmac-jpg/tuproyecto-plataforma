@@ -1,8 +1,10 @@
 <div class="row" id="section-1">
 	<div class="large-10 tablet-8 mobile-10 mobile-offset-1 tablet-offset-2 large-offset-1">
 		<div class="row">
-			<div class="large-7 tablet-12 columns" id="img-section-1">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Screenshot+TuReto%402x.png" alt="">
+			<div class="mobile-12 tablet-12 large-7 columns" id="img-section-1">
+				<div class="flex-video widescreen vimeo about-video">
+					<iframe width="560" height="315" src="https://www.youtube.com/embed/lzCs0YQbesk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+				</div>
 			</div>
 			<div class="large-5 tablet-10 large-offset-0 tablet-offset-1 left columns" id="text-section-1">
 				<h1>Más de 2.000 estudiantes han usado nuestra plataforma. Únete a nuestra próxima MasterClass, es gratis.</h1>
@@ -16,39 +18,23 @@
 		<div class="rows">
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/debates-img.png" class="size220" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/debates-name.png" alt="">
-				<p>Discusiones que se generan con <br> expertos sobre los temas más <br> importantes de la actualidad</p>
-				<br>
-			</div>
-			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-img.png" class="size220" alt=""><br>
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/TuretoPreparacion-name.png" style="height: 87px;" alt="">
-				<p>Encuentra tu propio camino entre un sin <br> fin de posibilidades y prepárate para las <br> pruebas Saber 11 y Admisión.</p>
-				<br>
-			</div>
-			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Club-img.png" class="size220" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Club-name.png" alt="">
-				<p>Club de Cine, Libros y Arte</p><br>
-			</div>
-			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/WorkShop-img.png" class="size220" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/WorkShop-name.png" alt="">
-				<p>Talleres permanentes de <br> emprendimiento, prototipo de <br> productos, creación literaria…</p><br>
-			</div>
-			<div class="large-4 tablet-6 mobile-12 columns text-center">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/cursos-img.png" class="size220" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/cursos-name.png" alt="">
-				<p>Respaldados por las mejores <br> universidades del país.</p><br>
+				<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/MasterClass.png" alt="">
+				<p>Tenemos una serie de MasterClass que te ayudan a ampliar tus conocimientos en las diferentes áreas. Todos los sábados tendremos un profesional en cada una de las carreras para darte una visión de la vida laboral y académica.</p>
 			</div>
 			<div class="large-4 tablet-6 mobile-12 columns text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/weschool-img.png" class="size220" alt="">
-				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/weschool-name.png" alt="">
-				<p>Programa intensivo online. Te apoyamos <br> para que finalices el Bachillerato y <br> valides tu conocimiento</p>
+				<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/Simulacro-Power.png" alt="">
+				<p>Podrás presentar un simulacro completo, que medirá tus competencias en las pruebas Saber11. No te pierdas la oportunidad de presentarlo y tener una retroalimentación en video con la explicación de todas las preguntas que presentas.</p>
 			</div>
+			<div class="large-4 tablet-6 mobile-12 columns text-center">
+				<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/comunidad-estudiantes.png" class="size220" alt="">
+				<img src="https://drp6skpdlhxna.cloudfront.net/images/landing/tureto/text-comunidad-estudiantes.png" alt="">
+				<p>Registrate y participa en nuestra comunidad de estudiantes, interactúa y comparte tus creaciones. Un espacio para dar tu punto de vista en el entorno académico.</p><br>
+			</div>			
 		</div>
 	</div>
 </div>
+<br>
 <div class="rows no-padding">
 	<div class="large-12 columns text-center" id="bar-container">
 			<small>

@@ -690,7 +690,7 @@ class UsuarioController extends Controller {
 		 			->where('usuario.codigo_usuario', '=', $codigo_usuario)
 		 			->first();
 		        break;
-		    default:
+			default:
 				$user = Usuario::getDataUser($id);
 				break;
 		}

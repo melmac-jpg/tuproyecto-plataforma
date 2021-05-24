@@ -13,7 +13,7 @@ app || (app = {});
     app.CourseNotedListView = Backbone.View.extend({
         el: '#section-course-list',
         events: {
-            //
+            'click .course-certificate-total' : 'onCertificateTotal',
         },
         parameters: {
             dataFilter: {},
@@ -225,6 +225,35 @@ app || (app = {});
                     });
                 }
             }
+        },
+
+        onCertificateTotal: function(e) {
+            e.preventDefault();
+
+			var _this = this;
+
+			window.Misc.setSpinner( this.$el );
+
+			$.post( window.Misc.urlFull( Route.route('aprende.curso.certificadoTotal') ), {
+                '_token': $('meta[name=csrf-token]').attr('content'),
+            }).success( function (resp){
+				if (resp.success) {
+					window.Misc.removeSpinner({
+						'wrap': _this.$el,
+						'direct': true
+					});
+
+					window.Misc.redirect(resp.url)
+				} else {
+					var config = {
+						'text': resp.error,
+						'type': 'alert'
+					};
+					_.extend( _this.configAlert, config );
+
+					window.Misc.showAlertBox( conf );
+				}
+			});
         }
     });
 

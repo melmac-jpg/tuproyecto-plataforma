@@ -33,7 +33,6 @@ class EventoController extends Controller {
         $data = $request->all();
 
 		if($request->ajax()){
-
 			return response()->json(Evento::getEvents($data));
 		}
 		return view('public/calendar/main');
@@ -81,30 +80,34 @@ class EventoController extends Controller {
 					$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 
 		   			// Date start event
-   					if($request->has('fecha_inicio') && !empty($request->fecha_inicio)) {
+					if($request->has('fecha_inicio') && !empty($request->fecha_inicio)) {
 						list($date, $time) = explode(' ', $request->fecha_inicio);
-			   			$event->fecha_evento = $date;
+						$event->fecha_evento = $date;
 						$event->hora_inicio_evento = $time;
 					}
 
 		   			// Date end event
 					if($request->has('fecha_fin') && !empty($request->fecha_fin)) {
 						list($date, $time) = explode(' ', $request->fecha_fin);
-			   			$event->fecha_fin_evento = $date;
+						$event->fecha_fin_evento = $date;
 						$event->hora_fin_evento = $time;
 					}
 
 
 
-		   			$event->asistencia_evento = false;
+					$event->asistencia_evento = false;
 					$event->save();
 
-		   			$eventInstitution = new EventoInstitucion;
-		   			$eventInstitution->codigo_evento = $event->codigo_evento;
-		   			$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
-		   			$eventInstitution->codigo_institucion = RegistroSesion::getInstitution();
+					$eventInstitution = new EventoInstitucion;
+					$eventInstitution->codigo_evento = $event->codigo_evento;
+					$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
+					$eventInstitution->codigo_institucion = RegistroSesion::getInstitution();
 					$eventInstitution->codigo_estado = Estado::getState('active');
-		   			$eventInstitution->save();
+					$eventInstitution->save();
+
+					if ($request->has('codigo_asesoria') && $request->codigo_asesoria != 0) {
+						Evento::createMentoring($event);
+					}
 
 		   			// Channel
 		   			$channel = null;

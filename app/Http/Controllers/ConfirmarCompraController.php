@@ -187,7 +187,7 @@ class ConfirmarCompraController extends Controller
                 
 				$purchase->codigo_tipo_pago = $payment->codigo_tipo_pago;
 				
-				if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher')){
+				if($purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher') || $purchase->codigo_tipo_pago == TipoPago::getTypePayment('voucher-aldea')){
 
 					// Valid balance user vouchers
 					$totalVoucher = DetalleVoucher::getBalanceVoucher();

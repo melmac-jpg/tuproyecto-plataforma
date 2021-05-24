@@ -1,42 +1,49 @@
 %innpulsa-page5{
-  #header-new-design5{
-    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/alto-impacto/fondo-innpulsa-1.png);
+  #banner-impact-page{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/Breadc-innpulsa-18%402x.png);
     background-size: cover;
-    background-repear: no-repeat;
-    background-position: center;
-    #gradient-header-new-design5{
-      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
-      opacity: 1;
-      height: 500px;
+    height: 235px;
+    .container-breadcum{
+        padding: 160px 0px 0px 133px;
+        @media #{$mobile-only}{
+          padding: 160px 0px 0px 20px;
+        }
+        .title-breadcum-impact-page{
+            font-family: 'Montserrat Bold';
+            color: white;
+        }
+        .paragraph-breadcum-impact-page{
+            font-family: 'Montserrat Regular';
+            color: white;
+        }
+       
     }
   }
   #container-section1-page5{
-    background:#0D2467;
+    background:#fff;
     width:100%;
     padding: 87px 50px;
-    #title1-page5{
-      font-family:'Montserrat Medium';
-      color:#FFD535;
-      font-size: 50px;
-      font-weight: bold;
+    @media #{$mobile-only}{
+      padding: 20px 40px;
     }
     #numers-page5{
       margin-top: 50px;
       .text1-page5{
-        font-family:'Montserrat Medium';
-        color:#FF0000;
+        font-family:'Montserrat Bold';
+        color:#000;
         font-weight: bold;
-        font-size: 65px;
+        font-size: 40px;
         @media #{$tablet-only},#{$medium-only}{
           font-size: 35px;
         }
       }
       .text2-page5{
-        font-family:'Montserrat Medium';
-        color:#FFF;
+        font-family: 'Montserrat Regular';
+        color: #000;
+        font-size: 15px;
+        letter-spacing: 1px;
         @media #{$tablet-only}{
-          font-size: 15px;
-          font-family: 'Montserrat Regular';
+          font-size: 10px;
         }
       }
     }
@@ -44,17 +51,17 @@
       margin-top: 50px;
       .title-percentage{
         font-family:'Montserrat Medium';
-        color:#FFF;
+        color:#000;
       }
       .progress{
-        background: #ffffff3b;
+        background: #B4B4B4;
         border: none;
         padding: 0px;
         height: 10px;
         width: 85%;
         display: inline-block;
         .meter{
-          background: #0081FF;
+          background: #FFD535;
         }
         .meter1{
           width: 76%
@@ -68,17 +75,12 @@
       }
       .text-percentage-page5{
         font-family:'Montserrat Medium';
-        color:#FFF;
+        color:#717171;
         width: 15%;
         display: inline-block;
         font-size: 11px;
         margin-top: 3px;
       }
     }
-  }
-  #yellow-bar{
-    background:#FFD535;
-    width:100%;
-    height: 40px;
   }
 }

@@ -2264,7 +2264,119 @@ var app = app || {};
                         adaptiveHeight: true,
                         autoplay: false
                         // pauseOnDotsHover: true
-                    }
+                    },
+                    '.slick-slider1-innpulsa-landing2020': {
+                        dots: false,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 6000,
+                        prevArrow: '<button type="button" class="prev show-for-tablet-up" style="transform: translateY(-100px);background: transparent;\color: #162761;"><i class="mdi mdi-arrow-left mdi-36px"></i></button>',
+                        nextArrow: '<button type="button" class="next show-for-tablet-up" style="transform: translateY(-170px);background: transparent;\color: #162761;margin-left: 160px;"><i class="mdi mdi-arrow-right mdi-36px"></i></button>',
+                        responsive: [
+                            {
+                                breakpoint: 500,
+                                arrows: false
+                            }
+                        ]
+                        // pauseOnDotsHover: true
+                    },
+                    '.slick-slider2-innpulsa-landing2020': {
+                        dots: true,
+                        slidesToShow: 3,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        infinite: true,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 6000
+
+                        // pauseOnDotsHover: true
+                    },
+                    '.slick-slider3-innpulsa-landing2020': {
+                        dots: true,
+                        slidesToShow: 4,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        infinite: true,
+                        adaptiveHeight: true,
+                        autoplay: true,
+                        autoplaySpeed: 6000,
+                        responsive: [
+                            {
+                                breakpoint: 980,
+                                settings: {
+                                    slidesToShow: 2,
+                                    slidesToScroll: 2,
+                                    arrows: true
+                                }
+
+                            },
+                            {
+                                breakpoint: 640,
+                                settings: {
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                    arrows: true
+                                }
+                            }
+                            // You can unslick at a given breakpoint now by adding:
+                            // settings: "unslick"
+                            // instead of a settings object
+                        ]
+
+                        // pauseOnDotsHover: true
+                    },
+                    '.slick-slider-innpulsa2020': {
+                        dots: true,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        autoplay: true,
+                        autoplaySpeed: 14000,
+                        centerMode: false,
+                        infinite: true,
+                        speed: 350,
+                        cssEase: 'ease',
+                        adaptiveHeight: false,
+                        fade:true,
+                        arrows: true,
+                        centerPadding: '0px',
+                        verticalSwiping: false,
+                        prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                        nextArrow: '<button type="button" class="slick-next">Next</button>',
+                        responsive: [
+                            // {
+                            //     breakpoint: 1440,
+                            //     settings: {
+                            //         slidesToShow: 4
+                            //     }
+                            // },
+                            // {
+                            //     breakpoint: 1200,
+                            //     settings: {
+                            //         slidesToShow: 3
+                            //     }
+                            // },
+                            // {
+                            //     breakpoint: 980,
+                            //     settings: {
+                            //         slidesToShow: 2,
+                            //         centerPadding: '0px'
+                            //     }
+                            // },
+                            {
+                                breakpoint: 640,
+                                settings: {
+                                    arrows: false
+                                }
+                            }
+                            // You can unslick at a given breakpoint now by adding:
+                            // settings: "unslick"
+                            // instead of a settings object
+                        ]
+                        // pauseOnDotsHover: true
+                    },
 
             };
 

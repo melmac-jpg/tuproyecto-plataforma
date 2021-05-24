@@ -347,7 +347,7 @@ class Entidad extends BaseModel {
 	public static function getEntityUrl($nickname)
 	{
         $query = Entidad::query();
-		$query->select('entidad.*', 'usuario.descripcion_adicional_usuario', 'usuario.fecha_nacimiento_usuario', 'usuario.telefono_usuario',
+		$query->select('entidad.*', 'usuario.descripcion_adicional_usuario', 'usuario.fecha_nacimiento_usuario', 'usuario.telefono_usuario', 'entidad.correo_contacto_entidad',
 			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
 			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad"), 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario',
 			'usuario.instagram_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario', 'dato_entidad.codigo_etapa_proyecto',  'dato_entidad.codigo_privacidad_contenido', 'descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad',
@@ -488,6 +488,7 @@ class Entidad extends BaseModel {
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
 		$object->institution = RegistroSesion::getInstitution();
 		$object->url_nickname = $entity->nickname_usuario;
+		$object->correo_contacto = $entity->correo_contacto_entidad;
 
 		$user = $entity->usuario;
 		$object->tags = $user->tags()->get()->implode('texto_tag', ',');

@@ -31,7 +31,8 @@ app || (app = {});
             'organizadores': [],
             'codigo_usuario':'',
             'inscripcion': false,
-            'porcentaje_progreso': 0
+            'porcentaje_progreso': 0,
+            'certificado_curso': false
         },
 
         /**

@@ -149,8 +149,9 @@ class Mentoria extends Model {
    	}
 
 	public static function getMentoringEvent($event) {
-		return Mentoria::select('mentoria.*')->where('codigo_evento', '=', $event)
-		->whereNotIn('codigo_estado', [Estado::getState('removed')])
+		return Mentoria::select('mentoria.*','mi.codigo_institucion')->where('mentoria.codigo_evento', '=', $event)
+		->join('aprende.mentoria_institucion as mi', 'mentoria.codigo_mentoria', '=', 'mi.codigo_mentoria')
+		->whereNotIn('mentoria.codigo_estado', [Estado::getState('removed')])
 		->orderBy('mentoria.codigo_evento','desc')->first();
     }
 
@@ -312,8 +313,6 @@ class Mentoria extends Model {
 	*/
   	public function notificationConfirm($job, $data)
     {
-
-
 	    $mentoring = Mentoria::find($data['codigo_mentoria']);
 	    if(!$mentoring instanceof Mentoria) {
 	      throw new \Exception("Mentoring not found");
@@ -322,12 +321,15 @@ class Mentoria extends Model {
 	    if(!$event instanceof Evento) {
 	      throw new \Exception("Event not found");
 		}
+		$institucion = Institucion::find($data['codigo_institucion']);
+	    if(!$event instanceof Evento) {
+	      throw new \Exception("Event not found");
+		}
 
 		Artisan::call('googleapi:makementorconference', [
 			'mentoringID' => $mentoring->codigo_mentoria,
 			'sessionID' => $event->codigo_evento,
-			'institution' => RegistroSesion::getInstitution(),
-
+			'institution' => $institucion->codigo_institucion
 		]);
 
 	    // Delete Job
@@ -366,12 +368,11 @@ class Mentoria extends Model {
 	    $job->delete();
 	  }
 
-	  public static function getMentors(array $filter = null) {
-
+	public static function getMentors(array $filter = null) {
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(
-			'mentoria.codigo_mentoria', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
+			'mentoria.codigo_mentoria', 'mentoria.objetivo_mentor', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
 			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
@@ -418,6 +419,10 @@ class Mentoria extends Model {
 		});
 
 		$query->whereNotIn('mentoria.codigo_estado', [ Estado::getState('removed') ]);
+
+		if(isset($filter['codigo_asesoria']) && !empty($filter['codigo_asesoria']) ){
+			$query->where('mentoria.codigo_asesoria', $filter['codigo_asesoria']);
+		}
 
 		//filter state
 
@@ -597,6 +602,7 @@ class Mentoria extends Model {
 			}
 		}
 		$object->objetivos = $objectives;
+		$object->general_objetive = $mentoring->objetivo_mentor;
 
 		// $object->url_profile = $mentoring->usuario->getProfileUrl();
 

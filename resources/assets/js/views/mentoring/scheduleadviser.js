@@ -116,12 +116,22 @@ app || (app = {});
             }
             data.action = owner ? 'confirm-mentoring' : 'schedule-mentoring';
 
-             if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length) ){
-                 this.model.save(data, {patch:true});
-            } else {
-
+            if(owner || (typeof data.objetivos_mentoria !== 'undefined' && data.objetivos_mentoria.length && data.codigo_asesoria !== "0") ){
+                this.model.save(data, {patch:true});
+            } else if (data.codigo_asesoria === "0") {
                 var config = {
-                'text': 'debe agregar al menos un objetivo',
+                    'text': 'Debes seleccionar el Emprendimiento',
+                    'type': 'alert'
+                };
+
+                _.extend( this.configAlert, config );
+
+                window.Misc.showAlertBox( this.configAlert );
+
+                this.render();
+            } else {
+                var config = {
+                'text': 'Debe agregar al menos un objetivo',
                 'type': 'alert'
                 };
 
@@ -131,7 +141,6 @@ app || (app = {});
 
                 this.render();
             }
-
         },
 
         /**

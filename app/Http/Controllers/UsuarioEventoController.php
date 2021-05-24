@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use TuProyecto, Auth, Log, DB, Queue, Lang;
+use TuProyecto, Auth, Log, DB, Queue, Lang, SendEmail;
 
 use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
 
@@ -50,6 +50,9 @@ class UsuarioEventoController extends Controller
 			}
 
 			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
+			if(!$user instanceof Usuario) {
+				abort(404);
+			}
 
 			$userEvent = new UsuarioEvento;
 
@@ -81,9 +84,20 @@ class UsuarioEventoController extends Controller
 				$response->message = '¡Te has registrado correctamente!';
 				$response->register = true;
 
-				Queue::push('App\UsuarioEvento@notification', [
-					'codigo_evento' => $event->codigo_evento ,
-					'codigo_usuario' => $user->codigo_usuario ]);
+				// Queue::push('App\UsuarioEvento@notification', [
+				// 	'codigo_evento' => $event->codigo_evento ,
+				// 	'codigo_usuario' => $user->codigo_usuario ]);
+
+				$data = array();
+				$data['_inst'] = RegistroSesion::getInstitution();
+				$data['_subject'] = Lang::get('event.mail.participate.subject');
+				$data['_template'] = 'emails.event.notification';
+				$data['_to'] = $user->correo_electronico;
+				$data['_to_name'] = $user->nombre_usuario;
+				$data['_event_name'] = $event->nombre_evento;
+				$data['_url_meet'] = isset($event->url_meet_evento) ? $event->url_meet_evento : null;
+				$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
+				SendEmail::notification($data);
 
 				DB::commit();
 				return response()->json($response);

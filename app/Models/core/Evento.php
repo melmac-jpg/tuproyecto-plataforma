@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use TuProyecto;
-use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion;
+use App\EventoInstitucion, App\LugarAplicacion,  App\EncuestaInstitucion, App\TemaPrincipalEvento, App\Calendario, App\Asesoria;
 use Input, Auth, Validator, Queue, Lang, App, DB, Log;
 
 class Evento extends Model {
@@ -158,9 +158,8 @@ class Evento extends Model {
 	}
 
 	public static function getEvents(array $filters = [])
-   	{
-
-		   $events = [];
+	{
+		$events = [];
 
 		$query = Evento::query();
         $query->select('evento.resumen_evento','evento.codigo_evento', 'evento.pago_evento', 'tipo_evento_calendario.codigo_tipo_evento as codigo_tipo_evento', 'tipo_evento_calendario.codigo_clase_tipo_evento', 'nombre_evento', 'lugar_evento', 'url_evento', 'fecha_evento', 'fecha_fin_evento', 'hora_inicio_evento', 'hora_fin_evento', 'nombre_ciudad', 'evento.codigo_estado', 'evento.codigo_usuario as owner', 'mentoria.codigo_usuario as entrepreneur', 'usuario.nickname_usuario', 'usprorg.nickname_usuario as nickname_organizador', 'usuario.imagen_usuario', 'icono_tipo_evento', 'evento.imagen_evento',
@@ -168,12 +167,12 @@ class Evento extends Model {
 		DB::raw('usprorg.nombre_usuario as nombre_organizador_principal', 'usprorg.imagen_usuario as imagen_organizador_principal'),
         DB::raw("initcap(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') ) as nombre_usuario"),
 		DB::raw("( SELECT string_agg(etapa_contenido.nombre_etapa_contenido::text, ',') as etapas
-		 FROM core.etapa_contenido
+			FROM core.etapa_contenido
 		LEFT JOIN param.etapa_conten_insti ON etapa_conten_insti.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
 		LEFT JOIN core.etapa_cont_event ON etapa_cont_event.codigo_etapa_contenido = etapa_contenido.codigo_etapa_contenido
         WHERE etapa_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND etapa_cont_event.codigo_evento = evento.codigo_evento)"),
 		DB::raw("( SELECT string_agg(categoria_contenido.nombre_categoria_contenido::text, ',') as categorias
-		 FROM core.categoria_contenido
+			FROM core.categoria_contenido
 		LEFT JOIN param.cat_conten_insti ON cat_conten_insti.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
 		LEFT JOIN core.cat_conten_evento ON cat_conten_evento.codigo_categoria_contenido = categoria_contenido.codigo_categoria_contenido
         WHERE cat_conten_insti.codigo_institucion = ".RegistroSesion::getInstitution()." AND cat_conten_evento.codigo_evento = evento.codigo_evento)"),
@@ -183,15 +182,15 @@ class Evento extends Model {
                 AND usuario_institucion.codigo_usuario = ".Auth::user()->codigo_usuario."
             JOIN core.usuario_evento ON usuario_institucion.codigo_usuario_institucion = usuario_evento.codigo_usuario_institucion AND
             usuario_evento.codigo_evento =  evento.codigo_evento LIMIT 1 )") : DB::raw('FALSE AS registrado'))
-       );
+		);
 
 
         $query->join('core.ciudad', 'evento.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->join('core.evento_institucion', function($join) {
-       		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
+		});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
 
 		$query->join('core.tipo_evento', 'tipo_evento_calendario.codigo_tipo_evento', '=', 'tipo_evento.codigo_tipo_evento');
@@ -233,7 +232,17 @@ class Evento extends Model {
                 $join->on('usuario_institucion.codigo_usuario_institucion', '=', 'usuario_evento.codigo_usuario_institucion');
                 $join->on('usuario_evento.codigo_evento', '=', 'evento.codigo_evento');
             });
-        }
+		}
+		
+		// Evaluate specific calendar
+		if (isset($filters['calendar']) && !empty($filters['calendar'])) {
+			$calendar = Calendario::where('url_calendario', $filters['calendar'])->first();
+			if (!$calendar instanceof Calendario) {
+				abort(404);
+			}
+
+			$query->where('evento.codigo_calendario', $calendar->codigo_calendario);
+		}
 
 		// Filters
 		switch (isset($filters['type']) && !empty($filters['type']) ? $filters['type'] : '') {
@@ -241,10 +250,10 @@ class Evento extends Model {
 			// Case calendar module
 
 		    case 'calendar':
-     			if(!empty($filters['month'])) {
+				if(!empty($filters['month'])) {
 					$month = $filters['month'];
-			 		$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
-		 		}
+					$query->whereRaw("EXTRACT(month from fecha_evento) = $month");
+				}
 
 				if(isset($filters['fecha_evento']) && !empty($filters['fecha_evento'])
 					&& preg_replace("/[^a-zA-Z0-9]/", "", $filters['fecha_evento']) != '' ) {
@@ -362,6 +371,7 @@ class Evento extends Model {
 				$data = $query->take($filters['limit'])->get();
 				break;
 		}
+
 
 		if(count($data) > 0) {
 	   		foreach ($data as $event) {
@@ -580,7 +590,58 @@ class Evento extends Model {
 			return;
 		}
 		throw new \Exception($event->errors);
-   	}
+	}
+	   
+	public static function createMentoring(Evento $event) {
+		DB::beginTransaction();
+		try {
+			$mentoring = new Mentoria;
+			$event->codigo_estado = Estado::getState('confirm');
+			$event->save();
+
+			$advisory = Asesoria::select('usuario.codigo_usuario')
+				->join('core.entidad', 'entidad.codigo_entidad', '=', 'asesoria.codigo_entidad')
+				->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
+				->where('codigo_asesoria', '=', Input::get('codigo_asesoria'))
+				->first();
+
+			$mentoring->codigo_usuario = $advisory->codigo_usuario;
+			$mentoring->codigo_estado = Estado::getState('pending');
+			$mentoring->descripcion_mentoria = Input::get('descripcion_evento');
+			$mentoring->fecha_mentoria = date('Y-m-d');
+			$mentoring->hora_mentoria = date('H:i:s');
+			$mentoring->codigo_evento = $event->codigo_evento;
+			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
+			$mentoring->codigo_asesoria = Input::get('codigo_asesoria');
+			$mentoring->save();
+
+			$mentoringInstitution = new MentoriaInstitucion;
+			$mentoringInstitution->codigo_mentoria = $mentoring->codigo_mentoria;
+			$mentoringInstitution->codigo_institucion = RegistroSesion::getInstitution();
+			$mentoringInstitution->codigo_estado = Estado::getState('active');
+			$mentoringInstitution->save();
+
+			$themeEvent = TemaPrincipalEvento::find(Input::get('codigo_tema_principal_evento'));
+
+			$omentoring = new ObjetivoMentoria;
+			$omentoring->codigo_estado = Estado::getState('active');
+			$omentoring->codigo_mentoria = $mentoring->codigo_mentoria;
+			$omentoring->descripcion_objetivo_mentoria = $themeEvent->nombre_tema_principal_evento;
+			$omentoring->save();
+
+   			// Mail notification
+			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
+			'codigo_evento' => $event->codigo_evento ]);
+
+			// Commit Transaction
+			DB::commit();
+			return Lang::get('mentoring.notification.schedule');
+		} catch (\Exception $e) {
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'EventoController store', $mentoring->errors));
+			throw new \Exception($mentoring->errors);
+		}
+	}
 
    	public static function scheduleMentoring(Evento $event)
    	{
@@ -590,14 +651,15 @@ class Evento extends Model {
 			$event->codigo_estado = Estado::getState('confirm');
 			$event->save();
 
-   			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
+			$mentoring->codigo_usuario = Auth::user()->codigo_usuario;
 			$mentoring->codigo_estado = Estado::getState('pending');
 			$mentoring->descripcion_mentoria = Input::get('descripcion_mentoria');
-   			$mentoring->fecha_mentoria = date('Y-m-d');
-   			$mentoring->hora_mentoria = date('H:i:s');
-   			$mentoring->codigo_evento = $event->codigo_evento;
-   			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
-   			$mentoring->save();
+			$mentoring->fecha_mentoria = date('Y-m-d');
+			$mentoring->hora_mentoria = date('H:i:s');
+			$mentoring->codigo_evento = $event->codigo_evento;
+			$mentoring->seg_codigo_usuario = $event->codigo_usuario;
+			$mentoring->codigo_asesoria = Input::get('codigo_asesoria');
+			$mentoring->save();
 
 			$mentoringInstitution = new MentoriaInstitucion;
 			$mentoringInstitution->codigo_mentoria = $mentoring->codigo_mentoria;
@@ -643,7 +705,7 @@ class Evento extends Model {
 			$event->save();
 
 			// Mail notification Confirm
-			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento]);
+			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento, 'codigo_institucion' => $mentoring->codigo_institucion]);
 			return Lang::get('mentoring.notification.schedule.confirm');
 		}
 		throw new \Exception('Mentoring not found');

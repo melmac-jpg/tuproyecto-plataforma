@@ -137,7 +137,7 @@
 						<img src="{{  Auth::user() ? Auth::user()->imagen_usuario : '' }}"  class="img-carduser size80 rounded-img right" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 					</div>
 					<div class="large-10 mobile-9 columns">
-						<small class="text-md white-text">Solicitud de mentoria</small><br>
+						<small class="text-md white-text">Solicitud de asesoría/mentoría</small><br>
 						@if(isset($mentorUser) && $mentorUser )
 							<small class="text-xlg white-text">{{ $mentorUser->nombre_usuario . ' ' . $mentorUser->primer_apellido_persona . ' ' . $mentorUser->segundo_apellido_persona }}</small><br>
 							<input type="hidden" name="codigo_usuario" id="mentor" value="{{  TuProyecto::encryptSrcParams([$mentorUser->codigo_usuario]) }}">
@@ -173,10 +173,10 @@
 </div>
 
 {{-- Modal user vote --}}
-<div id="modal-user-vote" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
+<div id="modal-user-vote" class="reveal-modal-form tiny clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
-		<div id="vote-section" class="wrapper-signin">
+		<div id="vote-section" class="wrapper-vote">
 			@include ('core.project.vote.voteform')
 		</div>
 	</div>

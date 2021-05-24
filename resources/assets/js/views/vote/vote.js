@@ -11,7 +11,7 @@ app || (app = {});
 
     app.VoteUserView = Backbone.View.extend({
 
-        el: '.content-form-login',
+        el: '.content-form-vote',
         events: {
             'submit #form-user-vote': 'onSendUserVote',
         },
@@ -62,7 +62,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-           this.$modalUserVote.foundation('reveal','open');
+            this.$modalUserVote.foundation('reveal','open');
         },
 
         /**
@@ -83,34 +83,64 @@ app || (app = {});
             e.preventDefault();
             e.stopImmediatePropagation();
             var _this = this;
-            data = window.Misc.formToJson(event.target);
+            data = window.Misc.formToJson(e.target);
             data.entity = this.parameters.entity;
+            captchaResponse = grecaptcha.getResponse();
+
+            dataAuth =
+            {
+                correo_electronico: 'MG4rZ25EUnRLc01ZcEZNVFVDS25NNTM4WWMrNjFSUzJQRHZMY3hlQzVqOD06OgAAAAAAAAAAAAAAAAAAAAA=',
+                password: 'VzB0WkNTYUNXYVgya3lWUkVPblA3UT09OjoAAAAAAAAAAAAAAAAAAAAA'
+            };
 
             window.Misc.setSpinner( this.$el );
 
-            $.post(document.url + Route.route('api.voto.store'), data, function(resp) {
+            // console.log('Route', document.url + '/api/login');
 
+            if (captchaResponse != '') {
+
+                $.post(document.url + '/api/login', dataAuth, function(resp) {
+                    if (resp.token) {
+                        var route = document.url + Route.route('api.voto.store') + '?token=' + resp.token;
+                        $.post(route, data, function(resp) {
+
+                            window.Misc.removeSpinner({
+                                'wrap': _this.$el,
+                                'direct': true
+                            });
+
+                            if (resp.success !== undefined) {
+                                if (resp.success) {
+                                    if (resp.vote) {
+                                        window.Misc.redirect( app.AppRouter.navigate( Route.route('voto.verify', { vote: resp.vote }) ) )
+                                    }
+                                } else {
+                                    conf = {
+                                        text: resp.error,
+                                        type: 'alert'
+                                    }
+
+                                    confAlert = $.extend({}, _this.configAlert, conf);
+                                    window.Misc.showAlertBox( confAlert );
+                                }
+                            }
+                        });
+                    }
+                });
+            } else {
                 window.Misc.removeSpinner({
                     'wrap': _this.$el,
                     'direct': true
                 });
 
-                if (resp.success !== undefined) {
-                    if (resp.success) {
-                        if (resp.vote) {
-                            window.Misc.redirect( app.AppRouter.navigate( Route.route('voto.verify', { vote: resp.vote }) ) )
-                        }
-                    } else {
-                        conf = {
-                            text: resp.error,
-                            type: 'alert'
-                        }
-
-                        confAlert = $.extend({}, _this.configAlert, conf);
-                        window.Misc.showAlertBox( confAlert );
-                    }
+                conf = {
+                    text: 'El recaptcha es obligatorio !',
+                    type: 'alert'
                 }
-            });
+
+                confAlert = $.extend({}, _this.configAlert, conf);
+                window.Misc.showAlertBox( confAlert );
+            }
         }
    });
 })(jQuery, this, this.document);

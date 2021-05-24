@@ -35,6 +35,7 @@ class Fase extends Model {
 			case 'empodera2020_two': return 250;
 			case 'empodera2020_1_2': return 251;
 			case 'moment_3__Aldea20': return 255;
+			case 'reto3_aldea20': return 271;
 			default: return null;
 		endswitch;
     }

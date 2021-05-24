@@ -1,85 +1,104 @@
 %innpulsa-page4{
-  #header-new-design4{
-    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/alto-impacto/fondo-innpulsa.png);
-    background-size: 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    @media #{$mobile-only},#{$tablet-only}{
-      background-size: inherit;
-    }
-    #gradient-header-new-design4{
-      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
-      opacity: 1;
-      height: 500px;
-      @media #{$tablet-only},#{$medium-only} {
-        padding: 150px 140px;
-        height: 410px;
+  #banner-us-page{
+    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/Breadc-innpulsa-18%402x.png);
+    background-size: cover;
+    height: 235px;
+    .container-breadcum{
+      padding: 160px 0px 0px 133px;
+      @media #{$mobile-only}{
+        padding: 160px 0px 0px 20px;
       }
-      .container-text-banner-page4{
-        display: block;
-        width: 700px;
-        height: 100px;
-        position: relative;
-        top: 400px;
-        background: #0D2467;
-        opacity: .7;
-        padding: 15px;
-        @media #{$mobile-only},#{$tablet-only}{
-          display: none !important;
-        }
-        @media #{$medium-only}{
-          top: 160px;
-        }
-        h1{
-          z-index: 1000;
+      .title-breadcum-impact-page{
+          font-family: 'Montserrat Bold';
           color: white;
-          font-family: 'Montserrat Medium';
-          font-size: 30px;
-        }
+      }
+      .paragraph-breadcum-impact-page{
+          font-family: 'Montserrat Regular';
+          color: white;
       }
     }
   }
-  #container-section1-page4{
-    padding: 75px 250px;
-    @media #{$mobile-only}{
-      padding: 25px 20px;
-    }
-    @media #{$tablet-only},#{$medium-only}{
-      padding: 75px 50px;
-    }
-    .text1-page4{
-      font-family: 'Montserrat Medium';
-      font-weight:bold;
-      color: #FF0000;
+  #video-us-page{
+    padding-bottom: 70px;
+    h3{
+      font-family: 'Montserrat Light';
+      font-weight: 500;
+      color: #0D2467;
+      font-size: 35px;
+      line-height: 60px;
+      margin: 0px 40px;
+      padding: 20px;
+      @media #{$medium-only}, #{$tablet-only}{
+        font-size: 30px;
+      }
       @media #{$mobile-only}{
-        margin: 20px 0px;
+        font-size: 15px;
+      }
+    }
+  }
+  #section2-us-page{
+    background: rgba(250,250,250,0.8);
+    padding: 60px 370px;
+    h2{
+      font-family: 'Montserrat Regular';
+      color: #0C216A;
+      font-size: 26px;
+      line-height: 50px;
+      margin: 0px 40px 40px 40px;
+      @media #{$mobile-only}{
         font-size: 20px;
       }
-      @media #{$tablet-only}{
-        margin: 0px 0px;
-        font-size: 28px;
-      }
-
     }
-    .text2-page4{
-      font-family: 'Montserrat Regular';
-      color: #0D2467;
-      font-size: 15px;
-      @media #{$mobile-only}{
-        margin-bottom: 25px;
-        font-size: 16px;
-      }
-    }
-    button{
-      background: #C60E14;
+    p{
       font-family: 'Montserrat Medium';
+      color: #0C216A;
       font-size: 16px;
-      padding: 8px 9px;
-      text-transform: capitalize;
-      border-radius: 3px;
-      a{
-        color: white;
+      margin: 40px 40px;
+      @media #{$mobile-only}{
+        font-size: 15px;
       }
+    }
+  }
+  #section3-us-page{
+    padding: 30px;
+    h3{
+      font-family: 'Montserrat Regular';
+      color: #0C216A;
+      font-size: 30px;
+      padding: 40px;
+      @media #{mobile-only}{
+        font-size: 30px;
+      }
+    }
+    #container-items-us-page{
+      h2{
+        font-family: 'Montserrat Regular';
+        color: #0C216A;
+        font-size: 20px;
+        padding: 25px 0px;
+        @media #{$tablet-only},#{$medium-only}{
+          font-size: 20px;
+        }
+      }
+      p{
+        margin-top: 40px;
+        font-family: 'Montserrat Medium';
+        font-size: 14px;
+        color: #5D5D5D;
+      }
+    }
+  }
+  #section4-us-page{
+    background: #EBEBEB;
+    padding: 30px 0px;
+    button{
+      z-index: 1000;
+      background: #FFD535;
+      padding: 8px 18px;
+      color: #0D2467;
+      font-family: 'Montserrat Medium';
+      font-weight: bold;
+      font-size: 10px;
     }
   }
 }

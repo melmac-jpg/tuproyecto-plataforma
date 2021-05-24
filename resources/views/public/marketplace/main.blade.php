@@ -48,9 +48,9 @@
 								<div class="small-12 columns input-field">
 									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad" placeholder="Seleccione una modalidad">
 										<option value=""></option>
-										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>Virtual</option>
-										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>Semipresencial</option>
-										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>Presencial</option>
+										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.virtual') }}</option>
+										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.semipresencial') }}</option>
+										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>{{ transtp('marketplace.create.modality.presencial') }}</option>
 									</select>
 									<label>Modalidad:</label>
 								</div>
@@ -631,7 +631,7 @@
 				<div class="bottom-item-list card-action">
 					<ul class="inline-list-grid align-center">
 						<li class="product-price">
-							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio)? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%></span>
+							<span class="dark-text heavy-text"><%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : '' %></span>
 						</li>
 						<li>
 							<span class="right">
@@ -687,9 +687,9 @@
 										<% } %>
 									<% } else { %>
 											<span class="gray-dark-text heavy-text text-xbg">
-												<%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : window.copCurrencyF.to(parseFloat(0))%>
+												<%- (precio_producto > 0 && !producto_sin_precio) ? window.copCurrencyF.to(parseFloat(precio_producto)) : '' %>
 											</span>
-										<% } %>
+									<% } %>
 								</li>
 								<li>
 									<span class="right">

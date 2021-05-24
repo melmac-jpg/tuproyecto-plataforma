@@ -28,6 +28,7 @@ class Documento extends Model {
 		    case 'document': return 6;
 		    case 'summary': return 6;
 		    case 'curriculum': return 10;
+			case 'photocopy': return 11;
 			default: return 'Not document identified';
 		endswitch;
     }

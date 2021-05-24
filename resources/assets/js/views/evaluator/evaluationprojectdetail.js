@@ -83,7 +83,7 @@ app || (app = {});
 		render: function() {
 			var _this = this,
 			attributes = this.model.toJSON();
-			// console.log('Attributes Template', attributes);
+			console.log('Attributes Template', attributes);
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -274,7 +274,8 @@ app || (app = {});
 				parameters: {
 					'options': this.model.get('options'),
 					'evaluation': this.model.get('evaluation'),
-					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento')
+					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento'),
+					'nombre_evaluacion': this.model.get('nombre_evaluacion')
 				}
 			});
 

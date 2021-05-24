@@ -1,123 +1,286 @@
 %innpulsa-page1{
-  #header-new-design{
-    background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/Hero-PORTADA-Innpulsa-AGO.jpg);
-    background-size: 100%;
-    background-repeat: no-repeat;
-    @media #{$mobile-only}{
-      background-position: center;
-      background-size: inherit;
-    }
 
-    #gradient-header-new-design{
-      background: linear-gradient(to bottom, rgba(13, 36, 103, 0.9), rgba(13, 36, 103, 0));
-      opacity: 1;
-      height: 500px;
-      @media #{$tablet-only}{
-        height: 310px;
+  .slick-slider-innpulsa2020{
+    margin:0;overflow:hidden;
+    .wrap-img-slider{
+      #img1{
+        background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/carousel-main1.png);
+        height: 90vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: top;
+        
       }
-      @media #{$medium-only}{
-        height: 410px;
+      #img2{
+        background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa.png);
+        height: 90vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: top;
+        
       }
-      @media #{$large-only}{
-        height: 550px;
+      #img3{
+        background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/INNPULSA+DEC+2020/fondo-innpulsa3.png);
+        height: 90vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: top;
+        
       }
-      @media #{$xxlarge-only}{
-        height: 780px;
+      .hg-carousel{
+        height:90vh;background:rgba(0,0,0,0.4);
+        h4{
+          font-family: 'Montserrat Regular';
+          color: white;
+          font-size: 40px;
+          width: 60%;
+          display: block;
+          margin: auto;
+          padding-top: 55vh;
+          @media #{$mobile-only}{
+            width:90%;
+            font-size: 30px;
+            width: 90%;
+            padding-top: 45vh;
+          }
+        }
+        h3{
+          font-family: 'Montserrat Regular';
+          color: #FFD535;
+          font-size: 40px;
+          width: 60%;
+          display: block;
+          margin: auto;
+          padding-top: 20vh;
+          @media #{$mobile-only}{
+            width:90%;
+            font-size: 30px;
+            padding-top: 10vh;
+          }
+        }
+      }
+    }
+  }
+  #container-text1{
+    padding:50px;
+    h3{
+      font-family: 'Montserrat Regular';
+			color: #0C216A;
+			width: 60%;
+			line-height:2;
+			display: block;
+      margin: auto;
+      @media #{$mobile-only}{
+        width:90%;
       }
     }
   }
   #section1-new-design{
-    transform: translateY(-40px);
-    .circle-new-design{
-      width: 80px;
-      height: 80px;
-      background: #7EC458;
-      padding: 18px 23px;
-      border-radius: 50px;
+    ul{
+      list-style: none;
+      li{
+       #p1{
+         div{
+          background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/alto-impacto.jpg);
+          height: 350px;
+          background-size: cover;
+          padding: 50px;
+          h5{
+            font-family: 'Montserrat Regular';
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: white;
+          }
+          h2{
+            font-family: 'Montserrat Regular';
+            font-size: 35px;
+            color: white;
+            margin: 15px 0px;
+          }
+          small{
+            font-size: 13px;
+            font-family: 'Montserrat Regular';
+            color: white;
+          }
+         }
+       }  
+       #p2{
+          div{
+            background: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/homepage/principal/social.jpg);
+            height: 350px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            padding: 50px;
+            h5{
+              font-family: 'Montserrat Regular';
+              font-size: 12px;
+              letter-spacing: 4px;
+              color: white;
+            }
+            h2{
+              font-family: 'Montserrat Regular';
+              font-size: 35px;
+              color: white;
+              margin: 15px 0px;
+            }
+            small{
+              font-size: 13px;
+              font-family: 'Montserrat Regular';
+              color: white;
+            }
+          }
+        }
+      }
     }
-    .text-icon{
-      font-family:'Montserrat Medium';
-      font-size:13px;
-      color:#0D2467;
-      margin-top:15px;
-      @media #{$tablet-only},#{$medium-only}{
-        font-size:11px;
+    #container-tabs-new{
+      margin:0;
+      .content{
+        #square1{
+          background: #222222;height:100px;
+          h4{
+            font-family: 'Montserrat Regular';
+						color: #FFD535;
+						font-size: 15px;
+						margin-top: 40px;
+          }
+        }
+        #square2{
+          background: #383838;height:100px;
+        }
+        .container-box-announciements{
+          background:#030446;
+          height:inherit;
+          .contenedor {
+            height: 44vw;
+            margin: auto;
+            @media #{$mobile-only}{
+              height: 570px;
+            }
+          }
+          
+          .carta {
+            height: 100%;
+            width: 100%;
+            transition: all 1s;
+            transform-style: preserve-3d;
+            position: absolute;
+            &:hover{
+              transform: rotateY(180deg);
+            }
+            #img-announciement1{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_Hero-aldea%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+            #img-announciement2{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-acelera%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }  
+            #img-announciement3{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-empodera%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+            #img-announciement4{
+              background:url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/announciement+inside+page/innpulsa-convo_hero-atipicos%402x.png);
+              height: -webkit-fill-available;
+              background-size:cover;
+              background-position:center;
+            }
+
+          }
+          .lado{
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background: #030446;
+            backface-visibility: hidden;
+          }
+          
+          
+          .atras{
+            width: 100%;
+            transform: rotateY(180deg);
+            padding: 80px 30px;
+            p{
+              font-family: 'Montserrat Bold';
+              color: white;
+              padding: 25px 0px;
+              font-size: 15px;
+            }
+            button{
+              font-family: 'Montserrat Medium';
+              text-transform: capitalize;
+              background: #DC2E38;
+            }
+          }
+          
+        }
       }
     }
   }
+
+
+
   #section2-new-design{
-    background: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/nuevo+landing/IMAGEN.png');
-    height: 600px;
-    background-size: cover;
-    padding: 50px 0px;
-    margin-top:-45px;
-    @media #{$tablet-only}{
-      background-repeat: no-repeat;
-    }
-    @media #{$medium-only}{
-      height: 410px;
-      background-size: 100%;
-    }
-    .title-red-new-design{
-      color: #F00;
-      letter-spacing: -1px;
-      font-weight: bold;
-      font-family:'Montserrat Medium';
-      font-size: 32px;
+    #container-welcome{
+      padding: 90px;
+      overflow: hidden;
       @media #{$mobile-only}{
-        font-size: 18px;
+        padding: 0px;
       }
-      @media #{$tablet-only}{
-        font-size: 25px;
-      }
-      @media #{$medium-only}{
-        font-size: 25px;
-        line-height: 8px;
-      }
-    }
-    #container-section2{
-      padding: 65px 0px;
-      @media #{$mobile-only},#{$tablet-only}{
-        padding: 90px 0px;
-      }
-      @media #{$medium-only}{
-        padding: 30px 0px;
-      }
-      #title1-section2{
-        color: #0D2467;
-        font-size: 75px;
-        letter-spacing: -3px;
-        font-weight: bold;
-        font-family: 'Montserrat Medium';
-        @media #{$mobile-only},#{$tablet-only},#{$medium-only}{
+      h3{
+        font-family: 'Montserrat Light';
+        font-size: 53px;
+        color: #0C216A;
+        width: 400px;
+        @media #{$mobile-only}{
           font-size: 40px;
         }
       }
-      #title2-section2{
-        color: #0D2467;
-        font-size: 65px;
-        letter-spacing: -1px;
-        font-weight: bold;
-        margin-top: -35px;
-        font-family: 'Montserrat Medium';
-        @media #{$mobile-only},#{$tablet-only},#{$medium-only}{
-          font-size: 33.5px;
+      #hr1{
+        width: 115px;
+        border: 2px solid #FFD535;
+      }
+      #text-1{
+        font-family: 'Montserrat Regular';
+        font-size: 13px;
+        width: 400px;
+        @media #{$mobile-only}{
+          font-size: 11px;
         }
       }
-      p{
-        color:#0D2467;
-        font-weight:bold;
-        letter-spacing: -1px;
-        line-height: 30px;
-        margin: 40px 1px;
-        font-size:25px;
-        font-family: 'Montserrat Medium';
+      #text-2{
+        font-family: 'Montserrat Regular';
+        font-size: 13px;
+        width: 400px;
+        color:#0C216A;
+        @media #{$mobile-only}{
+          font-size: 11px;
+        }
+      } 
+      #hr2{
+        width:100px;
       }
-      button{
-        font-family: 'Montserrat Medium';
-        font-weight: bold;
-        color: #FFD535;
-        border-radius: 20px;
+    } 
+  }
+}
+
+#section4-new-design{
+  .row{
+    margin-bottom: 90px;
+    h4{
+      font-family: 'Montserrat Light';
+      font-size: 40px;
+      font-weight: 400;
+      color: #B4B4B4;
+      margin: 30px;
+      @media #{$mobile-only}{
+        font-size: 30px;
       }
     }
   }

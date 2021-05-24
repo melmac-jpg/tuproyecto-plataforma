@@ -60,6 +60,7 @@ app || (app = {});
             'marketplace/:product(?*queryString)': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
             'calendario/evento/:event': 'getEvent',
+            'calendario/:calendar': 'getCalendar',
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
@@ -89,6 +90,7 @@ app || (app = {});
 
             /*Login Resources*/
             this.googleRecaptchaView = new app.GoogleRecaptchaView({ });
+
             this.socialRegisterView = new app.GoogleRecaptchaView({
                 el: $('#register-section')
             });
@@ -459,7 +461,6 @@ app || (app = {});
         * Init Main Project
         */
         getProjectMain: function (type, queryString) {
-
             type || ( type = 'principal' );
 
             var queries = this.parseQueryString(queryString);
@@ -805,6 +806,7 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product, queryString) {
+
             var queries = {},
                 data = {
                     'url_producto': product
@@ -1168,6 +1170,24 @@ app || (app = {});
 
             var dataEvents = {
                 type: "calendar"
+            };
+
+            // Render view
+            this.calendarEventsView.render();
+
+            // Fetch data
+            this.calendarEventsView.trigger('getData', dataEvents);
+        },
+
+        /**
+         * Get specific calendar
+         */
+        getCalendar: function(calendar) {
+            var calendar = calendar.toLowerCase().trim();
+
+            var dataEvents = {
+                type: "calendar",
+                calendar: calendar
             };
 
             // Render view

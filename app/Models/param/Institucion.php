@@ -62,6 +62,8 @@ class Institucion extends Model {
             return 'dinamiza';
         }elseif (strpos(Request::getHost(), 'comunidademprendepais') !== false) {
             return 'bolivar';
+		}elseif (strpos(Request::getHost(), 'lms') !== false) {
+			return 'muy';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
@@ -80,6 +82,10 @@ class Institucion extends Model {
 			return 'bwee';
 		}elseif (strpos(Request::getHost(), 'tureto') !== false) {
 			return 'tureto';
+		}elseif (strpos(Request::getHost(), 'hogarescomunidad') !== false) {
+			return 'hogarescomunidad';
+		}elseif (strpos(Request::getHost(), 'ninojesus') !== false) {
+			return 'ninojesus';
 		}
 
 		return 'tuproyecto';
@@ -90,7 +96,8 @@ class Institucion extends Model {
     	switch ($type) :
 		    case 'subscription': return 1;
 		    case 'plans': return 2;
-		    case 'purchase': return 3;
+			case 'non-plan': return 3;
+			case 'purchase': return 4;
 			default: return 'Not type identified';
 		endswitch;
     }
@@ -124,6 +131,9 @@ class Institucion extends Model {
 			case 'bwee': return 73;
 			case 'colabora': return 79;
 			case 'tureto': return 77;
+			case 'hogarescomunidad': return 58;
+			case 'muy': return 47;
+			case 'ninojesus': return 59;
 			default: return 'Not institution identified';
 		endswitch;
     }

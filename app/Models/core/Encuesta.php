@@ -14,10 +14,12 @@ use TuProyecto;
 
 use App\Estado;
 use App\DetalleVoucher;
+use App\UsuarioInstitucion;
+use App\Institucion;
 
 use Auth, URL, DB, Input, Queue, Log;
 
-use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza, Custom\Propace;
 
 class Encuesta extends Model {
 	/**
@@ -428,6 +430,9 @@ class Encuesta extends Model {
 			}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
 				// Queue email Empodera2020
 				Queue::push('Custom\Innpulsa@notificationAldea20', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+			}else if (in_array($this->codigo_encuesta, [Innpulsa::$program_nucleo])) {
+				// Queue email Nucleo
+				Queue::push('Custom\Innpulsa@notificationNucleo', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else{
                 Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
             }
@@ -683,8 +688,20 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
+		} else if (in_array($this->codigo_encuesta, [Propace::$surveySelectedCourses])) {
+			Propace::notificationSelectedCourses($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
 		} else {
 			$score = $this->generalScore($userSurvey);
+
+			$userInstitution = UsuarioInstitucion::where('codigo_usuario', $userSurvey->codigo_usuario)
+				->where('codigo_institucion', RegistroSesion::getInstitution())
+				->first();
+
+			switch ($userInstitution->codigo_institucion) {
+				case Institucion::getInstitution('propace'):
+					Propace::sendMailFirstSurveyCourse($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
+				break;
+			}
 		}
 
 		return $score;
