@@ -13,6 +13,8 @@ app || (app = {});
 
         el: '#mentoring-content',
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
+        templateAttachedMentoring: _.template( ($('#attached-mentoring-tpl').html() || '') ),
+        templateDiscusionMentoring: _.template( ($('#discusion-mentoring-tpl').html() || '') ),
         templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
@@ -117,11 +119,18 @@ app || (app = {});
         var attributes = {};
 
         var attributes = this.model.toJSON();
+        attributes.finished = false;
 
         this.$wrapperRenderSession = this.$('#mentoring-session');
 
         this.$wrapperRenderSession.html( this.template(attributes) );
         this.$wrapperBodySesion = this.$('.body-session-content');
+
+        // Render attach mentoring
+        this.$('#attachedMentoring').html(this.templateAttachedMentoring(attributes));
+
+        // Render discusion mentoring
+        this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
 
@@ -151,8 +160,6 @@ app || (app = {});
         },
 
         referenceView: function() {
-            var attributes = this.model.toJSON();
-
              // Reference to view mentoring sessions
             if ( this.mentoringSessions instanceof Backbone.View ){
                 this.mentoringSessions.stopListening();
@@ -173,16 +180,16 @@ app || (app = {});
                 }
             });
 
-                // Instance of Documents of Advice
-                this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
-                    el: this.$wrapperRenderSession.find('#wrap-documents'),
-                    model: this.model,
-                    parameters: {
-                        //
-                    }
-                });
+            // Instance of Documents of Advice
+            this.mentoringQuestionDocuments = new app.MentoringQuestionDocuments({
+                el: this.$wrapperRenderSession.find('#wrap-documents'),
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
 
-                this.mentoringQuestionDocuments.render();
+            this.mentoringQuestionDocuments.render();
 
         },
 
@@ -411,8 +418,11 @@ app || (app = {});
         },
 
         addOneTags: function (tagsModel) {
+            var attributes = tagsModel.toJSON();
+            attributes.finished = this.mentoringSessionModel.get('finished');
+
             this.listTagsWrapper = this.$('.body-session-content').find('#mentoring-tags-session-list');
-            this.listTagsWrapper.append(this.templateTagsItem(tagsModel.toJSON()));
+            this.listTagsWrapper.append(this.templateTagsItem(attributes));
 
         },
 
@@ -424,11 +434,18 @@ app || (app = {});
             this.mentoringTagsList.reset();
             this.listTaskWrapper.html("");
             this.listTagsWrapper.html("");
-            var id = $(e.target).data('id') || null;
+            var id = $(e.target).data('id') || null, finished = $(e.target).data('finished');
             this.mentoringSessionModel.clear({silent:true});
             this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
 
             var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
+            attributes.finished = finished;
+
+            var modelAttributes = this.model.toJSON();
+            modelAttributes.finished = finished;
+
+            // Set parameter in Model
+            this.mentoringSessionModel.set({finished: finished});
 
             /* if was passed mentoring code */
             if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
@@ -441,13 +458,18 @@ app || (app = {});
                 } } );
                 this.mentoringTagsList.fetch(this.confCollection, { success: function(model, response) {
                     attributes.tags = _this.mentoringTagsList.toJSON();
-                    // _this.$('.body-session-content').find('#mentoring-tags-session-list').html('Prueba');
                 } });
 
             }
 
             this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
             this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+
+            // Render other components
+            this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
+            this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
+
+            this.referenceView();
         },
 
         /**
