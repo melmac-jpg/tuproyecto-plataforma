@@ -2292,9 +2292,6 @@
 					<button class="btn radius add-mentoring-objetive-general-session"><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
-			<select>
-				<option value="" selected> En marcha </option>
-			</select>
 		</div>
 	</script>
 
