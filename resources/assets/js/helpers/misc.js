@@ -1356,6 +1356,7 @@
                 case 'pending': return 14;
                 case 'evaluated': return 15;
                 case 'closed': return 16;
+                case 'pending_accept': return 34;
                 default: return 'Not state identified';
             }
         }
