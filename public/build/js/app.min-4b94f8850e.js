@@ -18815,6 +18815,7 @@ app || (app = {});
         templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
         events: {
             'click .modify__Session': 'onModifySession',
+            'click .modify__Session_Finished': 'onModifySessionFinished',
             'click .cancel__Session': 'onCancelSesion',
             'click .back__Tosession': 'onBackSession',
             'click .conclude__Mentoring' : 'onConclude',
@@ -19234,6 +19235,87 @@ app || (app = {});
 
             var modelAttributes = this.model.toJSON();
             modelAttributes.finished = finished;
+
+            // Set parameter in Model
+            this.mentoringSessionModel.set({finished: finished});
+
+            /* if was passed mentoring code */
+            if( !_.isUndefined(attributes.codigo_mentoria) && !_.isNull(attributes.codigo_mentoria) )
+            {
+                this.confCollection.data.codigo_mentoria = attributes.codigo_mentoria;
+                this.mentoringTaskList.fetch( this.confCollection,{success: function(model, response) {
+                    attributes.tareas = _this.mentoringTaskList.toJSON();
+                    _this.$('.body-session-content').html(_this.templateDevelopmentSession(attributes));
+                    _this.$el.find('.title-session').html(_this.templateTitleSession({ list: true }));
+                } } );
+                this.mentoringTagsList.fetch(this.confCollection, { success: function(model, response) {
+                    attributes.tags = _this.mentoringTagsList.toJSON();
+                } });
+
+            }
+
+            this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
+            this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
+
+            // Render other components
+            this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
+            this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
+
+            this.referenceView();
+        },
+
+        /**
+         * Mentoring Fisnished Session
+         */
+        onModifySessionFinished: function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            _this = this;
+            this.mentoringTaskList.reset();
+            this.mentoringTagsList.reset();
+            this.listTaskWrapper.html("");
+            this.listTagsWrapper.html("");
+            var id = $(e.target).data('id') || null, finished = $(e.target).data('finished');
+            this.mentoringSessionModel.clear({silent:true});
+            this.mentoringSessionModel = this.mentoringSessionList.findWhere({id_mentoria: id});
+
+            var attributes = typeof this.mentoringSessionModel !== 'undefined' ? this.mentoringSessionModel.toJSON() : {};
+            attributes.finished = finished;
+
+            var modelAttributes = this.model.toJSON();
+            modelAttributes.finished = finished;
+
+            var data = {
+                'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+            }
+
+            // Method POST to change state of Mentoring
+            $.post(document.url + Route.route('mentoria.sesiones.finalizar'), data, function(resp) {
+                window.Misc.setSpinner( this.$el );
+    
+                var text = resp.success ? resp.message : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+    
+                if( _.isObject(resp.errors) ){
+    
+                    var listError = '<ul>';
+    
+                    $.each(resp.errors, function(field, item) {
+                        listError += '<li>'+ item[0] +'</li>';
+                    });
+                    listError += '</ul>';
+    
+                    text = listError;
+                }
+    
+                var config = {
+                    'text': text,
+                    'type': type
+                };
+                _.extend( _this.configAlert, config );
+    
+                window.Misc.showAlertBox( _this.configAlert );
+            });
 
             // Set parameter in Model
             this.mentoringSessionModel.set({finished: finished});

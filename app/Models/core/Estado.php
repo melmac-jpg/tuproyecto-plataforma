@@ -44,6 +44,7 @@ class Estado extends Model {
             case 'to_finalize': return 30;
 			case 'review_deliverables': return 32;
 			case 'rejection_of_deliverables': return 33;
+			case 'pending_accept_session': return 34;
 			default: return 'Not state identified';
 		endswitch;
     }
