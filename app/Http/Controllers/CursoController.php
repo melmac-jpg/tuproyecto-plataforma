@@ -30,7 +30,9 @@ class CursoController extends Controller {
 	 */
 	public function index()
 	{
-		$certificate = Curso::getTotalCertificate();
+		$certificate = null;
+		if(Auth::check())
+			$certificate = Curso::getTotalCertificate();
 
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
