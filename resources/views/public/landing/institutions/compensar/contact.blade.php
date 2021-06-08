@@ -2,7 +2,7 @@
     <div class="row">
        <div class="small-12 tablet-7 columns">
            <ul class="inline-list-grid align-middle logo-list">
-                <li class="has-image"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/contact/mintrabajo-logo.png" /></li>
+                <li class="has-image"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/contact/mintrabajo-logo-new.png" /></li>
 
                 <li class="has-image"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/contact/servicio-empleo-logo.png" /></li>
 
