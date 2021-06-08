@@ -16,13 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-<<<<<<< HEAD
-                            <h5>miércoles, 7 de abril de 2021</h5>
+                            <h5>viernes, 11 de junio de 2021</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
-=======
-                            <h5>viernes, 21 de mayo de 2021</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -33,29 +28,20 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-<<<<<<< HEAD
-                            <h5>viernes, 16 de abril de 2021</h5>
+                            <h5>jueves, 17 de junio de 2021</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
-=======
-                            <h5>jueves, 27 de mayo de 2021</h5>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                        <h5>viernes, 25 de junio de 2021</h5>
                             <p class="talk-time">3:30 pm a 5:00 pm</p>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-<<<<<<< HEAD
-                        <h5>jueves, 22 de abril de 2021</h5>
-=======
-                        <h5>jueves, 3 de junio de 2021</h5>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
-                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -66,11 +52,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-<<<<<<< HEAD
-                            <h5>viernes, 30 de abril de 2021</h5>
-=======
-                            <h5>viernes, 11 de junio de 2021</h5>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
+                            <h5>miércoles, 30 de junio de 2021</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
@@ -82,41 +64,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-<<<<<<< HEAD
-							<h5>martes, 4 de mayo de 2021</h5>
-							<p class="talk-time">3:30 pm a 5:00 pm</p>
-=======
-							<h5>jueves, 17 de junio de 2021</h5>
-							<p class="talk-time">9:00 am a 10:30 am</p>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-<<<<<<< HEAD
-                            <h5>jueves, 13 de mayo de 2021</h5>
-=======
-                            <h5>viernes, 25 de junio de 2021</h5>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
-							<p class="talk-time">3:30 pm a 5:00 pm</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-<<<<<<< HEAD
-							<h5>viernes, 21 de mayo de 2021</h5>
+							<h5>viernes, 2 de julio de 2021</h5>
 							<p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
@@ -128,12 +76,44 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-							<h5>jueves, 27 de mayo de 2021</h5>
-							<p class="talk-time">3:30 pm a 5:00 pm</p>
-=======
-							<h5>miércoles, 30 de junio de 2021</h5>
+                            <h5>viernes, 9 de julio de 2021</h5>
 							<p class="talk-time">3:30 pm a 05:00 pm</p>
->>>>>>> 11e485663dad12e0e0b9f5f32f826a6693771d55
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 15 de julio de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 22 de julio de 2021</h5>
+							<p class="talk-time">9:00 am a 10:30 am</p>
+							<p class="talk-place">VIRTUAL</p>
+						</li>
+					</ul>
+                </li>
+                <li>
+					<ul class="inline-list-grid align-top info-events-list">
+						<li class="has-image">
+							<i class="mdi mdi-calendar mdi-24"></i>
+						</li>
+						<li>
+							<h5>jueves, 29 de julio de 2021</h5>
+							<p class="talk-time">3:30 pm a 05:00 pm</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
