@@ -6,7 +6,6 @@
 
                 <li class="has-image"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/contact/servicio-empleo-logo.png" /></li>
 
-                <li class="has-image"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/contact/nuevo-pais-logo.png" /></li>
            </ul>
         </div>
         <div class="small-12 tablet-5 columns">
