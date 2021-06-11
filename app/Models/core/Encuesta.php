@@ -677,7 +677,6 @@ class Encuesta extends Model {
 	{
 
 		$score = 0;
-
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			$score = Innpulsa::scoreChallenge_1($userSurvey);
 		}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_empodera])) {
@@ -690,7 +689,7 @@ class Encuesta extends Model {
 			$score = Innpulsa::changePhaseFour($userSurvey);
 		} else if (in_array($this->codigo_encuesta, [Propace::$surveySelectedCourses])) {
 			Propace::notificationSelectedCourses($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
-		} else {
+		} else if (!in_array($this->codigo_encuesta, Propace::$surveySelectExcept)) {
 			$score = $this->generalScore($userSurvey);
 
 			$userInstitution = UsuarioInstitucion::where('codigo_usuario', $userSurvey->codigo_usuario)
