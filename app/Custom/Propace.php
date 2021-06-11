@@ -12,6 +12,7 @@ class Propace
 {
     public static $firstSurveyCourse = 125;
 	public static $surveySelectedCourses = 166;
+	public static $surveySelectExcept = [129, 133, 135, 136, 137, 139, 159, 160, 156, 166];
 
     public static function sendMailFirstSurveyCourse($score, $user, $survey) {
 
