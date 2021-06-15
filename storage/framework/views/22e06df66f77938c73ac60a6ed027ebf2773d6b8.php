@@ -6,16 +6,16 @@
 			<a href="#" class="close">&times;</a>
 		</div>
 
-         
+        
         <?php echo $__env->make('layout.mainmenu', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 
         
 		<?php echo $__env->make('public.landing.institutions.compensar.header', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-        
+
         
         <?php echo $__env->make('public.landing.institutions.compensar.slider', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-		
+
         
 		<div id="main-land" class="main-section">
 
@@ -24,13 +24,13 @@
 
             
             <?php echo $__env->make('public.landing.institutions.compensar.target-route', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-            
+
             
             <?php echo $__env->make('public.landing.institutions.compensar.projects', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
             
             <?php echo $__env->make('public.landing.institutions.compensar.info-talk', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-           
+
             
             <?php echo $__env->make('public.landing.institutions.compensar.tips', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
