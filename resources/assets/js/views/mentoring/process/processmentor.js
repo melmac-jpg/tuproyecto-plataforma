@@ -416,6 +416,9 @@ app || (app = {});
             var attributes = taskModel.toJSON();
             attributes.finished = this.mentoringSessionModel.get('finished');
             attributes.estado = this.mentoringSessionModel.get('estado');
+
+            console.log('Attributes', attributes);
+
             this.listTaksWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
             this.listTaksWrapper.append(this.templateTaskItem(attributes));
 
