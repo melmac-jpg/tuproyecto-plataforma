@@ -42,25 +42,13 @@
                             <div class="text-left steps-text-box">
                             <br><br>
 								<p>
-									Cumplir con los siguientes requisitos:
+                                    <strong>¿Quiénes aplican?</strong>
 								</p>
 								<ul>
 									<li>
                                     Personas cesantes*, con un (1) año de aportes durante los últimos 3 años a caja de compensación, que cuentan con una iniciativa empresarial y buscan hacer realidad el sueño de ser empresario.
-                                    *Cesante: Aquella persona desempleada y que por ende se encuentra inactiva a EPS.
+                                    <br>*Cesante: Aquella persona desempleada y que por ende se encuentra inactiva a EPS.
 									</li>
-									<li>
-								   		Haber realizado aportes continuos o discontinuos a cualquier Caja de Compensación Familiar durante los últimos tres (3) años así:
-										<ul>
-											<li>
-												Trabajadores Dependientes: 12 meses continuos o discontinuos.
-											</li>
-											<li>
-												Trabajadores Independientes: 24 meses continuos o discontinuos.
-											</li>
-										</ul>
-									</li>
-
 								</ul>
                             </div>
                         </div>

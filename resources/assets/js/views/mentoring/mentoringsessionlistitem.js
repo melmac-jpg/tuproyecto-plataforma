@@ -34,7 +34,6 @@ app || (app = {});
             
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.$modalBase = $('#modal-base-material');
-            
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
@@ -49,7 +48,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
            // attributes.rol = this.parameters['rol'];
-            console.log('Attributes Session', attributes);
+            console.log('Attributes Sessions', attributes);
             this.$el.html( this.template(attributes) );
             
             return this;
