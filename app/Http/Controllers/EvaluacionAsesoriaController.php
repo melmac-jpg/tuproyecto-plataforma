@@ -148,6 +148,7 @@ class EvaluacionAsesoriaController extends Controller
                             $dataMentor['_template'] = 'emails.mentoring.evaluation.mentorevaluation';
                             $dataMentor['_inst'] = RegistroSesion::getInstitution();
                             $dataMentor['_mentor'] = $advice->nombre_usuario_mentor;
+                            $dataMentor['_usuario'] = ucwords(strtolower($nombre_usuario));
                             $dataMentor['_commentary'] = ucwords(trim($request->input('comentario_evaluacion_asesoria')));
                             $dataMentor['_type_commentary'] = TipoComentarioEvaluacion::find($request->input('tipo_comentario_evaluacion'))->nombre_tipo_come_eval;
                             $dataMentor['_to'] = $advice->correo_usuario_emprendedor;
