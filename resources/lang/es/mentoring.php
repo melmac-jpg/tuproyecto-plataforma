@@ -30,7 +30,7 @@ return array(
     'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar una sesión de mentoría con ',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
-    'mail.body.site' => 'Conectate en el siguiente link::',
+    'mail.body.site' => 'Conectate en el siguiente link:',
     'mail.body.time.zone' => 'Zona Horaria: América/Bogotá',
 
     'mail.evaluation.entrepreneur.subject' => 'Calificación Mentoría',

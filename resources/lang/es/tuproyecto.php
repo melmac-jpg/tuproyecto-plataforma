@@ -195,7 +195,7 @@ return [
 				'mentor' => [
 					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
 					// 'bodyMentorEvaluation' => 'Descubre el comentario de tu mentor <b> :usuario </b>',
-					'bodyMentorEvaluation' => 'Hola <b> :usuario </b><br>
+					'bodyMentorEvaluation' => 'Hola <b> :usuario </b><br><br>
 											   Agradecemos el que hayas depositado tu confianza en nosotros para acompañarte en tu proceso emprendedor.<br><br>
 											   Consulta las recomendaciones finales que realizó tu mentor y te invitamos a seguir construyendo el sueño de ser empresario.<br><br>
 											   Gracias,<br><br>
