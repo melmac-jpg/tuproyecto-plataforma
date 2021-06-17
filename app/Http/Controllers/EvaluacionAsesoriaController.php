@@ -73,7 +73,7 @@ class EvaluacionAsesoriaController extends Controller
     {
         if ($request->ajax()) {
             $data = $request->all();
-            // dd($data);
+            dd($data);
             $evaluationAdvice = new EvaluacionAsesoria;
             if ($evaluationAdvice->isValid($data)) {
                 // Decrypt src-params
