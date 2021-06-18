@@ -55,5 +55,6 @@ return [
 	// Programas
 	'programs' => [
 		'descriptionprogram' => 'Descripción',
+		'discussions' => 'Comentarios y preguntas frecuentes'
 	]
 ];

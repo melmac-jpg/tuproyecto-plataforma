@@ -169,6 +169,20 @@ app || (app = {});
                 this.mentoringSessions.remove();
             }
 
+            // Reference of Discucion Component
+            if ( this.discussionListView instanceof Backbone.View ){
+                this.discussionListView.stopListening();
+                this.discussionListView.undelegateEvents();
+                this.discussionListView.remove();
+            }
+
+            // Reference of Documents
+            if ( this.mentoringQuestionDocuments instanceof Backbone.View ){
+                this.mentoringQuestionDocuments.stopListening();
+                this.mentoringQuestionDocuments.undelegateEvents();
+                this.mentoringQuestionDocuments.remove();
+            }
+
 
             // Instance of Discucion component
             this.discussionListView = new app.DiscussionListView({
@@ -413,9 +427,12 @@ app || (app = {});
         },
 
         addOneTask: function (taskModel) {
+            var attributes = taskModel.toJSON();
+            attributes.finished = this.mentoringSessionModel.get('finished');
+            attributes.estado = this.mentoringSessionModel.get('estado');
 
             this.listTaksWrapper = this.$('.body-session-content').find('#mentoring-task-session-list');
-            this.listTaksWrapper.append(this.templateTaskItem(taskModel.toJSON()));
+            this.listTaksWrapper.append(this.templateTaskItem(attributes));
 
         },
 

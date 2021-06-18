@@ -2346,7 +2346,9 @@
 		<li>
 			<div class="center-block">
 				<small class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></small>
-				<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>"></i></a>
+				<% if(!finished && estado != window._tp.getState['closed']) { %>
+					<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>"></i></a>
+				<% } %>
 				<hr class="gray-dark">
 			</div>
 
