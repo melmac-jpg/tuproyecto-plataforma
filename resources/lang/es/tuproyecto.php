@@ -411,8 +411,9 @@ return [
             'conferences'=>'Conferencias destacadas'
 		],
 		'certificate' => [
-			'to' => '<p style="font-size: 20px">Certifica a </p>',
-			'subject' => '<p style="font-size: 20px"> Por participar y aprobar el </p>',
+			'title' => '<h1 style="color:#2B3371;">ASOCIACIÓN COLOMBIANA PRO NIÑO CON <br>PARÁLISIS CEREBRAL</h1>',
+			'to' => '<p style="font-size: 15px; color: #434343; font-weight: 400;"> Certifica que: </p>',
+			'subject' => '<p style="font-size: 15px; color: gray"> Participó en el :course,<br>modalidad virtual.</p>',
 			'nameFirm' => 'Nombre de la persona',
 			'occupationFirm' => 'Ocupacion de la persona'
 		],
