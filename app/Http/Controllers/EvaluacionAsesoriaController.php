@@ -73,7 +73,6 @@ class EvaluacionAsesoriaController extends Controller
     {
         if ($request->ajax()) {
             $data = $request->all();
-            dd($data);
             $evaluationAdvice = new EvaluacionAsesoria;
             if ($evaluationAdvice->isValid($data)) {
                 // Decrypt src-params
@@ -143,16 +142,18 @@ class EvaluacionAsesoriaController extends Controller
                             SendEmail::notification($data);
 
                             // Send Notification Mentor
-                            $dataMentor = [];
-                            $dataMentor['_subject'] = transtp('mentoring.emails.evaluation.mentor.subjectMentorEvaluation');
-                            $dataMentor['_template'] = 'emails.mentoring.evaluation.mentorevaluation';
-                            $dataMentor['_inst'] = RegistroSesion::getInstitution();
-                            $dataMentor['_mentor'] = $advice->nombre_usuario_mentor;
-                            $dataMentor['_usuario'] = ucwords(strtolower($nombre_usuario));
-                            $dataMentor['_commentary'] = ucwords(trim($request->input('comentario_evaluacion_asesoria')));
-                            $dataMentor['_type_commentary'] = TipoComentarioEvaluacion::find($request->input('tipo_comentario_evaluacion'))->nombre_tipo_come_eval;
-                            $dataMentor['_to'] = $advice->correo_usuario_emprendedor;
-                            SendEmail::notification($dataMentor);
+							if ( Auth::user()->codigo_usuario == $advice->mentor && $advice->evaluation_entrepreneur == false ) {
+								$dataMentor = [];
+								$dataMentor['_subject'] = transtp('mentoring.emails.evaluation.mentor.subjectMentorEvaluation');
+								$dataMentor['_template'] = 'emails.mentoring.evaluation.mentorevaluation';
+								$dataMentor['_inst'] = RegistroSesion::getInstitution();
+								$dataMentor['_mentor'] = $advice->nombre_usuario_mentor;
+								$dataMentor['_usuario'] = ucwords(strtolower($nombre_usuario));
+								$dataMentor['_commentary'] = ucwords(trim($request->input('comentario_evaluacion_asesoria')));
+								$dataMentor['_type_commentary'] = TipoComentarioEvaluacion::find($request->input('tipo_comentario_evaluacion'))->nombre_tipo_come_eval;
+								$dataMentor['_to'] = $advice->correo_usuario_emprendedor;
+								SendEmail::notification($dataMentor);
+							}
                         }
 
                         // Commit Transaction
