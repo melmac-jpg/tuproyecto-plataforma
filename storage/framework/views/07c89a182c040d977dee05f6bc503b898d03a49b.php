@@ -210,14 +210,27 @@
 				margin-top: 100px;
 				
 			}
+
+			.header-box	{
+				border-style: 6px black double;
+				width: 50px;
+				height: 50px;
+			}
 		</style>
 	</head>
 	<body>
 		<?php if(isset($type) && $type == 'PDF'): ?>
 			
 		<?php endif; ?>
+		<header>
+			<div class="header-box"></div>
+			<div class="header-box"></div>
+		</header>
 		<div class="center contenido">
 			<?php echo $__env->yieldContent('content'); ?>
 		</div>
+		<footer>
+			<div class="footer-box"></div>
+		</footer>
 	</body>
 </html>

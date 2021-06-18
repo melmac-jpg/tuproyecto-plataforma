@@ -8,7 +8,10 @@
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-                {{-- border: 3px solid black; --}}
+				background-image: url(marco-certificado.jpg);
+				background-repeat: no-repeat;
+				background-size: contain;
+				background-position-x: center;
 			}
 
 			@page {
@@ -210,6 +213,7 @@
 				margin-top: 100px;
 				{{-- margin-bottom: auto; --}}
 			}
+
 		</style>
 	</head>
 	<body>
@@ -224,8 +228,10 @@
 				</thead>
 			</table> --}}
 		@endif
+
 		<div class="center contenido">
 			@yield('content')
 		</div>
+
 	</body>
 </html>

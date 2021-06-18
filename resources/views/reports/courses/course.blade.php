@@ -17,7 +17,7 @@
 			{{-- <img src="{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}"> --}}
 			<img src="{{ asset('img/propace/firma dra monica.jpg') }}">
 
-			<hr  style="border: 1px solid black; width: 50%; margin-top: 1px">
+			<hr  style="border: 1px solid black; width: 40%; margin-top: 1px">
 		</div>
         {{-- {{ transtp('learn.certificate.nameFirm') }} <br> --}}
         {{-- {{ transtp('learn.certificate.occupationFirm') }} --}}
