@@ -433,11 +433,12 @@ class EventoController extends Controller {
 				if($request->has('dataId') &&  is_numeric($request->dataId) && (int) $request->dataId > 0 ) {
 					$query->where("tema_principal_evento.codigo_tema_principal_evento", "=",(int) $request->dataId);
 				}
+
                 $query->orderby('tema_principal_evento.nombre_tema_principal_evento','asc');
 
 				$data = $query->limit( 50 )->get();
 				$data = $query->get();
-
+				// dd($data);
 
             return response()->json($data);
 		}

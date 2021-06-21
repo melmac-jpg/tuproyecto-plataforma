@@ -1,18 +1,27 @@
 @extends('reports.layout-certificate', ['title' => $title, 'type' => 'PDF'])
 @section('content')
-    {!! transtp('learn.certificate.to') !!}
+
+{!! transtp('learn.certificate.title') !!} <br>
+{!! transtp('learn.certificate.to') !!}
     <div class="name-user">
-        {{ $userName }}
+			{{ $userName }}
     </div>
-    {!! transtp('learn.certificate.subject') !!}
-    <br><br><br>
-    <div class="title-course">
+    {!! transtp('learn.certificate.subject', ["course" => $course]) !!}<br>
+
+    {{-- <div class="title-course">
         <b>{{ $course }}</b>
-    </div>
+    </div> --}}
     <br><br>
-    <hr  style="border: 1px solid black; width: 50%; margin-top: 25%">
     <div class="firm">
-        {{ transtp('learn.certificate.nameFirm') }} <br>
-        {{ transtp('learn.certificate.occupationFirm') }}
+		<div class="center ">
+			{{-- <img src="{{ App\RegistroSesion::institution()->logo_reporte_institucion ? App\RegistroSesion::institution()->logo_reporte_institucion : App\RegistroSesion::institution()->logo_institucion }}"> --}}
+			<img src="{{ asset('img/propace/firma dra monica.jpg') }}">
+
+			<hr  style="border: 1px solid black; width: 40%; margin-top: 1px">
+		</div>
+        {{-- {{ transtp('learn.certificate.nameFirm') }} <br> --}}
+        {{-- {{ transtp('learn.certificate.occupationFirm') }} --}}
+		<p>MÓNICA SUÁREZ CUARTAS</p>
+		<p>Directora Ejecutiva</p>
     </div>
 @stop

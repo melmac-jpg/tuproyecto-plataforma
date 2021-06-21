@@ -20,13 +20,13 @@ class TemaPrincipalEvento extends Model
 	public $timestamps = false;
 
 	public static function getPrincipalTheme($theme) {
-		switch ($theme) {
-			case 'financial':
-				return 1;
-			break;
-			case 'deal':
-				return 2;
-			break;
-		}
+		// switch ($theme) {
+		// 	case 'financial':
+		// 		return 1;
+		// 	break;
+		// 	case 'deal':
+		// 		return 2;
+		// 	break;
+		// }
 	}
 }
