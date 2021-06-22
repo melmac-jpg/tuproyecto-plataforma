@@ -8,7 +8,10 @@
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-                
+				background-image: url(marco-certificado.jpg);
+				background-repeat: no-repeat;
+				background-size: contain;
+				background-position-x: center;
 			}
 
 			@page  {
@@ -211,26 +214,16 @@
 				
 			}
 
-			.header-box	{
-				border-style: 6px black double;
-				width: 50px;
-				height: 50px;
-			}
 		</style>
 	</head>
 	<body>
 		<?php if(isset($type) && $type == 'PDF'): ?>
 			
 		<?php endif; ?>
-		<header>
-			<div class="header-box"></div>
-			<div class="header-box"></div>
-		</header>
+
 		<div class="center contenido">
 			<?php echo $__env->yieldContent('content'); ?>
 		</div>
-		<footer>
-			<div class="footer-box"></div>
-		</footer>
+
 	</body>
 </html>
