@@ -680,13 +680,10 @@
                 "parser",
                 "php"
             ],
-<<<<<<< HEAD
-=======
             "support": {
                 "issues": "https://github.com/doctrine/lexer/issues",
                 "source": "https://github.com/doctrine/lexer/tree/1.2.1"
             },
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
             "funding": [
                 {
                     "url": "https://www.doctrine-project.org/sponsorship.html",
@@ -1618,13 +1615,10 @@
                 }
             ],
             "description": "Update helper",
-<<<<<<< HEAD
-=======
             "support": {
                 "issues": "https://github.com/kylekatarnls/update-helper/issues",
                 "source": "https://github.com/kylekatarnls/update-helper/tree/1.2.1"
             },
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
             "funding": [
                 {
                     "url": "https://github.com/kylekatarnls",
@@ -2459,15 +2453,11 @@
                 "mongodb",
                 "persistence"
             ],
-<<<<<<< HEAD
-            "time": "2020-10-08T10:06:19+00:00"
-=======
             "support": {
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
                 "source": "https://github.com/mongodb/mongo-php-library/tree/1.8.0"
             },
             "time": "2020-11-25T12:26:02+00:00"
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
         },
         {
             "name": "monolog/monolog",
@@ -4528,12 +4518,9 @@
                 "interoperability",
                 "standards"
             ],
-<<<<<<< HEAD
-=======
             "support": {
                 "source": "https://github.com/symfony/event-dispatcher-contracts/tree/v1.1.9"
             },
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -7125,14 +7112,11 @@
             "keywords": [
                 "tokenizer"
             ],
-<<<<<<< HEAD
-=======
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-token-stream/issues",
                 "source": "https://github.com/sebastianbergmann/php-token-stream/tree/master"
             },
             "abandoned": true,
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
             "time": "2017-11-27T05:48:46+00:00"
         },
         {
@@ -8020,13 +8004,10 @@
                 }
             ],
             "description": "A small library for converting tokenized PHP source code into XML and potentially other formats",
-<<<<<<< HEAD
-=======
             "support": {
                 "issues": "https://github.com/theseer/tokenizer/issues",
                 "source": "https://github.com/theseer/tokenizer/tree/master"
             },
->>>>>>> fb3736fcb599536ee49c1fde93603bd5708bc321
             "funding": [
                 {
                     "url": "https://github.com/theseer",
