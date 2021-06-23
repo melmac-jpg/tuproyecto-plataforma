@@ -821,7 +821,7 @@ app || (app = {});
 		* render info description
 		*/
 		renderInfoDescription: function (model, value, opts) {
-			console.log('Model', this.model.get('descripcion_entidad'));
+			console.log('Modeloo', this.model.get('descripcion_entidad'));
 			this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
 			this.ready();
 		},
