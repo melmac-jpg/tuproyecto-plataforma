@@ -8,7 +8,10 @@
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-                border: 3px solid black;
+				background-image: url(marco-certificado.jpg);
+				background-repeat: no-repeat;
+				background-size: contain;
+				background-position-x: center;
 			}
 
 			@page {
@@ -143,6 +146,9 @@
 				border-left: 1px solid black;
 				padding-left: 2px;
 			}
+			.border-button{
+				border-bottom: 2px solid black;
+			}
 
 			.border-right {
 				border-right: 1px solid black;
@@ -192,19 +198,27 @@
 			}
 
 			.name-user {
-				font-size: 25px;
+				font-size: 4rem;
 				font-weight: bold;
+				color: #434343;
+
 			}
 
 			.firm {
 				font-size: 15px;
 				font-weight: bold;
 			}
+
+			.contenido {
+				margin-top: 100px;
+				{{-- margin-bottom: auto; --}}
+			}
+
 		</style>
 	</head>
 	<body>
 		@if(isset($type) && $type == 'PDF')
-			<table class="global">
+			{{-- <table class="global">
 				<thead>
 					<tr>
 						<td class="center">
@@ -212,10 +226,16 @@
 						</td>
 					</tr>
 				</thead>
-			</table>
+			</table> --}}
 		@endif
-		<div class="center">
+
+		<div class="center contenido">
 			@yield('content')
 		</div>
+
+		<footer>
+			<img src="http://static.tuproyecto.com/images/institutions/compensar/logo_compensar_1.jpg" alt="">
+		</footer>
+
 	</body>
 </html>
