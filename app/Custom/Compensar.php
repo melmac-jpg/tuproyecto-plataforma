@@ -310,7 +310,7 @@ class Compensar
 	public static function subscription($request, Usuario $user) {
 		$response = new \stdClass();
 		$response->success = false;
-		if(in_array($request->segment(1), ['aprende'])) {			
+		if(in_array($request->segment(2), ['aprende'])) {			
 			$course = Curso::getCourseUrl($request->segment(4));
 			if($course->curso_gratis) {				
 				$response->success = true;

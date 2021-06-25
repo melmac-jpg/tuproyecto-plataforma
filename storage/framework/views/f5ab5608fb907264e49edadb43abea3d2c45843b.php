@@ -2283,7 +2283,11 @@
 		<div class="rows">
 			<div class="row">
 				<div class="large-10 columns">
+<<<<<<< HEAD
 					<strong>Descripcion de sesion</strong>
+=======
+					<strong>Descripción de sesión</strong>
+>>>>>>> master
 					<div class="input-field">
 						<textarea id="mentoring-description" class="materialize-textarea" <%- finished || estado === window._tp.getState['closed']  ? 'disabled' : null %>><%- typeof description != 'undefined' ?  description : ''%></textarea>
 						<label for="mentorign-description"></label>
@@ -2300,7 +2304,11 @@
 					<hr class="gray-dark">
 				<% }); %>
 			<% } %>
+<<<<<<< HEAD
 			<strong>Acuerdos</strong><br><br>
+=======
+			<strong>Acuerdos/Plan de acción</strong><br><br>
+>>>>>>> master
 			<div class="row">
 				<div class="large-10 columns">
 					<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
@@ -2313,7 +2321,12 @@
 				<ul id="mentoring-task-session-list">
 				</ul>
 			</div>
+<<<<<<< HEAD
 			<strong>Informacion del emprendimiento</strong><br><br>
+=======
+			<strong>Informacion del emprendimiento</strong><br>
+			<label id="helpBlock" class="help-block">Indique mínimo el número de empleados y ventas promedio mensuales para<br> cada sesión.</label>
+>>>>>>> master
 			<div class="row">
 				<div class="large-5 columns">
 					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
@@ -2329,7 +2342,11 @@
 				<ul id="mentoring-tags-session-list">
 				</ul>
 			</div>
+<<<<<<< HEAD
 			<strong>Descripcion general</strong><br><br>
+=======
+			<strong>Observaciones</strong><br><br>
+>>>>>>> master
 			<div class="row">
 				<div class="large-10 columns">
 					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
@@ -2346,7 +2363,11 @@
 		<li>
 			<div class="center-block">
 				<small class="gray-dark-text text-md"> <%- descripcion_tarea_mentoria %></small>
+<<<<<<< HEAD
 				<% if(!finished) { %>
+=======
+				<% if(!finished && estado != window._tp.getState['closed']) { %>
+>>>>>>> master
 					<a href=""><i class="mdi mdi-close right remove-mentoring-task-session" data-id="<%- typeof item !== 'undefined' && item ? item : 0 %>"></i></a>
 				<% } %>
 				<hr class="gray-dark">

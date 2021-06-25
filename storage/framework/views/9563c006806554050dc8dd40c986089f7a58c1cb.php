@@ -16,7 +16,11 @@
 			
 			<img src="<?php echo e(asset('img/propace/firma dra monica.jpg')); ?>">
 
+<<<<<<< HEAD
 			<hr  style="border: 1px solid black; width: 50%; margin-top: 1px">
+=======
+			<hr  style="border: 1px solid black; width: 40%; margin-top: 1px">
+>>>>>>> master
 		</div>
         
         

@@ -1,7 +1,11 @@
 <?php $__env->startSection('content'); ?>
 	<p>
 		<p style="text-align:center">
+<<<<<<< HEAD
 			<?php echo transtp('mentoring.emails.evaluation.mentor.bodyMentorEvaluation', [ 'mentor' => $_mentor ]); ?>
+=======
+			<?php echo transtp('mentoring.emails.evaluation.mentor.bodyMentorEvaluation', [ 'usuario' => $_usuario ]); ?>
+>>>>>>> master
 
 		</p>
 		<p style="text-align:center">

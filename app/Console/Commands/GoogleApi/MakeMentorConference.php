@@ -109,7 +109,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
 			$eventAtendee->setEmail($mentoring->mentor->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
-			
+
 			$eventAtendee =  Google::make('Calendar_EventAttendee');
 			$eventAtendee->setEmail($mentoring->usuario->correo_electronico);
 			$eventAtendeesList[] = $eventAtendee;
@@ -165,8 +165,8 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
 			$data['_lugar_evento'] = $session->lugar_evento;
-			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($event->hora_inicio_evento));
-			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($event->hora_fin_evento));
+			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($session->hora_inicio_evento));
+			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($session->hora_fin_evento));
 			$data['_to'] = $mentoring->usuario->correo_electronico;
 			$data['_to_name'] = $mentoring->usuario->nombre_usuario;
 			SendEmail::notification($data);

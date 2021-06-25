@@ -225,5 +225,12 @@
 			<?php echo $__env->yieldContent('content'); ?>
 		</div>
 
+<<<<<<< HEAD
+=======
+		<footer>
+			<img src="http://static.tuproyecto.com/images/institutions/compensar/logo_compensar_1.jpg" alt="">
+		</footer>
+
+>>>>>>> master
 	</body>
 </html>
