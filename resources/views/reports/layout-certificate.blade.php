@@ -3,12 +3,13 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 		{{-- Format title --}}
 		@if(isset($title)) <title>{{ $title }}</title> @endif
+
 		<style type="text/css">
 			body {
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-				background-image: url(marco-certificado.jpg);
+				background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png');
 				background-repeat: no-repeat;
 				background-size: contain;
 				background-position-x: center;
@@ -207,14 +208,46 @@
 			.firm {
 				font-size: 15px;
 				font-weight: bold;
+				margin: 50px;
 			}
 
 			.contenido {
 				margin-top: 100px;
-				{{-- margin-bottom: auto; --}}
+			}
+
+
+			.img-left{
+				height: 30px;
+			}
+
+			.container {
+				margin-left: 50px;
+				margin-right: 50px;
+			}
+			.row {
+				display: flex;
+				justify-content: center;
+			}
+			.img-left, .img-right {
+				height: 70px;
+			}
+			.img-box {
+				max-width: 80px;
+			}
+
+			.img-left {
+				position: relative;
+    			top: 114px;
+    			right: 50px;
+			}
+			.img-right {
+				position: relative;
+    			top: 114px;
+    			left: 10px;
 			}
 
 		</style>
+
 	</head>
 	<body>
 		@if(isset($type) && $type == 'PDF')

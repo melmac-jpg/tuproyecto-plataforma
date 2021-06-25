@@ -3,6 +3,7 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 		
 		<?php if(isset($title)): ?> <title><?php echo e($title); ?></title> <?php endif; ?>
+
 		<style type="text/css">
 			body {
 				font-size: 9;
@@ -207,14 +208,46 @@
 			.firm {
 				font-size: 15px;
 				font-weight: bold;
+				margin: 50px;
 			}
 
 			.contenido {
 				margin-top: 100px;
-				
+			}
+
+
+			.img-left{
+				height: 30px;
+			}
+
+			.container {
+				margin-left: 50px;
+				margin-right: 50px;
+			}
+			.row {
+				display: flex;
+				justify-content: center;
+			}
+			.img-left, .img-right {
+				height: 70px;
+			}
+			.img-box {
+				max-width: 80px;
+			}
+
+			.img-left {
+				position: relative;
+    			top: 114px;
+    			right: 50px;
+			}
+			.img-right {
+				position: relative;
+    			top: 114px;
+    			left: 10px;
 			}
 
 		</style>
+
 	</head>
 	<body>
 		<?php if(isset($type) && $type == 'PDF'): ?>
@@ -225,12 +258,5 @@
 			<?php echo $__env->yieldContent('content'); ?>
 		</div>
 
-<<<<<<< HEAD
-=======
-		<footer>
-			<img src="http://static.tuproyecto.com/images/institutions/compensar/logo_compensar_1.jpg" alt="">
-		</footer>
-
->>>>>>> master
 	</body>
 </html>
