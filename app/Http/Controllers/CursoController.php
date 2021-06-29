@@ -230,7 +230,7 @@ class CursoController extends Controller {
 		$data['course'] = transtp('learn.type.courses');
 
 		$pdf = App::make('dompdf.wrapper');
-		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('a4', 'landscape');
+		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('A4', 'landscape');
 
 		$s3 = AWS::createClient('s3');
 

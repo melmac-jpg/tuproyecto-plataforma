@@ -9,10 +9,10 @@
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-				background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png');
-				background-repeat: no-repeat;
+				/* background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png'); */
+				/* background-repeat: no-repeat;
 				background-size: contain;
-				background-position-x: center;
+				background-position-x: center; */
 			}
 
 			@page {
@@ -208,7 +208,8 @@
 			.firm {
 				font-size: 15px;
 				font-weight: bold;
-				margin: 81px;
+				margin: 50px;
+				margin-bottom: 132px;
 			}
 
 			.contenido {
@@ -240,13 +241,25 @@
 			} */
 
 			.img-left {
-				height: 84px;
+				height: 50px;
 				left: 281px;
 			}
 
 			.img-right {
-				height: 79px;
+				height: 70px;
 				right: 257px;
+			}
+
+			.img-fondo {
+				height: 100%;
+				width: 100%;
+				position: absolute;
+				left: 0px;
+				top: 0px;
+				z-index: -1;
+			}
+			.line-height-1 {
+				line-height: 1px;
 			}
 
 		</style>
