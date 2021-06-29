@@ -3,12 +3,13 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 		{{-- Format title --}}
 		@if(isset($title)) <title>{{ $title }}</title> @endif
+
 		<style type="text/css">
 			body {
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-				background-image: url(marco-certificado.jpg);
+				background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png');
 				background-repeat: no-repeat;
 				background-size: contain;
 				background-position-x: center;
@@ -207,14 +208,49 @@
 			.firm {
 				font-size: 15px;
 				font-weight: bold;
+				margin: 81px;
 			}
 
 			.contenido {
 				margin-top: 100px;
-				{{-- margin-bottom: auto; --}}
+			}
+
+
+			.img-left{
+				height: 30px;
+			}
+
+			.container {
+				margin-left: 50px;
+				margin-right: 50px;
+			}
+			.row {
+				display: inline;
+				justify-content: center;
+			}
+			.img-left, .img-right {
+				position: absolute;
+    			top: 539px;
+
+			}
+			/* .img-box {
+				max-width: 80px;
+
+
+			} */
+
+			.img-left {
+				height: 84px;
+				left: 281px;
+			}
+
+			.img-right {
+				height: 79px;
+				right: 257px;
 			}
 
 		</style>
+
 	</head>
 	<body>
 		@if(isset($type) && $type == 'PDF')
@@ -232,10 +268,6 @@
 		<div class="center contenido">
 			@yield('content')
 		</div>
-
-		<footer>
-			<img src="http://static.tuproyecto.com/images/institutions/compensar/logo_compensar_1.jpg" alt="">
-		</footer>
 
 	</body>
 </html>
