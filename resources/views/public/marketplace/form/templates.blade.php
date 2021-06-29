@@ -257,7 +257,7 @@
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns">
 							<% if (activacion_promocion) { %>
-								<% if(descuento > 0){ %> 
+								<% if(descuento > 0){ %>
 									<span class="gray-light-text heavy-text text-line-through">
 										<%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) :  window.copCurrencyF.to(parseFloat(0)) %>
 									</span>
@@ -305,7 +305,7 @@
 <script type="text/template" id="info-description-product-tpl">
 	<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
 
-	<div class="content-description-product field-for-edit edit-field clearfix" data-edit-template="infodescription">
+	<div class="content-description-product  clearfix" data-edit-template="infodescription">
 		<div class="prepared-to-edit text-md wrap-text"><%= window.Misc.stripTags(descripcion_producto) ? descripcion_producto : '' %><%= !window.Misc.stripTags(descripcion_producto) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
 	</div>
 	<div class="field-editing">
