@@ -12,13 +12,14 @@
 			<?php echo e($userName); ?>
 
     </div>
-    <?php echo transtp('learn.certificate.subject', ["course" => $course]); ?><br>
+    <?php echo transtp('learn.certificate.subject', ["course" => $course]); ?>
+
 
     <br><br>
 
 		<div class="row">
 			<div class="img-box">
-				<img class="img-left" src="http://static.tuproyecto.com/images/institutions/propace/certificados/logo_certificado.png" alt="logo-certificado">
+				<img class="img-left" src="http://propace.org/wp-content/uploads/2021/04/propace-logo-2021.png" alt="logo-certificado">
 			</div>
 
 
