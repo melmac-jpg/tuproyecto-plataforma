@@ -231,7 +231,7 @@
 			}
 			.img-left, .img-right {
 				position: absolute;
-    			top: 539px;
+    			top: 500px;
 
 			}
 			/* .img-box {
