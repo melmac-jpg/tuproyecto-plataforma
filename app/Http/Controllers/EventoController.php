@@ -98,6 +98,7 @@ class EventoController extends Controller {
 					$event->asistencia_evento = false;
 					$event->save();
 
+
 					$eventInstitution = new EventoInstitucion;
 					$eventInstitution->codigo_evento = $event->codigo_evento;
 					$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
@@ -153,6 +154,9 @@ class EventoController extends Controller {
 							$response->success = true;
 						break;
 					}
+					// confirmacion de mentoría
+					$eventMen = Evento::find($event->codigo_evento);
+					Evento::confirmMentoring($eventMen);
 
 					// Commit Transaction
 					DB::commit();
