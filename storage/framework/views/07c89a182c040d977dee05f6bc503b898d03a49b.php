@@ -231,7 +231,11 @@
 			}
 			.img-left, .img-right {
 				position: absolute;
+<<<<<<< HEAD
     			top: 500px;
+=======
+    			top: 547px;
+>>>>>>> dev-plat-propace
 
 			}
 			/* .img-box {
@@ -242,12 +246,12 @@
 
 			.img-left {
 				height: 50px;
-				left: 281px;
+				left: 200px;
 			}
 
 			.img-right {
 				height: 70px;
-				right: 257px;
+				right: 275px;
 			}
 
 			.img-fondo {
