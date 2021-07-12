@@ -242,12 +242,12 @@
 
 			.img-left {
 				height: 50px;
-				left: 200px;
+				left: 190px;
 			}
 
 			.img-right {
 				height: 70px;
-				right: 275px;
+				right: 316px;
 			}
 
 			.img-fondo {
