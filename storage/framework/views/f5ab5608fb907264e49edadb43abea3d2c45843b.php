@@ -1574,7 +1574,7 @@
 				</div>
 				
 				<% } else { %>
-					<% if (!finished && estado_session != window._tp.getState['closed']) { %>
+					<% if (!finished && estado_session != window._tp.getState['closed'] && estado_session != window._tp.getState['pending_accept']) { %>
 						<section id="wrap-documents" class="">
 							
 						</section>
@@ -1780,16 +1780,20 @@
 
 		<div class="mobile-12 columns">
 			<ul id="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="f-dropdown" data-dropdown-content>
-
 				<div class="panel">
 					<% if(estado != window._tp.getState['pending_accept'] || emprendedor) { %>
 						<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
-					<% if (mentor) { %>
+					<% if ((mentor && estado != window._tp.getState['pending_accept']) ) { %>
 						<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
-					<% if(estado != window._tp.getState['pending_accept'] || emprendedor) { %>
-						<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
+
+					<% if ((mentor || estado == window._tp.getState['pending_accept']) || (  emprendedor|| estado == window._tp.getState['closed'])) { %>
+						<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Ver Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+					<% } %>
+
+					<% if(estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) { %>
+						<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión 1<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
 				</div>
 
@@ -2285,12 +2289,15 @@
 				<div class="large-10 columns">
 					<strong>Descripción de sesión</strong>
 					<div class="input-field">
-						<textarea id="mentoring-description" class="materialize-textarea" <%- finished || estado === window._tp.getState['closed']  ? 'disabled' : null %>><%- typeof description != 'undefined' ?  description : ''%></textarea>
+						<textarea id="mentoring-description" class="materialize-textarea"
+							<%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'disabled' : null %>>
+							<%- typeof description != 'undefined' ?  description : ''%>
+						</textarea>
 						<label for="mentorign-description"></label>
 					</div>
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-description-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-description-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
@@ -2303,10 +2310,10 @@
 			<strong>Acuerdos/Plan de acción</strong><br><br>
 			<div class="row">
 				<div class="large-10 columns">
-					<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-task-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-task-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<div class="row">
@@ -2317,13 +2324,13 @@
 			<label id="helpBlock" class="help-block">Indique mínimo el número de empleados y ventas promedio mensuales para<br> cada sesión.</label>
 			<div class="row">
 				<div class="large-5 columns">
-					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-5 columns">
-					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-tags-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-tags-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<div class="row">
@@ -2333,10 +2340,10 @@
 			<strong>Observaciones</strong><br><br>
 			<div class="row">
 				<div class="large-10 columns">
-					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 		</div>
