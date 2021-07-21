@@ -57,7 +57,7 @@
 	
 	<div class="footer-modal">
         <a href="#" class="button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
-        <a href="#" class="confirm-action button flat-inst-secondary small btn-clean-margin action">Confirmar</a>
+        <a href="#" class="confirm-action button flat-inst-secondary small btn-clean-margin action">Continuar</a>
 	</div>
 </div>
 
