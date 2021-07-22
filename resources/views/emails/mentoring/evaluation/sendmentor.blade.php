@@ -11,5 +11,9 @@
 				Evalua a tu emprendedor
 			</a>
 		</p>
+		<br>
+		<p style="text-align:center">
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com']) }}}
+		</p>
 	</p>
 @stop
