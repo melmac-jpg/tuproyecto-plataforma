@@ -16,6 +16,9 @@
 		{{{ Lang::get('mentoring.mail.body.site') }}}
 		{{{$_lugar_evento}}}
 		<br>
+		<br>
+			{{{ Lang::get('mentoring.mail.mentorconfirm.contact') }}}
+		<br>
 	</p>
 	{{-- @if(isset($_url) && !empty($_url))
 		<p style="text-align:justify">
