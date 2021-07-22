@@ -38,8 +38,6 @@ class Institucion extends Model {
 			return 'unisabana';
 		}elseif (strpos(Request::getHost(), 'cecar') !== false) {
 			return 'cecar';
-		}elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
-			return 'fundacionterpel';
 		}elseif (strpos(Request::getHost(), 'redmentor') !== false) {
 			return 'mentor';
 		}elseif (strpos(Request::getHost(), 'premioalainnovacion') !== false) {
@@ -86,7 +84,13 @@ class Institucion extends Model {
 			return 'hogarescomunidad';
 		}elseif (strpos(Request::getHost(), 'ninojesus') !== false) {
 			return 'ninojesus';
+		}elseif (strpos(Request::getHost(), 'reinventamipyme') !== false) {
+			return 'reinventamipyme';
 		}
+
+		// elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
+		// 	return 'fundacionterpel';
+		// }
 
 		return 'tuproyecto';
 	}
@@ -134,6 +138,7 @@ class Institucion extends Model {
 			case 'hogarescomunidad': return 58;
 			case 'muy': return 47;
 			case 'ninojesus': return 59;
+			case 'reinventamipyme': return 60;
 			default: return 'Not institution identified';
 		endswitch;
     }

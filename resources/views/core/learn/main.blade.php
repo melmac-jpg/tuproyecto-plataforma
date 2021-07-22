@@ -573,7 +573,7 @@
 							<li class="tab-title text-center">
 								<a href="#side-course-developer">{{ transtp('learn.sidecourse.developer.title')}}</a>
 							</li>
-							
+
 							<% if( certificado_curso) { %>
 								<% if( porcentaje_progreso === 100 ) { %>
 								<li class="tab-title text-center">
