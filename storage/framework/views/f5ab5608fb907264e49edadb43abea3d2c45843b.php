@@ -2592,7 +2592,12 @@
 								<div class="row">
 									<div class="small-12 columns input-field">
 										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
-										<label for="comentario_evaluacion_asesoria">Descripción</label>
+
+										<% if(typeof mentor !=='undefined' && mentor ) { %>
+											<label for="comentario_evaluacion_asesoria">Escribe tus recomendaciones finales.</label>
+										<% } else {%>
+											<label for="comentario_evaluacion_asesoria">Descripción</label>
+										<%}%>
 									</div>
 								</div>
 							</div>
