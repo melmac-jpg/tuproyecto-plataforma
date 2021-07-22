@@ -26,9 +26,9 @@ return array(
 
 	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
 	'mail.mentorconfirm.subject' => 'Has programado una sesión de mentoría con :user .',
-    'mail.confirm.body' => 'ha agendando una sesión de mentoría en el siguiente horario:',
+    'mail.confirm.body' => 'ha programado una sesión de mentoría',
     'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar una sesión de mentoría con ',
-    'mail.mentorconfirm.contact' => 'Cualquier inquietud comunicaque al correo electrónico mcarriong@compensar.com',
+    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico :email',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Conectate en el siguiente link:',
