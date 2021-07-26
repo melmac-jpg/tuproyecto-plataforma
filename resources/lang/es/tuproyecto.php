@@ -148,7 +148,7 @@ return [
 
 	// Mentorias
 	'mentoring' => [
-		'subjectAcceptMentoring' => 'Solicitud de mentoría aceptada',
+		'subjectAcceptMentoring' => 'Asignación Mentoría :institution',
 		'subjectEvaluateMentor' => 'Evalua a tu mentor',
 		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
 		'slcStage' => 'Etapa',
@@ -195,10 +195,9 @@ return [
 				'mentor' => [
 					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
 					'bodyMentorEvaluation' => 'Hola <b> :usuario </b><br><br>
-											   Agradecemos el que hayas depositado tu confianza en nosotros para acompañarte en tu proceso emprendedor.<br><br>
-											   Consulta las recomendaciones finales que realizó tu mentor y te invitamos a seguir construyendo el sueño de ser empresario.<br><br>
-											   Gracias,<br><br>
-											   Emprendimiento Compensar.',
+											   Agradecemos la confianza que has depositado en nosotros durante el proceso de acompañamiento.<br><br>
+											   <b> &#34; :recomendacion_mentor &#34; </b> <br><br>
+											   Te invitamos a seguir construyendo el sueño de ser empresario y continuar participando en nuestras actividades y eventos.<br><br>',
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
@@ -225,10 +224,10 @@ return [
 		'products' => 'Mis Productos',
 		'buyProduct' => 'Adquirir',
 		'titleconfirmPurchase' => 'Confirmación de compra',
-		'titleButtonConfirmPurchase' => 'Confirmar compra',
+		'titleButtonConfirmPurchase' => 'Continuar compra',
 		'showPurchases' => 'Ver mis compras',
 		'paymentMethods' => 'Medios de pago',
-		'confirmPurchase' => 'confirmanos tu compra',
+		'confirmPurchase' => 'este es el producto que seleccionaste para comprar',
 		'reviewPurchase' => 'Revisa detalladamente tu compra y confirma',
 		'finishPurchaseReview' => 'Finalizar compra',
 		'numberPurchase' => 'Tu número de compra:',

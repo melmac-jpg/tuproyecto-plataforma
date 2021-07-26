@@ -1,11 +1,13 @@
 <?php $__env->startSection('content'); ?>
 	<p>
 		<p style="text-align:center">
-			<?php echo transtp('mentoring.emails.evaluation.mentor.bodyMentorEvaluation', [ 'usuario' => $_usuario ]); ?>
+			<?php echo transtp('mentoring.emails.evaluation.mentor.bodyMentorEvaluation', [ 'usuario' => $_usuario, 'recomendacion_mentor' => $_commentary ]); ?>
 
 		</p>
 		<p style="text-align:center">
-            <b> <?php echo e($_commentary); ?> - <?php echo e($_type_commentary); ?> </b>
+            
+			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com'])); ?>
+
 		</p>
 	</p>
 <?php $__env->stopSection(); ?>

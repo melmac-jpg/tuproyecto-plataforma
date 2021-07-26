@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
 use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-use App\Mentoria, App\MentoriaInstitucion, App\Evento, App\EventoInstitucion, App\ObjetivoMentoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Modulo, App\Asesoria;
+use App\Mentoria, App\MentoriaInstitucion, App\Evento, App\EventoInstitucion, App\ObjetivoMentoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Modulo, App\Asesoria, App\Institucion;
 use App\Events\Notification;
 
 class MentoriaSessionesController extends Controller
@@ -139,11 +139,14 @@ class MentoriaSessionesController extends Controller
                         ->where('codigo_institucion', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('active')]);
 
+						// Prepare data institution
+						$institution = Institucion::find(RegistroSesion::getInstitution());
+
                         // Send notification
                         $data = [];
                         $data['_template'] = 'emails.mentoring.acceptadvice';
                         $data['_inst'] = RegistroSesion::getInstitution();
-                        $data['_subject'] = transtp('mentoring.subjectAcceptMentoring');
+                        $data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
                         $data['_to'] = $advice->correo_emprendedor;
                         $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                         $data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);

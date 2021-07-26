@@ -140,6 +140,7 @@
 				                                                    <div>
 				                                                    	<div style="text-align:center;">
 				                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">Gracias,</span>
+																			<br>
 				                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{{ $_inst_name }}}.</span>
 				                                                    	</div>
 				                                                    </div>

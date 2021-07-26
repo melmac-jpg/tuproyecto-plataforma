@@ -10,6 +10,11 @@
 				Ingresa aquí
 			</a>
 		</p>
+
+		<p style="text-align:center">
+			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com'])); ?>
+
+		</p>
 	</p>
 <?php $__env->stopSection(); ?>
 
