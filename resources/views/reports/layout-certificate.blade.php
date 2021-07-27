@@ -209,10 +209,7 @@
 				font-size: 15px;
 				font-weight: bold;
 				margin: 50px;
-<<<<<<< HEAD
-=======
 				margin-bottom: 132px;
->>>>>>> master
 			}
 
 			.contenido {
