@@ -247,7 +247,7 @@
 
 			.img-right {
 				height: 70px;
-				right: 316px;
+				right: 330px;
 			}
 
 			.img-fondo {

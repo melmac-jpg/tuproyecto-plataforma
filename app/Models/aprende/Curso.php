@@ -12,6 +12,9 @@ use TuProyecto;
 
 use DB, Auth, Cookie;
 
+use Carbon\Carbon;
+
+
 class Curso extends Model {
 
 	/**
@@ -350,8 +353,20 @@ class Curso extends Model {
 				$queryCompleted->where('inscripcion_curso.porcentaje_progreso', '=', '100');
 				$countCoursesCompleted = $queryCompleted->count();
 
+				$dateInscriptionCourses = $queryCompleted->get();
+				$dateInscription = [];
+
+				foreach ($dateInscriptionCourses as $key => $value) {
+					array_push($dateInscription, $value['fecha_inscripcion_curso']);
+				}
+				// $date = date_create(max($dateInscription));
+				// $date = $date->format('Y-m');
+
+				$newDate = date("Y-m", strtotime(max($dateInscription)));
+				$date = strftime("%B de %Y", strtotime($newDate));
+
 				if ($countCourses === $countCoursesCompleted) {
-					return true;
+					return ['date' => $date, 'certificate' => true ];
 				} else {
 					return false;
 				}

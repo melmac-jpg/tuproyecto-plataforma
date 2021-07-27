@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
             'linkedin',
             function ($app) use ($socialite) {
                 $institution = RegistroSesion::institution();
-                return new LinkedInProvider( $app['request'], 
+                return new LinkedInProvider( $app['request'],
                     $institution->linkedin_api_key,
                     $institution->linkedin_secret_key,
                     route('auth.provider.callback', ['provider' => 'linkedin'])
@@ -59,7 +59,7 @@ class AppServiceProvider extends ServiceProvider
             'facebook',
             function ($app) use ($socialite) {
                 $institution = RegistroSesion::institution();
-                return new FacebookProvider( $app['request'], 
+                return new FacebookProvider( $app['request'],
                     $institution->facebook_api_key,
                     $institution->facebook_secret_key,
                     route('auth.provider.callback', ['provider' => 'facebook'])
