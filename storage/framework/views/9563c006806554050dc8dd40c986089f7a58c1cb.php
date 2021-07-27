@@ -14,6 +14,10 @@
     </div>
     <?php echo transtp('learn.certificate.subject', ["course" => $course]); ?>
 
+<<<<<<< HEAD
+=======
+	<p><?php echo e($date); ?></p>
+>>>>>>> dev-plat-propace
 
     <br><br>
 

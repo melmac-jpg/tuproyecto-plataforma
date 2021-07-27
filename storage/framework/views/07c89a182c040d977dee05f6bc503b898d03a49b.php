@@ -210,9 +210,13 @@
 				font-weight: bold;
 				margin: 50px;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 				margin-bottom: 132px;
 >>>>>>> master
+=======
+				margin-bottom: 132px;
+>>>>>>> dev-plat-propace
 			}
 
 			.contenido {
@@ -250,7 +254,11 @@
 
 			.img-right {
 				height: 70px;
+<<<<<<< HEAD
 				right: 316px;
+=======
+				right: 330px;
+>>>>>>> dev-plat-propace
 			}
 
 			.img-fondo {

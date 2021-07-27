@@ -416,7 +416,7 @@ return [
 		'certificate' => [
 			'title' => '<h1 style="color: #292E65">ASOCIACIÓN COLOMBIANA PRO NIÑO CON <br> PARÁLISIS CEREBRAL</h1>',
 			'to' => '<p style="font-size: 15px; color: #434343">Certifica que: </p>',
-			'subject' => '<p style="font-size: 15px; color: #434343"> Perticipó en el :course, <br> modalidad virtual. </p>',
+			'subject' => '<p style="font-size: 15px; color: #434343"> Participó en el :course, <br> modalidad virtual. </p>',
 			'nameFirm' => 'Nombre de la persona',
 			'occupationFirm' => 'Ocupacion de la persona'
 		],
