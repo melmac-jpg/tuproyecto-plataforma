@@ -347,11 +347,15 @@ class AsesoriaController extends Controller {
 					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
 					    ->update(['codigo_estado' => Estado::getState('active')]);
 
+					// Prepare data institution
+					$institution = Institucion::find(RegistroSesion::getInstitution());
+
 					// Send notification
 					$data = [];
 					$data['_template'] = 'emails.mentoring.acceptadvice';
 					$data['_inst'] = RegistroSesion::getInstitution();
-					$data['_subject'] = 'Solicitud de mentoría aceptada';
+					// $data['_subject'] = 'Solicitud de mentoría aceptada';
+					$data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
 					$data['_to'] = $advice->correo_emprendedor;
 					$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
 					$data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);
