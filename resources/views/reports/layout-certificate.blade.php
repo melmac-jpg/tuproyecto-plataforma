@@ -229,27 +229,6 @@
 				margin-right: 50px;
 			}
 			.row {
-<<<<<<< HEAD
-				display: flex;
-				justify-content: center;
-			}
-			.img-left, .img-right {
-				height: 70px;
-			}
-			.img-box {
-				max-width: 80px;
-			}
-
-			.img-left {
-				position: relative;
-    			top: 114px;
-    			right: 50px;
-			}
-			.img-right {
-				position: relative;
-    			top: 114px;
-    			left: 10px;
-=======
 				display: inline;
 				justify-content: center;
 			}
@@ -284,7 +263,6 @@
 			}
 			.line-height-1 {
 				line-height: 1px;
->>>>>>> master
 			}
 
 		</style>
