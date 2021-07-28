@@ -362,8 +362,14 @@ class Curso extends Model {
 				// $date = date_create(max($dateInscription));
 				// $date = $date->format('Y-m');
 
-				$newDate = date("Y-m", strtotime(max($dateInscription)));
-				$date = strftime("%B de %Y", strtotime($newDate));
+				//se usa array $meses ya que no toma configuraciòn de idioma
+				$meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+				$newDate = date("Y-m", strtotime( max($dateInscription) ) );
+				$date = strftime(" de %Y", strtotime($newDate));
+				$date = $meses[ date('n', strtotime(max($dateInscription)) )-1] . $date ;
+
+				// $newDate = date("Y-m", strtotime(max($dateInscription)));
+				// $date = strftime("%B de %Y", strtotime($newDate));
 
 				if ($countCourses === $countCoursesCompleted) {
 					return ['date' => $date, 'certificate' => true ];
