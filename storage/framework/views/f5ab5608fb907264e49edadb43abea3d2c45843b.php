@@ -1253,7 +1253,7 @@
 						<div class="large-6 mobile-9 columns">
 							<small class="text-sm white-text"><?php echo e(transtp('mentoring.processWith')); ?></small><br>
 							<strong class="text-lg white-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
-							<small class="text-sm white-text">Solicitud aceptada</small>
+							<small class="text-sm white-text">En proceso</small> 
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
 								<p class="white-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_mentor_ago   %></small></p>
 							<% } else { %>
@@ -1417,7 +1417,8 @@
 													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
 												<% } else { %>
 													<% if(estado === window._tp.getState['active']) { %>
-														<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+														
+														<p class="text-md gray-base-text">Mentoría en proceso</p>
 													<% } %>
 													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 												<% } %>
@@ -1434,7 +1435,7 @@
 														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
 													<% } else { %>
 														<% if(estado === window._tp.getState['active']) { %>
-															<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+															<p class="text-md gray-base-text">Mentoría en proceso</p>
 														<% } %>
 														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 													<% } %>
@@ -2342,7 +2343,7 @@
 			<strong>Observaciones</strong><br><br>
 			<div class="row">
 				<div class="large-10 columns">
-					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+					<textarea id="mentoring-objetive-general" placeholder="Agrega tus observaciones aquí" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
 				</div>
 				<div class="large-2 columns">
 					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
