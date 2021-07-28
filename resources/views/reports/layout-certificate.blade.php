@@ -209,16 +209,12 @@
 				font-size: 15px;
 				font-weight: bold;
 				margin: 50px;
-				margin-bottom: 132px;
+				margin-bottom: 10px;
+				margin-top: 15px;
 			}
 
 			.contenido {
 				margin-top: 100px;
-			}
-
-
-			.img-left{
-				height: 30px;
 			}
 
 			.container {
@@ -230,8 +226,8 @@
 				justify-content: center;
 			}
 			.img-left, .img-right {
-				position: absolute;
-    			top: 547px;
+				position: relative;
+
 
 			}
 			/* .img-box {
@@ -241,13 +237,13 @@
 			} */
 
 			.img-left {
-				height: 50px;
-				left: 190px;
+				height: 40px;
+				left: 90px;
 			}
 
 			.img-right {
-				height: 70px;
-				right: 330px;
+				height: 60px;
+				right: 20px;
 			}
 
 			.img-fondo {

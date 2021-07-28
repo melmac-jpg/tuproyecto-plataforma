@@ -14,14 +14,12 @@
     </div>
     <?php echo transtp('learn.certificate.subject', ["course" => $course]); ?>
 
-	<p><?php echo e($date); ?></p>
-
+	<br>
+	<small><?php echo e($date); ?></small>
     <br><br>
 
 		<div class="row">
-			<div class="img-box">
-				<img class="img-left" src="http://propace.org/wp-content/uploads/2021/04/propace-logo-2021.png" alt="logo-certificado">
-			</div>
+			
 
 
 			<div class="firm">
@@ -37,7 +35,8 @@
 				<p class="line-height-1">Directora Ejecutiva</p>
 			</div>
 
-			<div class="img-box">
+			<div>
+				<img class="img-left" src="http://propace.org/wp-content/uploads/2021/04/propace-logo-2021.png" alt="logo-certificado">
 				<img class="img-right" src="http://static.tuproyecto.com/images/institutions/propace/certificados/logo-programa.png" alt="logo-programa">
 			</div>
 		</div>
