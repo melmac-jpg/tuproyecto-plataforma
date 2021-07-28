@@ -324,7 +324,7 @@ class MentoriaSessionesController extends Controller
             }
 
             DB::commit();
-            return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Objetivo general agregado correctamente']);
+            return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Observaciones agregadas correctamente']);
         } catch (\Exception $e) {
             DB::rollback();
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $e->getMessage()));
