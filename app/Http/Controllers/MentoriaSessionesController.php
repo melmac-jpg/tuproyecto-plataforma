@@ -381,6 +381,7 @@ class MentoriaSessionesController extends Controller
         }
 
         $advice = Asesoria::getMentoring($codigo_asesoria);
+
         if(!$advice instanceof Asesoria) {
             abort(404);
         }

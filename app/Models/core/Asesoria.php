@@ -155,7 +155,8 @@ class Asesoria extends Model {
 		DB::raw("mentor.nombre_usuario as short_name_mentor"),
         DB::raw("imentor.ultimo_ingreso_usuario as ultimo_ingreso_mentor"),
 		DB::raw('(CASE WHEN evaluacion_mentor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_mentor'),
-		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur'));
+		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur'),
+		DB::raw("mentor.correo_electronico as correo_mentor"));
 
 		// Users mentoring
         $query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
