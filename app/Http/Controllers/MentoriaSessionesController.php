@@ -365,29 +365,60 @@ class MentoriaSessionesController extends Controller
 
     public function finishedMentoring(Request $request) {
         list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+        list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->asesoria);
 
         if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
             $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
-            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $errormsg));
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@finishedMentoring', $errormsg));
             return Response::json(array('success' => false, 'errors' => $errormsg));
         }
 
         $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
         if (!count($mentorias)) {
             $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
-            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@generalObjetive', $errormsg));
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@finishedMentoring', $errormsg));
             return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $advice = Asesoria::getMentoring($codigo_asesoria);
+        if(!$advice instanceof Asesoria) {
+            abort(404);
         }
 
         try {
             DB::beginTransaction();
 
+            // Prepare data institution
+            $institution = Institucion::find(RegistroSesion::getInstitution());
+
             if ($request->has('accept')) {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
                     ->update([ 'codigo_estado' => Estado::getState('closed')]);
+
+                // Send notification
+                $data = [];
+                $data['_template'] = 'emails.mentoring.acceptmentoring';
+                $data['_inst'] = RegistroSesion::getInstitution();
+                $data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
+                $data['_to'] = $advice->correo_mentor;
+                $data['_to_name'] = ucwords(strtolower($advice->short_name_mentor));
+                $data['_url_action'] = route('mentoria.mentores.procesos.index');
+                $data['_requesting'] = ucwords(strtolower($advice->short_name_emprendedor));
+                SendEmail::notification($data);
             } else {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
                     ->update([ 'codigo_estado' => Estado::getState('pending_accept_session')]);
+
+                // Send notification
+                $data = [];
+                $data['_template'] = 'emails.mentoring.finishementoring';
+                $data['_inst'] = RegistroSesion::getInstitution();
+                $data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
+                $data['_to'] = $advice->correo_emprendedor;
+                $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
+                $data['_url_action'] = route('mentoria.mentores.procesos.index');
+                $data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
+                SendEmail::notification($data);
             }
 
             DB::commit();

@@ -517,7 +517,8 @@ console.log(attributes)
             modelAttributes.finished = finished;
 
             var data = {
-                'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+                'mentoria': this.mentoringSessionModel.get('codigo_mentoria'),
+                'asesoria': modelAttributes.codigo_asesoria
             }
 
             // Method POST to change state of Mentoring
@@ -591,7 +592,8 @@ console.log(attributes)
 
             var data = {
                 'mentoria': mentoring,
-                'accept': true
+                'accept': true,
+                'asesoria': modelAttributes.codigo_asesoria
             }
 
             // Method POST to change state of Mentoring
