@@ -11,7 +11,7 @@
 			{{ $userName }}
     </div>
     {!! transtp('learn.certificate.subject', ["course" => $course]) !!}
-	<br>
+
 	<small>{{ $date }}</small>
     <br><br>
 

@@ -238,12 +238,12 @@
 
 			.img-left {
 				height: 40px;
-				left: 90px;
+				margin-right: 90px;
 			}
 
 			.img-right {
 				height: 60px;
-				right: 20px;
+				margin-left: 20px;
 			}
 
 			.img-fondo {
