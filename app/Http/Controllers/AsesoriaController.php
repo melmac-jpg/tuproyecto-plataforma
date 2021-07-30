@@ -9,6 +9,7 @@ use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEm
 
 use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad, App\Modulo;
 use App\Events\Notification;
+use App\Institucion;
 
 class AsesoriaController extends Controller {
 
@@ -329,12 +330,12 @@ class AsesoriaController extends Controller {
 	{
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		$codigo_asesoria = $id;
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
 			abort(403);
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
-
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
