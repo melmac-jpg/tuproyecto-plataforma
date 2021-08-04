@@ -366,8 +366,9 @@ class MentoriaSessionesController extends Controller
     public function finishedMentoring(Request $request) {
         list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
         list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->asesoria);
+        $fecha_finalizo_mentoria = date('Y-m-d');
 
-        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+		if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
             $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@finishedMentoring', $errormsg));
             return Response::json(array('success' => false, 'errors' => $errormsg));
@@ -394,7 +395,10 @@ class MentoriaSessionesController extends Controller
 
             if ($request->has('accept')) {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
-                    ->update([ 'codigo_estado' => Estado::getState('closed')]);
+                    ->update([
+								'codigo_estado' => Estado::getState('closed'),
+								'fecha_finalizo_mentoria' => $fecha_finalizo_mentoria
+							]);
 
                 // Send notification
                 $data = [];
