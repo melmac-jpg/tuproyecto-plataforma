@@ -39436,10 +39436,11 @@ app || (app = {});
                         'codigo_usuario': this.model.get('codigo_usuario'),
                         'completed':true
                     };
-
+console.log(this)
                     _this = this;
                     this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
-                        if(typeof response['completed'] !== 'undefined' && response['completed']){
+                        console.log(response['completed'])
+                        if(typeof response['completed'] !== 'undefined' && response['completed'] == true){
                             $courseAttachment = new app.CourseThemeAttachedModel();
                             $courseAttachment.idAttribute = 'url_adjunto';
 
@@ -39452,11 +39453,16 @@ app || (app = {});
                                     'activate':true
                                 }, {type : 'PATCH'});
                             }
-                            _this.stateAttachedTheme = $('.state-attached-survey');
+                            console.log('dentro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
                             _this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                             _this.swapVideo();
-                        }
+                        }else {
+                            console.log('en el otro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
+                            _this.stateAttachedTheme.removeClass('success')
+                                           .addClass('gray-light');                        }
                     }});
         },
 
@@ -39909,7 +39915,7 @@ app || (app = {});
          */
         onActivateStateAttached: function (e) {
 
-            if(this.model.get('state_review') == true) {
+            if(this.model.get('state_review') != true && this.model.get('codigo_tipo_adjunto') != 9) {
                 this.model.changeStateReview();
             }
 
@@ -39921,6 +39927,7 @@ app || (app = {});
 
                 // whenever change the review state
                 if( this.model.changed['state_review'] ){
+                    console.log('si lo cambia')
                     this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                 }else{
