@@ -312,12 +312,13 @@
 				<span class="field-text">Linkedin</span>
 				<button class="edit-field-button right edit-field"><i class="mdi mdi-pencil"></i></button>
 			</h4>
+
+		</div>
 			<ul class="socials-project-share social-box-icons">
 				<li>
 					<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 				</li>
 			</ul>
-		</div>
 	</script>
 
 	<script type="text/template" id="mentor-attachment-form-tpl">
