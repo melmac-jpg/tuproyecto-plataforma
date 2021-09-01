@@ -205,7 +205,7 @@ class DiscusionController extends Controller
 					$discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
 					$discussionInstitution->codigo_estado = Estado::getState('active');
 					$discussionInstitution->save();
-                    
+
 					// Prepare response
 					$response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));
 					$response->success = true;

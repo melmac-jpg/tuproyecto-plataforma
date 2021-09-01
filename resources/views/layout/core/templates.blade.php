@@ -108,7 +108,7 @@
 			<div class="small-12 columns">
 				<ul class="post-user-card">
 					<li>
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
@@ -116,7 +116,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
 								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").utc('5').format("MMMM DD YYYY, h:mm:ss a") %></span>

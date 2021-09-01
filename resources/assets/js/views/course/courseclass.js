@@ -324,7 +324,8 @@ app || (app = {});
 
                     _this = this;
                     this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
-                        if(typeof response['completed'] !== 'undefined' && response['completed']){
+                        console.log(response['completed'])
+                        if(typeof response['completed'] !== 'undefined' && response['completed'] == true){
                             $courseAttachment = new app.CourseThemeAttachedModel();
                             $courseAttachment.idAttribute = 'url_adjunto';
 
@@ -337,11 +338,16 @@ app || (app = {});
                                     'activate':true
                                 }, {type : 'PATCH'});
                             }
-                            _this.stateAttachedTheme = $('.state-attached-survey');
+                            console.log('dentro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
                             _this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                             _this.swapVideo();
-                        }
+                        }else {
+                            console.log('en el otro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
+                            _this.stateAttachedTheme.removeClass('success')
+                                           .addClass('gray-light');                        }
                     }});
         },
 

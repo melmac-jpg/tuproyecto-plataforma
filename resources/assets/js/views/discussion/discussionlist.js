@@ -60,14 +60,14 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            
+
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
             if( window.Misc.checkSession(false) ) {
                 this.$el.append( this.$wrapViewMore );
             }
-            
+
             // renference to elements
             this.$formDiscussion = this.$(this.parameters['formDiscussion']);
 

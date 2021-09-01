@@ -5511,7 +5511,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         },
 
         /**
@@ -5519,7 +5519,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 
@@ -11922,7 +11922,7 @@ app || (app = {});
             rol: '',
             dataFilter: {}
         },
-      
+
         /**
         * Constructor Method
         */
@@ -11941,18 +11941,18 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.listenTo( this.collection, 'remove', this.responseItemDelete );
-            
+
             this.collection.fetch({reset:true});
-           
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            attributes = this.collection.toJSON(); d
+            attributes = this.collection.toJSON();
             var _this = this;
-              
+
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
             this.$wrapperBodySesion = this.$('.body-session-content');
@@ -11963,7 +11963,7 @@ app || (app = {});
             return this;
         },
 
-       
+
         /**
         * Render view article by model
         * @param Object MentoringEvaluationModel Model instance
@@ -12910,7 +12910,7 @@ app || (app = {});
                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
                 }
             });
-            
+
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.$modalBase = $('#modal-base-material');
 
@@ -12927,9 +12927,9 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
            // attributes.rol = this.parameters['rol'];
-            console.log('Attributes Sessions', attributes);
+            // console.log('Attributes Sessions', attributes);
             this.$el.html( this.template(attributes) );
-            
+
             return this;
         },
 
@@ -12938,7 +12938,7 @@ app || (app = {});
         */
         onConfirmSesion: function (e) {
             e.preventDefault();
-            var data = { 
+            var data = {
                 '_token': $('meta[name="csrf-token"]').attr('content'),
                 'action': 'confirm-mentoring'
             };
@@ -18927,7 +18927,7 @@ app || (app = {});
         this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
-console.log(attributes)
+console.log('en processmentor: ',attributes)
 
         this.referenceView();
     },
@@ -39439,7 +39439,8 @@ app || (app = {});
 
                     _this = this;
                     this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
-                        if(typeof response['completed'] !== 'undefined' && response['completed']){
+                        console.log(response['completed'])
+                        if(typeof response['completed'] !== 'undefined' && response['completed'] == true){
                             $courseAttachment = new app.CourseThemeAttachedModel();
                             $courseAttachment.idAttribute = 'url_adjunto';
 
@@ -39452,11 +39453,16 @@ app || (app = {});
                                     'activate':true
                                 }, {type : 'PATCH'});
                             }
-                            _this.stateAttachedTheme = $('.state-attached-survey');
+                            console.log('dentro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
                             _this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                             _this.swapVideo();
-                        }
+                        }else {
+                            console.log('en el otro')
+                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
+                            _this.stateAttachedTheme.removeClass('success')
+                                           .addClass('gray-light');                        }
                     }});
         },
 
@@ -39909,7 +39915,7 @@ app || (app = {});
          */
         onActivateStateAttached: function (e) {
 
-            if(this.model.get('state_review') == true) {
+            if(this.model.get('state_review') != true && this.model.get('codigo_tipo_adjunto') != 9) {
                 this.model.changeStateReview();
             }
 
@@ -39921,6 +39927,7 @@ app || (app = {});
 
                 // whenever change the review state
                 if( this.model.changed['state_review'] ){
+                    console.log('si lo cambia')
                     this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                 }else{
@@ -59472,14 +59479,14 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-            
+
             if( this.collection.length )
                 this.$noResults.css('display', 'none');
 
             if( window.Misc.checkSession(false) ) {
                 this.$el.append( this.$wrapViewMore );
             }
-            
+
             // renference to elements
             this.$formDiscussion = this.$(this.parameters['formDiscussion']);
 

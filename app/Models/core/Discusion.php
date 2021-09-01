@@ -255,7 +255,7 @@ class Discusion extends Model
 		// User Discussion
 		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-        
+
 		$query->join('param.discucion_institucion', function($join) {
        		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
 				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())

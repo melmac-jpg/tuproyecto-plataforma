@@ -135,7 +135,7 @@ app || (app = {});
         this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
-console.log(attributes)
+console.log('en processmentor: ',attributes)
 
         this.referenceView();
     },
