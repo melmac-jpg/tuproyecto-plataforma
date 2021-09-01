@@ -2293,7 +2293,7 @@
 					<strong>Descripción de sesión</strong>
 					<div class="input-field">
 						<textarea id="mentoring-description" class="materialize-textarea"
-							<%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'disabled' : null %>>
+							<%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>>
 							<%- typeof description != 'undefined' ?  description : ''%>
 						</textarea>
 						<label for="mentorign-description"></label>
@@ -2343,7 +2343,7 @@
 			<strong>Observaciones</strong><br><br>
 			<div class="row">
 				<div class="large-10 columns">
-					<textarea id="mentoring-objetive-general" placeholder="Agrega tus observaciones aquí" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+					<textarea id="mentoring-objetive-general" placeholder="Agrega tus observaciones aquí" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'readonly' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
 				</div>
 				<div class="large-2 columns">
 					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
