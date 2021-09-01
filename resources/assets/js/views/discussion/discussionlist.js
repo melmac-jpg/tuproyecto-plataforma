@@ -67,7 +67,7 @@ app || (app = {});
             if( window.Misc.checkSession(false) ) {
                 this.$el.append( this.$wrapViewMore );
             }
-            
+
             // renference to elements
             this.$formDiscussion = this.$(this.parameters['formDiscussion']);
 
