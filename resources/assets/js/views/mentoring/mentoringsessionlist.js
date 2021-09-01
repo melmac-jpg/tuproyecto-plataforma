@@ -21,7 +21,7 @@ app || (app = {});
             rol: '',
             dataFilter: {}
         },
-      
+
         /**
         * Constructor Method
         */
@@ -40,18 +40,18 @@ app || (app = {});
             this.listenTo( this.collection, 'request', this.loadSpinner );
             this.listenTo( this.collection, 'sync', this.responseServer );
             this.listenTo( this.collection, 'remove', this.responseItemDelete );
-            
+
             this.collection.fetch({reset:true});
-           
+
         },
 
         /*
         * Render View Element
         */
         render: function () {
-            attributes = this.collection.toJSON(); d
+            attributes = this.collection.toJSON();
             var _this = this;
-              
+
             //Init Attributes
             this.$noResults = this.$('.no-results-filter');
             this.$wrapperBodySesion = this.$('.body-session-content');
@@ -62,7 +62,7 @@ app || (app = {});
             return this;
         },
 
-       
+
         /**
         * Render view article by model
         * @param Object MentoringEvaluationModel Model instance
