@@ -388,7 +388,9 @@ class Mentoria extends Model {
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
-			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor")
+			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor"),
+			'eventoS.fecha_evento as fecha_evento',
+			'eventoS.hora_inicio_evento as hora_inicio'
 		);
 
 		// Mentor data
@@ -406,6 +408,9 @@ class Mentoria extends Model {
             $join->on('emprendedor.codigo_usuario', '=', 'iemprendedor.codigo_usuario')
              ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
 		   });
+
+		//hora evento o sesion
+		$query->join('core.evento as eventoS', 'eventoS.codigo_evento', '=', 'mentoria.codigo_evento');
 
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
@@ -446,7 +451,6 @@ class Mentoria extends Model {
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $mentorings;
-
    		return $response;
 	  }
 
@@ -565,6 +569,10 @@ class Mentoria extends Model {
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
+
+		//date event o session
+		$object->fecha_evento = $mentoring->fecha_evento;
+		$object->hora_inicio = $mentoring->hora_inicio;
 
 
 		// data entrepreneur
