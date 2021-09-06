@@ -27,7 +27,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(attrs, opts){
-
         },
 
         /**

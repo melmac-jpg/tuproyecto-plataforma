@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Response, Auth, Input, App, DB, Log, Lang;
 
 use TuProyecto;
+use App\UsuarioEncuesta;
+use App\Curso;
 
 use App\EstadoAdjuntoUsuario, App\Estado;
 
@@ -81,9 +83,9 @@ class AdjuntoTemaController extends Controller {
 	 * @return Response
 	 */
 	public function update(Request $request, $id)
-    {       
+    {
         $data = $request->all();
-       // dd($data);
+    //    dd('en controller ',$data);
 		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_tema_curso, $codigo_adjunto) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
@@ -104,7 +106,7 @@ class AdjuntoTemaController extends Controller {
                         if(empty($data['activate']))
                         {
                             $estado_adjunto = Estado::getState('inactive');
-                        }	 
+                        }
         			}
     				$attachedUser->codigo_estado = $estado_adjunto;
         		}else{
@@ -115,6 +117,33 @@ class AdjuntoTemaController extends Controller {
 					$attachedUser->codigo_estado = $estado_adjunto;
         		}
 	   			$attachedUser->save();
+
+
+				   //validar si cursos están completos
+
+				   $certificate = null;
+				   if(Auth::check()){
+					   $test = UsuarioEncuesta::getCompleteTest();
+					//    dd('aqui', $test);
+					   $data = Curso::getTotalCertificate();
+					   $certificate = $data['certificate'];
+
+					   if ( $certificate ) { //cursos completos ?
+							//send email link test zarit
+
+						   if ( $test->first() != null ) {
+							   if ( $test[0]->codigo_estado == 11 ) { //terminó el test ?
+						  			//send email certificate
+
+							   }
+						   }
+
+					   }
+
+					   //
+				   }
+
+				   //end validacion
 
 				// Commit Transaction
 				DB::commit();
