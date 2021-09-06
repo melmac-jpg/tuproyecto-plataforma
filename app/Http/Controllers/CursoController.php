@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Estado;
+use App\UsuarioEncuesta;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -32,14 +33,27 @@ class CursoController extends Controller {
 	{
 		$certificate = null;
 		if(Auth::check()){
+			$test = UsuarioEncuesta::getCompleteTest();
+			// dd('aqui', $test);
 			$data = Curso::getTotalCertificate();
 			$certificate = $data['certificate'];
+
+			if ( $certificate ) {
+				$url = true;
+
+				if ( $test->first() != null ) {
+					if ( $test[0]->codigo_estado == 11 ) {
+						$url = false;
+					}
+				}
+
+			}
 		}
 
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
 		}
-		return view('core/learn/main', compact('certificate'));
+		return view('core/learn/main', compact('certificate', 'url'));
 	}
 
 
