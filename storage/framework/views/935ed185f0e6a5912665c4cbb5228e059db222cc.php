@@ -137,15 +137,7 @@
 													<input id="free-courses" type="checkbox"><label for="free-courses"><?php echo e(transtp('learn.free')); ?></label>
 												</form>
 												<br>
-												<?php if(isset($certificate)): ?>
-													<?php if($certificate): ?>
-														<?php if( $url ): ?>
-															<a class="mdi mdi-download" href="https://comunidadpropace.com/convocatoria/test-de-zarit-2'" title="Test zarit 2">Test de Zarit 2</a>
-														<?php else: ?>
-															<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
-														<?php endif; ?>
-													<?php endif; ?>
-												<?php endif; ?>
+												
 											</div>
 
 											
