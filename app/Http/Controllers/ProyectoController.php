@@ -82,6 +82,7 @@ ProyectoController extends Controller {
 						// Valid User
 						$userValid = Usuario::join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 							->where('identificacion_usuario', Input::get('identificacion_usuario'))
+							->where('tipo_usuario', Usuario::typeUser('entity'))
 							->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 
 						if($userValid instanceof Usuario) {
