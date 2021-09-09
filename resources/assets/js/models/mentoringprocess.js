@@ -26,6 +26,7 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //Init attributes
+            console.log('modelo MentoringProcess')
         },
 
         /**
