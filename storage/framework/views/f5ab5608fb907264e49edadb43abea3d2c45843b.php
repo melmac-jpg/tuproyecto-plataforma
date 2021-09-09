@@ -1737,7 +1737,7 @@
 	</script>
 
 	<script type="text/template" id="mentoring-session-process-item-list-tpl">
-	<div class="row">
+	<div class="row" id="<%- id_mentoria %>">
 		<% if (typeof(mentor) !== 'undefined' && mentor) { %>
 			<div class="large-1 mobile-2 columns">
 			<% if (typeof estado  !== 'undefined' && estado == window._tp.getState['pending'] ) { %>

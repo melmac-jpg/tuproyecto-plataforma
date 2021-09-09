@@ -118,7 +118,6 @@ app || (app = {});
         */
        render: function() {
         var attributes = {};
-
         var attributes = this.model.toJSON();
         attributes.finished = false;
         attributes.estado_session = null;
@@ -641,7 +640,9 @@ console.log('en processmentor: ',attributes)
 
                 this.confirmRemove.render();
                 this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
+
             }
+
         },
 
         onBackSession: function(e) {
@@ -1270,7 +1271,6 @@ console.log('en processmentor: ',attributes)
     },
 
     responseServer: function(target, resp, opts) {
-
         if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
             this.$noResults.fadeIn('fast');
 

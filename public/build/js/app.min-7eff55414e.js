@@ -17839,7 +17839,6 @@ app || (app = {});
         initialize : function(opts) {
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
-
         	// Init Attributes
         },
 
@@ -17877,6 +17876,10 @@ app || (app = {});
             		'_token':$('meta[name="csrf-token"]').attr('content')
             	}
            	});
+
+               var idn = this.model.toJSON()
+               var idn = "#" + idn.id_mentoria
+               $( idn ).parent().hide( "slow" );
         }
    });
 
@@ -18885,6 +18888,7 @@ app || (app = {});
 
             this.mentoringSessionModel =   new app.MentoringModel;
 
+            this.listenTo( this.mentoringSessionList, 'change', this.consola );
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
@@ -18904,13 +18908,15 @@ app || (app = {});
             this.listenTo( this.mentoringTagsList, 'sync', this.responseServer );
             this.listenTo( this.mentoringTagsList, 'remove', this.responseItemDelete );
         },
+        consola: function(){
+            console.log('probando');
+        },
 
        /*
         * Render View Element
         */
        render: function() {
         var attributes = {};
-
         var attributes = this.model.toJSON();
         attributes.finished = false;
         attributes.estado_session = null;
@@ -19433,7 +19439,9 @@ console.log('en processmentor: ',attributes)
 
                 this.confirmRemove.render();
                 this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
+
             }
+
         },
 
         onBackSession: function(e) {
@@ -20062,7 +20070,6 @@ console.log('en processmentor: ',attributes)
     },
 
     responseServer: function(target, resp, opts) {
-
         if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
             this.$noResults.fadeIn('fast');
 
