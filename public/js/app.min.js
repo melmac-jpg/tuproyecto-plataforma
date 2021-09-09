@@ -5445,6 +5445,7 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //Init attributes
+            console.log('en modelo mentorin item')
         },
 
         /**
@@ -5464,7 +5465,7 @@ app || (app = {});
         */
        resetAttrs: function (opts) {
         opts || (opts = {});
-        
+
         var setAttrs = {};
         setAttrs[this.idAttribute] = null;
 
@@ -17056,7 +17057,7 @@ app || (app = {});
 		 */
 		addOneSession: function (mentoringModel) {
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
-
+console.log(mentoringModel.toJSON())
             // // refresh plugins
             this.ready();
         },
@@ -17876,10 +17877,11 @@ app || (app = {});
             		'_token':$('meta[name="csrf-token"]').attr('content')
             	}
            	});
-
+               //ocultando sesion cancelada manualmente
                var idn = this.model.toJSON()
                var idn = "#" + idn.id_mentoria
                $( idn ).parent().hide( "slow" );
+               //
         }
    });
 
@@ -18888,7 +18890,6 @@ app || (app = {});
 
             this.mentoringSessionModel =   new app.MentoringModel;
 
-            this.listenTo( this.mentoringSessionList, 'change', this.consola );
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
@@ -18907,9 +18908,6 @@ app || (app = {});
             this.listenTo( this.mentoringTagsList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringTagsList, 'sync', this.responseServer );
             this.listenTo( this.mentoringTagsList, 'remove', this.responseItemDelete );
-        },
-        consola: function(){
-            console.log('probando');
         },
 
        /*

@@ -46,7 +46,7 @@ app || (app = {});
         */
        resetAttrs: function (opts) {
         opts || (opts = {});
-        
+
         var setAttrs = {};
         setAttrs[this.idAttribute] = null;
 

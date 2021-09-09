@@ -1888,7 +1888,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_usuario_emprendedor}) )  %>"  class="sky-blue-text"><%- short_name_emprendedor %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
