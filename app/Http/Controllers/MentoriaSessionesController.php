@@ -318,10 +318,14 @@ class MentoriaSessionesController extends Controller
         try {
             DB::beginTransaction();
 
-            foreach ($mentorias as $mentoria) {
-                Mentoria::where('codigo_asesoria', $mentoria->codigo_asesoria)
-                    ->update(['objetivo_mentor' => trim($request->objetive)]);
-            }
+			Mentoria::where('codigo_mentoria', $codigo_mentoria)
+			->update([ 'objetivo_mentor' => $request->objetive]);
+
+
+            // foreach ($mentorias as $mentoria) {
+            //     Mentoria::where('codigo_asesoria', $mentoria->codigo_asesoria)
+            //         ->update(['objetivo_mentor' => trim($request->objetive)]);
+            // }
 
             DB::commit();
             return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Observaciones agregadas correctamente']);
