@@ -38,22 +38,22 @@ class CursoController extends Controller {
 			$data = Curso::getTotalCertificate();
 			$certificate = $data['certificate'];
 
-			if ( $certificate ) {
-				$url = true;
+			// if ( $certificate ) {
+			// 	$url = true;
 
-				if ( $test->first() != null ) {
-					if ( $test[0]->codigo_estado == 11 ) {
-						$url = false;
-					}
-				}
+			// 	if ( $test->first() != null ) {
+			// 		if ( $test[0]->codigo_estado == 11 ) {
+			// 			$url = false;
+			// 		}
+			// 	}
 
-			}
+			// }
 		}
 
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
 		}
-		return view('core/learn/main', compact('certificate', 'url'));
+		return view('core/learn/main', compact('certificate'));
 	}
 
 

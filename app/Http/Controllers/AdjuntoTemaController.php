@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-use Response, Auth, Input, App, DB, Log, Lang;
+use Response, Auth, Input, App, DB, Log, Lang, SendEmail;
 
 use TuProyecto;
 use App\UsuarioEncuesta;
@@ -130,6 +130,18 @@ class AdjuntoTemaController extends Controller {
 
 					   if ( $certificate ) { //cursos completos ?
 							//send email link test zarit
+
+							$data = [];
+							$data['_template'] = 'emails.program.propace.notification_test_propace';
+							$data['_subject'] = 'Programa de formación a cuidadores';
+							// Data Template
+							$data['comment'] = Lang::get('program.mail.body.propaceTestZaritCierre');
+							$data['_to'] = Auth::user()->correo_electronico;
+							$data['_to_name'] = ucwords(strtolower(Auth::user()->nombre_usuario));
+							// $data['_inst'] = session('institution')->codigo_institucion;
+							$data['_url_action'] = sprintf("/%s/%s/%s", 'proyecto', Auth::user()->nickname_usuario,'convocatorias');
+							// $data['_attach'] = [$result['ObjectURL'] => 'Empodera.pdf'];
+							SendEmail::notification($data);
 
 						   if ( $test->first() != null ) {
 							   if ( $test[0]->codigo_estado == 11 ) { //terminó el test ?
