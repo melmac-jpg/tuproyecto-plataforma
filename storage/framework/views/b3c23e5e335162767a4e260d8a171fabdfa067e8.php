@@ -875,8 +875,8 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
-						<option value="0" selected> Selecciona </option>
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
+						<option value="" selected> Selecciona </option>
 						<?php $__currentLoopData = App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -910,7 +910,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" required class="validate">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="<%- typeof lugar_evento !== 'undefined' ? lugar_evento : '' %>" required class="validate">
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>

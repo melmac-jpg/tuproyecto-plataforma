@@ -23,7 +23,6 @@ app || (app = {});
         initialize : function(opts) {
         	// extends attributtes
         	_.extend( this.parameters, opts.parameters );
-
         	// Init Attributes
         },
 
@@ -61,6 +60,11 @@ app || (app = {});
             		'_token':$('meta[name="csrf-token"]').attr('content')
             	}
            	});
+               //ocultando sesion cancelada manualmente
+               var idn = this.model.toJSON()
+               var idn = "#" + idn.id_mentoria
+               $( idn ).parent().hide( "slow" );
+               //
         }
    });
 

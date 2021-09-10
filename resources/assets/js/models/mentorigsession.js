@@ -26,6 +26,7 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //
+            // console.log('modelo mentorin sesion')
         },
 
         /**

@@ -281,7 +281,7 @@ class MentoriaSessionesController extends Controller
 					->update(['codigo_estado' => Estado::getState('removed')]);
 
 					Evento::where('codigo_evento', '=', $mentoring->codigo_evento)
-					->update(['codigo_estado' => Estado::getState('active')]);
+					->update(['codigo_estado' => Estado::getState('removed')]);
 
 					// Update event institution
 					EventoInstitucion::where('codigo_evento', $mentoring->codigo_evento)->where('codigo_institucion', RegistroSesion::getInstitution())

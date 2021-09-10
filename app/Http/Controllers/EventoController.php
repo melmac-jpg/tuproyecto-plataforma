@@ -70,7 +70,6 @@ class EventoController extends Controller {
 			if ($event->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-
 	        		$event->fill($data);
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
