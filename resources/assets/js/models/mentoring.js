@@ -37,7 +37,7 @@ app || (app = {});
             'objetivos': '',
             'evaluacion': false,
             'mentor': false
-        },    
+        },
 
         /**
         * Constructor Method
@@ -53,7 +53,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         },
 
         /**
@@ -61,7 +61,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 
