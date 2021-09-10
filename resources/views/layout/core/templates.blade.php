@@ -884,8 +884,8 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
-						<option value="0" selected> Selecciona </option>
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
+						<option value="" selected> Selecciona </option>
 						@foreach (App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario) as $item)
 							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
 						@endforeach
@@ -919,7 +919,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" required class="validate">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="<%- typeof lugar_evento !== 'undefined' ? lugar_evento : '' %>" required class="validate">
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
