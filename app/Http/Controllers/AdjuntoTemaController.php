@@ -123,8 +123,7 @@ class AdjuntoTemaController extends Controller {
 
 				   $certificate = null;
 				   if(Auth::check()){
-					   $test = UsuarioEncuesta::getCompleteTest();
-					//    dd('aqui', $test);
+
 					   $data = Curso::getTotalCertificate();
 					   $certificate = $data['certificate'];
 
@@ -142,13 +141,6 @@ class AdjuntoTemaController extends Controller {
 							$data['_url_action'] = sprintf("/%s/%s/%s", 'proyecto', Auth::user()->nickname_usuario,'convocatorias');
 							// $data['_attach'] = [$result['ObjectURL'] => 'Empodera.pdf'];
 							SendEmail::notification($data);
-
-						   if ( $test->first() != null ) {
-							   if ( $test[0]->codigo_estado == 11 ) { //terminó el test ?
-						  			//send email certificate
-
-							   }
-						   }
 
 					   }
 
