@@ -35,26 +35,6 @@ class UsuarioEncuesta extends Model {
 		return $query->count( DB::raw('DISTINCT(respuesta_encuesta.codigo_pregunta_encuesta)') );
    	}
 
-	   /* Function to get complete test zarit */
-
-	public static function getCompleteTest(){
-		$query = UsuarioEncuesta::query();
-		$query->select();
-
-		$query->where([
-		['usuario_encuesta.codigo_encuesta', '=', 147],
-		['usuario_encuesta.codigo_usuario', '=', Auth::id()],
-		['usuario_encuesta.codigo_estado', '=', Estado::getState('complete')],
-		]
-
-		);
-
-		$encuesta = $query->get();
-
-		return $encuesta;
-
-	}
-
 	/**
 	* Defining Relations
 	*/
