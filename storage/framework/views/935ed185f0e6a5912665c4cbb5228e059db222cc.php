@@ -137,11 +137,7 @@
 													<input id="free-courses" type="checkbox"><label for="free-courses"><?php echo e(transtp('learn.free')); ?></label>
 												</form>
 												<br>
-												<?php if(isset($certificate)): ?>
-													<?php if($certificate): ?>
-														<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
-													<?php endif; ?>
-												<?php endif; ?>
+												
 											</div>
 
 											

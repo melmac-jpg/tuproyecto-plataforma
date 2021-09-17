@@ -1,0 +1,11 @@
+@extends('emails.layout')
+
+@section('content')
+	<p style="text-align:justify">
+		<span> {!! $comment !!} </span>
+	</p>
+
+  {{-- @include('emails.calltoaction', ['label' => 'Ingresar', 'action' => $_inst_url.'/aprende/cursos', 'color' => $_inst_color]) --}}
+  @include('emails.calltoaction', ['label' => 'Ingresar', 'action' => 'https://comunidadpropace.com/convocatoria/test-de-zarit-2', 'color' => $_inst_color])
+
+@stop

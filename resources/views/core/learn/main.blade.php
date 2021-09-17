@@ -146,11 +146,15 @@
 													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
 												</form>
 												<br>
-												@if (isset($certificate))
+												{{-- @if (isset($certificate))
 													@if ($certificate)
-														<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+														@if ( $url )
+															<a class="mdi mdi-download" href="https://comunidadpropace.com/convocatoria/test-de-zarit-2'" title="Test zarit 2">Test de Zarit 2</a>
+														@else
+															<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+														@endif
 													@endif
-												@endif
+												@endif --}}
 											</div>
 
 											{{-- course content main items --}}
