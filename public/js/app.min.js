@@ -4136,7 +4136,6 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //
-            console.log('modelo mentorin ')
         },
 
         /**
@@ -5400,7 +5399,6 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //Init attributes
-            console.log('modelo MentoringProcess')
         },
 
         /**
@@ -5506,7 +5504,7 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //
-            console.log('modelo mentorin sesion')
+            // console.log('modelo mentorin sesion')
         },
 
         /**
@@ -19362,7 +19360,8 @@ console.log('en processmentor: ',attributes)
             this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
-            this.referenceView();
+            // this.referenceView();
+            this.render()
         },
 
         /**
