@@ -39,9 +39,9 @@ class ProductoController extends Controller {
 			if(Request::has('user')){
 				return Response::json(Producto::productsByUser());
 			}
-			if(Request::has('list') || Request::has('dataId')){				
+			if(Request::has('list') || Request::has('dataId')){
 				return Response::json(Producto::productsList());
-			}			
+			}
 			return Response::json(Producto::getProducts());
 		}
 		return View::make('public/marketplace/main');
@@ -93,17 +93,17 @@ class ProductoController extends Controller {
 						abort(403);
 					}
 				}
-			
+
 				// Validate unique url
 				$seo_url = TuProyecto::seoUrl(Input::get('nombre_producto'));
 
-				
+
 
 				DB::beginTransaction();
 	        	try {
 					// Product
 					$product->fill($data);
-				
+
 					$product->seg_codigo_usuario = Input::has('type_owner') && Input::get('type_owner') == Usuario::typeUser('person') ? Auth::user()->codigo_usuario : $seg_codigo_usuario;
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;

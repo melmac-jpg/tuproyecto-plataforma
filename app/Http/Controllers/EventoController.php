@@ -56,6 +56,7 @@ class EventoController extends Controller {
 	 */
 	public function store(Request $request)
 	{
+		// dd('en store', $request);
 		if ($request->ajax()) {
 			$data = $request->all();
 
@@ -103,6 +104,7 @@ class EventoController extends Controller {
 					$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
 					$eventInstitution->codigo_institucion = RegistroSesion::getInstitution();
 					$eventInstitution->codigo_estado = Estado::getState('active');
+					// dd('datos ',$eventInstitution, $event);
 					$eventInstitution->save();
 
 					if ($request->has('codigo_asesoria') && $request->codigo_asesoria != 0) {
@@ -179,7 +181,7 @@ class EventoController extends Controller {
 	 * @return Response
 	 */
 	public function show(Request $request, $id)
-	{
+	{dd('en show');
         // Filters
 		switch ($request->has('type')) {
 			case 'encrypt':

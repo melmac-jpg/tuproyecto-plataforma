@@ -78,7 +78,7 @@
 							</div>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="price_min" id="precio_minimo" class="currency-mask-cop">
+									<input type="text" name="price_min" id="precio_minimo" value="0" class="currency-mask-cop">
 									<label for="precio_minimo">Precio mínimo</label>
 								</div>
 							</div>

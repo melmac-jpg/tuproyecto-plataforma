@@ -563,7 +563,8 @@ console.log('en processmentor: ',attributes)
             this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
-            this.referenceView();
+            // this.referenceView();
+            this.render()
         },
 
         /**

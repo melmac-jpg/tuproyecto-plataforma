@@ -67,7 +67,7 @@ return array(
     'invitation.confirm' => 'Invitación Por Confirmar',
     'this.mentor' => 'es tu mentor',
 
-    'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, tu sesión de mentoría vuelve a quedar disponible.',
+    'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, este espacio quedará libre para que se agende una nueva sesión.',
 
     'notification.schedule' => 'Tu solicitud ha sido agendada para esta fecha.',
     'notification.schedule.confirm' => 'Solicitud de mentoría ha sido confirmada.',
