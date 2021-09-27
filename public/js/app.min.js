@@ -18819,7 +18819,7 @@ app || (app = {});
         templateTagsItem: _.template( ($('#mentoring-tags-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
-        templateSessionList: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
+        templateSessionList: _.template( ($('#options-session-list-item').html() || '') ),
         events: {
             'click .modify__Session': 'onModifySession',
             'click .modify__Session_Finished': 'onModifySessionFinished',
@@ -18893,7 +18893,7 @@ app || (app = {});
 
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.mentoringSessionList, 'change:finished', this.render2 );
+            // this.listenTo( this.mentoringSessionList, 'change:finished', this.render2 );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
@@ -18944,7 +18944,8 @@ app || (app = {});
         this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
-console.log('en processmentor: ',attributes)
+        console.log('en processmentor: ',attributes)
+
 
         this.referenceView();
     },
@@ -19376,9 +19377,10 @@ console.log('en processmentor: ',attributes)
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
 
-            this.referenceView();
-            this.render();
+            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true, replace: true} );
 
+
+            // this.referenceView();
         },
 
         /**
