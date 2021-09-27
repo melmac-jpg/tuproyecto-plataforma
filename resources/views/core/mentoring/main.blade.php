@@ -1839,7 +1839,8 @@
 
 			</div>
 			<div class="large-10 mobile-8 columns">
-				<h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4>
+				{{-- <h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4> --}}
+				<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
 				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %>  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([fecha_evento, hora_inicio].join(' ')).format("dddd, D [de] MMMM [de] YYYY, h:mm a") %></small></p>
 			</div>
 		<% } %>

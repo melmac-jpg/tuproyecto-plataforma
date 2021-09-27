@@ -18819,6 +18819,7 @@ app || (app = {});
         templateTagsItem: _.template( ($('#mentoring-tags-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
+        templateSessionList: _.template( ($('#mentoring-session-process-item-list-tpl').html() || '') ),
         events: {
             'click .modify__Session': 'onModifySession',
             'click .modify__Session_Finished': 'onModifySessionFinished',
@@ -18892,6 +18893,7 @@ app || (app = {});
 
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.mentoringSessionList, 'change:finished', this.render2 );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
@@ -18908,6 +18910,17 @@ app || (app = {});
             this.listenTo( this.mentoringTagsList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringTagsList, 'sync', this.responseServer );
             this.listenTo( this.mentoringTagsList, 'remove', this.responseItemDelete );
+        },
+
+        render2: function () {
+            console.log('PROBANDO')
+
+
+            // var attributes = this.model.toJSON();
+            //  this.$el.html( this.templateSessionList(attributes) );
+
+            // this.referenceView();
+
         },
 
        /*
@@ -18942,6 +18955,8 @@ console.log('en processmentor: ',attributes)
         */
         beforeRender: function () {
             //
+        this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
+
         },
 
         /**
@@ -19360,8 +19375,10 @@ console.log('en processmentor: ',attributes)
             this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
-            // this.referenceView();
-            this.render()
+
+            this.referenceView();
+            this.render();
+
         },
 
         /**
