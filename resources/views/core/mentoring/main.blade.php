@@ -1839,7 +1839,8 @@
 
 			</div>
 			<div class="large-10 mobile-8 columns">
-				<h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4>
+				{{-- <h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4> --}}
+				<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
 				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %>  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([fecha_evento, hora_inicio].join(' ')).format("dddd, D [de] MMMM [de] YYYY, h:mm a") %></small></p>
 			</div>
 		<% } %>
@@ -1852,7 +1853,7 @@
 
 		<div class="mobile-12 columns">
 			<ul id="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="f-dropdown" data-dropdown-content>
-				<div class="panel">
+				<div class="panel" id="panel-options-<%- id_mentoria %>">
 					<% if( emprendedor && (estado == window._tp.getState['pending_accept'] || estado != window._tp.getState['closed']) || mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) ) { %>
 						<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
@@ -1875,6 +1876,25 @@
 		</div>
 	</div>
 	<br>
+	</script>
+
+	<script type="text/template" id="options-session-list-item">
+		<% if( emprendedor && (estado == window._tp.getState['pending_accept'] || estado != window._tp.getState['closed']) || mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) ) { %>
+			<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
+
+		<% if ((mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed'])) ) { %>
+			<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+		<% }%>
+
+		<% if ((mentor && (estado == window._tp.getState['pending_accept'] || estado == window._tp.getState['closed']) || emprendedor && estado == window._tp.getState['closed'])  ) { %>
+			<li><a href="#" class="modify__Session no-decoration" data-finished="<%- true %>"  data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Ver Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
+
+
+		<% if(estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) { %>
+			<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
 	</script>
 
 	<script type="text/template" id="mentoring-session-calendar-list-item">
