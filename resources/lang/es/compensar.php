@@ -36,7 +36,7 @@ return [
 		]
 	],
 	'mentoring' => [
-		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 10 días hábiles.',
+		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 5 días hábiles.',
 		'processFinisihed' => 'Tu Mentor :requesting ha finalizado una sesión de mentoria, ingresa para aceptar lo realizado.',
 		'processAccept' => 'El emprendedor :requesting ha aceptado lo realizado en la mentoría.',
 		'emails' => [

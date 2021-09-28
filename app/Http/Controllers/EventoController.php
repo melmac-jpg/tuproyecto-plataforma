@@ -181,7 +181,7 @@ class EventoController extends Controller {
 	 * @return Response
 	 */
 	public function show(Request $request, $id)
-	{dd('en show');
+	{
         // Filters
 		switch ($request->has('type')) {
 			case 'encrypt':
