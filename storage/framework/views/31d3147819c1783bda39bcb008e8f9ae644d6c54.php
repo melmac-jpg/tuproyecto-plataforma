@@ -865,7 +865,7 @@
 	<script type="text/template" id="create-request-mentoring-tpl">
 		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ); ?>
 
-			<div class="row">
+			<div class="row 1">
 				<div class="small-12 columns input-field">
 					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento" readonly>
 						<option value="<?php echo e(App\TipoEvento::getTypeEvent('mentoring')); ?>"  selected> Sesión de mentoría</option>
@@ -927,13 +927,11 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-				<div class="small-12 medium-3 medium-offset-6 columns">
-					<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
-				</div>
-				<% } %>
+				
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					
+					
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Crear" type="submit">
 				</div>
 			</div>
 		<?php echo Form::close(); ?>
