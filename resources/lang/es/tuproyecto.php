@@ -275,7 +275,8 @@ return [
 			],
 			'mail' => [
 				'subject' => 'Vendiste :product',
-				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!'
+				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!',
+				'infoPurchase' => 'Información de Compra'
 			]
 		],
 
