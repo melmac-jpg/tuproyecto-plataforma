@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 20 de agosto de 2021</h5>
+                            <h5>jueves, 7 de octubre de 2021</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 27 de agosto de 2021</h5>
+                            <h5>viernes, 15 de octubre de 2021</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                        <h5>jueves, 2 de septiembre de 2021</h5>
+                        <h5>viernes, 22 de octubre de 2021</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,48 +52,12 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-                            <h5>viernes, 10 de septiembre de 2021</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <h5>jueves, 28 de octubre de 2021</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
 					</ul>
                 </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-							<h5>jueves, 16 de septiembre de 2021</h5>
-							<p class="talk-time">9:00 am a 10:30 am</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-                            <h5>viernes, 24 de septiembre de 2021</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>
-                <li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
-							<h5>martes, 28 de septiembre de 2021</h5>
-							<p class="talk-time">3:30 pm a 05:00 pm</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
-                </li>                
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
