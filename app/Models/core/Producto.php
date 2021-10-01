@@ -39,7 +39,7 @@ class Producto extends BaseModel {
             'nombre_producto' => 'required|max:80',
             'resumen_producto' => 'required|string|words:1,200'
            );
-           
+
         $messages = [
         	'precio_producto.required' => Lang::get('marketplace.publication.required', ['attribute' => 'precio']),
         	'precio_producto.min' => Lang::get('marketplace.publication.required', ['attribute' => 'precio'])
@@ -327,7 +327,7 @@ class Producto extends BaseModel {
 	* Product list all
 	*/
 	public static function productsByUser()
-	{		
+	{
 		$query = Producto::query();
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
@@ -357,8 +357,8 @@ class Producto extends BaseModel {
 	{
 		$query = Producto::query();
 		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario', 'usuario.movil_usuario',
-			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 
-			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"), 
+			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"),
+			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"),
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto','producto_sin_precio',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw(sprintf('%s %s', Producto::$raw_product_modality, 'as modalidad_texto')),
 			// Favorite
@@ -424,8 +424,8 @@ class Producto extends BaseModel {
 		return $query->first();
 	}
 
-    
-       
+
+
 	/**
 	 * Build Producto.
 	*/
@@ -519,7 +519,7 @@ class Producto extends BaseModel {
 		}
 		return $newurl;
     }
-    
+
     public static function getActivityServicesArray($product)
     {
         $query = ActividadServicio::query();
