@@ -224,6 +224,7 @@ class Producto extends BaseModel {
 
 		// Filters
 		if(Input::has('provider')) {
+
             $query->where("usuario.codigo_usuario", '=', Input::get('provider'));
         }
 
@@ -239,8 +240,14 @@ class Producto extends BaseModel {
 			$query->where('producto.modalidad_prestacion_servicio', Input::get('modality'));
 		}
 
-		if(Input::has('price_min')){
-			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
+		if(Input::has('price_max')){
+
+			if ( Input::has( 'price_min' ) ) {
+				$priceMin = Input::get( 'price_min' );
+			}else {
+				$priceMin = 0;
+			}
+			$query->whereBetween('precio_producto',[ $priceMin, Input::get('price_max')]);
 		}
 
 		if(Input::has('category')){
