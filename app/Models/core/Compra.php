@@ -460,7 +460,7 @@ class Compra extends Model
 
 	// Mail notification Purchaser
 
-		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
+		$data['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
 		$data['_template'] = 'emails.purchase.notificationPurchaser';
         $data['_name_user_action'] = $seller->nombre_usuario;
         $data['_url_user_action'] = $purchaser->getProfileUrl();
