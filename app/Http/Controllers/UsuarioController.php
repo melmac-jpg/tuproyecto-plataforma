@@ -74,16 +74,17 @@ class UsuarioController extends Controller {
 		if ($user->isValid($data)) {
 			// Advanced data validation
 			$validator = Validator::make(Input::all(), [
-				'password' => 'required|min:4|confirmed'
+				'password' => 'required|min:4|confirmed',
 			]);
 
             if($validator->fails()) {
-        		return redirect()->route('register')->withErrors($validator->errors())->withInput();
+				return redirect()->route('register')->withErrors($validator->errors())->withInput();
 			}
 
 			DB::beginTransaction();
 			try{
 				$user = Usuario::store($data);
+				// dd($user);
 				if(gettype($user) != "object") {
 					throw new \Exception("Error creando usuario");
 				} elseif ($user->exist) {

@@ -465,9 +465,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$query->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
 				->whereRaw("trim(lower(correo_electronico)) != ''")
-				->whereNotNull('correo_electronico')
-				->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion);
-
+				->whereNotNull('correo_electronico');
+				// ->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion);
+			// dd('usuario ', $query->get());
 			return $query->first();
 		}
 
@@ -517,8 +517,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// Valid lower mails
 			$userData = Usuario::getUserMail($data['correo_electronico']);
 			$userInstitution = null;
-			if ($userData instanceof Usuario) { $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $userData->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first(); }
 
+			if ($userData instanceof Usuario) { $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $userData->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first(); }
 			if(!$userInstitution instanceof UsuarioInstitucion && $userData instanceof Usuario) {
 				$userInstitution = new UsuarioInstitucion();
 				$userInstitution->codigo_usuario = $userData->codigo_usuario;
@@ -921,7 +921,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$query->distinct();
 		$query->orderby('text', 'asc');
 
-		return $query->take(20)->get();
+		// return $query->take(20)->get();
+		return $query->get();
 	}
 
 	/**
