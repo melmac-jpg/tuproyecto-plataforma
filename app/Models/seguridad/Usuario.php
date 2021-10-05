@@ -921,7 +921,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$query->distinct();
 		$query->orderby('text', 'asc');
 
-		return $query->take(20)->get();
+		// return $query->take(20)->get();
+		return $query->get();
 	}
 
 	/**
