@@ -4455,6 +4455,7 @@ app || (app = {});
 		*/
 		initialize: function(attrs, opts){
 			//
+            console.log('modelo de project')
 		},
 
 		/**
@@ -4589,7 +4590,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(attrs, opts){
-
         }
     });
 
@@ -18912,17 +18912,6 @@ app || (app = {});
             this.listenTo( this.mentoringTagsList, 'remove', this.responseItemDelete );
         },
 
-        render2: function () {
-            console.log('PROBANDO')
-
-
-            // var attributes = this.model.toJSON();
-            //  this.$el.html( this.templateSessionList(attributes) );
-
-            // this.referenceView();
-
-        },
-
        /*
         * Render View Element
         */
@@ -19376,7 +19365,7 @@ app || (app = {});
             this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
-
+            //to refresh view
             app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true, replace: true} );
 
 
@@ -21910,7 +21899,7 @@ app || (app = {});
 		* render info description
 		*/
 		renderInfoDescription: function (model, value, opts) {
-			console.log('Modeloo', this.model.get('descripcion_entidad'));
+			// console.log('Modeloo', this.model.get('descripcion_entidad'));
 			this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
 			this.ready();
 		},
@@ -27047,7 +27036,7 @@ app || (app = {});
 		*/
 		render: function() {
 			var attributes = this.model.toJSON();
-
+            console.log('atributos ',attributes)
 
             this.$el.html( this.templateTop() );
             this.$el.append( this.template(attributes) );
@@ -27325,8 +27314,9 @@ app || (app = {});
 					'program': this.model.get('url_convocatoria')
 				}
 			});
-
-			if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
+console.log(window._tp.typeProgram.internal)
+console.log(this.model.get('tipo_convocatoria'))
+			// if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
 				// likes
 				this.likeLinkView = new window.app.LikeView({
 					el: this.$likeLink,
@@ -27336,7 +27326,7 @@ app || (app = {});
                     }
 				});
 				this.likeLinkView.$countLikes = this.$countLikes;
-			}
+			// }
 		},
 		onBack: function(e){
 		    e.preventDefault();

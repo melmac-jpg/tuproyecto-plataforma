@@ -16,6 +16,7 @@ app || (app = {});
         templateAttachedMentoring: _.template( ($('#attached-mentoring-tpl').html() || '') ),
         templateDiscusionMentoring: _.template( ($('#discusion-mentoring-tpl').html() || '') ),
         templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
+        templateButtonAcceptSession: _.template( ($('#buttonAcceptMentoring-tpl').html() || '') ),
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
         templateTaskItem: _.template( ($('#mentoring-task-session-item-tpl').html() || '') ),
@@ -489,6 +490,7 @@ app || (app = {});
 
             }
 
+            this.$('#buttonAcceptMentoring').html(this.templateButtonAcceptSession(attributes));
             this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
             this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
 
@@ -657,6 +659,7 @@ app || (app = {});
         onBackSession: function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            this.$('#buttonAcceptMentoring').html("");
             this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
             this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
@@ -829,122 +832,6 @@ app || (app = {});
 
             window.Misc.showAlertBox( _this.configAlert );
         });
-
-        // -----------------------------------
-        // var codeKey = e.keyCode || e.which;
-        // var _this = this;
-        //     if( e.type == 'keypress' ){
-        //         if( codeKey !== 13 )
-        //             return;
-        //     }else{
-        //         e.preventDefault();
-        //         e.stopImmediatePropagation();
-        //     }
-
-
-        // var $fieldDescriptionMentoring =  this.$('.body-session-content').find('#mentoring-description');
-        // var fieldDescriptionMentoring = $fieldDescriptionMentoring.val() || '',
-        // fieldDescriptionMentoring = fieldDescriptionMentoring.trim();
-
-        // if( fieldDescriptionMentoring.length ){
-
-        //     app.MentoringDescriptionModel = Backbone.Model.extend({
-
-        //         urlRoot: function () {
-        //             return window.Misc.urlFull( Route.route('mentoria.sesiones.descripcion') );
-        //         },
-        //         // idAttribute: 'codigo_mentoria',
-        //         defaults: {
-        //             'codigo_mentoria': 0,
-        //             'description': '',
-        //             'mentor': false,
-        //             'item': 0
-        //         },
-
-        //         /**
-        //         * Constructor Method
-        //         * @param Object attrs, model attributes
-        //         * @param Object opts, model Options
-        //         */
-        //         initialize: function(attrs, opts){
-        //             //Init attributes
-        //             console.log('en model description')
-        //         },
-
-        //         /**
-        //         * validate attributes model in the change
-        //         * @param Object. modified attributes model
-        //         */
-        //         validate: function (attrs) {
-
-        //         }
-        //     });
-
-
-
-
-
-
-        //     var descriptionModel = new app.MentoringDescriptionModel({
-        //         description: fieldDescriptionMentoring,
-        //         codigo_mentoria: this.mentoringSessionModel.get('codigo_mentoria')
-        //     });
-
-        //     window.Misc.setSpinner( this.$el );
-
-        //     descriptionModel.save({
-        //         data: {
-        //             '_token': $('meta[name="csrf-token"]').attr('content')}
-        //     },{success: function(model, resp) {
-
-        //         window.Misc.removeSpinner({
-        //             'wrap': _this.$el,
-        //             'direct': false
-        //         });
-
-
-        //         this.descriptionModel.set(this.descriptionModel.toJSON());
-
-        //         var text = resp.success ? resp.message : resp.errors,
-        //                         type = resp.success ? 'success' : 'alert';
-
-        //                     if( _.isObject(resp.errors) ){
-
-        //                         var listError = '<ul>';
-
-        //                         $.each(resp.errors, function(field, item) {
-        //                             listError += '<li>'+ item[0] +'</li>';
-        //                         });
-        //                         listError += '</ul>';
-
-        //                         text = listError;
-        //                     }
-
-        //                     var config = {
-        //                         'text': text,
-        //                         'type': type
-        //                     };
-        //                     _.extend( _this.configAlert, config );
-
-        //         if( resp.success ){
-
-        //             this.descriptionModel.add(model);
-        //             $fieldDescriptionMentoring.val('');
-
-        //         }else{
-        //             window.Misc.showAlertBox( _this.configAlert );
-        //         }
-
-
-
-
-        //     }});
-
-
-        // }
-
-
-
     },
 
     /**
