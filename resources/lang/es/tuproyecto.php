@@ -149,7 +149,7 @@ return [
 	// Mentorias
 	'mentoring' => [
 		'subjectAcceptMentoring' => 'Asignación Mentoría :institution',
-		'subjectAcceptMentoringEntrepreneur' => 'El emprendedor ha aceptado lo realizado en una sesión de mentoría',
+		'subjectAcceptMentoringEntrepreneur' => 'El emprendedor  :nameEntrepreneur ha aceptado lo realizado en una sesión de mentoría',
 		'subjectFinishedMentoring' => 'El mentor :nameMentor ha finalizado una sesión de mentoría',
 		'subjectEvaluateMentor' => 'Evalua a tu mentor',
 		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
