@@ -408,7 +408,7 @@ class MentoriaSessionesController extends Controller
                 $data = [];
                 $data['_template'] = 'emails.mentoring.acceptmentoring';
                 $data['_inst'] = RegistroSesion::getInstitution();
-                $data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
+                $data['_subject'] = transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
                 $data['_to'] = $advice->correo_mentor;
                 $data['_to_name'] = ucwords(strtolower($advice->short_name_mentor));
                 $data['_url_action'] = route('mentoria.mentores.procesos.index');
