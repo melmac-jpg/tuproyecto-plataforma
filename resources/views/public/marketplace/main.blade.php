@@ -1486,19 +1486,20 @@
 												<li>
 													<div class="item-wrap-list radius">
 														<div class="row collapse col-equal-height">
-															<div class="mobile-5 medium-4 columns">
+															<div class="small-5 medium-4 columns">
 																<div class="top-item-list no-border">
 																	<div class="item-thumb">
 																		<img src="<%= imagen_producto %>" alt="<%- nombre_producto %>">
 																	</div>
 																</div>
 															</div>
-															<div class="mobile-7 medium-8 columns">
+															<div class="small-7 medium-8 columns">
 																<div class="content-item-list text-left">
+
 																	<h5 class="title-product-purchase sky-blue-text"><%- nombre_producto %></h5>
 																	<p class="desc-product-purchase text-md lighter-text dark-text ellipsis"><%- resumen_producto %></p>
 
-																	<div class="bottom-item-list no-border">
+																	<div class="no-border">
 																		<ul class="no-bullet options-bottom-item">
 																			<% if(manejo_unidades) { %>
 																				<li>
