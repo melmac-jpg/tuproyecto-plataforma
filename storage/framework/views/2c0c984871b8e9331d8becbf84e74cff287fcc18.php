@@ -72,7 +72,7 @@
 
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
                                                         </span>
-                                                    <?php else: ?>    
+                                                    <?php else: ?>
                                                         <span class="text-xlg dark-text heavy-text">
                                                             $<?php echo e(number_format($purchase->valor_total_compra,2,',','.')); ?>
 

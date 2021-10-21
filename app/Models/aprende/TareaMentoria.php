@@ -26,10 +26,14 @@ class TareaMentoria extends Model {
     {
         $rules = array(
             'codigo_mentoria' => 'required',
-            'descripcion_tarea_mentoria' => 'required|string|words:1,200'
+            'descripcion_tarea_mentoria' => 'required|max:1200|string'
         );
 
-     	$validator = Validator::make($data, $rules);
+		$messages = [
+			'descripcion_tarea_mentoria.max' => 'Se ha excedido la cantidad de palabras para el campo <b>Acuerdos/Plan de acción</b> Máximo :max  caracteres',
+		];
+
+     	$validator = Validator::make($data, $rules, $messages);
         if ($validator->passes()) {
      		return true;
         }
