@@ -131,7 +131,7 @@
 								</li>
 								@endif
                                 <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos ({{ Auth::user()->productosFavoritos() }})</a>
                                 </li>
                                 @if(Auth::user()->hasRole(['seller', 'super-admin']))
                                     <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
