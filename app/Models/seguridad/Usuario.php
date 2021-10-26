@@ -950,9 +950,10 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$countFavorites = Producto::select()
 							->join('core.wishlist_producto', function ($join){
 								$join->on('producto.codigo_producto', '=', 'wishlist_producto.codigo_producto')
-								->where('producto.codigo_usuario', '=', Auth::user()->codigo_usuario )
 								->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario )
-								->where('wishlist_producto.codigo_estado', '=', Estado::getState('active') );
+								->where('producto.codigo_estado', '=', Estado::getState('active') )
+								->where('wishlist_producto.codigo_estado', '=', Estado::getState('active') )
+								->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution() );
 							});
 		return $countFavorites->count();
 
