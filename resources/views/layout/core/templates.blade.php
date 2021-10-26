@@ -106,7 +106,7 @@
 	<div class="post-user-data-box">
 		<div class="row">
 			<div class="small-12 columns">
-				<ul class="post-user-card">
+				<ul class="post-user-card ss">
 					<li>
 						<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">

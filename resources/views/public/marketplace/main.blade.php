@@ -135,7 +135,7 @@
                                 </li>
                                 @if(Auth::user()->hasRole(['seller', 'super-admin']))
                                     <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->productos()  }})</a>
                                     </li>
                                     <li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
@@ -184,7 +184,7 @@
                                 </li>
                                 @if(Auth::user()->hasRole(['seller', 'super-admin']))
                                     <li class="<%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->productos() }})</a>
                                     </li>
                                     <li class="<%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>

@@ -936,6 +936,15 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         return $return;
    	}
 
+   	public function productos()
+    {
+		$countProducts = App\Producto::select()
+				->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->get();
+		return $countProducts->count();
+
+   	}
    	public function persona()
     {
         return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
