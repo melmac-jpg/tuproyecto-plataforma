@@ -35,29 +35,29 @@
 				<div class="row">
 					<div class="mobile-11 small-10 mobile-centered columns">
 						<h5 class="thin-header dark-text title-info text-center"><?php echo e(transtp('marketplace.purchase.seller')); ?></h5>
-						<ul class="tablet-block-grid-2 medium-block-grid-4 list-seller-info">
+						<ul class="list-seller-info mobile-block-grid-1 small-block-grid-1 medium-block-grid-2 large-block-grid-3 justify">
 							<li>
 								<div class="item-info text-center">
 									<div><i class="mdi mdi-account mdi-24 gray-base"></i></div>
-									<div><span class="dark-text text-md"><?php echo e($seller->nombre_usuario); ?></span></div>
+									<div><span class="dark-text text-sm"><?php echo e($seller->nombre_usuario); ?></span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
 									<div><i class="mdi mdi-phone mdi-24 gray-base"></i></div>
-									<div><span class="dark-text text-md"><?php echo e($seller->telefono_usuario); ?></span></div>
+									<div><span class="dark-text text-sm"><?php echo e($seller->telefono_usuario ? $seller->telefono_usuario : 'Sin teléfono registrado'); ?></span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
 									<div><i class="mdi mdi-cellphone mdi-24 gray-base"></i></div>
-									<div><span class="dark-text text-md"><?php echo e($seller->movil_usuario); ?></span></div>
+									<div><span class="dark-text text-sm"><?php echo e($seller->movil_usuario); ?></span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
 									<div><i class="mdi mdi-email mdi-24 gray-base"></i></div>
-									<div><span class="dark-text text-md"><?php echo e($seller->correo_electronico); ?></span></div>
+									<div><span class="dark-text text-sm"><?php echo e($seller->correo_electronico); ?></span></div>
 								</div>
 							</li>
 						</ul>

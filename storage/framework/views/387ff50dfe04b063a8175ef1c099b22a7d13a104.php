@@ -131,11 +131,11 @@
 								</li>
 								<?php endif; ?>
                                 <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos (<?php echo e(Auth::user()->institucion->contador_favoritos); ?>)</a>
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos (<?php echo e(Auth::user()->productosFavoritos()); ?>)</a>
                                 </li>
                                 <?php if(Auth::user()->hasRole(['seller', 'super-admin'])): ?>
                                     <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->institucion->contador_productos); ?>)</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->productos()); ?>)</a>
                                     </li>
                                     <li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
@@ -184,7 +184,7 @@
                                 </li>
                                 <?php if(Auth::user()->hasRole(['seller', 'super-admin'])): ?>
                                     <li class="<%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->institucion->contador_productos); ?>)</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->productos()); ?>)</a>
                                     </li>
                                     <li class="<%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>

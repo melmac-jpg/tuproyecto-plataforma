@@ -19,7 +19,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 use App\Models;
-use App\RolUsuario;
+use App\RolUsuario, App\Producto, App\Estado;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -936,6 +936,28 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         return $return;
    	}
 
+   	public function productos()
+    {
+		$countProducts = App\Producto::select()
+				->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->get();
+		return $countProducts->count();
+
+   	}
+   	public function productosFavoritos()
+    {
+		$countFavorites = Producto::select()
+							->join('core.wishlist_producto', function ($join){
+								$join->on('producto.codigo_producto', '=', 'wishlist_producto.codigo_producto')
+								->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario )
+								->where('producto.codigo_estado', '!=', Estado::getState('removed') )
+								->where('wishlist_producto.codigo_estado', '=', Estado::getState('active') )
+								->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution() );
+							});
+		return $countFavorites->count();
+
+   	}
    	public function persona()
     {
         return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
