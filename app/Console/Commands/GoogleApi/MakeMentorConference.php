@@ -156,8 +156,23 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$this->info(sprintf('Conference created: %s', $url_conference ));
 			Log::info(sprintf('Conference created: %s',$url_conference));
 
+			//contact email
+			switch ( RegistroSesion::getInstitution() ) {
+				case 30: //compensar
+					$contactEmail = 'emprendimiento@compensar.com';
+					break;
+				case 60: //atrévete mipyme
+					$contactEmail = 'emprendimiento@ventures.com.co';
+					break;
+
+				default:
+					$contactEmail = ' ';
+					break;
+			}
+
 			// User Mail Notification
 			$data = [];
+			$data['_contactEmail'] = $contactEmail;
 			$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
 			$data['_template'] = 'emails.mentoring.confirm';
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;

@@ -17,7 +17,7 @@
 		{{{$_lugar_evento}}}
 		<br>
 		<br>
-			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com']) }}}
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => $_contactEmail]) }}}
 		<br>
 	</p>
 	{{-- @if(isset($_url) && !empty($_url))
