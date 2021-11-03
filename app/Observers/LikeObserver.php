@@ -23,6 +23,7 @@ class LikeObserver
 
 			// Get source like
 			$objResource = Like::getResourceLike($model->id_recurso, $model->codigo_recurso_modulo);
+			
 			if(is_null($objResource->resource)) {
 				throw new \Exception("Error recuperando Recurso ($model->id_recurso) Modulo ($model->codigo_recurso_modulo)");
 			}
