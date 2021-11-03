@@ -1461,6 +1461,9 @@
 								</div>
 								<div class="panel-body">
 									<div class="row">
+										<div class="columns" id="buttonAcceptMentoring"></div>
+									</div>
+									<div class="row">
 										<div class="large-11 columns">
 												<% if (mentor) { %>
 													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
@@ -1589,9 +1592,9 @@
 			<% } %>
 		</div>
 		<br>
-		<% if(emprendedor && estado_session === window._tp.getState['pending_accept']) { %>
+		{{--  <% if(emprendedor && estado_session === window._tp.getState['pending_accept']) { %>
 			<a href="#" id="button-accept-mentoring" class="button xtiny sky-blue btn-shadow btn-lowerc radius" data-mentoring="<%- mentoring %>" title="Acepto">Acepto lo realizado en la mentoría</a>
-		<% } %>
+		<% } %>  --}}
 	</script>
 
 	<script type="text/template" id="attached-mentoring-tpl">
@@ -1677,6 +1680,12 @@
 				</div>
 			<% } %>
 		</div>
+	</script>
+
+	<script type="text/template" id="buttonAcceptMentoring-tpl">
+		<% if(emprendedor && estado === window._tp.getState['pending_accept']) { %>
+			<a href="#" id="button-accept-mentoring" class="button xtiny sky-blue btn-shadow btn-lowerc radius" data-mentoring="<%- codigo_mentoria %>" title="Acepto">Acepto lo realizado en la mentoría</a>
+		<% } %>
 	</script>
 
 	<script type="text/template" id="mentoring-confirm-close-tpl">

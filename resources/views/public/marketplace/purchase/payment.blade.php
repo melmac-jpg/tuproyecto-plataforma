@@ -69,7 +69,7 @@
                                                             ${{ number_format($purchase->descuento,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>
                                                         </span>
-                                                    @else    
+                                                    @else
                                                         <span class="text-xlg dark-text heavy-text">
                                                             ${{ number_format($purchase->valor_total_compra,2,',','.') }}
                                                             <em class="gray-light-text text-xlg normal-text">iva incluido.</em>

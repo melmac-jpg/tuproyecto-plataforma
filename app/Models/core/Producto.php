@@ -144,8 +144,8 @@ class Producto extends BaseModel {
 
         $query->join('core.categoria_producto_insti', function($join) {
             $join->on('producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti')
-                ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
+                ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution());
+                // ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
         });
         $query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
 
