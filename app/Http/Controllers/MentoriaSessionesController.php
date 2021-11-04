@@ -418,6 +418,8 @@ class MentoriaSessionesController extends Controller
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
                     ->update([ 'codigo_estado' => Estado::getState('pending_accept_session')]);
 
+
+
                 // Send notification
                 $data = [];
                 $data['_template'] = 'emails.mentoring.finishementoring';

@@ -131,11 +131,11 @@
 								</li>
 								<?php endif; ?>
                                 <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos (<?php echo e(Auth::user()->institucion->contador_favoritos); ?>)</a>
+                                    <a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Favoritos (<?php echo e(Auth::user()->productosFavoritos()); ?>)</a>
                                 </li>
                                 <?php if(Auth::user()->hasRole(['seller', 'super-admin'])): ?>
                                     <li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->institucion->contador_productos); ?>)</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->productos()); ?>)</a>
                                     </li>
                                     <li class="tab-title <%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
@@ -184,7 +184,7 @@
                                 </li>
                                 <?php if(Auth::user()->hasRole(['seller', 'super-admin'])): ?>
                                     <li class="<%- tab == 'myProducts' ? 'active' : '' %>">
-                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->institucion->contador_productos); ?>)</a>
+                                        <a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="<?php echo e(transtp('marketplace.products')); ?>" aria-controls="catalogo-marketplace"><?php echo e(transtp('marketplace.products')); ?> (<?php echo e(Auth::user()->productos()); ?>)</a>
                                     </li>
                                     <li class="<%- tab == 'myPromotions' ? 'active' : '' %>">
                                         <a href="<%- Route.route('marketplace.ventas.promocion.index')%>" title="Mis Promociones" aria-controls="catalogo-marketplace">Promociones</a>
@@ -1489,19 +1489,20 @@
 												<li>
 													<div class="item-wrap-list radius">
 														<div class="row collapse col-equal-height">
-															<div class="mobile-5 medium-4 columns">
+															<div class="small-5 medium-4 columns">
 																<div class="top-item-list no-border">
 																	<div class="item-thumb">
 																		<img src="<%= imagen_producto %>" alt="<%- nombre_producto %>">
 																	</div>
 																</div>
 															</div>
-															<div class="mobile-7 medium-8 columns">
+															<div class="small-7 medium-8 columns">
 																<div class="content-item-list text-left">
+
 																	<h5 class="title-product-purchase sky-blue-text"><%- nombre_producto %></h5>
 																	<p class="desc-product-purchase text-md lighter-text dark-text ellipsis"><%- resumen_producto %></p>
 
-																	<div class="bottom-item-list no-border">
+																	<div class="no-border">
 																		<ul class="no-bullet options-bottom-item">
 																			<% if(manejo_unidades) { %>
 																				<li>
