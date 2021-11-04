@@ -247,7 +247,11 @@ class Producto extends BaseModel {
 			}else {
 				$priceMin = 0;
 			}
+
 			$query->whereBetween('precio_producto',[ $priceMin, Input::get('price_max')]);
+
+		}elseif ( Input::has('price_min') ) {
+			$query->where( 'precio_producto', '>=', Input::get('price_min') );
 		}
 
 		if(Input::has('category')){
