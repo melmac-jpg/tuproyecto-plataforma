@@ -2,7 +2,7 @@
 	<p style="text-align:center">
 		<!-- Cordialmente te informamos que tu solicitud realizada al mentor <?php echo e($_requesting); ?> ha sido aceptada para iniciar el proceso de acompañamiento. -->
 
-		<?php echo e(transtp('mentoring.processFinisihed', ['requesting' => $_requesting])); ?>
+		<?php echo e(transtp('mentoring.processFinisihed', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring])); ?>
 
 	</p>
 
