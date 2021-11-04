@@ -1466,13 +1466,13 @@
 									<div class="row">
 										<div class="large-11 columns">
 												<% if (mentor) { %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
 												<% } else { %>
 													<% if(estado === window._tp.getState['active']) { %>
 														{{-- <p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p> --}}
 														<p class="text-md gray-base-text">Mentoría en proceso</p>
 													<% } %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 												<% } %>
 										</div>
 									</div>
@@ -1484,12 +1484,12 @@
 											</div>
 											<div class="large-11 columns">
 													<% if (mentor) { %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
 													<% } else { %>
 														<% if(estado === window._tp.getState['active']) { %>
 															<p class="text-md gray-base-text">Mentoría en proceso</p>
 														<% } %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 													<% } %>
 											</div>
 										</div>
@@ -1712,7 +1712,7 @@
 			</div>
 			<div class="large-11 columns">
 				<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
-				<a class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+				<a class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 			</div>
 		</div>
 		<br>
