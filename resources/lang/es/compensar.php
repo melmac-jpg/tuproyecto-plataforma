@@ -37,8 +37,8 @@ return [
 	],
 	'mentoring' => [
 		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 5 días hábiles.',
-		'processFinisihed' => 'Tu Mentor :requesting ha finalizado una sesión de mentoria, ingresa para aceptar lo realizado.',
-		'processAccept' => 'El emprendedor :requesting ha aceptado lo realizado en la mentoría.',
+		'processFinisihed' => 'Tu Mentor :requesting ha finalizado la sesión de mentoria :tituloMentoria, ingresa al siguiente link para validar y aceptar lo realizado.',
+		'processAccept' => 'El emprendedor :requesting aceptó lo realizado en la sesión :tituloMentoria.',
 		'emails' => [
 			'discution' => ':owner_mail ha realizado un comentario relacionado con tu proceso de acompañamiento en la ruta de emprendimiento.'
 		]

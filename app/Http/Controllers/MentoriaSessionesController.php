@@ -391,6 +391,10 @@ class MentoriaSessionesController extends Controller
             abort(404);
         }
 
+    
+        $codigoEvento = Mentoria::select('codigo_evento')->find($codigo_mentoria);
+        $tituloMentoria = Evento::select('nombre_evento')->find($codigoEvento->codigo_evento);
+
         try {
             DB::beginTransaction();
 
@@ -413,6 +417,7 @@ class MentoriaSessionesController extends Controller
                 $data['_to_name'] = ucwords(strtolower($advice->short_name_mentor));
                 $data['_url_action'] = route('mentoria.mentores.procesos.index');
                 $data['_requesting'] = ucwords(strtolower($advice->short_name_emprendedor));
+                $data['_title_mentoring'] = ucwords(strtolower($tituloMentoria->nombre_evento));
                 SendEmail::notification($data);
             } else {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
@@ -427,6 +432,7 @@ class MentoriaSessionesController extends Controller
                 $data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
                 $data['_url_action'] = route('mentoria.mentores.procesos.index');
                 $data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
+                $data['_title_mentoring'] = ucwords(strtolower($tituloMentoria->nombre_evento));
                 SendEmail::notification($data);
             }
 
