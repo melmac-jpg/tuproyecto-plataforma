@@ -188,6 +188,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 
 			// Mentor Mail Notification
+			$data['_contactEmail'] = $contactEmail;
 			$data['_subject'] = Lang::get('mentoring.mail.mentorconfirm.subject',['user' => $mentoring->usuario->nombre_usuario]);
 			$data['_template'] = 'emails.mentoring.mentorconfirm';
 			$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
