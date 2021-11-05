@@ -70,12 +70,12 @@
 							</div>
 						</li>
 						<li>
-							<div class="row">
+							<!--<div class="row">
 								<div class="small-12 columns range-field">
 									<label>Rango: <span class="dark-text">Precios</span></label>
 									<div class="range-price" data-inputrange="precio_minimo,precio_maximo"></div>
 								</div>
-							</div>
+							</div>-->
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="price_min" id="precio_minimo" class="currency-mask-cop">
