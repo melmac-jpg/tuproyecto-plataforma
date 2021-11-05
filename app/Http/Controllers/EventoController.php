@@ -56,10 +56,9 @@ class EventoController extends Controller {
 	 */
 	public function store(Request $request)
 	{
-		// dd('en store', $request);
+		//dd('en store', $request->codigo_tipo_evento);
 		if ($request->ajax()) {
 			$data = $request->all();
-
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
 				$message = "EL tipo de evento no es válido";

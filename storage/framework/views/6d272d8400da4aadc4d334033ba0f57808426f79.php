@@ -1,9 +1,9 @@
 <?php $__env->startSection('content'); ?>
 	<p style="text-align:center">
-		<!-- Cordialmente te informamos que tu solicitud realizada al mentor <?php echo e($_requesting); ?> ha sido aceptada para iniciar el proceso de acompañamiento. -->
 
-		<?php echo e(transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring])); ?>
-
+		<!-- <?php echo e(transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring])); ?> -->
+		El emprendedor <b><?php echo e($_requesting); ?></b> aceptó lo realizado en la sesión <b><?php echo e($_title_mentoring); ?></b> .
+		
 	</p>
 
 	<?php echo $__env->make('emails.calltoaction', ['label' => 'Ir a procesos de mentoria', 'action' => $_url_action, 'color' => $_inst_color], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>

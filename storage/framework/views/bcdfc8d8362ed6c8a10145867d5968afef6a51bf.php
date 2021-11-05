@@ -23,7 +23,7 @@
 
 		<br>
 		<br>
-			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => 'mcarriong@compensar.com'])); ?>
+			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => $_contactEmail])); ?>
 
 		<br>
 	</p>
