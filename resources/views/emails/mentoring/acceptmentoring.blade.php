@@ -1,9 +1,10 @@
 @extends('emails.layout')
 @section('content')
 	<p style="text-align:center">
-		<!-- Cordialmente te informamos que tu solicitud realizada al mentor {{ $_requesting }} ha sido aceptada para iniciar el proceso de acompañamiento. -->
 
-		{{ transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring]) }}
+		<!-- {{ transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring]) }} -->
+		El emprendedor <b>{{ $_requesting }}</b> aceptó lo realizado en la sesión <b>{{ $_title_mentoring }}</b> .
+		
 	</p>
 
 	@include('emails.calltoaction', ['label' => 'Ir a procesos de mentoria', 'action' => $_url_action, 'color' => $_inst_color])
