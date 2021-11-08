@@ -722,6 +722,9 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
+			<div>
+					<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+			</div>
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
