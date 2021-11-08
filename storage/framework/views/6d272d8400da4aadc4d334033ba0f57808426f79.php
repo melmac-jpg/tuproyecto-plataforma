@@ -2,7 +2,7 @@
 	<p style="text-align:center">
 
 		<!-- <?php echo e(transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring])); ?> -->
-		El emprendedor <b><?php echo e($_requesting); ?></b> aceptó lo realizado en la sesión <b><?php echo e($_title_mentoring); ?></b> .
+		El emprendedor <b><?php echo e($_requesting); ?></b> aceptó lo realizado en la sesión <b><?php echo e($_title_mentoring); ?></b> <b><?php echo e($_codigo_mentoria); ?></b>.
 		
 	</p>
 

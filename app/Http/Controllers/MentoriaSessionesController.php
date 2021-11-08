@@ -410,6 +410,7 @@ class MentoriaSessionesController extends Controller
 
                 // Send notification
                 $data = [];
+                $data['_codigo_mentoria'] = $codigo_mentoria;
                 $data['_template'] = 'emails.mentoring.acceptmentoring';
                 $data['_inst'] = RegistroSesion::getInstitution();
                 $data['_subject'] = transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
