@@ -3,7 +3,7 @@
 	<p style="text-align:center">
 
 		<!-- {{ transtp('mentoring.processAccept', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring]) }} -->
-		El emprendedor <b>{{ $_requesting }}</b> aceptó lo realizado en la sesión <b>{{ $_title_mentoring }}</b> <b>{{ $_codigo_mentoria }}</b>.
+		El emprendedor <b>{{ $_requesting }}</b> aceptó lo realizado en la sesión <b>{{ $_title_mentoring }}</b> Cod. <b>{{ $_codigo_mentoria }}</b>.
 		
 	</p>
 
