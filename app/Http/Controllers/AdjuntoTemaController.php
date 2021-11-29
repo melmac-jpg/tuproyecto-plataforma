@@ -119,33 +119,30 @@ class AdjuntoTemaController extends Controller {
 	   			$attachedUser->save();
 
 
-				   //validar si cursos están completos
+				//validar si cursos están completos
+				if(Auth::check()){
 
-				   $certificate = null;
-				   if(Auth::check()){
+					$isCoursesComplete = Curso::getCoursesComplete([263, 266]); // cursos 263, 264, 265, 266
 
-					   $data = Curso::getTotalCertificate();
-					   $certificate = $data['certificate'];
+					Log::info('Cursos incompletos');
 
-					   if ( $certificate ) { //cursos completos ?
-							//send email link test zarit
+					if ( isset( $isCoursesComplete ) AND $isCoursesComplete ) { //cursos completos ?
+						//send email link test zarit
+						Log::info('Enviando correo test zarit');
+						$data = [];
+						$data['_template'] = 'emails.program.propace.notification_test_propace';
+						$data['_subject'] = 'Programa de formación a cuidadores';
+						$data['comment'] = Lang::get('program.mail.body.propaceTestZaritCierre');
+						$data['_to'] = Auth::user()->correo_electronico;
+						$data['_to_name'] = ucwords(strtolower(Auth::user()->nombre_usuario));
+						// $data['_inst'] = session('institution')->codigo_institucion;
+						$data['_url_action'] = sprintf("/%s/%s/%s", 'proyecto', Auth::user()->nickname_usuario,'convocatorias');
+						SendEmail::notification($data);
 
-							$data = [];
-							$data['_template'] = 'emails.program.propace.notification_test_propace';
-							$data['_subject'] = 'Programa de formación a cuidadores';
-							// Data Template
-							$data['comment'] = Lang::get('program.mail.body.propaceTestZaritCierre');
-							$data['_to'] = Auth::user()->correo_electronico;
-							$data['_to_name'] = ucwords(strtolower(Auth::user()->nombre_usuario));
-							// $data['_inst'] = session('institution')->codigo_institucion;
-							$data['_url_action'] = sprintf("/%s/%s/%s", 'proyecto', Auth::user()->nickname_usuario,'convocatorias');
-							// $data['_attach'] = [$result['ObjectURL'] => 'Empodera.pdf'];
-							SendEmail::notification($data);
+					}
 
-					   }
-
-					   //
-				   }
+					//
+				}
 
 				   //end validacion
 
