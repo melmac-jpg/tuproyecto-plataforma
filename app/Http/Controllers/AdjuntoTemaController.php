@@ -100,7 +100,7 @@ class AdjuntoTemaController extends Controller {
         	try {
 				// Estado Adjunto Usuario
         		$attachedUser = EstadoAdjuntoUsuario::stateAttachedUser(Auth::user()->codigo_usuario, $codigo_adjunto, $codigo_tema_curso);
-    			$estado_adjunto = Estado::getState('active');
+				$estado_adjunto = Estado::getState('active');
         		if($attachedUser instanceof EstadoAdjuntoUsuario) {
         			if($attachedUser->codigo_estado == Estado::getState('active')){
                         if(empty($data['activate']))
