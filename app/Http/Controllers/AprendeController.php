@@ -201,13 +201,14 @@ class AprendeController extends Controller {
             
 			abort(404,'Survey not found');
         }
- 
+	
         $codigo_usuario = Auth::user()->codigo_usuario;
         $resource = $surveyItem->getResource($request);
         $userSurvey = null;
         if(!is_null($resource->resource) && !is_null($resource->module)) {
             // Usuario encuesta
             $userSurvey = UsuarioEncuesta::where('codigo_encuesta', $surveyItem->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->whereNotIn('codigo_estado',[ Estado::getState('inactive'), Estado::getState('removed')])->first();
+		 
         }else{
             $errmsg = "survey doesn't belongs to current module or resource";
             Log::error(sprintf('%s:%s', 'AprendeController::showCourseThemeSurvey',$errmsg));
@@ -218,8 +219,8 @@ class AprendeController extends Controller {
 			abort(404,'Survey not found');
         }
         
-        if(Auth::check() && $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete'))
-		{
+       /* if(Auth::check() && $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete'))
+		{		
             if(isset($resource->resource) && !empty($resource->resource)){
                 $codigo_adjunto = $resource->resource;
     
@@ -227,7 +228,7 @@ class AprendeController extends Controller {
                 try {
                     // Estado Adjunto Usuario
                     $attachedUser = EstadoAdjuntoUsuario::stateAttachedUser(Auth::user()->codigo_usuario, $codigo_adjunto);
-                    
+         
                     
                     if($attachedUser instanceof EstadoAdjuntoUsuario) {
                         if($attachedUser->codigo_estado == Estado::getState('inactive')){
@@ -257,7 +258,7 @@ class AprendeController extends Controller {
             
             return redirect()->route('encuesta.revision', ['encuesta' => $surveyItem->url_encuesta, 'usuario' => \TuProyecto::encryptSrcParams([$userSurvey->codigo_usuario_encuesta]) ]);
             
-        }
+        }*/
 
         if($request->has('iframe') && $request->input('iframe'))
         {
