@@ -567,7 +567,7 @@ class Convocatoria extends Model {
 			//$data['program_aplication_date'] = $program_aplication_date;
 			//$data['nombre_aplicante'] = $nombre_aplicante;
 
-			SendEmail::notification($data);
+			//SendEmail::notification($data);
 
 			// Delete Job
 			$job->delete();
