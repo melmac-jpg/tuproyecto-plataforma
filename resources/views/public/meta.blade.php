@@ -3,6 +3,7 @@
 
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
 <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, minimum-scale=1.0">
 {{-- Secure tags TuProyecto --}}
 <meta name="csrf-token" content="{{ csrf_token() }}" />
