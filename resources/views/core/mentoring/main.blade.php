@@ -273,10 +273,17 @@
 						<!-- SESIONES Y CALENDARIO-->
 
 						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="row panel">
+								<div class="large-12 columns">
+									<!-- ESPACIO PARA EL CALENDARIO -->
+									<div id="calendar-mentoring" class="calendar-mentoring"></div>
+								</div>
+							</div>
+
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
-
+								<br>
 								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
 								<table>
 									<tbody id="body-sesiones-calendario">
@@ -307,13 +314,6 @@
 									</tr> -->
 									</tbody>
 								</table>
-
-								<!-- ESPACIO PARA EL CALENDARIO -->
-								<div id="calendar-mentoring" class="calendar-mentoring"></div>
-
-								<div>
-
-								</div>
 
 							</div>
 						</section>
