@@ -437,7 +437,7 @@ class Mentoria extends Model {
 			$query->where('mentoria.codigo_estado', $state);
 		}
 
-		if( isset( $filter['date_mentoring'] ) && !empty( $filter['date_mentoring'] ) ){
+		if( isset( $filter['date_mentoring'] ) && $filter['date_mentoring'] ){
 
 			$query->where( 'mentoria.fecha_mentoria', '>=', $date = date('Y m d') );
 		}
