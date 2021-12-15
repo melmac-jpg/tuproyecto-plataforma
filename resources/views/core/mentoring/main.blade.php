@@ -134,7 +134,11 @@
 									<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2" class="transparent">agenda</a>
 								</li>
 							</ul>
+							<div>
+								<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+							</div>
 						</div>
+
 					</div>
 
 					<div class="row gray-light-alt-bg show-for-mobile-only" id="container-mentor-profile">
