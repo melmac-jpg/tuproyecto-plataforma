@@ -85,6 +85,9 @@
 						<!-- HEADER-->
 
 					<div class="row gray-light-alt-bg header-profile show-for-small-up">
+						<div style="margin-top: 18px;">
+							<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+						</div>
 						<div class="tablet-10 columns padding-1">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 							<ul class="no-bullet dark-text">
@@ -133,9 +136,6 @@
 									<a href="#panel2-2" role="tab" tabindex="0" aria-selected="false" aria-controls="panel2-2" class="transparent">agenda</a>
 								</li>
 							</ul>
-							<div>
-									<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
-							</div>
 						</div>
 
 					</div>
