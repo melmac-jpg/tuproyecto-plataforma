@@ -47,9 +47,9 @@
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="{{transtp('learn.type.conferences')}}" aria-controls="conferencias">{{transtp('learn.type.conferences')}}</a>
 							</li>
 							@if(Auth::check())
-								<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
+								<!--<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
 									<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="{{transtp('learn.type.certificates')}}" aria-controls="certificados">{{transtp('learn.type.certificates')}}</a>
-								</li>
+								</li>-->
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
 									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="{{transtp('learn.type.mycontent')}}" aria-controls="micontenido">{{transtp('learn.type.mycontent')}}</a>
 								</li>
