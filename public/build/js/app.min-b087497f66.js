@@ -12928,8 +12928,7 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-           // attributes.rol = this.parameters['rol'];
-            // console.log('Attributes Sessions', attributes);
+            // attributes.rol = this.parameters['rol'];
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -16879,7 +16878,6 @@ app || (app = {});
 
 			// Sessions Listener
 			this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
-            this.listenTo( this.mentoringSessionList, 'add', this.addAllSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
             this.listenTo( this.mentoringSessionList, 'request', this.loadSpinner );
             this.listenTo( this.mentoringSessionList, 'sync', this.responseServer );
