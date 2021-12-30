@@ -1774,7 +1774,7 @@
 						<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
 
-					<% if ((mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed'])) ) { %>
+					<% if ((can_finish_mentoring && mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed'])) ) { %>
 						<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
 					<% }%>
 

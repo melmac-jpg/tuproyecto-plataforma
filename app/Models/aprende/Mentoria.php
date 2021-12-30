@@ -429,19 +429,17 @@ class Mentoria extends Model {
 			$query->where('mentoria.codigo_asesoria', $filter['codigo_asesoria']);
 		}
 
-		//filter state
-
-		if(isset($filter['state']) && !empty($filter['state']) ){
-			$state = (int) $filter['state'];
-
+		//filter list sessions 
+			if (isset($filter['state']) && $filter['state']) {
+			$state = $filter['state'];
 			$query->where('mentoria.codigo_estado', $state);
 		}
 
-		if( isset( $filter['date_mentoring'] ) && $filter['date_mentoring'] ){
+		if (isset($filter['date_mentoring']) && $filter['date_mentoring']) {
 
 			$query->where( 'mentoria.fecha_mentoria', '>=', $date = date('Y m d') );
 		}
-
+		
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -457,7 +455,7 @@ class Mentoria extends Model {
 		$response->total_entries = $total_entries;
 		$response->items = $mentorings;
    		return $response;
-	  }
+	}
 
 	  public static function getMentor($mentor)
 	  {
@@ -578,8 +576,9 @@ class Mentoria extends Model {
 		//date event o session
 		$object->fecha_evento = $mentoring->fecha_evento;
 		$object->hora_inicio = $mentoring->hora_inicio;
-
-
+ 
+		$object->can_finish_mentoring = date("Y-m-d") >= $mentoring->fecha_evento ? true: false;
+ 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;
 		$object->identificacion_usuario = $mentoring->identificacion_usuario;

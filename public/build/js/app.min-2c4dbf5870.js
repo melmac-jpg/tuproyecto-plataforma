@@ -12928,8 +12928,8 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-           // attributes.rol = this.parameters['rol'];
-            // console.log('Attributes Sessions', attributes);
+            // attributes.rol = this.parameters['rol'];
+             console.log('Attributes Sessions', attributes);
             this.$el.html( this.template(attributes) );
 
             return this;
