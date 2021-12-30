@@ -86,6 +86,9 @@
 						<!-- HEADER-->
 
 					<div class="row gray-light-alt-bg header-profile show-for-small-up">
+						<div style="margin-top: 18px;">
+							<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+						</div>
 						<div class="tablet-10 columns padding-1">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 							<ul class="no-bullet dark-text">
@@ -135,6 +138,7 @@
 								</li>
 							</ul>
 						</div>
+
 					</div>
 
 					<div class="row gray-light-alt-bg show-for-mobile-only" id="container-mentor-profile">
@@ -273,47 +277,24 @@
 						<!-- SESIONES Y CALENDARIO-->
 
 						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="row panel">
+								<div class="large-12 columns">
+									<!-- ESPACIO PARA EL CALENDARIO -->
+									<div id="calendar-mentoring" class="calendar-mentoring"></div>
+								</div>
+							</div>
+
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
-
+								<br>
 								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
 								<table>
 									<tbody id="body-sesiones-calendario">
+										<p class="yourSessions">No hay sesiones activas o pendientes</p>
 
-									<!-- <tr>
-										<td>
-											<div class="rows">
-												<div class="large-1 columns">
-													<img src="{{ Auth::user()->imagen_usuario }}"  class="size40 rounded-img " onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
-												</div>
-												<div class="large-11 columns">
-													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-												</div>
-											</div>
-										</td>
-										<td>
-											<h5 class="text-sm gray-base-text">
-												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-													<i class="mdi mdi-lightbulb white-text"></i>
-												</span>
-												&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
-											</h5>
-										</td>
-										<td>
-											<p class="text-sm gray-base-text">Ultima actividad</p>
-											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-										</td>
-									</tr> -->
 									</tbody>
 								</table>
-
-								<!-- ESPACIO PARA EL CALENDARIO -->
-								<div id="calendar-mentoring" class="calendar-mentoring"></div>
-
-								<div>
-
-								</div>
 
 							</div>
 						</section>

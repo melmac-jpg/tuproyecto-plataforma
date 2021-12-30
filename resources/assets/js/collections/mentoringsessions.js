@@ -27,6 +27,8 @@ app || (app = {});
             totalRecords: null,
             pageSize: "limit",
             currentPage: null,
+            state: 8,
+            date_mentoring: true,
             offset: function () { return this.state.currentPage * this.state.pageSize; }
         },
 
