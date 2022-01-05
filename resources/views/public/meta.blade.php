@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 {{-- <meta http-equiv="Content-Security-Policy" content="script-src 'self' default-src 'self' style-src 'self' https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/ https://fonts.googleapis.com/ https://fonts.gstatic.com/"> --}}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src *; media-src *; script-src *">
+{{-- <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; script-src * 'unsafe-inline' 'unsafe-eval'; connect-src * 'unsafe-inline'; img-src * data: blob: 'unsafe-inline'; frame-src *; style-src * 'unsafe-inline';"> --}}
 <meta name="referrer" content="origin">
 <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, minimum-scale=1.0">
 {{-- Secure tags TuProyecto --}}
