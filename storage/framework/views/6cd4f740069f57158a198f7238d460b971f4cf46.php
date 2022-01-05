@@ -88,8 +88,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 24 de febrero de 2022</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <h5>jueves, 24 de febrero de 2022..</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm.</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
