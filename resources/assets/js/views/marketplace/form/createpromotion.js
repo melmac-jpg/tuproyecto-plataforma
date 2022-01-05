@@ -74,7 +74,6 @@ app || (app = {});
                 attributes = this.model.toJSON();
             // }
 
-			console.log(attributes);
 
 			this.$el.html( this.template(attributes) );
 
@@ -102,12 +101,15 @@ app || (app = {});
             this.$activeProduct = this.$('.choice-product');
             this.$selectProduct = this.$('#codigo_producto');
             this.$discountRateProduct = this.$('#porcentaje_descuento_promocion');
+            this.$inputPercentage = this.$('.input-percentage');
 
             if( !_.isNull(this.model.get('tipo_promocion')) ){
                 this.onValProduct(this.model.get('tipo_promocion'));
             }else{
-                this.$activeProduct.toggleClass('disabled', true);
-                this.$discountRateProduct.toggleClass('disabled', true);
+                this.$activeProduct.toggleClass('hide', true);
+                this.$discountRateProduct.toggleClass('hide', true);
+                this.$inputPercentage.toggleClass('hide', true);
+
             }
 
 		},
@@ -437,8 +439,9 @@ app || (app = {});
         onValProduct: function (selector) {
             if(selector == window._tp.getTypePromo['promotion']){
                 // active
-                this.$activeProduct.toggleClass('disabled', false);
-                this.$discountRateProduct.toggleClass('disabled', false);
+                this.$activeProduct.toggleClass('hide', false);
+                this.$discountRateProduct.toggleClass('hide', false);
+                this.$inputPercentage.toggleClass('hide', false);
 
                 // is required
                 this.$selectProduct.attr('required', 'required');
@@ -453,8 +456,9 @@ app || (app = {});
                 this.$discountRateProduct.removeAttr('required');
 
                 // inactive
-                this.$activeProduct.toggleClass('disabled', true);
-                this.$discountRateProduct.toggleClass('disabled', true);
+                this.$activeProduct.toggleClass('hide', true);
+                this.$discountRateProduct.toggleClass('hide', true);
+                this.$inputPercentage.toggleClass('hide', true);
 
                 // reload select materialize
                 if( this.$selectProduct.hasClass('initialized') ) {

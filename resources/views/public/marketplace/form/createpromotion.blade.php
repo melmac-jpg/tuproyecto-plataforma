@@ -36,7 +36,7 @@
 				<input type="text" name="fecha_fin_promocion" id="fecha_fin_promocion" value="<%- typeof fecha_fin_promocion != 'undefined' ? fecha_fin_promocion : '' %>" required pattern="date" class="datepk" data-abide-ignore>
 				<label for="fecha_fin_promocion">Fecha fin</label>
 			</div>
-			<div class="tablet-2 columns input-field">
+			<div class="tablet-2 columns input-field input-percentage">
 				<input type="text" name="porcentaje_descuento_promocion" id="porcentaje_descuento_promocion" value="<%- typeof porcentaje_descuento_promocion != 'undefined' && !_.isNull(porcentaje_descuento_promocion) ? porcentaje_descuento_promocion : '0' %>" class="percentage-mask">
 				<label for="porcentaje_descuento_promocion">Procentaje de descuento:</label>
 			</div>
@@ -44,7 +44,7 @@
 
 		<div class="row">
 			<div class="tablet-12 columns input-field">
-				<textarea required name="descripcion_promocion" id="descripcion_promocion" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- typeof descripcion_promocion != 'undefined' && !_.isNull(descripcion_promocion) ? descripcion_promocion : '' %></textarea>
+				<textarea  required name="descripcion_promocion" id="descripcion_promocion" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- typeof descripcion_promocion != 'undefined' && !_.isNull(descripcion_promocion) ? descripcion_promocion : '' %></textarea>
 				<label for="descripcion_promocion">Describe tu promoción</label>
 			</div>
 		</div>
