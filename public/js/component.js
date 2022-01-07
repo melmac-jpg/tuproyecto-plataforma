@@ -61434,19 +61434,19 @@ external_root_jQuery_commonjs2_jquery_commonjs_jquery_amd_jquery_default.a.summe
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{}],213:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
+    "NODE_ENV": "development",
     "TEST": false,
-    "port": 8443,
-    "host": "https://coposoftware.com",
+    "port": 3001,
+    "host": "http://localhost",
     "db": {
         "name": "tuproyecto",
-        "host": "52.41.194.126",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
+        "host": "localhost",
+        "username": "",
+        "password": ""
     },
     "redis": {
         "port": 6379,
-        "host": "52.41.194.126"
+        "host": "localhost"
     },
     "session": {
         "secret": "TuProyecto",

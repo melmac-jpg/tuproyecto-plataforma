@@ -129203,19 +129203,19 @@ module.exports = warning;
 
 },{}],679:[function(require,module,exports){
 module.exports={
-    "NODE_ENV": "production",
+    "NODE_ENV": "development",
     "TEST": false,
-    "port": 8443,
-    "host": "https://coposoftware.com",
+    "port": 3001,
+    "host": "http://localhost",
     "db": {
         "name": "tuproyecto",
-        "host": "52.41.194.126",
-        "username": "tuproyecto",
-        "password": "mongoTupr0y3ct0"
+        "host": "localhost",
+        "username": "",
+        "password": ""
     },
     "redis": {
         "port": 6379,
-        "host": "52.41.194.126"
+        "host": "localhost"
     },
     "session": {
         "secret": "TuProyecto",
@@ -138771,7 +138771,7 @@ var EventsSection = function (_Component) {
                     _react2.default.createElement(
                         'span',
                         { className: 'left' },
-                        'Eventos en curso'
+                        'Pr\xF3ximos eventos'
                     ),
                     _react2.default.createElement('i', { className: 'mdi mdi-calendar mdi-18 gray-light vcenter' })
                 ),
