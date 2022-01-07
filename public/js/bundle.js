@@ -139039,7 +139039,7 @@ var ForumsSection = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { className: 'forums-summary-section panel-content with-title radius-tablet-up' },
+                { className: 'forums-summary-section panel-content with-title radius-tablet-up', hidden: true },
                 _react2.default.createElement(
                     'h6',
                     { className: 'title-panel lighter-header clean-bottom text-sm gray-base-text text-right' },
@@ -140722,21 +140722,6 @@ var FilterContent = function FilterContent(_ref) {
                             { className: 'text-md' },
                             _react2.default.createElement('i', { className: 'mdi mdi-calendar mdi-16 vcenter gray-light gutter-right' }),
                             'Evento'
-                        )
-                    )
-                ),
-                _react2.default.createElement(
-                    'li',
-                    null,
-                    _react2.default.createElement('input', { type: 'checkbox', name: 'filter_content', id: 'filter_forum_content', value: (0, _states.getModule)('forum') }),
-                    _react2.default.createElement(
-                        'label',
-                        { htmlFor: 'filter_forum_content', className: 'check-right' },
-                        _react2.default.createElement(
-                            'span',
-                            { className: 'text-md' },
-                            _react2.default.createElement('i', { className: 'mdi mdi-forum mdi-16 vcenter gray-light gutter-right' }),
-                            'Foro'
                         )
                     )
                 ),
