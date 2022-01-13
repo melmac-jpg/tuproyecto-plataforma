@@ -129306,6 +129306,8 @@ module.exports={
         }
     ]
 }
+
+
 },{}],680:[function(require,module,exports){
 (function (process){
 'use strict';
@@ -147475,7 +147477,6 @@ var Wall = function Wall(props) {
                     { className: 'right-aside-wrapper' },
                     _react2.default.createElement(_profileCompletedInfo2.default, null),
                     _react2.default.createElement(_socialNetworks2.default, null),
-                    _react2.default.createElement(_activeAccount2.default, null),
                     _react2.default.createElement(_coursesSection2.default, { listId: _course.SHALLOW_LIST_ID, field: 'channel' }),
                     _react2.default.createElement(_forumSection2.default, { listId: _forum.SHALLOW_LIST_ID, field: 'channel' })
                 )
