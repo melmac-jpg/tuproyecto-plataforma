@@ -1971,6 +1971,12 @@ class Innpulsa
 					10
 				ELSE
 					0
+				END ) -
+				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 5614 AND respuesta_encuesta.codigo_opcion_encuesta = 10728
+				THEN
+					80
+				ELSE
+					0
 				END ) +
 				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4282 AND respuesta_encuesta.codigo_opcion_encuesta = 7045
 				THEN 10
@@ -1984,7 +1990,7 @@ class Innpulsa
 		'));
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392, 5614]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_scoring;
 		return $scoring += ($scoring_date + $scoring_total_4336 + $scoring__4342 + $scoring_total_4373 + $scoring_total_4392);
