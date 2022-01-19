@@ -42,7 +42,7 @@ const Wall = (props) => {
                     <aside className="right-aside-wrapper">
                         <ProfileCompletedInfo />
                         <SocialNetworks />
-                        <ActiveAccount />
+                
                         <CoursesSection listId={shallowCourseListId} field="channel" />
                         <ForumsSection listId={shallowForumListId} field="channel" />
                     </aside>
