@@ -5,7 +5,7 @@ return array(
 	'mail' =>[
 		'participate' => [
 			'subject' => 'Registro en Evento',
-			'body' => ':institucion te informa que has quedado inscrito satisfactoriamente en el evento: :evento'
+			'body' => ':institucion te informa que has quedado inscrito satisfactoriamente en el evento: :event'
 		]
 	],
 

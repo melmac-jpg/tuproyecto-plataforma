@@ -355,9 +355,16 @@ class Producto extends BaseModel {
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
+		if(count($data) > 0) {
+			foreach ($data as $product) {
+				$products[] = Producto::buildProduct($product);
+			}
+		}else $products = $data;
+
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
-		$response->items = $data;
+		$response->items = $products;
+		
    		return $response;
 	}
 

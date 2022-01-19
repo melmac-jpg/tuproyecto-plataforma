@@ -20,7 +20,7 @@ const FilterContent = ({ listId, ...props }) => (
                         <span className="text-md">
                             <i className="mdi mdi-pin mdi-16 vcenter gray-light gutter-right"></i>
                             Post
-                        </span>
+                        </span> 
                     </label>
                 </li>
                 <li>
@@ -32,15 +32,7 @@ const FilterContent = ({ listId, ...props }) => (
                         </span>
                     </label>
                 </li>
-                <li>
-                    <input type="checkbox" name="filter_content" id="filter_forum_content" value={getModule('forum')} />
-                    <label htmlFor="filter_forum_content" className="check-right">
-                        <span className="text-md">
-                            <i className="mdi mdi-forum mdi-16 vcenter gray-light gutter-right"></i>
-                            Foro
-                        </span>
-                    </label>
-                </li>
+
                 <li>
                     <input type="checkbox" name="filter_content" id="filter_article_content" value={getModule('blog')} />
                     <label htmlFor="filter_article_content" className="check-right">

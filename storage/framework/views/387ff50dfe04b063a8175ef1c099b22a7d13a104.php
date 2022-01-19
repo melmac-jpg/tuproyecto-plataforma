@@ -69,12 +69,12 @@
 							</div>
 						</li>
 						<li>
-							<div class="row">
+							<!--<div class="row">
 								<div class="small-12 columns range-field">
 									<label>Rango: <span class="dark-text">Precios</span></label>
 									<div class="range-price" data-inputrange="precio_minimo,precio_maximo"></div>
 								</div>
-							</div>
+							</div>-->
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="price_min" id="precio_minimo" class="currency-mask-cop">
@@ -722,6 +722,9 @@
 		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
+			<div>
+					<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+			</div>
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
