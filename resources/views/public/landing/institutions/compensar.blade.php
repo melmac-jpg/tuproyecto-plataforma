@@ -1,10 +1,5 @@
 @extends('layout.landing.layout')
 @section('content')
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ224KW"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
     <div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
         <div data-alert class="alert-box-tp">
 			<i class="icon-alert"></i>
@@ -54,7 +49,7 @@
 @stop
 
 
-@section('GoogleTagManager')
+@section('GoogleTagManagerHeader')
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -62,4 +57,11 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-TJ224KW');</script>
     <!-- End Google Tag Manager -->
+@stop
+
+@section('GoogleTagManagerBody')
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ224KW"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 @stop
