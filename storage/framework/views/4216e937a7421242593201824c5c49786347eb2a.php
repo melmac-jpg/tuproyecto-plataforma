@@ -4,6 +4,9 @@
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
+		
+		<?php echo $__env->yieldContent('GoogleTagManager'); ?>
+
 		<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 		<link rel="stylesheet " href="<?php echo e(elixir('css/vendor-landing.min.css')); ?>">

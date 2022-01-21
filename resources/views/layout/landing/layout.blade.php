@@ -4,6 +4,9 @@
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
+		
+		@yield('GoogleTagManager')
+
 		@include('public.meta')
 
 		<link rel="stylesheet " href="{{ elixir('css/vendor-landing.min.css') }}">
