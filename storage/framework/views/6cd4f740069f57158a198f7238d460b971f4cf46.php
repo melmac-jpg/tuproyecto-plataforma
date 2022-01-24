@@ -29,7 +29,7 @@
                         </li>
                         <li>
                             <h5>viernes, 21 de enero de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-time">3:30 pm a 5:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
