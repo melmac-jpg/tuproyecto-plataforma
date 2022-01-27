@@ -29,8 +29,11 @@
 							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
 								<?php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); ?>
 								<?php $__currentLoopData = $children; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $son): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-									<li class="tab-title <?php echo e($son->clase_item_menu ? $son->clase_item_menu : ''); ?>">
-										<a href="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '') : $son->ruta_menu_institucion); ?>" target="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''); ?>" data-section="<?php echo e($son->seccion_menu_institucion); ?>" aria-controls="opt-<?php echo e($son->codigo_menu_institucion); ?>"><?php echo e($son->nombre_item_menu); ?></a>
+									<li id="<?php echo e($son->ruta_menu_institucion); ?>" class="tab-title <?php echo e($son->clase_item_menu ? $son->clase_item_menu : ''); ?>">
+										<a 	href="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '') : $son->ruta_menu_institucion); ?>" 
+											target="<?php echo e($son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''); ?>" 
+											data-section="<?php echo e($son->seccion_menu_institucion); ?>" 
+											aria-controls="opt-<?php echo e($son->codigo_menu_institucion); ?>"><?php echo e($son->nombre_item_menu); ?></a>
 									</li>
 								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 							</ul>
