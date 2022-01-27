@@ -447,22 +447,22 @@
 						<div class="tablet-6 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									<select name="codigo_documento" id="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
-										<option value=""></option>
-										<?php $__currentLoopData = App\Documento::getDocuments('entity'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $document): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-											<option value="<?php echo e($document->codigo_documento); ?>"><?php echo e($document->nombre_documento); ?></option>
-										<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-									</select>
-									<span class="label-codigo-documento dark-text qq-hide">tipo de documento</span>
+									<label class="label-codigo-documento dark-text">Tipo de documento
+										<select name="codigo_documento" id="codigo_documento" class="browser-default" required data-placeholder="Tipo" placeholder="Tipo">
+											<?php $__currentLoopData = App\Documento::getDocuments('entity'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $document): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+												<option value="<?php echo e($document->codigo_documento); ?>"><?php echo e($document->nombre_documento); ?></option>
+											<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+										</select>
+									</label>
 								</div>
 								<div class="small-6 columns">
-									<select name="codigo_privacidad_contenido" id="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
-										<option value=""></option>
-										<?php $__currentLoopData = App\PrivacidadContenido::getPrivacyContent(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-											<option value="<?php echo e($item->codigo_privacidad_contenido); ?>" <?php echo e(App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : ''); ?>><?php echo e($item->nombre_privacidad_contenido); ?></option>
-										<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-									</select>
-									<span class="label-codigo_privacidad dark-text qq-hide">privacidad documento</span>
+									<label class="label-codigo_privacidad dark-text">Privacidad
+										<select name="codigo_privacidad_contenido" id="codigo_privacidad_contenido" class="browser-default" required data-placeholder="Privacidad" placeholder="Privacidad">
+											<?php $__currentLoopData = App\PrivacidadContenido::getPrivacyContent(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+												<option value="<?php echo e($item->codigo_privacidad_contenido); ?>" <?php echo e(App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : ''); ?>><?php echo e($item->nombre_privacidad_contenido); ?></option>
+											<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+										</select>
+									</label>
 								</div>
 							</div>
 						</div>
