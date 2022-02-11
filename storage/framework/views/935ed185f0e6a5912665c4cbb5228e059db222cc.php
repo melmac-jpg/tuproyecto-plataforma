@@ -42,9 +42,9 @@
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="<?php echo e(transtp('learn.type.conferences')); ?>" aria-controls="conferencias"><?php echo e(transtp('learn.type.conferences')); ?></a>
 							</li>
 							<?php if(Auth::check()): ?>
-								<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
+								<!--<li class="tab-title <%- typeof type !== 'undefined' && type == 'certificados' ? 'active' : '' %>">
 									<a href="<%- Route.route('aprende.tipo', { 'type': 'certificados'})%>" title="<?php echo e(transtp('learn.type.certificates')); ?>" aria-controls="certificados"><?php echo e(transtp('learn.type.certificates')); ?></a>
-								</li>
+								</li>-->
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
 									<a class="mdi mdi-school vcenter tab-icon-left" href="<%- Route.route('aprende.tipo', { 'type': 'micontenido'})%>" title="<?php echo e(transtp('learn.type.mycontent')); ?>" aria-controls="micontenido"><?php echo e(transtp('learn.type.mycontent')); ?></a>
 								</li>
