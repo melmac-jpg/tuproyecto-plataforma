@@ -33,6 +33,17 @@
 		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
 	</script>
 
+	<style>
+
+	@media (min-width: 768px) { 
+		.slick-list{
+			height: 259px !important;
+		}
+	 }
+
+
+	</style>
+
 </head>
 <body>
 	<!--[if lt IE 7]>
