@@ -484,6 +484,13 @@
 										<br />
 									</li>
 									<li>
+										<h6 class="dark-text bold-header">Página web</h6>
+										<div id="project-stage-container">
+											
+										</div>
+										<br />
+									</li>
+									<li>
 										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.creator')); ?></h6>
 										<div class="content-creator-info content-data-list">
 											<ul class="project-creator-list small-block-grid-1 browse-list-users">
