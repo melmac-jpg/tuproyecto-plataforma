@@ -24,7 +24,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            console.log('en ProjectEditPageWeb');
             // Init Attributes
 
             // Events Listener
@@ -36,7 +35,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            console.log('editando url');
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
@@ -52,7 +50,6 @@ app || (app = {});
         */
         onEditForm: function (e) {
             e.preventDefault();
-            console.log('en onEditForm');
             // if it is not editing
             if( !this.$el.parents('.editable-item').hasClass('editing') ){
                 return;

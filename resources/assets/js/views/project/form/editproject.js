@@ -107,7 +107,6 @@ app || (app = {});
         */
         onOpenEditForm: function (e) {
             e.preventDefault();
-            console.log("Edit proyecto aqui");
 
             var nameFormTmpl = '',
                 $editField = $(e.currentTarget);

@@ -131,7 +131,7 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
-			console.log('Attributessss', attributes);
+			//console.log('Attributessss', attributes);
 
 			// Initialize attributes
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
@@ -827,7 +827,6 @@ app || (app = {});
 		* render info description
 		*/
 		renderInfoDescription: function (model, value, opts) {
-			console.log('Modeloo', this.model.get('descripcion_entidad'));
 			this.$('#project-description-container').removeClass('editing').find('.wrapper-description-project').html( this.templateDescription(this.model.toJSON()) );
 			this.ready();
 		},
@@ -862,7 +861,7 @@ app || (app = {});
 		renderMailContact: function (model, value, opts) {
 
 			var attributes = this.model.toJSON();
-			console.log('Attributes', attributes);
+			//console.log('Attributes', attributes);
 			var mail_contact = attributes.correo_contacto || '';
 
 			attributes.mail_contact = mail_contact.replace(/<\/?[^>]+(>|$)/g, "");
