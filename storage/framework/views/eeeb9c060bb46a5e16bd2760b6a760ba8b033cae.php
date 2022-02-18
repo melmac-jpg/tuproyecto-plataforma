@@ -523,7 +523,7 @@
 											</ul>
 										</div>
 									</li>
-									 
+									
 									<li>
 									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
 										<div class="item-basic-profile text-sm">
