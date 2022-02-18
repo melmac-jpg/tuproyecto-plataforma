@@ -349,15 +349,18 @@
 
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns">
-				<textarea 
+				<input 
 					name="pagina_web_usuario" 
 					rows="4" 
-					placeholder="Ingresa la URL" 
+					placeholder="URL de maximo 50 carácteres" 
 					class="edit-field-text materialize-textarea" 
 					required 
-					data-abide-validator="maxWords" 
-					data-maxlen="200"><%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>
-				</textarea>
+					data-abide-validator="maxLength" 
+					maxlength="50"
+					data-maxlen="50"
+					value="<%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>"
+				>
+				 
 			</div>
 			<div class="mobile-3 tablet-2 columns">
 				<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
@@ -703,7 +706,13 @@
 	<div class="content-pageweb-project field-for-edit edit-field clearfix" data-edit-template="pageweb">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-pageweb-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(pagina_web_usuario) && pagina_web_usuario.length ? pagina_web_usuario : '' %>  <%= !_.isNull(pagina_web_usuario) && !pagina_web_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %></p>
+				<p 
+					class="text-pageweb-project block-text-medium project-top-info-item prepared-to-edit">
+					<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
+					<%= !_.isNull(pagina_web_usuario) && pagina_web_usuario.length ? pagina_web_usuario : '' %>
+					<%= !_.isNull(pagina_web_usuario) && !pagina_web_usuario.length && owner ?
+					'<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %>
+				</p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
