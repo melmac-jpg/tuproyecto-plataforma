@@ -343,6 +343,32 @@
 
 </script>
 
+<script type="text/template" id="edit-project-pageweb-form-tpl">
+	
+	<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-pageweb') ); ?>
+
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<textarea 
+					name="pagina_web_usuario" 
+					rows="4" 
+					placeholder="Ingresa la URL" 
+					class="edit-field-text materialize-textarea" 
+					required 
+					data-abide-validator="maxWords" 
+					data-maxlen="200"><%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>
+				</textarea>
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
+
+			</div>
+		</div>
+	<?php echo Form::close(); ?>
+
+
+</script>
+
 <script type="text/template" id="edit-project-mail-contact-form-tpl">
 
 	<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ); ?>
@@ -661,6 +687,23 @@
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
 				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(biografia_usuario) && biografia_usuario.length ? biografia_usuario : '' %>  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		
+	</div>
+</script>
+
+
+<script type="text/template" id="info-pageweb-project-tpl">
+	<div class="content-pageweb-project field-for-edit edit-field clearfix" data-edit-template="pageweb">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p class="text-pageweb-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(pagina_web_usuario) && pagina_web_usuario.length ? pagina_web_usuario : '' %>  <%= !_.isNull(pagina_web_usuario) && !pagina_web_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>

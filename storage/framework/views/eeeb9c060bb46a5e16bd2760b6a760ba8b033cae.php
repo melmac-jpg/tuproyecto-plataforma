@@ -485,7 +485,7 @@
 									</li>
 									<li>
 										<h6 class="dark-text bold-header">Página web</h6>
-										<div id="project-stage-container">
+										<div id="project-pageweb-container" class="editable-item">
 											
 										</div>
 										<br />

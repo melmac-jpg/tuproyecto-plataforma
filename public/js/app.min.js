@@ -20984,6 +20984,7 @@ app || (app = {});
 		templateMainImg: _.template( ($('#main-image-project-tpl').html() || '') ),
 		templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
+		templatePageWeb: _.template( ($('#info-pageweb-project-tpl').html() || '') ),
 		templateMailContact: _.template( ($('#info-mail-contact-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
@@ -21076,6 +21077,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
+			this.listenTo( this.model, 'change:pagina_web_usuario', this.renderInfoPageWeb );
 			this.listenTo( this.model, 'change:correo_contacto', this.renderMailContact );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -21125,6 +21127,7 @@ app || (app = {});
 				this.renderInfoTag();
 				this.renderInfoDescription();
 				this.renderInfoSummary();
+				this.renderInfoPageWeb();
 				this.renderMailContact();
 			}
 
@@ -21183,6 +21186,9 @@ app || (app = {});
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
+
+			// summary project for view more
+			window.Misc.showMore({'container': this.$('.text-pageweb-project'), 'maxlen': 350});
 		},
 
 		/**
@@ -21801,6 +21807,18 @@ app || (app = {});
 
             attributes.biografia_usuario = biografia.replace(/<\/?[^>]+(>|$)/g, "");
 			this.$('#project-summary-container').removeClass('editing').html( this.templateSummary( this.model.toJSON() ) );
+			this.ready();
+		},
+
+		/**
+		* render info page web
+		*/
+		renderInfoPageWeb: function (model, value, opts) {
+		    var attributes = this.model.toJSON();
+            var url = attributes.pagina_web_usuario || '' ;
+
+            attributes.pagina_web_usuario = url.replace(/<\/?[^>]+(>|$)/g, "");
+			this.$('#project-pageweb-container').removeClass('editing').html( this.templatePageWeb( this.model.toJSON() ) );
 			this.ready();
 		},
 
@@ -24615,7 +24633,8 @@ app || (app = {});
                 'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
                 'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false},
                 'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'},
-                'mail-contact': {'nameView': 'ProjectEditMailContact', 'nameClassView': 'ProjectEditMailContact', 'renderTo': '#project-mail-contact .field-editing'}
+                'mail-contact': {'nameView': 'ProjectEditMailContact', 'nameClassView': 'ProjectEditMailContact', 'renderTo': '#project-mail-contact .field-editing'},
+                'pageweb': {'nameView': 'projectEditPageWeb', 'nameClassView': 'ProjectEditPageWeb', 'renderTo': '#project-pageweb-container .field-editing'}
             };
 
             var _this = this;
@@ -24771,6 +24790,9 @@ app || (app = {});
 
                 'summary' : function() {
                     _this.renderViewToEdit('summary');
+                },
+                'pageweb' : function() {
+                    _this.renderViewToEdit('pageweb');
                 },
 
                 'mailContact' : function() {
@@ -26313,6 +26335,122 @@ app || (app = {});
 
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('biografia_usuario') );
+            this.$editFieldTxt.trigger('autoresize');
+        }
+    });
+
+})(jQuery, this, this.document);
+
+/**
+* Class ProjectEditPageWeb extends of Backbone View
+* @author TuProyecto || Desarrollador : @xindykatalina
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.ProjectEditPageWeb = Backbone.View.extend({
+
+        tagName: 'div',
+        className: 'edit-form',
+        template: _.template( ($('#edit-project-pageweb-form-tpl').html() || '') ),
+        events: {
+            'submit #form-edit-project-pageweb': 'onEditForm',
+            'blur .edit-field-text': 'onEditForm',
+            'keydown .edit-field-text': 'revertOnEscape'
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts) {
+            console.log('en ProjectEditPageWeb');
+            // Init Attributes
+
+            // Events Listener
+            this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'sync', this.responseServer );
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function() {
+            console.log('editando url');
+            var attributes = this.model.toJSON();
+            console.log(attributes);
+
+            this.$el.html( this.template(attributes) );
+
+            // Initialize references
+            this.$editFieldTxt = this.$('.edit-field-text');
+            this.$formEdit = this.$('#form-edit-project-pageweb');
+
+            return this;
+        },
+
+        /**
+        * update user fields
+        */
+        onEditForm: function (e) {
+            e.preventDefault();
+            console.log('en onEditForm');
+            // if it is not editing
+            if( !this.$el.parents('.editable-item').hasClass('editing') ){
+                return;
+            }
+
+            var data = window.Misc.formToJson( this.$formEdit );
+            // if the value was not modified
+            if( window.Misc.trim(data['pagina_web_usuario']) == window.Misc.trim(this.model.get('pagina_web_usuario')) ){
+                this.close();
+                this.$editFieldTxt.blur();
+
+                return;
+            }
+
+            // this.close(); // call before, because in the server response already the element doesn't exist
+            this.model.save(data, {patch:true, wait:true});
+        },
+
+        /**
+        * Load spinner on the request
+        */
+        loadSpinner: function ( target, xhr, opts ) {
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of server
+        */
+        responseServer: function ( target, resp, opts ) {
+
+            if( resp.success ) {
+                this.close();
+            }
+        },
+
+        /**
+        *
+        */
+        revertOnEscape: function  (e) {
+
+            if( e.which === 27 ){
+                this.close();
+                this.$editFieldTxt.blur();
+            }
+        },
+
+        /**
+        *
+        */
+        close: function () {
+
+            this.$el.parents('.editable-item').removeClass('editing');
+            this.$editFieldTxt.val( this.model.get('pagina_web_usuario') );
             this.$editFieldTxt.trigger('autoresize');
         }
     });
