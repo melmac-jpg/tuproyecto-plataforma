@@ -11,6 +11,7 @@
                         <?php if(Auth::guest()): ?>
                             <li>
                                 <a href="<?php echo e(URL::route('login')); ?>" title="Iniciar sesión" class="small icon-login-land">
+                                    Iniciar sesión
                                     <i class="mdi mdi-24 mdi-account-key"></i>
                                 </a>
                             </li>
