@@ -639,8 +639,8 @@ class Evento extends Model {
 			$omentoring->save();
 
    			// Mail notification
-			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
-			'codigo_evento' => $event->codigo_evento ]);
+			/*Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
+			'codigo_evento' => $event->codigo_evento ]);*/
 
 			// Commit Transaction
 			DB::commit();

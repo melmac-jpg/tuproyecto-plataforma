@@ -169,6 +169,11 @@
 <div id="modal-login" class="reveal-modal-form <?php echo e(App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny'); ?> clearfix scroll-general-v" data-reveal>
 	
 	<div class="content-modal ">
+		<div class="advise-register text-center" style="margin-top: 25px;">
+			<span class="">Si no tienes una cuenta, </span>
+			<a href="<?php echo e(URL::route('register')); ?>" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Regístrate</a>
+		</div>
+		<hr>
 		<div id="login-section" class="wrapper-signin">
 			<?php echo $__env->make('auth.loginform', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 		</div>

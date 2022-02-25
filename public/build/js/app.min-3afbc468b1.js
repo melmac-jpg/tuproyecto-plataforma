@@ -20988,6 +20988,7 @@ app || (app = {});
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
         templateStage: _.template( ($('#info-stage-project-tpl').html() || '') ),
+        templatePageWeb: _.template( ($('#info-page-web-tpl').html() || '') ),
 		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-project-tpl').html() || '') ),
 		events: {
@@ -21081,6 +21082,7 @@ app || (app = {});
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.gallery, 'change:direccion_adjunto', this.updateGallery );
+			this.listenTo( this.model, 'change:pagina_web_usuario', this.renderInfoPageWeb );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -21125,6 +21127,7 @@ app || (app = {});
 				this.renderInfoTag();
 				this.renderInfoDescription();
 				this.renderInfoSummary();
+				this.renderInfoPageWeb();
 				this.renderMailContact();
 			}
 
@@ -21762,6 +21765,21 @@ app || (app = {});
 		*/
 		renderInfoStage: function (model, value, opts) {
 			this.$('#project-stage-container').html( this.templateStage(this.model.toJSON()) );
+			this.ready();
+		},
+		/**
+		* render info Page Web
+		*/
+		renderInfoPageWeb: function (model, value, opts) {
+			console.log(this.model.toJSON());
+			/*this.$('#project-page-web-container').html( this.templatePageWeb(this.model.toJSON()) );
+			this.ready();*/
+
+			var attributes = this.model.toJSON();
+            var page_web = attributes.pagina_web_usuario = '' ;
+			
+            attributes.pagina_web_usuario = page_web.replace(/<\/?[^>]+(>|$)/g, "");
+			this.$('#project-page-web-container').removeClass('editing').html( this.templatePageWeb( this.model.toJSON() ) );
 			this.ready();
 		},
 
@@ -24615,7 +24633,13 @@ app || (app = {});
                 'members': {'nameView': 'projectEditMembers', 'nameClassView': 'ProjectEditMembers', 'renderTo': false},
                 'sponsors': {'nameView': 'projectEditSponsors', 'nameClassView': 'ProjectEditSponsors', 'renderTo': false},
                 'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'},
-                'mail-contact': {'nameView': 'ProjectEditMailContact', 'nameClassView': 'ProjectEditMailContact', 'renderTo': '#project-mail-contact .field-editing'}
+                'mail-contact': {'nameView': 'ProjectEditMailContact', 'nameClassView': 'ProjectEditMailContact', 'renderTo': '#project-mail-contact .field-editing'},
+                'pageWeb': {
+                    'nameView': 'ProjectEditPageWeb', 
+                    'nameClassView': 'ProjectEditPageWeb', 
+                    'renderTo': '#project-page-web-container .field-editing'
+                },
+
             };
 
             var _this = this;
@@ -24681,6 +24705,7 @@ app || (app = {});
 
             var nameFormTmpl = '',
                 $editField = $(e.currentTarget);
+                console.log($editField.data('edit-template'));
 
             if( $editField.data('edit-template') ) {
                 nameFormTmpl = $editField.data('edit-template');
@@ -24772,7 +24797,9 @@ app || (app = {});
                 'summary' : function() {
                     _this.renderViewToEdit('summary');
                 },
-
+                'pageWeb' : function() {
+                    _this.renderViewToEdit('pageWeb');
+                },
                 'mailContact' : function() {
                     _this.renderViewToEdit('mail-contact');
                 },
@@ -33108,10 +33135,12 @@ app || (app = {});
         onCreate: function (e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            this.model.resetAttrs( {silent: true} );
             console.log('en save ', e.target)
             console.log(this.model.toJSON())
             var data = window.Misc.formToJson( e.target );
             this.model.save(data);
+            this.render();
 
         },
 
@@ -37057,7 +37086,27 @@ app || (app = {});
             if(!_.isEmpty(data.year) && !_.isEmpty(data.month) && !_.isEmpty(data.day)){
                 data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
             }
-            this.model.save(data, {patch:true, wait:true});
+
+            if (this.validateUrl(data)) {
+                $( "#errorUrl" ).css( "display", "none" );
+                this.model.save(data, {patch:true, wait:true});
+            } else {
+                $( "#errorUrl" ).css( "display", "block" );
+            }
+
+
+        },
+
+        validateUrl: function (data) {
+            if (data.pagina_web_usuario != "") {
+                var pattern = /^(http|https)\:\/\/[a-z0-9\.-]+\.[a-z]{2,4}/gi;
+ 
+                if (data.pagina_web_usuario.match(pattern) != null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
         },
 
         /**
@@ -66132,10 +66181,10 @@ var app = app || {};
 
             $(document).on('click', '.editable-item .edit-field-button', function(event) {
                 event.preventDefault();
-
+                console.log('epoaa');
                 var $fieldButton = $(event.currentTarget);
                 $fieldButton.parents('.editable-item').addClass('editing');
-                $fieldButton.parents('.editable-item').find('.edit-field-text').focus();
+                $fieldButton.parents('.editable-item').find('.edit-field-text').focus();console.log($fieldButton);
             });
 
             $(document).on('keydown', '.field-editing .edit-field-text', function(event) {

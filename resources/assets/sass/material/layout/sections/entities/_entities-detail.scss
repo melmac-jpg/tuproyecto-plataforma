@@ -105,6 +105,22 @@
 			}
 		}
 
+		// editing content
+		// project page web edit
+		#project-pageweb-container {
+
+			.text-pageweb-project {
+				word-break: break-word;
+
+				.wrapper-more {
+					display: inline;
+					margin: {
+						right: rem-calc(10);
+					}
+				}
+			}
+		}
+
 		// project video edit
 		#project-video-container {
 

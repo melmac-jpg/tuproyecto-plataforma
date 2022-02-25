@@ -165,6 +165,11 @@
 <div id="modal-login" class="reveal-modal-form {{ App\RegistroSesion::getLoginSocial() ? 'xmedium' : 'tiny' }} clearfix scroll-general-v" data-reveal>
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
+		<div class="advise-register text-center" style="margin-top: 25px;">
+			<span class="">Si no tienes una cuenta, </span>
+			<a href="{{ URL::route('register') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Regístrate</a>
+		</div>
+		<hr>
 		<div id="login-section" class="wrapper-signin">
 			@include ('auth.loginform')
 		</div>

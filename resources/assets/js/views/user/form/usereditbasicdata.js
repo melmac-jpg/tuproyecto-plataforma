@@ -55,7 +55,27 @@ app || (app = {});
             if(!_.isEmpty(data.year) && !_.isEmpty(data.month) && !_.isEmpty(data.day)){
                 data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
             }
-            this.model.save(data, {patch:true, wait:true});
+
+            if (this.validateUrl(data)) {
+                $( "#errorUrl" ).css( "display", "none" );
+                this.model.save(data, {patch:true, wait:true});
+            } else {
+                $( "#errorUrl" ).css( "display", "block" );
+            }
+
+
+        },
+
+        validateUrl: function (data) {
+            if (data.pagina_web_usuario != "") {
+                var pattern = /^(http|https)\:\/\/[a-z0-9\.-]+\.[a-z]{2,4}/gi;
+ 
+                if (data.pagina_web_usuario.match(pattern) != null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
         },
 
         /**

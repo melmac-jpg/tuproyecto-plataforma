@@ -29,8 +29,11 @@
 							<ul class="list-menu-opts tabs-route" data-tab data-options="is_hover:true">
 								@php $children = App\Menu::getChildren(App\TipoMenu::getType('platform'), $parent->codigo_menu_institucion); @endphp
 								@foreach ($children as $son)
-									<li class="tab-title {{ $son->clase_item_menu ? $son->clase_item_menu : '' }}">
-										<a href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '') : $son->ruta_menu_institucion }}" target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" data-section="{{ $son->seccion_menu_institucion }}" aria-controls="opt-{{ $son->codigo_menu_institucion }}">{{ $son->nombre_item_menu }}</a>
+									<li id="{{ $son->ruta_menu_institucion }}" class="tab-title {{ $son->clase_item_menu ? $son->clase_item_menu : '' }}">
+										<a 	href="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('internal') ? ($son->ruta_menu_institucion ? url($son->ruta_menu_institucion) : '') : $son->ruta_menu_institucion }}" 
+											target="{{ $son->tipo_enlace_menu_institucion == App\Menu::getTypeLink('external') ? '_blank' : ''}}" 
+											data-section="{{ $son->seccion_menu_institucion }}" 
+											aria-controls="opt-{{ $son->codigo_menu_institucion }}">{{ $son->nombre_item_menu }}</a>
 									</li>
 								@endforeach
 							</ul>
