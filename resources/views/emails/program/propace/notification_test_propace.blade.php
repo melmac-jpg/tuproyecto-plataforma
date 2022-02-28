@@ -6,6 +6,6 @@
 	</p>
 
   {{-- @include('emails.calltoaction', ['label' => 'Ingresar', 'action' => $_inst_url.'/aprende/cursos', 'color' => $_inst_color]) --}}
-  @include('emails.calltoaction', ['label' => 'Ingresar', 'action' => $_inst_url.'/convocatoria/test-de-zarit-abierto', 'color' => $_inst_color])
+  @include('emails.calltoaction', ['label' => 'Ingresar', 'action' => $_inst_url.'/convocatoria/test-de-zarir-20', 'color' => $_inst_color])
 
 @stop
