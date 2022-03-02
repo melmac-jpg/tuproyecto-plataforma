@@ -29,7 +29,10 @@ class MentoriaController extends Controller
         if(Auth::user()->hasRole(['mentor'])){
             return redirect()->route('mentoria.preguntas.index');
         }
-        return view('core/mentoring/main');
+
+        $mentor = Auth::user()->hasRole(['mentor']);
+
+        return view('core/mentoring/main', compact('mentor'));
     }
 
     /**
