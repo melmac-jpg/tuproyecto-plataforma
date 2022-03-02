@@ -35,12 +35,11 @@
 
 	<style>
 
-	@media (min-width: 768px) { 
-		.slick-list{
-			height: 259px !important;
+		@media (min-width: 768px) { 
+			.slick-list{
+				height: 259px !important;
+			}
 		}
-	 }
-
 
 	</style>
 

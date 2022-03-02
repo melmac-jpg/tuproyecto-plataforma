@@ -1900,9 +1900,9 @@ class Innpulsa
 		$total__score = 0;
 		$expected__response = 0;
 		if (self::getScoring__4336__Aldea20($usuario) != null) {
-			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta + 100000000;
+			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta;
 
-			if((int)$query->first()->texto_respuesta_encuesta >= $expected__response) {
+			if((int)$query->first()->texto_respuesta_encuesta > $expected__response) {
 				$total__score = 10;
 			}
 		}
