@@ -703,7 +703,7 @@
 
 	</script>
 
-	<script type="text/temp.late" id="not-result-mentoring-tpl">
+	<script type="text/template" id="not-result-mentoring-tpl">
 		<div class="large-12 columns container-targets">
 			<p class="text-md gray-light-text text-center"> No se encontraron mentorias </p>
 		</div>
@@ -717,7 +717,7 @@
 
 	
 	<script type="text/template" id="active-mentoring-tpl">
-		<?php if(!$mentor): ?>
+		<%if (!isMentor) { %>
 			<% if(emprendedor) { %>
 				<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 columns">
@@ -752,7 +752,7 @@
 					</div>
 				</div>
 			<% } %>
-		<?php elseif($mentor): ?>
+		<% } else if (isMentor) { %>
 			<div class="large-12 columns container-targets">
 				<div class="large-1 mobile-3 columns">
 					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
@@ -804,7 +804,7 @@
 					</span>
 				</div>
 			</div>
-		<?php endif; ?>
+		<% } %>
 	</script>
 
 	
@@ -991,7 +991,7 @@
 	</script>
 
 	<script type="text/template" id="mentoring-pending-tpl">
-		<?php if($mentor): ?>
+		<% if (isMentor) { %>
 			<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 column">
 						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
@@ -1052,7 +1052,7 @@
 
 
 			</div>
-		<?php elseif(!$mentor): ?>
+		<% } else if (!isMentor) { %>
 			<% if(emprendedor) { %>
 				<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 column">
@@ -1102,7 +1102,7 @@
 			<% } %>
 
 				</div>
-		<?php endif; ?>
+		<% } %>
 	</script>
 
 	
