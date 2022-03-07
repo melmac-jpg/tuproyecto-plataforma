@@ -774,23 +774,25 @@
 
 	{{-- Active mentoring template --}}
 	<script type="text/template" id="active-mentoring-tpl">
-		<div class="large-12 columns container-targets">
-			<div class="large-1 mobile-3 columns">
-				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
-			</div>
-			<div class="large-4 mobile-9 columns">
-				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
-				<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
-			</div>
+		<%if (!isMentor) { %>
 			<% if(emprendedor) { %>
-				<div class="large-3 columns hide-for-mobile-only">
-					<h5 class="text-sm gray-base-text">
-						<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-							<i class="mdi mdi-lightbulb white-text"></i>
-						</span>
-						&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
-					</h5>
-				</div>
+				<div class="large-12 columns container-targets">
+					<div class="large-1 mobile-3 columns">
+						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
+					</div>
+					<div class="large-4 mobile-9 columns">
+						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+					</div>
+					
+					<div class="large-3 columns hide-for-mobile-only">
+						<h5 class="text-sm gray-base-text">
+							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+								<i class="mdi mdi-lightbulb white-text"></i>
+							</span>
+							&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
+						</h5>
+					</div>
 					<div class="large-3 mobile-12 columns">
 						<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
 						<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
@@ -799,15 +801,48 @@
 							<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
 						<% } %>
 					</div>
-			<% } else { %>
-				<div class="large-3 columns hide-for-mobile-only">
-					<h5 class="text-sm gray-base-text">
-						<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-							<i class="mdi mdi-tie white-text"></i>
+					<div class="large-1 columns">
+						<span  data-tooltip aria-haspopup="true" title="Mentoría activa">
+							<i class="mdi mdi-24px mdi-check gray-base-text"></i>
 						</span>
-						&nbsp;{{ transtp('mentoring.mentor-role') }}
-					</h5>
+					</div>
 				</div>
+			<% } %>
+		<% } else if (isMentor) { %>
+			<div class="large-12 columns container-targets">
+				<div class="large-1 mobile-3 columns">
+					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
+				</div>
+				<div class="large-4 mobile-9 columns">
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+					<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+				</div>
+				<% if(emprendedor) { %>
+					<div class="large-3 columns hide-for-mobile-only">
+						<h5 class="text-sm gray-base-text">
+							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+								<i class="mdi mdi-lightbulb white-text"></i>
+							</span>
+							&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
+						</h5>
+					</div>
+					<div class="large-3 mobile-12 columns">
+						<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
+						<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
+							<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_emprendedor_ago  %></small></h4>
+						<% } else { %>
+							<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
+						<% } %>
+					</div>
+				<% } else { %>
+					<div class="large-3 columns hide-for-mobile-only">
+						<h5 class="text-sm gray-base-text">
+							<span class="circle-entrepreneurship mentor icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
+								<i class="mdi mdi-tie white-text"></i>
+							</span>
+							&nbsp;{{ transtp('mentoring.mentor-role') }}
+						</h5>
+					</div>
 					<div class="large-3 mobile-12 columns">
 						<p class="text-sm gray-base-text hide-for-mobile-only">Ultima actividad</p>
 						<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
@@ -816,13 +851,14 @@
 							<h4 class="text-md gray-base-text"><small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small></h4>
 						<% } %>
 					</div>
-			<% } %>
-			<div class="large-1 columns">
-				<span  data-tooltip aria-haspopup="true" title="Mentoría activa">
-					<i class="mdi mdi-24px mdi-check gray-base-text"></i>
-				</span>
+				<% } %>
+				<div class="large-1 columns">
+					<span  data-tooltip aria-haspopup="true" title="Mentoría activa">
+						<i class="mdi mdi-24px mdi-check gray-base-text"></i>
+					</span>
+				</div>
 			</div>
-		</div>
+		<% } %>
 	</script>
 
 	{{-- Rejected mentoring template --}}
@@ -1003,6 +1039,7 @@
 	</script>
 
 	<script type="text/template" id="mentoring-pending-tpl">
+		<% if (isMentor) { %>
 			<div class="large-12 columns container-targets">
 					<div class="large-1 mobile-3 column">
 						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
@@ -1057,11 +1094,60 @@
 							<i class="mdi mdi-18px mdi-human-greeting sky-blue-text"></i>
 						</span>
 							<% } %>
-						</h4>
 					</div>
 
 
 			</div>
+		<% } else if (!isMentor) { %>
+			<% if(emprendedor) { %>
+				<div class="large-12 columns container-targets">
+					<div class="large-1 mobile-3 column">
+						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')"></a>
+					</div>
+					<div class="large-4 mobile-9 column">
+						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>">
+							<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+						</a>
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} 
+							<a 	href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  
+								class="sky-blue-text"><%- nombre_emprendimiento %>
+							</a>
+						</p>
+					</div>
+
+					<div class="large-3 hide-for-mobile-only column">
+						<h5 class="text-sm gray-base-text">
+							<span 	class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" 
+									data-tooltip aria-haspopup="true" 
+									title="Tu rol es emprendedor" 
+									data-options="disable_for_touch:true">
+							<i class="mdi mdi-lightbulb white-text"></i>
+							</span>
+								&nbsp;{{ transtp('mentoring.entrepreneurship-role') }}
+						</h5>
+					</div>
+					<div class="large-3 mobile-12 column">
+						<p class="text-sm gray-base-text hide-for-mobile-only">{{ transtp('mentoring.newRequestProcess') }}</p>
+						<% if (typeof ultimo_ingreso_emprendedor_ago != 'undefined' && ultimo_ingreso_emprendedor) { %>
+							<h4 class="text-md gray-base-text">
+								<small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_emprendedor_ago  %></small>
+							</h4>
+						<% } else { %>
+							<h4 class="text-md gray-base-text">
+								<small class="text-sm tiny-text gray-light-text">No hay actividad registrada</small>
+							</h4>
+						<% } %>
+					</div>
+
+					<div class="large-1 columns">
+						<span  data-tooltip aria-haspopup="true"  title="Solicitud pendiente">
+							<i class="mdi mdi-18px mdi-clock gray-base-text"></i>
+						</span>
+					</div>
+			<% } %>
+
+				</div>
+		<% } %>
 	</script>
 
 	{{--  mentoring questions view --}}

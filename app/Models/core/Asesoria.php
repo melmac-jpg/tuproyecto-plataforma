@@ -271,7 +271,25 @@ class Asesoria extends Model {
 
 		$mentorings = [];
 		$query = Asesoria::query();
-		$query->select('emprendedor.identificacion_usuario','asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario', 'asesoria_institucion.codigo_estado', 'nombre_estado', 'emprendimiento.nombre_usuario as nombre_emprendimiento', 'emprendimiento.nickname_usuario as nickname_emprendimiento', 'asesoria_institucion.codigo_estado',
+		$query->select(
+			'emprendedor.identificacion_usuario',
+			'asesoria.codigo_asesoria',
+			'fecha_asesoria',
+			'hora_asesoria',
+			'descripcion_asesoria',
+			'nombre_tipo_asesoria',
+			'url_tipo_asesoria',
+			'asesoria.codigo_usuario',
+			'asesoria.seg_codigo_usuario',
+			'asesoria_institucion.codigo_estado',
+			'nombre_estado',
+			'emprendimiento.nombre_usuario as nombre_emprendimiento',
+			'emprendimiento.nickname_usuario as nickname_emprendimiento',
+			'asesoria_institucion.codigo_estado',
+ 
+			//DB::raw("('".Auth::user()->hasRole(['mentor'])."') as isMentor"),
+		//DB::raw("(CASE WHEN ('".Auth::user()->hasRole(['mentor']) = true ."') THEN true ELSE false END) as isMentor"),
+		DB::raw("COALESCE('".Auth::user()->hasRole(['mentor'])."') as is_mentor"),
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
@@ -408,6 +426,8 @@ class Asesoria extends Model {
 			$query->whereRaw("emprendedor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
+		
+
 		$query->orderBy('fecha_asesoria', 'desc');
 		$query->orderBy('hora_asesoria', 'desc');
 
@@ -416,9 +436,9 @@ class Asesoria extends Model {
 
 		// Get posts
 		// $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-
+	 
 		$data = $query->get();
-
+ 
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
 				$mentorings[] = Asesoria::buildAdvice($mentoring);
@@ -476,6 +496,8 @@ class Asesoria extends Model {
         $object->ultimo_ingreso_mentor = $advice->ultimo_ingreso_mentor;
         $object->ultimo_ingreso_mentor_ago = $advice->ultimo_ingreso_mentor ? TuProyecto::timeAgo($advice->ultimo_ingreso_mentor) : '';
 		$object->evaluation_mentor = $advice->evaluation_mentor;
+		$object->isMentor = $advice->is_mentor ? true : false;
+ 
 
 		if($advice->mentor instanceof Usuario) {
 			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor->codigo_usuario ? true : false;
