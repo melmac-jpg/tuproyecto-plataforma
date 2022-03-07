@@ -885,10 +885,10 @@
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
-						<option value="" selected> Selecciona </option>
-						@foreach (App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario) as $item)
-							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
-						@endforeach
+						<option 
+							value="<%- codigo_mentoria_principal %>" 
+							><%- nombre_emprendimiento_principal ? nombre_emprendimiento_principal : 'No hay mentoria seleccionada' %> 
+						</option>
 					</select>
 					<label> Emprendimiento </label>
 				</div>
@@ -1786,7 +1786,7 @@
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
 					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
