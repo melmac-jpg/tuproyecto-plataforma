@@ -326,6 +326,11 @@
 					data-maxlen="50"
 					value="<%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>"
 				>
+				<p  class="inst-color-secondary" 
+					id="errorUrl" 
+					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
+					Url invalida
+				</p>
 				 
 			</div>
 			<div class="mobile-3 tablet-2 columns">
