@@ -26405,8 +26405,6 @@ app || (app = {});
 
                 return;
             }
-            console.log('edit form');
-
 
             if (this.validateUrl(data)) {
                 this.model.save(data, {patch:true, wait:true});
