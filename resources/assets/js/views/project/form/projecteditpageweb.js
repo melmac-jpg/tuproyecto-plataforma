@@ -64,8 +64,33 @@ app || (app = {});
                 return;
             }
 
+            if (this.validateUrl(data)) {
+                this.model.save(data, {patch:true, wait:true});
+                $( "#errorUrl" ).css( "display", "none" );
+            } else {
+                $( "#errorUrl" ).css( "display", "block" );
+
+            }
             // this.close(); // call before, because in the server response already the element doesn't exist
-            this.model.save(data, {patch:true, wait:true});
+           // this.model.save(data, {patch:true, wait:true});
+        },
+
+        /**
+         * valida url ingresada
+         */
+        validateUrl: function (data) {
+            if (data.pagina_web_usuario != "") {
+                //var pattern = /^(http|https)\:\/\/[a-z0-9\.-]+\.[a-z]{2,4}/gi;
+                var pattern = /^((http|https)\:\/\/)?[a-z0-9\.-]+\.[a-z]{2,4}$/gi;
+ 
+                if (data.pagina_web_usuario.match(pattern) != null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return true;
+            }
         },
 
         /**
