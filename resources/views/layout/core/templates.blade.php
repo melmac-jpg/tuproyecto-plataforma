@@ -885,10 +885,10 @@
 			<div class="row">
 				<div class="small-12 columns input-field">
 					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
-						<option 
-							value="<%- codigo_mentoria_principal %>" 
-							><%- nombre_emprendimiento_principal ? nombre_emprendimiento_principal : 'No hay mentoria seleccionada' %> 
-						</option>
+						<option value="" selected> Selecciona </option>
+						@foreach (App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario) as $item)
+							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
+						@endforeach
 					</select>
 					<label> Emprendimiento </label>
 				</div>
