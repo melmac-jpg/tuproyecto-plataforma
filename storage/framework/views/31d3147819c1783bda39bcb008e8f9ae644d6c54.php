@@ -1788,7 +1788,7 @@
 						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.company.industry')); ?></label>
+				<label><?php echo e(transtp('entities.company.industry')); ?> (*)</label>
 			</div>
 		</div>
 		<div class="row">
