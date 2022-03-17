@@ -1792,7 +1792,7 @@
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.company.industry') }}</label>
+				<label>{{ transtp('entities.company.industry') }} (*)</label>
 			</div>
 		</div>
 		<div class="row">
