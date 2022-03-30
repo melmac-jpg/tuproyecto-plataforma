@@ -374,9 +374,9 @@ app || (app = {});
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
 
-            if(fileObj.documento_unico){
+            /*if(fileObj.documento_unico){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
-            }
+            }*/
 
 			// reload plugins function
 	        this.ready();
