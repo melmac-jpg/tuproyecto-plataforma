@@ -26961,7 +26961,9 @@ app || (app = {});
         */
         itemWasLoaded: function ($itemFile, fileObj) {
 
-            $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            if (this.model.get('owner')) {
+                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            }
 
             if(!this.model.get('owner') ){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');

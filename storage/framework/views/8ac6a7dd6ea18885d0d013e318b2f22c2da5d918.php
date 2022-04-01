@@ -456,7 +456,7 @@
 			<span>Processing dropped files...</span>
 			<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
 		</span>
-		<div class="content-list-attachments scroll-general-v">AQUI
+		<div class="content-list-attachments scroll-general-v">
 			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
 				<li>
 					<div class="qq-progress-bar-container-selector">
