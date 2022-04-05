@@ -1747,7 +1747,18 @@
 				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
-						<option value="{{ $key }}" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
+					 	@if ($key==3)
+						<option 
+							value="{{ $key }}" 
+								<%- 
+									typeof(codigo_tipo_identificacion) !== 'undefined'
+									? codigo_tipo_identificacion == '{{ $key }}'
+									? 'selected' : '' : ''
+								%> 
+						>
+							{{ $value }}
+						</option>
+						@endif
 					@endforeach
 				</select>
 				<label for="codigo_tipo_identificacion">Tipo de identificación (*)</label>
