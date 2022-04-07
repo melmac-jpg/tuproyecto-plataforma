@@ -48,6 +48,18 @@
 			momento, así como información necesaria para conocer los resultados y el impacto de cara a los servicios recibidos.</li>
 		<li class="justify">Una vez tenga acceso al Marketplace, deberá seleccionar del listado de Asesores de Servicios Especializados habilitados por INNPULSA COLOMBIA, el/los que considere más adecuado(s) para resolver sus necesidades y detonar el crecimiento de su negocio, de acuerdo con las categorías priorizadas por los Expertos en el Segundo Reto</li>
 		<li class="justify">EL EMPRENDEDOR contará con <b>treinta (30) días calendario </b>, desde la habilitación del acceso al Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, para surtir el proceso de selección de servicios, negociación y cierre de acuerdos correspondientes con los asesores, por tanto, INNPULSA COLOMBIA solo reconocerá los acuerdos de negociación suscritos en este plazo. <b> En caso de que el empresario no haya seleccionado servicios en el plazo establecido, INNPULSA COLOMBIA no reconocerá la totalidad del valor de la llave de acceso otorgada al emprendedor y éste perderá su beneficio y/o remanente de la llave de acceso ALDEA.</b></li>
+
+		<li class="justify">
+			EL EMPRENDEDOR desde la habilitación del acceso al Marketplace y en el 
+			tiempo que INNPULSA COLOMBIA disponga para ello, deberá surtir el proceso 
+			de selección de servicios, negociación y cierre de acuerdos correspondientes 
+			con los asesores, por tanto, INNPULSA COLOMBIA solo reconocerá los acuerdos 
+			de negociación suscritos en este plazo. <b> En caso de que el empresario no 
+			haya seleccionado servicios en el plazo establecido, INNPULSA COLOMBIA no 
+			reconocerá la totalidad del valor de la llave de acceso otorgada al emprendedor 
+			y éste perderá su beneficio y/o remanente de la llave de acceso ALDEA.</b>
+		</li>
+
 		<li class="justify">EL EMPRENDEDOR deberá seleccionar el/los asesores que más se ajuste a su necesidad, a partir de la información contenida en el Marketplace o en el medio que INNPULSA COLOMBIA disponga para ello, por lo tanto, deberá tener en cuenta:
 		<p class="justify">
 			<ol>
