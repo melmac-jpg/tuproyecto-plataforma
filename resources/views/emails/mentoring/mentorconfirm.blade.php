@@ -2,7 +2,7 @@
 
 @section('content')
 	<p>
-		<span>{{{ Lang::get('mentoring.mail.mentorconfirm.body')}}}
+		<span>{{{ Lang::get('mentoring.mail.mentorconfirm.body', ['number_session' => $_sessionID])}}}
 		<a href="{{{ $_inst_url.$_url_user_action }}}">{{{ $_name_user_action }}}</a>
 		<br>
 		 	{{{ Lang::get('mentoring.mail.body.time.start') }}}
