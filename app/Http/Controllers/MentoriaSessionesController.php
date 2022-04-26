@@ -438,6 +438,7 @@ class MentoriaSessionesController extends Controller
                 $data['_url_action'] = route('mentoria.mentores.procesos.index');
                 $data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
                 $data['_title_mentoring'] = ucwords(strtolower($tituloMentoria->nombre_evento));
+                $data['_sessionID'] = $codigoEvento->codigo_evento;
                 SendEmail::notification($data);
             }
 
