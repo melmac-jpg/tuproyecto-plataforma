@@ -200,6 +200,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($session->hora_fin_evento));
 			$data['_to'] = $mentoring->mentor->correo_electronico;
 			$data['_to_name'] = $mentoring->mentor->nombre_usuario;
+			$data['_sessionID'] = $sessionID;
 			SendEmail::notification($data);
 
 		} catch (\Exception $e) {
