@@ -1,6 +1,6 @@
 <?php $__env->startSection('content'); ?>
 	<p>
-		<span><?php echo e(Lang::get('mentoring.mail.mentorconfirm.body')); ?>
+		<span><?php echo e(Lang::get('mentoring.mail.mentorconfirm.body', ['number_session' => $_sessionID])); ?>
 
 		<a href="<?php echo e($_inst_url.$_url_user_action); ?>"><?php echo e($_name_user_action); ?></a>
 		<br>
