@@ -21098,7 +21098,7 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
-			//console.log('Attributessss', attributes);
+			console.log('Attributessss', attributes);
 
 			// Initialize attributes
 			this.$likeLink = this.$('.data-post-share.TPlikelink');
@@ -22918,6 +22918,7 @@ app || (app = {});
 
 			if( target instanceof Backbone.Collection && !target.length ){
 				this.$noResults.fadeIn('fast');
+				$('.get-documents-project').hide();
 			}else {
 				this.$noResults.css('display', 'none');
 			}
