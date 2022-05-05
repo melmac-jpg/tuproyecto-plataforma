@@ -26979,8 +26979,8 @@ app || (app = {});
 			// reload plugins function
 	        this.ready();
 
-            $itemFile.find('select').addClass('qq-hide')
-					 .next('.select2-container').addClass('qq-hide');
+           /* $itemFile.find('select').addClass('qq-hide')
+					 .next('.select2-container').addClass('qq-hide');*/
 
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
