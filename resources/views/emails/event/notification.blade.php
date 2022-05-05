@@ -1,7 +1,7 @@
 @extends('emails.layout')
 
 @section('content')
-<p>
+ 
 	<p style="text-align:center">
 		<span>{{{ Lang::get('event.mail.participate.body', ['institucion'=>$_inst_name,'event' => $_event_name]) }}}</span>
 	</p>
@@ -11,6 +11,11 @@
 			Ver Evento
 		</a>
 	</p>
+
+	<p><b>Fecha:</b> {{ $_event_date }}</p>
+	<p><b>Lugar:</b> {{ $_event_place }}</p>
+	<p><b>Hora:</b> {{ $_event_hour }}</p>
+		
 	@if ($_url_meet)
 		<p style="text-align:center">
 			{{ transtp('event.textMeet') }}<br><br>
@@ -20,5 +25,5 @@
 			</a>
 		</p>
 	@endif
-</p>
+ 
 @stop

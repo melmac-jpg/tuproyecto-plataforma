@@ -106,9 +106,9 @@
 	<div class="post-user-data-box">
 		<div class="row">
 			<div class="small-12 columns">
-				<ul class="post-user-card">
+				<ul class="post-user-card ss">
 					<li>
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 						</a>
 					</li>
@@ -116,7 +116,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
 								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").utc('5').format("MMMM DD YYYY, h:mm:ss a") %></span>
@@ -865,7 +865,7 @@
 	<script type="text/template" id="create-request-mentoring-tpl">
 		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ); ?>
 
-			<div class="row">
+			<div class="row 1">
 				<div class="small-12 columns input-field">
 					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento" readonly>
 						<option value="<?php echo e(App\TipoEvento::getTypeEvent('mentoring')); ?>"  selected> Sesión de mentoría</option>
@@ -875,8 +875,8 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
-						<option value="0" selected> Selecciona </option>
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
+						<option value="" selected> Selecciona </option>
 						<?php $__currentLoopData = App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -910,7 +910,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" required class="validate">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="<%- typeof lugar_evento !== 'undefined' ? lugar_evento : '' %>" required class="validate">
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
@@ -927,13 +927,11 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
-				<div class="small-12 medium-3 medium-offset-6 columns">
-					<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
-				</div>
-				<% } %>
+				
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					
+					
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Crear" type="submit">
 				</div>
 			</div>
 		<?php echo Form::close(); ?>
@@ -1784,7 +1782,7 @@
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
 					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.industry')); ?></option>
 					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>

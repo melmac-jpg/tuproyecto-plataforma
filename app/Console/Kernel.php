@@ -32,7 +32,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('algolia:sync')->daily();
-        $schedule->command('algolia:desync')->daily();
+        //$schedule->command('algolia:sync')->daily();
+        //$schedule->command('algolia:desync')->daily();
     }
 }

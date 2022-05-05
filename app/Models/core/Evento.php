@@ -34,11 +34,20 @@ class Evento extends Model {
             'nombre_evento' => 'required|string|max:80',
             'descripcion_evento' => 'required|string',
         	'fecha_inicio' => 'required',
-			'fecha_fin' => 'after:fecha_inicio'
+			'fecha_fin' => 'after:fecha_inicio',
+			'codigo_asesoria' => 'required',
 
         );
 
-     	$validator = Validator::make($data, $rules);
+		$messages = [
+			'codigo_asesoria.required' => 'Seleccione un emprendimiento',
+			'descripcion_evento.required' => 'Escriba una Descripción',
+			'nombre_evento.required' => 'Escriba el titulo del Evento',
+			'fecha_inicio.required' => 'Seleccione fecha de inicio',
+			'fecha_fin.required' => 'Seleccione fecha fin',
+		];
+
+     	$validator = Validator::make($data, $rules, $messages);
         if ($validator->passes()) {
      		return true;
         }
@@ -233,7 +242,7 @@ class Evento extends Model {
                 $join->on('usuario_evento.codigo_evento', '=', 'evento.codigo_evento');
             });
 		}
-		
+
 		// Evaluate specific calendar
 		if (isset($filters['calendar']) && !empty($filters['calendar'])) {
 			$calendar = Calendario::where('url_calendario', $filters['calendar'])->first();
@@ -591,7 +600,7 @@ class Evento extends Model {
 		}
 		throw new \Exception($event->errors);
 	}
-	   
+
 	public static function createMentoring(Evento $event) {
 		DB::beginTransaction();
 		try {
@@ -630,8 +639,8 @@ class Evento extends Model {
 			$omentoring->save();
 
    			// Mail notification
-			Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
-			'codigo_evento' => $event->codigo_evento ]);
+			/*Queue::push('App\Mentoria@notification', ['codigo_mentoria' => $mentoring->codigo_mentoria,
+			'codigo_evento' => $event->codigo_evento ]);*/
 
 			// Commit Transaction
 			DB::commit();

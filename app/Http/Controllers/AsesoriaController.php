@@ -9,6 +9,7 @@ use TuProyecto, Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEm
 
 use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad, App\Modulo;
 use App\Events\Notification;
+use App\Institucion;
 
 class AsesoriaController extends Controller {
 
@@ -329,12 +330,12 @@ class AsesoriaController extends Controller {
 	{
 		// Decrypt src-params
 		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		// $codigo_asesoria = $id;
 		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
 			abort(403);
 		}
 
 		$advice = Asesoria::getMentoring($codigo_asesoria);
-
 		if(!$advice instanceof Asesoria) {
             abort(404);
 		}
@@ -347,11 +348,15 @@ class AsesoriaController extends Controller {
 					    ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
 					    ->update(['codigo_estado' => Estado::getState('active')]);
 
+					// Prepare data institution
+					$institution = Institucion::find(RegistroSesion::getInstitution());
+
 					// Send notification
 					$data = [];
 					$data['_template'] = 'emails.mentoring.acceptadvice';
 					$data['_inst'] = RegistroSesion::getInstitution();
-					$data['_subject'] = 'Solicitud de mentoría aceptada';
+					// $data['_subject'] = 'Solicitud de mentoría aceptada';
+					$data['_subject'] = transtp('mentoring.subjectAcceptMentoring', ['institution' => $institution->nombre_institucion]);
 					$data['_to'] = $advice->correo_emprendedor;
 					$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
 					$data['_url_action'] = route('mentoria.mentores.procesos.show', ['procesos' => $id]);

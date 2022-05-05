@@ -31,7 +31,7 @@ app || (app = {});
                    'titleConfirm' : '¿Estás seguro que quieres cancelar esta mentoría?'
                 }
             });
-            
+
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.$modalBase = $('#modal-base-material');
 
@@ -47,10 +47,10 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
-           // attributes.rol = this.parameters['rol'];
-            console.log('Attributes Sessions', attributes);
+            // attributes.rol = this.parameters['rol'];
+             console.log('Attributes Sessions', attributes);
             this.$el.html( this.template(attributes) );
-            
+
             return this;
         },
 
@@ -59,7 +59,7 @@ app || (app = {});
         */
         onConfirmSesion: function (e) {
             e.preventDefault();
-            var data = { 
+            var data = {
                 '_token': $('meta[name="csrf-token"]').attr('content'),
                 'action': 'confirm-mentoring'
             };

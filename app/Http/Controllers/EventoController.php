@@ -56,9 +56,9 @@ class EventoController extends Controller {
 	 */
 	public function store(Request $request)
 	{
+		//dd('en store', $request->codigo_tipo_evento);
 		if ($request->ajax()) {
 			$data = $request->all();
-
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
 			if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
 				$message = "EL tipo de evento no es válido";
@@ -70,7 +70,6 @@ class EventoController extends Controller {
 			if ($event->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-
 	        		$event->fill($data);
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
@@ -98,11 +97,13 @@ class EventoController extends Controller {
 					$event->asistencia_evento = false;
 					$event->save();
 
+
 					$eventInstitution = new EventoInstitucion;
 					$eventInstitution->codigo_evento = $event->codigo_evento;
 					$eventInstitution->codigo_tipo_evento_calendario = $typeEvenCalendar->codigo_tipo_evento_calendario;
 					$eventInstitution->codigo_institucion = RegistroSesion::getInstitution();
 					$eventInstitution->codigo_estado = Estado::getState('active');
+					// dd('datos ',$eventInstitution, $event);
 					$eventInstitution->save();
 
 					if ($request->has('codigo_asesoria') && $request->codigo_asesoria != 0) {
@@ -153,6 +154,9 @@ class EventoController extends Controller {
 							$response->success = true;
 						break;
 					}
+					// confirmacion de mentoría
+					$eventMen = Evento::find($event->codigo_evento);
+					Evento::confirmMentoring($eventMen);
 
 					// Commit Transaction
 					DB::commit();

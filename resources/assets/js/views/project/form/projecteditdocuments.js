@@ -367,8 +367,11 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-
-            $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            if (this.model.get('owner')) {
+                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            } else {
+                $itemFile.find('.preview-link').replaceWith('<span>'+fileObj.name+'</span>');
+            }
 
             if(!this.model.get('owner') ){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');

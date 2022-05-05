@@ -2,7 +2,7 @@
 
 @section('content')
 	<p>
-		<span>{{{ Lang::get('mentoring.mail.mentorconfirm.body')}}}
+		<span>{{{ Lang::get('mentoring.mail.mentorconfirm.body', ['number_session' => $_sessionID])}}}
 		<a href="{{{ $_inst_url.$_url_user_action }}}">{{{ $_name_user_action }}}</a>
 		<br>
 		 	{{{ Lang::get('mentoring.mail.body.time.start') }}}
@@ -15,6 +15,9 @@
 		<br>
 		{{{ Lang::get('mentoring.mail.body.site') }}}
 		{{{$_lugar_evento}}}
+		<br>
+		<br>
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => $_contactEmail]) }}}
 		<br>
 	</p>
 	{{-- @if(isset($_url) && !empty($_url))

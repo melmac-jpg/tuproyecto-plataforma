@@ -36,7 +36,8 @@ app || (app = {});
             'owner': false,
             'srcparams': '',
             'codigo_usuario': 0,
-            'url_profile': ''
+            'url_profile': '',
+            'isMentor' : null
         },
 
         /**

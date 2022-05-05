@@ -25,9 +25,10 @@ return array(
 	'mail.request.survey' => 'Para diligenciar el modelo de negocio haga click aquí',
 
 	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
-	'mail.mentorconfirm.subject' => 'has confirmado la solicitud de programar una sesión de mentoría con :user .',
-    'mail.confirm.body' => 'ha agendando una sesión de mentoría en el siguiente horario:',
-    'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar una sesión de mentoría con ',
+	'mail.mentorconfirm.subject' => 'Has programado una sesión de mentoría con :user .',
+    'mail.confirm.body' => 'ha programado una sesión de mentoría',
+    'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar la sesión de mentoría #:number_session con ',
+    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico :email',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Conectate en el siguiente link:',
@@ -66,7 +67,7 @@ return array(
     'invitation.confirm' => 'Invitación Por Confirmar',
     'this.mentor' => 'es tu mentor',
 
-    'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, tu sesión de mentoría vuelve a quedar disponible.',
+    'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, este espacio quedará libre para que se agende una nueva sesión.',
 
     'notification.schedule' => 'Tu solicitud ha sido agendada para esta fecha.',
     'notification.schedule.confirm' => 'Solicitud de mentoría ha sido confirmada.',

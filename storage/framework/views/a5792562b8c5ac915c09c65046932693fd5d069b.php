@@ -112,7 +112,7 @@
 	                            </table>
 	                        </td>
                         </tr>
-                        
+
                         <tr>
                             <td align="<?php echo e($table_inner_align); ?>" valign="top" style="<?php echo e($bg_gray_1); ?> <?php echo e($borders); ?>">
                                 <table border="0" cellspacing="0" cellpadding="0" width="90%" style="<?php echo e($font_family); ?> <?php echo e($font_size_text_3); ?> <?php echo e($text_color_2); ?>">
@@ -141,6 +141,7 @@
 				                                                    <div>
 				                                                    	<div style="text-align:center;">
 				                                                    		<span style="<?php echo e($font_family); ?> <?php echo e($font_size_text); ?> <?php echo e($text_color_2); ?>">Gracias,</span>
+																			<br>
 				                                                    		<span style="<?php echo e($font_family); ?> <?php echo e($font_size_text); ?> <?php echo e($text_color_1); ?>"><?php echo e($_inst_name); ?>.</span>
 				                                                    	</div>
 				                                                    </div>

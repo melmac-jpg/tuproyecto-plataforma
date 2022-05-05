@@ -19,7 +19,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 use App\Models;
-use App\RolUsuario;
+use App\RolUsuario, App\Producto, App\Estado;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -465,9 +465,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$query->join('core.usuario_institucion', 'usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
 				->whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
 				->whereRaw("trim(lower(correo_electronico)) != ''")
-				->whereNotNull('correo_electronico')
-				->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion);
-
+				->whereNotNull('correo_electronico');
+				// ->where('usuario_institucion.codigo_institucion', '=', $institucion->codigo_institucion);
+			// dd('usuario ', $query->get());
 			return $query->first();
 		}
 
@@ -517,8 +517,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			// Valid lower mails
 			$userData = Usuario::getUserMail($data['correo_electronico']);
 			$userInstitution = null;
-			if ($userData instanceof Usuario) { $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $userData->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first(); }
 
+			if ($userData instanceof Usuario) { $userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $userData->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first(); }
 			if(!$userInstitution instanceof UsuarioInstitucion && $userData instanceof Usuario) {
 				$userInstitution = new UsuarioInstitucion();
 				$userInstitution->codigo_usuario = $userData->codigo_usuario;
@@ -921,7 +921,8 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$query->distinct();
 		$query->orderby('text', 'asc');
 
-		return $query->take(20)->get();
+		// return $query->take(20)->get();
+		return $query->get();
 	}
 
 	/**
@@ -935,6 +936,28 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         return $return;
    	}
 
+   	public function productos()
+    {
+		$countProducts = App\Producto::select()
+				->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+				->get();
+		return $countProducts->count();
+
+   	}
+   	public function productosFavoritos()
+    {
+		$countFavorites = Producto::select()
+							->join('core.wishlist_producto', function ($join){
+								$join->on('producto.codigo_producto', '=', 'wishlist_producto.codigo_producto')
+								->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario )
+								->where('producto.codigo_estado', '!=', Estado::getState('removed') )
+								->where('wishlist_producto.codigo_estado', '=', Estado::getState('active') )
+								->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution() );
+							});
+		return $countFavorites->count();
+
+   	}
    	public function persona()
     {
         return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');

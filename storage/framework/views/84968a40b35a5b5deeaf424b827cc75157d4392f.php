@@ -343,6 +343,40 @@
 
 </script>
 
+<script type="text/template" id="edit-project-pageweb-form-tpl">
+	
+	<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-pageweb') ); ?>
+
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<input 
+					name="pagina_web_usuario" 
+					rows="4" 
+					placeholder="URL de maximo 50 carácteres" 
+					class="edit-field-text materialize-textarea" 
+					required 
+					data-abide-validator="maxLength" 
+					maxlength="50"
+					data-maxlen="50"
+					value="<%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>"
+				>
+				<p  class="inst-color-secondary" 
+					id="errorUrl" 
+					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
+					Url invalida
+				</p>
+				 
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
+
+			</div>
+		</div>
+	<?php echo Form::close(); ?>
+
+
+</script>
+
 <script type="text/template" id="edit-project-mail-contact-form-tpl">
 
 	<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-summary') ); ?>
@@ -429,7 +463,7 @@
 						<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 					</div>
 					<div class="row">
-						<div class="tablet-8 columns">
+						<div class="tablet-6 columns">
 							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
 							<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
 							<a class="preview-link" target="_blank">
@@ -444,25 +478,25 @@
 							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 						</div>
-						<div class="tablet-4 columns">
+						<div class="tablet-6 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									<select name="codigo_documento" id="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
-										<option value=""></option>
-										<?php $__currentLoopData = App\Documento::getDocuments('entity'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $document): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-											<option value="<?php echo e($document->codigo_documento); ?>"><?php echo e($document->nombre_documento); ?></option>
-										<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-									</select>
-									<span class="label-codigo-documento dark-text qq-hide">tipo de documento</span>
+									<label class="label-codigo-documento dark-text">Tipo de documento
+										<select name="codigo_documento" id="codigo_documento" class="browser-default" required data-placeholder="Tipo" placeholder="Tipo">
+											<?php $__currentLoopData = App\Documento::getDocuments('entity'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $document): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+												<option value="<?php echo e($document->codigo_documento); ?>"><?php echo e($document->nombre_documento); ?></option>
+											<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+										</select>
+									</label>
 								</div>
 								<div class="small-6 columns">
-									<select name="codigo_privacidad_contenido" id="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
-										<option value=""></option>
-										<?php $__currentLoopData = App\PrivacidadContenido::getPrivacyContent(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-											<option value="<?php echo e($item->codigo_privacidad_contenido); ?>" <?php echo e(App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : ''); ?>><?php echo e($item->nombre_privacidad_contenido); ?></option>
-										<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-									</select>
-									<span class="label-codigo_privacidad dark-text qq-hide">privacidad documento</span>
+									<label class="label-codigo_privacidad dark-text">Privacidad
+										<select name="codigo_privacidad_contenido" id="codigo_privacidad_contenido" class="browser-default" required data-placeholder="Privacidad" placeholder="Privacidad">
+											<?php $__currentLoopData = App\PrivacidadContenido::getPrivacyContent(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+												<option value="<?php echo e($item->codigo_privacidad_contenido); ?>" <?php echo e(App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : ''); ?>><?php echo e($item->nombre_privacidad_contenido); ?></option>
+											<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+										</select>
+									</label>
 								</div>
 							</div>
 						</div>
@@ -661,6 +695,29 @@
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
 				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"> <%= !_.isNull(biografia_usuario) && biografia_usuario.length ? biografia_usuario : '' %>  <%= !_.isNull(biografia_usuario) && !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		
+	</div>
+</script>
+
+
+<script type="text/template" id="info-pageweb-project-tpl">
+	<div class="content-pageweb-project field-for-edit edit-field clearfix" data-edit-template="pageweb">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p 
+					class="text-pageweb-project block-text-medium project-top-info-item prepared-to-edit">
+					<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
+					<%= !_.isNull(pagina_web_usuario) && pagina_web_usuario.length ? pagina_web_usuario : '' %>
+					<%= !_.isNull(pagina_web_usuario) && !pagina_web_usuario.length && owner ?
+					'<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %>
+				</p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>

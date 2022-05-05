@@ -271,9 +271,8 @@ app || (app = {});
 		 */
         addAllSession: function() {
             this.$wrapperData.html('');
-
+ 
             this.mentoringSessionList.forEach( this.addOneSession, this );
-
 		},
 
 		/**
@@ -281,6 +280,7 @@ app || (app = {});
 		 * @param {} mentoringModel
 		 */
 		addOneSession: function (mentoringModel) {
+			$( ".yourSessions" ).remove();
 			this.$wrapperData.append(this.templateSessionsCalendar(mentoringModel.toJSON()));
 
             // // refresh plugins

@@ -9,10 +9,10 @@
 				font-size: 9;
 				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 				font-weight: normal;
-				background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png');
-				background-repeat: no-repeat;
+				/* background-image: url('http://static.tuproyecto.com/images/institutions/propace/certificados/borde-certificado.png'); */
+				/* background-repeat: no-repeat;
 				background-size: contain;
-				background-position-x: center;
+				background-position-x: center; */
 			}
 
 			@page {
@@ -209,22 +209,31 @@
 				font-size: 15px;
 				font-weight: bold;
 				margin: 50px;
+<<<<<<< HEAD
+=======
+				margin-bottom: 10px;
+				margin-top: 15px;
+>>>>>>> master
 			}
 
 			.contenido {
 				margin-top: 100px;
 			}
 
+<<<<<<< HEAD
 
 			.img-left{
 				height: 30px;
 			}
 
+=======
+>>>>>>> master
 			.container {
 				margin-left: 50px;
 				margin-right: 50px;
 			}
 			.row {
+<<<<<<< HEAD
 				display: flex;
 				justify-content: center;
 			}
@@ -244,6 +253,42 @@
 				position: relative;
     			top: 114px;
     			left: 10px;
+=======
+				display: inline;
+				justify-content: center;
+			}
+			.img-left, .img-right {
+				position: relative;
+
+
+			}
+			/* .img-box {
+				max-width: 80px;
+
+
+			} */
+
+			.img-left {
+				height: 40px;
+				margin-right: 90px;
+			}
+
+			.img-right {
+				height: 60px;
+				margin-left: 20px;
+			}
+
+			.img-fondo {
+				height: 100%;
+				width: 100%;
+				position: absolute;
+				left: 0px;
+				top: 0px;
+				z-index: -1;
+			}
+			.line-height-1 {
+				line-height: 1px;
+>>>>>>> master
 			}
 
 		</style>

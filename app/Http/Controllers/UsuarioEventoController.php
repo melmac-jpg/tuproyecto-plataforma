@@ -88,6 +88,20 @@ class UsuarioEventoController extends Controller
 				// 	'codigo_evento' => $event->codigo_evento ,
 				// 	'codigo_usuario' => $user->codigo_usuario ]);
 
+				$horaInicio = date_create($event->hora_inicio_evento);
+				$horaInicio = date_format($horaInicio, "H:i A");
+				$horaFin = date_create($event->hora_fin_evento);
+				$horaFin = date_format($horaFin, "H:i A");
+
+				if (isset($event->url_meet_evento)) {
+					$url_meet = $event->url_meet_evento;
+				} elseif (isset($event->others_urls_meeting)) {
+					$url_meet = $event->others_urls_meeting;
+				} else {
+					$url_meet = null;
+				}
+				
+
 				$data = array();
 				$data['_inst'] = RegistroSesion::getInstitution();
 				$data['_subject'] = Lang::get('event.mail.participate.subject');
@@ -95,7 +109,10 @@ class UsuarioEventoController extends Controller
 				$data['_to'] = $user->correo_electronico;
 				$data['_to_name'] = $user->nombre_usuario;
 				$data['_event_name'] = $event->nombre_evento;
-				$data['_url_meet'] = isset($event->url_meet_evento) ? $event->url_meet_evento : null;
+				$data['_event_date'] = $event->fecha_evento;
+				$data['_event_place'] = $event->lugar_evento;
+				$data['_event_hour'] = "$horaInicio - $horaFin";
+				$data['_url_meet'] = $url_meet;
 				$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
 				SendEmail::notification($data);
 

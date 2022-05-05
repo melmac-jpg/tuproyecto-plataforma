@@ -141,6 +141,7 @@
 				                                                    <div>
 				                                                    	<div style="text-align:center;">
 				                                                    		<span style="<?php echo e($font_family); ?> <?php echo e($font_size_text); ?> <?php echo e($text_color_2); ?>">Gracias,</span>
+																			<br>
 				                                                    		<span style="<?php echo e($font_family); ?> <?php echo e($font_size_text); ?> <?php echo e($text_color_1); ?>"><?php echo e($_inst_name); ?>.</span>
 				                                                    	</div>
 				                                                    </div>

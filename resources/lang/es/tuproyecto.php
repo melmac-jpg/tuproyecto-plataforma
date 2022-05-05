@@ -148,7 +148,9 @@ return [
 
 	// Mentorias
 	'mentoring' => [
-		'subjectAcceptMentoring' => 'Solicitud de mentoría aceptada',
+		'subjectAcceptMentoring' => 'Asignación Mentoría :institution',
+		'subjectAcceptMentoringEntrepreneur' => 'El emprendedor  :nameEntrepreneur ha aceptado lo realizado en una sesión de mentoría',
+		'subjectFinishedMentoring' => 'El mentor :nameMentor ha finalizado una sesión de mentoría',
 		'subjectEvaluateMentor' => 'Evalua a tu mentor',
 		'subjectRefuseMentoting' => 'Solicitud de mentoría rechazada',
 		'slcStage' => 'Etapa',
@@ -195,10 +197,9 @@ return [
 				'mentor' => [
 					'subjectMentorEvaluation' => 'Tu evaluacion de mentoria',
 					'bodyMentorEvaluation' => 'Hola <b> :usuario </b><br><br>
-											   Agradecemos el que hayas depositado tu confianza en nosotros para acompañarte en tu proceso emprendedor.<br><br>
-											   Consulta las recomendaciones finales que realizó tu mentor y te invitamos a seguir construyendo el sueño de ser empresario.<br><br>
-											   Gracias,<br><br>
-											   Emprendimiento Compensar.',
+											   Agradecemos la confianza que has depositado en nosotros durante el proceso de acompañamiento.<br><br>
+											   <b> &#34; :recomendacion_mentor &#34; </b> <br><br>
+											   Te invitamos a seguir construyendo el sueño de ser empresario y continuar participando en nuestras actividades y eventos.<br><br>',
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
 			],
@@ -225,10 +226,10 @@ return [
 		'products' => 'Mis Productos',
 		'buyProduct' => 'Adquirir',
 		'titleconfirmPurchase' => 'Confirmación de compra',
-		'titleButtonConfirmPurchase' => 'Confirmar compra',
+		'titleButtonConfirmPurchase' => 'Continuar compra',
 		'showPurchases' => 'Ver mis compras',
 		'paymentMethods' => 'Medios de pago',
-		'confirmPurchase' => 'confirmanos tu compra',
+		'confirmPurchase' => 'este es el producto que seleccionaste para comprar',
 		'reviewPurchase' => 'Revisa detalladamente tu compra y confirma',
 		'finishPurchaseReview' => 'Finalizar compra',
 		'numberPurchase' => 'Tu número de compra:',
@@ -276,7 +277,9 @@ return [
 			],
 			'mail' => [
 				'subject' => 'Vendiste :product',
-				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!'
+				'subjectPurchase' => 'Compraste :product',
+				'titleMailConfirm' => 'Vendiste ¡Buen trabajo!',
+				'infoPurchase' => 'Información de Compra'
 			]
 		],
 
@@ -383,7 +386,7 @@ return [
 		'organizers' => [
             'title' => 'Organizdores'
 		],
-		'textMeet' => 'Tienes creada una reunion via meet, haz click en el boton para ingresar',
+		'textMeet' => 'Ten en cuenta el día y la hora del evento, podrás ingresar a la reunión dando clic en el siguiente botón.',
 		'closed' => 'Evento Cerrado',
 		'modal' => '¿Realmente deseas participar en este evento?'
 
@@ -415,9 +418,9 @@ return [
             'conferences'=>'Conferencias destacadas'
 		],
 		'certificate' => [
-			'title' => '<h1 style="color:#2B3371;">ASOCIACIÓN COLOMBIANA PRO NIÑO CON <br>PARÁLISIS CEREBRAL</h1>',
-			'to' => '<p style="font-size: 15px; color: #434343; font-weight: 400;"> Certifica que: </p>',
-			'subject' => '<p style="font-size: 15px; color: gray"> Participó en el :course,<br>modalidad virtual.</p>',
+			'title' => '<h1 style="color: #292E65">ASOCIACIÓN COLOMBIANA PRO NIÑO CON <br> PARÁLISIS CEREBRAL</h1>',
+			'to' => '<p style="font-size: 15px; color: #434343">Certifica que: </p>',
+			'subject' => '<p style="font-size: 15px; color: #434343"> Participó en el :course, <br> modalidad virtual. </p>',
 			'nameFirm' => 'Nombre de la persona',
 			'occupationFirm' => 'Ocupacion de la persona'
 		],

@@ -26,6 +26,7 @@ app || (app = {});
         */
         initialize: function(attrs, opts){
             //
+            // console.log('modelo mentorin sesion')
         },
 
         /**
@@ -33,7 +34,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         },
 
         /**
@@ -41,7 +42,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 

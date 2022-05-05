@@ -22,6 +22,10 @@
 		<?php echo e($_lugar_evento); ?>
 
 		<br>
+		<br>
+			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => 'mcarriong@compensar.com'])); ?>
+
+		<br>
 	</p>
 	
 <?php $__env->stopSection(); ?>

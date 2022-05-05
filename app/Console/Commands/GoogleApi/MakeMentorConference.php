@@ -156,8 +156,23 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$this->info(sprintf('Conference created: %s', $url_conference ));
 			Log::info(sprintf('Conference created: %s',$url_conference));
 
+			//contact email
+			switch ( RegistroSesion::getInstitution() ) {
+				case 30: //compensar
+					$contactEmail = 'emprendimiento@compensar.com';
+					break;
+				case 60: //atrévete mipyme
+					$contactEmail = 'emprendimiento@ventures.com.co';
+					break;
+
+				default:
+					$contactEmail = ' ';
+					break;
+			}
+
 			// User Mail Notification
 			$data = [];
+			$data['_contactEmail'] = $contactEmail;
 			$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
 			$data['_template'] = 'emails.mentoring.confirm';
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;
@@ -173,7 +188,8 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 
 			// Mentor Mail Notification
-			$data['_subject'] = Lang::get('mentoring.mail.mentorconfirm.subject',['user' => $session->usuario->nombre_usuario]);
+			$data['_contactEmail'] = $contactEmail;
+			$data['_subject'] = Lang::get('mentoring.mail.mentorconfirm.subject',['user' => $mentoring->usuario->nombre_usuario]);
 			$data['_template'] = 'emails.mentoring.mentorconfirm';
 			$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
@@ -184,6 +200,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['date_end'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_fin_evento, $type="complete"), TuProyecto::timeFormat($session->hora_fin_evento));
 			$data['_to'] = $mentoring->mentor->correo_electronico;
 			$data['_to_name'] = $mentoring->mentor->nombre_usuario;
+			$data['_sessionID'] = $mentoring->codigo_mentoria;
 			SendEmail::notification($data);
 
 		} catch (\Exception $e) {

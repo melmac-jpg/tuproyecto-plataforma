@@ -555,6 +555,20 @@ class Convocatoria extends Model {
 
 			SendEmail::notification($data);
 
+			// Mail notification PFC propace al terminar registro
+			/*$data = [];
+			$data['_subject'] = 'Programa de formación a cuidadores';
+			$data['_template'] = 'emails.program.notificationPfc';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;	
+			$data['_inst'] = $parameters['codigo_institucion'];*/
+			//$data['program_name'] = $parameters['nombre_convocatoria'];
+			//$data['program_aplication_number'] = $program_aplication_number;
+			//$data['program_aplication_date'] = $program_aplication_date;
+			//$data['nombre_aplicante'] = $nombre_aplicante;
+
+			//SendEmail::notification($data);
+
 			// Delete Job
 			$job->delete();
 

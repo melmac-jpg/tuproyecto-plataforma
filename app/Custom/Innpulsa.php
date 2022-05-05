@@ -28,7 +28,7 @@ class Innpulsa
 
 	public static $evaluation_challenge_1_2 = 9;
 
-	public static $email_user_institution = 'moises.carrillo@innpulsacolombia.com';
+	public static $email_user_institution = 'ruben.gantiva@innpulsacolombia.com';
 
     public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
 
@@ -1884,7 +1884,7 @@ class Innpulsa
         $query->where('respuesta_encuesta.codigo_pregunta_encuesta', '=', 4336);
         $query->whereIn('respuesta_encuesta.cor_codigo_opcion_encuesta', [7146, 7147]);
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $usuario);
-        $query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::BIGINT BETWEEN 300000000 AND 2000000000');
+        $query->whereRaw('respuesta_encuesta.texto_respuesta_encuesta::BIGINT >= 100000000');
 
         return $query->first();
     }
@@ -1900,9 +1900,9 @@ class Innpulsa
 		$total__score = 0;
 		$expected__response = 0;
 		if (self::getScoring__4336__Aldea20($usuario) != null) {
-			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta + 100000000;
+			$expected__response = (int)self::getScoring__4336__Aldea20($usuario)->texto_respuesta_encuesta;
 
-			if((int)$query->first()->texto_respuesta_encuesta >= $expected__response) {
+			if((int)$query->first()->texto_respuesta_encuesta > $expected__response) {
 				$total__score = 10;
 			}
 		}
@@ -1971,6 +1971,12 @@ class Innpulsa
 					10
 				ELSE
 					0
+				END ) -
+				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 5633 AND respuesta_encuesta.codigo_opcion_encuesta = 10760
+				THEN
+					80
+				ELSE
+					0
 				END ) +
 				( CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 4282 AND respuesta_encuesta.codigo_opcion_encuesta = 7045
 				THEN 10
@@ -1984,7 +1990,7 @@ class Innpulsa
 		'));
 		$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [4263, 4282, 4336, 4342, 4372, 4373, 4392, 5633]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring = $query->first()->total_scoring;
 		return $scoring += ($scoring_date + $scoring_total_4336 + $scoring__4342 + $scoring_total_4373 + $scoring_total_4392);

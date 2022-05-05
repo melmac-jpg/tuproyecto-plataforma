@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\UsuarioEncuesta;
 use App\Estado;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -30,14 +31,11 @@ class CursoController extends Controller {
 	 */
 	public function index()
 	{
-		$certificate = null;
-		if(Auth::check())
-			$certificate = Curso::getTotalCertificate();
 
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses( Request::all() ));
 		}
-		return view('core/learn/main', compact('certificate'));
+		return view('core/learn/main');
 	}
 
 
@@ -224,13 +222,15 @@ class CursoController extends Controller {
 	/* Certificate Total| */
 
 	public function certificateTotal() {
+		$dataCourse = Curso::getTotalCertificate();
+		$date = $dataCourse['date'];
 		$data = [];
 		$data['title'] = "Certificado";
 		$data['userName'] = Auth::user()->nombre_usuario.' '.Auth::user()->primer_apellido_usuario_v1;
 		$data['course'] = transtp('learn.type.courses');
-
+		$data['date'] = $date;
 		$pdf = App::make('dompdf.wrapper');
-		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('a4', 'landscape');
+		$pdf->loadHTML(view('reports.courses.course', $data))->setPaper('A4', 'landscape');
 
 		$s3 = AWS::createClient('s3');
 

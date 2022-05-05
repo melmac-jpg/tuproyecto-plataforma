@@ -388,7 +388,9 @@ class Mentoria extends Model {
 			DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 			DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 			DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
-			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor")
+			DB::raw("iemprendedor.ultimo_ingreso_usuario as ultimo_ingreso_emprendedor"),
+			'eventoS.fecha_evento as fecha_evento',
+			'eventoS.hora_inicio_evento as hora_inicio'
 		);
 
 		// Mentor data
@@ -407,6 +409,9 @@ class Mentoria extends Model {
              ->where('iemprendedor.codigo_institucion', '=', RegistroSesion::getInstitution());
 		   });
 
+		//hora evento o sesion
+		$query->join('core.evento as eventoS', 'eventoS.codigo_evento', '=', 'mentoria.codigo_evento');
+
 		$query->join('aprende.mentoria_institucion', function($join) {
 			$join->on('mentoria_institucion.codigo_mentoria', '=', 'mentoria.codigo_mentoria')
 				->where('mentoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -424,14 +429,17 @@ class Mentoria extends Model {
 			$query->where('mentoria.codigo_asesoria', $filter['codigo_asesoria']);
 		}
 
-		//filter state
-
-		if(isset($filter['state']) && !empty($filter['state']) ){
-			$state = (int) $filter['state'];
-
+		//filter list sessions 
+			if (isset($filter['state']) && $filter['state']) {
+			$state = $filter['state'];
 			$query->where('mentoria.codigo_estado', $state);
 		}
 
+		if (isset($filter['date_mentoring']) && $filter['date_mentoring']) {
+
+			$query->where( 'mentoria.fecha_mentoria', '>=', $date = date('Y m d') );
+		}
+		
 
 		// Get total posts
 		$total_entries = $query->get()->count();
@@ -446,9 +454,8 @@ class Mentoria extends Model {
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $mentorings;
-
    		return $response;
-	  }
+	}
 
 	  public static function getMentor($mentor)
 	  {
@@ -566,7 +573,12 @@ class Mentoria extends Model {
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
 
-
+		//date event o session
+		$object->fecha_evento = $mentoring->fecha_evento;
+		$object->hora_inicio = $mentoring->hora_inicio;
+ 
+		$object->can_finish_mentoring = date("Y-m-d") >= $mentoring->fecha_evento ? true: false;
+ 
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $mentoring->nombre_usuario_emprendedor;
 		$object->identificacion_usuario = $mentoring->identificacion_usuario;

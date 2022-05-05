@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
-use DB;
+use DB, Auth;
 
 class UsuarioEncuesta extends Model {
 	/**

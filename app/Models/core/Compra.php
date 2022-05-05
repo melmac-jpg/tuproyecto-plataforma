@@ -35,13 +35,13 @@ class Compra extends Model
         ];
         $message = [
             'valor_total_compra.smaller_price' => trans('validation.smaller', [
-                'value' => $data['valor_total_compra'], 
+                'value' => $data['valor_total_compra'],
                 'comparator' => $data['precio_producto']
             ])
-        ];   
+        ];
 
          $validator = Validator::make($data, $rules, $message);
-         
+
         if ($validator->passes()) {
      		return true;
         }
@@ -190,14 +190,14 @@ class Compra extends Model
 		$response->items = $buys;
    		return $response;
        }
-       
-       
-       
+
+
+
     public static function getFixedDeliverableList($producto)
    	{
    		$query = EntregableServicio::query();
 		$query->select('descripcion_entregable_servicio', 'codigo_estado', 'codigo_entregable_servicio','codigo_producto');
-		
+
         $query->where('entregable_servicio.codigo_producto', '=', $producto);
         $query->where('entregable_servicio.codigo_estado', '=', Estado::getState('active'));
    		$query->orderby('codigo_entregable_servicio','asc');
@@ -255,7 +255,7 @@ class Compra extends Model
 		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
 		$query->orderBy('detalle_voucher.codigo_detalle_voucher', 'asc');
         $balanceuser = $query->first();
-        
+
 		if($balanceuser instanceof DetalleVoucher) {
 			if($balanceInitial <= $this->attributes['valor_total_compra']){
 	       		$balanceInitial += $balanceuser->saldo_detalle_voucher;
@@ -264,9 +264,9 @@ class Compra extends Model
 				}else{
 					$balance = $balanceInitial - $this->attributes['valor_total_compra'];
 				}
-                  
+
 				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
-                 
+
 	    		// Set balance
 	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)->update(['saldo_detalle_voucher' => $balance]);
 
@@ -277,7 +277,7 @@ class Compra extends Model
 	            $consumeVoucher->valor_consumo_voucher = $balanceconsumption;
 	            $consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
 	            $consumeVoucher->save();
-                  
+
 	        	$balanceInitial = Compra::consumeVoucher($balanceInitial);
 	        }
         }
@@ -345,12 +345,12 @@ class Compra extends Model
 				'correo_usuario_acuerdo' => Auth::user()->correo_electronico
 			];
         }
-        
+
 
 		if(!empty($purchase->codigo_producto)){
-    
+
             $product = Producto::find($purchase->codigo_producto);
-           
+
             if($product instanceof Producto) {
                 $object->entregables_servicio = Producto::getDeliverableServicesArray($product);
                 $object->actividades_servicio = Producto::getActivityServicesArray($product);
@@ -384,8 +384,8 @@ class Compra extends Model
 
     /**
      *  Prepare and send the notification email after a succesful purchase
-     * @param  App\TipoPago|false  $payment 
-     * @param  App\TipoEnvio|false  $shipping 
+     * @param  App\TipoPago|false  $payment
+     * @param  App\TipoEnvio|false  $shipping
 	 * @return true|Response
      */
     public function sendEmailPurchase( $payment, $shipping)
@@ -394,25 +394,25 @@ class Compra extends Model
         if(!$product instanceof Producto) {
             abort(404);
         }
-        
+
         $seller = Usuario::find($product->codigo_usuario);
         if(!$seller instanceof Usuario){
             abort(404);
         }
-        
+
 
         $purchaser = Usuario::find(Auth::user()->codigo_usuario);
         if(!$purchaser instanceof Usuario){
             abort(404);
         }
-         
+
         if($payment)
         {
             if(!$payment instanceof TipoPago) {
                 abort(404);
             }
         }
-        
+
         if($shipping)
         {
             if(!$shipping instanceof TipoEnvio) {
@@ -420,7 +420,7 @@ class Compra extends Model
             }
         }
 
-       	// Mail notification
+       	// Mail notification seller
 		$data = [];
 		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
         $data['_template'] = 'emails.purchase.notificationsale';
@@ -432,14 +432,14 @@ class Compra extends Model
                 $proyectEntity = Innpulsa::getProyectEntity($this);
                 if(!$purchaser instanceof Usuario){
                     abort(404);
-                }   
+                }
                 $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
 			break;
 			default:
 				$data['_name_entity_user_action'] = '';
 			break;
         }
-        
+
         $data['_name_user_action'] = $purchaser->nombre_usuario;
         $data['_url_user_action'] = $purchaser->getProfileUrl();
         $data['_to'] = $seller->correo_electronico;
@@ -457,7 +457,32 @@ class Compra extends Model
 
         SendEmail::notification($data);
 
+
+	// Mail notification Purchaser
+
+		$data['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
+		$data['_template'] = 'emails.purchase.notificationPurchaser';
+        $data['_name_user_action'] = $seller->nombre_usuario;
+        $data['_url_user_action'] = $purchaser->getProfileUrl();
+        $data['_to'] = $purchaser->correo_electronico;
+        $data['_to_name'] = $purchaser->nombre_usuario;
+        $data['_url_product'] = route('marketplace.show',['marketplace' =>$product->url_producto]);
+        $data['_name_product'] = $product->nombre_producto;
+        $data['_image_product'] = $product->imagen_producto;
+        $data['_total_value_purchase'] = $this->valor_total_compra;
+        $data['_total_value_points'] = $this->valor_total_puntos;
+        $data['_product_unit'] = $this->unidad_producto;
+        $data['_payment'] = $payment->nombre_tipo_pago;
+        $data['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
+        $data['_email_seller'] = $seller->correo_electronico;
+        $data['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
+
+        SendEmail::notification($data);
+
+
+
+
         return true;
     }
-    
+
 }

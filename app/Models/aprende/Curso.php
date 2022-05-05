@@ -12,6 +12,9 @@ use TuProyecto;
 
 use DB, Auth, Cookie;
 
+use Carbon\Carbon;
+
+
 class Curso extends Model {
 
 	/**
@@ -323,7 +326,7 @@ class Curso extends Model {
 
 	/*  Function to Show get certificate */
 
-	public static function getTotalCertificate() {
+	public static function getCoursesComplete( $codeCourses ) {
 		switch (RegistroSesion::getInstitution()) {
 			case Institucion::getInstitution('propace'):
 				$query = Curso::query();
@@ -335,8 +338,9 @@ class Curso extends Model {
 				});
 				$query->where('curso.codigo_estado', '=', Estado::getState('active'));
 				$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
+				$query->whereBetween('curso.codigo_curso', $codeCourses); 
 				$countCourses = $query->count();
-
+ 
 				$queryCompleted = Curso::query();
 				$queryCompleted->select();
 				$queryCompleted->join('aprende.curso_institucion', function($join){
@@ -349,9 +353,12 @@ class Curso extends Model {
 				$queryCompleted->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 				$queryCompleted->where('inscripcion_curso.porcentaje_progreso', '=', '100');
 				$countCoursesCompleted = $queryCompleted->count();
+				
+				$dateInscriptionCourses = $queryCompleted->get();
+				$dateInscription = [];
 
-				if ($countCourses === $countCoursesCompleted) {
-					return true;
+				if ($countCourses == $countCoursesCompleted) {
+					return  true ;
 				} else {
 					return false;
 				}

@@ -61,10 +61,10 @@ class AlgoliaSync extends Command
     //$this->indexBlog();
     //$this->indexForum();
     //$this->indexCourse();
-    $this->indexProduct();
-    $this->indexEvent();
-    $this->indexMentor();
-    $this->indexProgram();
+    //$this->indexProduct();
+    //$this->indexEvent();
+    //$this->indexMentor();
+    //$this->indexProgram();
 
     $this->info('Algolia Sync completed!');
 

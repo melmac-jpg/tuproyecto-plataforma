@@ -106,9 +106,9 @@
 	<div class="post-user-data-box">
 		<div class="row">
 			<div class="small-12 columns">
-				<ul class="post-user-card">
+				<ul class="post-user-card ss">
 					<li>
-						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" class="post-avatar" title="<%- nombre_usuario %>">
 							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
@@ -116,7 +116,7 @@
 						<ul class="post-user-data">
 							<li>
 								<span>
-									<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+									<a href="<%= window.Misc.urlFull( 'usuario/' + nickname_usuario ) %>" target="_blank" title="<%- nombre_usuario %>" class="nickname-user-post"><%- window.Misc.strToNickname(nickname_usuario) %></a>
 								</span>
 								<span class="text-xsm light-text">&bull;</span>
 								<span class="light-text"><%- window.moment([fecha_discusion].join(' '), "YYYY-MM-DD HH:mm:ss").utc('5').format("MMMM DD YYYY, h:mm:ss a") %></span>
@@ -874,7 +874,7 @@
 	{{-- form event create --}}
 	<script type="text/template" id="create-request-mentoring-tpl">
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ) !!}
-			<div class="row">
+			<div class="row 1">
 				<div class="small-12 columns input-field">
 					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento" readonly>
 						<option value="{{ App\TipoEvento::getTypeEvent('mentoring') }}"  selected> Sesión de mentoría</option>
@@ -884,8 +884,8 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar">
-						<option value="0" selected> Selecciona </option>
+					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
+						<option value="" selected> Selecciona </option>
 						@foreach (App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario) as $item)
 							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
 						@endforeach
@@ -919,7 +919,7 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" required class="validate">
+					<input type="text" name="lugar_evento" id="lugar_evento" value="<%- typeof lugar_evento !== 'undefined' ? lugar_evento : '' %>" required class="validate">
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
@@ -936,13 +936,15 @@
 				</div>
 			</div>
 			<div class="row save-section">
-				<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
+				{{--  <% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
 				<div class="small-12 medium-3 medium-offset-6 columns">
 					<a href="#" id="cancel-mentoring" class="button small sky-blue btn-bold radius btn-clean-margin expand">Cancelar </a>
 				</div>
-				<% } %>
+				<% } %>  --}}
 				<div class="small-12 medium-3 columns">
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">
+					{{--  <p><% codigo_evento %></p>  --}}
+					{{--  <input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="<%- (_.isUndefined(typeof(codigo_evento)) || _.isNull(codigo_evento)) ? 'Crear': 'Editar' %>" type="submit">  --}}
+					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Crear" type="submit">
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -1745,7 +1747,18 @@
 				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
-						<option value="{{ $key }}" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '{{ $key }}' ? 'selected' : '' : ''%> >{{ $value }}</option>
+					 	@if ($key==3)
+						<option 
+							value="{{ $key }}" 
+								<%- 
+									typeof(codigo_tipo_identificacion) !== 'undefined'
+									? codigo_tipo_identificacion == '{{ $key }}'
+									? 'selected' : '' : ''
+								%> 
+						>
+							{{ $value }}
+						</option>
+						@endif
 					@endforeach
 				</select>
 				<label for="codigo_tipo_identificacion">Tipo de identificación (*)</label>
@@ -1784,13 +1797,13 @@
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}">
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
 					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>{{ transtp('entities.company.industry') }}</label>
+				<label>{{ transtp('entities.company.industry') }} (*)</label>
 			</div>
 		</div>
 		<div class="row">

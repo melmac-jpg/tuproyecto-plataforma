@@ -22,16 +22,16 @@ class Propace
         }
 
         // Mail notification
-        $data = [];
-        $data['_subject'] = 'Puntaje obtenido';
-        $data['_template'] = 'emails.custom.propace.notification-score';
-        $data['_to'] = $user->correo_electronico;
-        $data['_to_name'] = $user->nombre_usuario;
-        $data['_inst'] = RegistroSesion::getInstitution();
-        $data['_survey'] = $survey;
-        $data['_score'] = $score;
+        // $data = [];
+        // $data['_subject'] = 'Puntaje obtenido';
+        // $data['_template'] = 'emails.custom.propace.notification-score';
+        // $data['_to'] = $user->correo_electronico;
+        // $data['_to_name'] = $user->nombre_usuario;
+        // $data['_inst'] = RegistroSesion::getInstitution();
+        // $data['_survey'] = $survey;
+        // $data['_score'] = $score;
 
-        SendEmail::notification($data);
+        // SendEmail::notification($data);
     }
 
 	public static function notificationSelectedCourses($score, $user, $survey) {
@@ -85,7 +85,7 @@ class Propace
 	public static function subscription($request, Usuario $user) {
 		$response = new \stdClass();
 		$response->success = false;
-		if(in_array($request->segment(1), ['aprende'])) {			
+		if(in_array($request->segment(1), ['aprende'])) {
 			$course = Curso::getCourseUrl($request->segment(4));
 			if($course->curso_gratis) {
 				$response->success = true;
@@ -101,13 +101,13 @@ class Propace
 						$response->success = true;
 					}
 				}
-			}			
+			}
 		}
 
 		if( $user->hasRole('asociado') ){
 			$response->success = true;
 		}
-		
+
 		return $response;
 	}
 }

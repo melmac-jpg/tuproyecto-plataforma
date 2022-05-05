@@ -484,6 +484,13 @@
 										<br />
 									</li>
 									<li>
+										<h6 class="dark-text bold-header">Página web</h6>
+										<div id="project-pageweb-container" class="editable-item">
+											{{-- Render project stages --}}
+										</div>
+										<br />
+									</li>
+									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.creator') }}</h6>
 										<div class="content-creator-info content-data-list">
 											<ul class="project-creator-list small-block-grid-1 browse-list-users">
@@ -516,13 +523,7 @@
 											</ul>
 										</div>
 									</li>
-									<li>
-									<% if( !_.isUndefined(pagina_web_usuario) &&  !_.isNull(pagina_web_usuario)) { %>
-										<div class="item-basic-profile text-sm">
-											<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
-											<em class="gutter-left "><%- pagina_web_usuario %></em>
-									<% } %>
-									</li>
+									
 									<li>
 									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
 										<div class="item-basic-profile text-sm">

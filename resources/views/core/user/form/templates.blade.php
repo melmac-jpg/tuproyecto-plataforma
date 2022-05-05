@@ -87,8 +87,21 @@
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url" placeholder="http://www.dominio.com">
+				<input 
+					type="text" 
+					name="pagina_web_usuario"
+					id="pagina_web_usuario"
+					value="<%- pagina_web_usuario %>"
+					style="margin-bottom: 0;"
+					placeholder="http://www.dominio.com"
+					title="Incluye http:// ó https://"
+				>
 				<label for="pagina_web_usuario">Página web</label>
+				<p  class="inst-color-secondary" 
+					id="errorUrl" 
+					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
+					Url invalida, debe incluir http:// o https://<br>Ejem: https://www.dominio.com
+				</p>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<label><%- window.moment(fecha_nacimiento_usuario).format('D MMMM YYYY') %></label>

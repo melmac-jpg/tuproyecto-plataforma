@@ -38,7 +38,7 @@ app || (app = {});
          */
         onActivateStateAttached: function (e) {
 
-            if(this.model.get('state_review') !== true) {
+            if(this.model.get('state_review') != true && this.model.get('codigo_tipo_adjunto') != 9) {
                 this.model.changeStateReview();
             }
 
@@ -50,6 +50,7 @@ app || (app = {});
 
                 // whenever change the review state
                 if( this.model.changed['state_review'] ){
+                    console.log('si lo cambia')
                     this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                 }else{

@@ -115,8 +115,13 @@ app || (app = {});
         onCreate: function (e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            this.model.resetAttrs( {silent: true} );
+            console.log('en save ', e.target)
+            console.log(this.model.toJSON())
             var data = window.Misc.formToJson( e.target );
             this.model.save(data);
+            this.render();
+
         },
 
         /**

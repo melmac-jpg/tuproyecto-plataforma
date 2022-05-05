@@ -85,6 +85,9 @@
 						<!-- HEADER-->
 
 					<div class="row gray-light-alt-bg header-profile show-for-small-up">
+						<div style="margin-top: 18px;">
+							<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+						</div>
 						<div class="tablet-10 columns padding-1">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 							<ul class="no-bullet dark-text">
@@ -134,6 +137,7 @@
 								</li>
 							</ul>
 						</div>
+
 					</div>
 
 					<div class="row gray-light-alt-bg show-for-mobile-only" id="container-mentor-profile">
@@ -272,48 +276,24 @@
 						<!-- SESIONES Y CALENDARIO-->
 
 						<section role="tabpanel" aria-hidden="true" class="content full-width" id="panel2-2">
+							<div class="row panel">
+								<div class="large-12 columns">
+									<!-- ESPACIO PARA EL CALENDARIO -->
+									<div id="calendar-mentoring" class="calendar-mentoring"></div>
+								</div>
+							</div>
+
 							<div class="large-12 columns">
 
 							<!-- SESIONES-->
-
+								<br>
 								<h4 class="text-xlg gray-base-text">Tus sesiones</h4>
 								<table>
 									<tbody id="body-sesiones-calendario">
+										<p class="yourSessions">No hay sesiones activas o pendientes</p>
 
-									<!-- <tr>
-										<td>
-											<div class="rows">
-												<div class="large-1 columns">
-													<img src="<?php echo e(Auth::user()->imagen_usuario); ?>"  class="size40 rounded-img " onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
-												</div>
-												<div class="large-11 columns">
-													<h4 class="text-md gray-base-text">Cómo puedo saber el valor potencial de ventas</h4>
-												</div>
-											</div>
-										</td>
-										<td>
-											<h5 class="text-sm gray-base-text">
-												<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
-													<i class="mdi mdi-lightbulb white-text"></i>
-												</span>
-												&nbsp;<?php echo e(transtp('mentoring.entrepreneurship-role')); ?>
-
-											</h5>
-										</td>
-										<td>
-											<p class="text-sm gray-base-text">Ultima actividad</p>
-											<h4 class="text-md gray-base-text">Raul A. Rodriguéz<small class="text-sm tiny-text gray-light-text"> - 05 - 08 - 2018</small></h4>
-										</td>
-									</tr> -->
 									</tbody>
 								</table>
-
-								<!-- ESPACIO PARA EL CALENDARIO -->
-								<div id="calendar-mentoring" class="calendar-mentoring"></div>
-
-								<div>
-
-								</div>
 
 							</div>
 						</section>
@@ -1253,7 +1233,7 @@
 						<div class="large-6 mobile-9 columns">
 							<small class="text-sm white-text"><?php echo e(transtp('mentoring.processWith')); ?></small><br>
 							<strong class="text-lg white-text"><%- mentor ? short_name_emprendedor : short_name_mentor %></strong><br>
-							<small class="text-sm white-text">Solicitud aceptada</small>
+							<small class="text-sm white-text">En proceso</small> 
 							<% if (typeof ultimo_ingreso_mentor_ago != 'undefined' && ultimo_ingreso_mentor) { %>
 								<p class="white-text"><small class="text-sm tiny-text gray-light-text"><%- ultimo_ingreso_mentor_ago   %></small></p>
 							<% } else { %>
@@ -1412,14 +1392,18 @@
 								</div>
 								<div class="panel-body">
 									<div class="row">
+										<div class="columns" id="buttonAcceptMentoring"></div>
+									</div>
+									<div class="row">
 										<div class="large-11 columns">
 												<% if (mentor) { %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
 												<% } else { %>
 													<% if(estado === window._tp.getState['active']) { %>
-														<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+														
+														<p class="text-md gray-base-text">Mentoría en proceso</p>
 													<% } %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 												<% } %>
 										</div>
 									</div>
@@ -1431,12 +1415,12 @@
 											</div>
 											<div class="large-11 columns">
 													<% if (mentor) { %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa tu disponibilidad en el calendario</a>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
 													<% } else { %>
 														<% if(estado === window._tp.getState['active']) { %>
-															<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
+															<p class="text-md gray-base-text">Mentoría en proceso</p>
 														<% } %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 													<% } %>
 											</div>
 										</div>
@@ -1529,9 +1513,7 @@
 			<% } %>
 		</div>
 		<br>
-		<% if(emprendedor && estado_session === window._tp.getState['pending_accept']) { %>
-			<a href="#" id="button-accept-mentoring" class="button xtiny sky-blue btn-shadow btn-lowerc radius" data-mentoring="<%- mentoring %>" title="Acepto">Acepto lo realizado en la mentoría</a>
-		<% } %>
+		
 	</script>
 
 	<script type="text/template" id="attached-mentoring-tpl">
@@ -1574,7 +1556,7 @@
 				</div>
 				
 				<% } else { %>
-					<% if (!finished && estado_session != window._tp.getState['closed']) { %>
+					<% if (!finished && estado_session != window._tp.getState['closed'] && estado_session != window._tp.getState['pending_accept']) { %>
 						<section id="wrap-documents" class="">
 							
 						</section>
@@ -1607,6 +1589,12 @@
 		</div>
 	</script>
 
+	<script type="text/template" id="buttonAcceptMentoring-tpl">
+		<% if(emprendedor && estado === window._tp.getState['pending_accept']) { %>
+			<a href="#" id="button-accept-mentoring" class="button xtiny sky-blue btn-shadow btn-lowerc radius" data-mentoring="<%- codigo_mentoria %>" title="Acepto">Acepto lo realizado en la mentoría</a>
+		<% } %>
+	</script>
+
 	<script type="text/template" id="mentoring-confirm-close-tpl">
 		<p><?php echo e(Lang::get('mentoring.close.confirm')); ?></p>
 	</script>
@@ -1631,7 +1619,7 @@
 			</div>
 			<div class="large-11 columns">
 				<p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p>
-				<a class="text-sm sky-blue-text">Has click aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+				<a class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
 			</div>
 		</div>
 		<br>
@@ -1736,7 +1724,7 @@
 	</script>
 
 	<script type="text/template" id="mentoring-session-process-item-list-tpl">
-	<div class="row">
+	<div class="row" id="<%- id_mentoria %>">
 		<% if (typeof(mentor) !== 'undefined' && mentor) { %>
 			<div class="large-1 mobile-2 columns">
 			<% if (typeof estado  !== 'undefined' && estado == window._tp.getState['pending'] ) { %>
@@ -1751,7 +1739,7 @@
 			</div>
 			<div class="large-10 mobile-8 columns">
 				<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
-				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %> - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %> - &nbsp; <small class="text-sm gray-base-text hora"> <%- window.moment([fecha_evento, hora_inicio].join(' ')).format("dddd, D [de] MMMM [de] YYYY, h:mm a") %></small></p>
 			</div>
 		<% } else { %>
 			<div class="large-1 mobile-2 columns">
@@ -1767,8 +1755,9 @@
 
 			</div>
 			<div class="large-10 mobile-8 columns">
-				<h4 class="text-md gray-base-text"><%- typeof(nombre_usuario_mentor) !== 'undefined' ? nombre_usuario_mentor : '' %></h4>
-				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %>  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([date, hour].join(' '), "YYYY-MM-DD HH:mm:ss").format("LLLL") %></small></p>
+				
+				<h4 class="text-md gray-base-text"><%- typeof(description) !== 'undefined' ? description : '' %></h4>
+				<p class="text-sm dark-text"><%- typeof(nombre_usuario_emprendedor) !== 'undefined' ? nombre_usuario_emprendedor : '' %>  - &nbsp; <small class="text-sm gray-base-text"> <%- window.moment([fecha_evento, hora_inicio].join(' ')).format("dddd, D [de] MMMM [de] YYYY, h:mm a") %></small></p>
 			</div>
 		<% } %>
 		<div class="large-1 mobile-2 columns">
@@ -1780,15 +1769,21 @@
 
 		<div class="mobile-12 columns">
 			<ul id="drop-<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : 0 %>" class="f-dropdown" data-dropdown-content>
-
-				<div class="panel">
-					<% if(estado != window._tp.getState['pending_accept'] || emprendedor) { %>
+				<div class="panel" id="panel-options-<%- id_mentoria %>">
+					<% if( emprendedor && (estado == window._tp.getState['pending_accept'] || estado != window._tp.getState['closed']) || mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) ) { %>
 						<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
-					<% if (mentor) { %>
+
+					<% if ((can_finish_mentoring && mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed'])) ) { %>
 						<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+					<% }%>
+
+					<% if ((mentor && (estado == window._tp.getState['pending_accept'] || estado == window._tp.getState['closed']) || emprendedor && estado == window._tp.getState['closed'])  ) { %>
+						<li><a href="#" class="modify__Session no-decoration" data-finished="<%- true %>"  data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Ver Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
-					<% if(estado != window._tp.getState['pending_accept'] || emprendedor) { %>
+
+
+					<% if(estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) { %>
 						<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
 					<% } %>
 				</div>
@@ -1797,6 +1792,25 @@
 		</div>
 	</div>
 	<br>
+	</script>
+
+	<script type="text/template" id="options-session-list-item">
+		<% if( emprendedor && (estado == window._tp.getState['pending_accept'] || estado != window._tp.getState['closed']) || mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) ) { %>
+			<li><a href="#" class="modify__Session no-decoration" data-finished="<%- false %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Sesión en Desarrollo<i class="mdi mdi-calendar-clock mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
+
+		<% if ((mentor && (estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed'])) ) { %>
+			<li><a href="#" class="modify__Session_Finished no-decoration" data-finished="<%- true %>" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Finalizar Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+		<% }%>
+
+		<% if ((mentor && (estado == window._tp.getState['pending_accept'] || estado == window._tp.getState['closed']) || emprendedor && estado == window._tp.getState['closed'])  ) { %>
+			<li><a href="#" class="modify__Session no-decoration" data-finished="<%- true %>"  data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Ver Sesión<i class="mdi mdi-calendar-remove mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
+
+
+		<% if(estado != window._tp.getState['pending_accept'] && estado != window._tp.getState['closed']) { %>
+			<li><a href="#" class="cancel__Session no-decoration" data-id="<%- typeof id_mentoria !== 'undefined' && id_mentoria ? id_mentoria : '' %>">Cancelar Sesión<i class="mdi mdi-close mdi-18px gray-light-text right"></i></a></li>
+		<% } %>
 	</script>
 
 	<script type="text/template" id="mentoring-session-calendar-list-item">
@@ -1810,7 +1824,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %></h4>
-						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_usuario_emprendedor}) )  %>"  class="sky-blue-text"><%- short_name_emprendedor %></a></p>
 					</div>
 
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
@@ -1869,7 +1883,7 @@
 					</div>
 					<div class="large-4 mobile-9 columns">
 						<h4 class="text-md gray-base-text"><%- description %> - <%- estado %> </h4>
-						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
+						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_usuario_emprendedor}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					<% if(typeof mentor !== 'undefined' && mentor) { %>
 						<div class="large-3 hide-for-mobile-only columns">
@@ -2289,12 +2303,15 @@
 					<strong>Descripción de sesión</strong>
 >>>>>>> master
 					<div class="input-field">
-						<textarea id="mentoring-description" class="materialize-textarea" <%- finished || estado === window._tp.getState['closed']  ? 'disabled' : null %>><%- typeof description != 'undefined' ?  description : ''%></textarea>
+						<textarea id="mentoring-description" class="materialize-textarea"
+							<%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>>
+							<%- typeof description != 'undefined' ?  description : ''%>
+						</textarea>
 						<label for="mentorign-description"></label>
 					</div>
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-description-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-description-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<% if(typeof objetivos !== 'undefined' && objetivos) { %>
@@ -2311,10 +2328,10 @@
 >>>>>>> master
 			<div class="row">
 				<div class="large-10 columns">
-					<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="text"  id="mentoring-task-session" placeholder="Agrega un acuerdo aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-task-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-task-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<div class="row">
@@ -2329,13 +2346,13 @@
 >>>>>>> master
 			<div class="row">
 				<div class="large-5 columns">
-					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="text"  id="mentoring-tags-title" placeholder="Agrega un titulo aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-5 columns">
-					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>> &nbsp;
+					<input type="number"  id="mentoring-tags-value" placeholder="Agrega un valor aqui" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-tags-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-tags-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 			<div class="row">
@@ -2349,10 +2366,10 @@
 >>>>>>> master
 			<div class="row">
 				<div class="large-10 columns">
-					<textarea id="mentoring-objetive-general" placeholder="Agrega el objetivo general aqui" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
+					<textarea id="mentoring-objetive-general" placeholder="Agrega tus observaciones aquí" rows="2" class="materialize-textarea validate" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'readonly' : null %>><%- !_.isEmpty(general_objetive) ? general_objetive : '' %></textarea> &nbsp;
 				</div>
 				<div class="large-2 columns">
-					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
+					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
 		</div>
@@ -2603,7 +2620,12 @@
 								<div class="row">
 									<div class="small-12 columns input-field">
 										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
-										<label for="comentario_evaluacion_asesoria">Descripción</label>
+
+										<% if(typeof mentor !=='undefined' && mentor ) { %>
+											<label for="comentario_evaluacion_asesoria">Escribe tus recomendaciones finales.</label>
+										<% } else {%>
+											<label for="comentario_evaluacion_asesoria">Descripción</label>
+										<%}%>
 									</div>
 								</div>
 							</div>

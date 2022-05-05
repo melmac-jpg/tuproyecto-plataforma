@@ -16,12 +16,14 @@ app || (app = {});
         templateAttachedMentoring: _.template( ($('#attached-mentoring-tpl').html() || '') ),
         templateDiscusionMentoring: _.template( ($('#discusion-mentoring-tpl').html() || '') ),
         templateDevelopmentSession: _.template( ($('#form-session-development').html() || '') ),
+        templateButtonAcceptSession: _.template( ($('#buttonAcceptMentoring-tpl').html() || '') ),
         templateTitleSession: _.template( ($('#title-session-tpl').html() || '') ),
         templateSessionProcessList: _.template( ($('#mentoring-sessions-process-list-tpl').html() || '') ),
         templateTaskItem: _.template( ($('#mentoring-task-session-item-tpl').html() || '') ),
         templateTagsItem: _.template( ($('#mentoring-tags-session-item-tpl').html() || '') ),
         templateSessionContent: _.template( ($('#session-content-tpl').html() || '') ),
         templateNotResultSessions: _.template( ($('#not-result-sessions-calendar-tpl').html() || '') ),
+        templateSessionList: _.template( ($('#options-session-list-item').html() || '') ),
         events: {
             'click .modify__Session': 'onModifySession',
             'click .modify__Session_Finished': 'onModifySessionFinished',
@@ -95,6 +97,7 @@ app || (app = {});
 
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
+            // this.listenTo( this.mentoringSessionList, 'change:finished', this.render2 );
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.mentoringSessionList, 'add', this.addOneSession );
             this.listenTo( this.mentoringSessionList, 'reset', this.addAllSession );
@@ -118,7 +121,6 @@ app || (app = {});
         */
        render: function() {
         var attributes = {};
-
         var attributes = this.model.toJSON();
         attributes.finished = false;
         attributes.estado_session = null;
@@ -135,6 +137,7 @@ app || (app = {});
         this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
+        console.log('en processmentor: ',attributes)
 
 
         this.referenceView();
@@ -146,6 +149,8 @@ app || (app = {});
         */
         beforeRender: function () {
             //
+        this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
+
         },
 
         /**
@@ -485,6 +490,7 @@ app || (app = {});
 
             }
 
+            this.$('#buttonAcceptMentoring').html(this.templateButtonAcceptSession(attributes));
             this.$('.body-session-content').html(this.templateDevelopmentSession(attributes));
             this.$el.find('.title-session').html(this.templateTitleSession({ list: true }));
 
@@ -517,7 +523,8 @@ app || (app = {});
             modelAttributes.finished = finished;
 
             var data = {
-                'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+                'mentoria': this.mentoringSessionModel.get('codigo_mentoria'),
+                'asesoria': modelAttributes.codigo_asesoria
             }
 
             // Method POST to change state of Mentoring
@@ -563,7 +570,11 @@ app || (app = {});
             this.$('#attachedMentoring').html(this.templateAttachedMentoring(modelAttributes));
             this.$('#discusionMentoring').html(this.templateDiscusionMentoring(modelAttributes));
 
-            this.referenceView();
+            //to refresh view
+            app.AppRouter.navigate( Route.route('mentoria.mentores.procesos.show', {'procesos': this.model.get('codigo_asesoria') }), {trigger: true, replace: true} );
+
+
+            // this.referenceView();
         },
 
         /**
@@ -591,7 +602,8 @@ app || (app = {});
 
             var data = {
                 'mentoria': mentoring,
-                'accept': true
+                'accept': true,
+                'asesoria': modelAttributes.codigo_asesoria
             }
 
             // Method POST to change state of Mentoring
@@ -639,12 +651,15 @@ app || (app = {});
 
                 this.confirmRemove.render();
                 this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
+
             }
+
         },
 
         onBackSession: function(e) {
             e.preventDefault();
             e.stopImmediatePropagation();
+            this.$('#buttonAcceptMentoring').html("");
             this.$('.body-session-content').html("");
             this.$el.find('.title-session').html(this.templateTitleSession({ list: false }));
             this.mentoringSessionList.reset(this.mentoringSessionList.toJSON());
@@ -787,9 +802,12 @@ app || (app = {});
             'description': fieldDescriptionMentoring,
             'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
         }
-
+        var _this = this;
         $.post(document.url + Route.route('mentoria.sesiones.descripcion'), data, function(resp) {
             window.Misc.setSpinner( this.$el );
+
+            // console.log('mentorin ', _this.mentoringSessionModel)
+            _this.mentoringSessionModel.set({description: fieldDescriptionMentoring})
 
             var text = resp.success ? resp.message : resp.errors,
             type = resp.success ? 'success' : 'alert';
@@ -1099,8 +1117,12 @@ app || (app = {});
             'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
         }
 
+        var _this = this;
+
         $.post(document.url + Route.route('mentoria.sesiones.objetivo'), data, function(resp) {
             window.Misc.setSpinner( this.$el );
+
+            _this.mentoringSessionModel.set({general_objetive: fieldGeneralObjetiveInput})
 
             var text = resp.success ? resp.message : resp.errors,
             type = resp.success ? 'success' : 'alert';
@@ -1145,7 +1167,6 @@ app || (app = {});
     },
 
     responseServer: function(target, resp, opts) {
-
         if( !target.length && target instanceof Backbone.Collection && ! _.isUndefined(this.$noResults) )
             this.$noResults.fadeIn('fast');
 
