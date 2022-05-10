@@ -209,19 +209,51 @@
 				font-size: 15px;
 				font-weight: bold;
 				margin: 50px;
+<<<<<<< HEAD
+=======
 				margin-bottom: 10px;
 				margin-top: 15px;
+>>>>>>> master
 			}
 
 			.contenido {
 				margin-top: 100px;
 			}
 
+<<<<<<< HEAD
+
+			.img-left{
+				height: 30px;
+			}
+
+=======
+>>>>>>> master
 			.container {
 				margin-left: 50px;
 				margin-right: 50px;
 			}
 			.row {
+<<<<<<< HEAD
+				display: flex;
+				justify-content: center;
+			}
+			.img-left, .img-right {
+				height: 70px;
+			}
+			.img-box {
+				max-width: 80px;
+			}
+
+			.img-left {
+				position: relative;
+    			top: 114px;
+    			right: 50px;
+			}
+			.img-right {
+				position: relative;
+    			top: 114px;
+    			left: 10px;
+=======
 				display: inline;
 				justify-content: center;
 			}
@@ -256,6 +288,7 @@
 			}
 			.line-height-1 {
 				line-height: 1px;
+>>>>>>> master
 			}
 
 		</style>

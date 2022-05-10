@@ -141,8 +141,10 @@ app || (app = {});
 
 			if( target instanceof Backbone.Collection && !target.length ){
 				this.$noResults.fadeIn('fast');
+				$('.get-documents-project').hide();
 			}else {
 				this.$noResults.css('display', 'none');
+				$('.get-documents-project').show();
 			}
 
 			window.Misc.removeSpinner({
