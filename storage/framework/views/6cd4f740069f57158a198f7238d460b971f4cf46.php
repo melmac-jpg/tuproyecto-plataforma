@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 13 de enero de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <h5>jueves, 5 de mayo de 2022</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -28,8 +28,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 21 de enero de 2022</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                            <h5>viernes, 13 de mayo de 2022</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                        <h5>jueves, 27 de enero de 2022</h5>
+                        <h5>miércoles, 18 de mayo de 2022</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,7 +52,7 @@
 							<i class="mdi mdi-calendar mdi-24"></i>
 						</li>
 						<li>
-                            <h5>viernes, 04 de febrero de 2022</h5>
+                            <h5>jueves, 26 de mayo de 2022</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
 							<p class="talk-place">VIRTUAL</p>
 						</li>
@@ -64,7 +64,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 10 de febrero de 2022</h5>
+                            <h5>jueves, 2 de junio de 2022</h5>
+                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>miércoles, 8 de junio de 2022</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -76,7 +88,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 15 de febrero de 2022</h5>
+                            <h5>martes, 14 de junio de 2022</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>jueves, 23 de junio de 2022</h5>
                             <p class="talk-time">3:30 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -88,8 +112,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 24 de febrero de 2022</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
+                            <h5>miércoles, 29 de junio de 2022</h5>
+                            <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>

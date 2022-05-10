@@ -1743,7 +1743,19 @@
 				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					<?php $__currentLoopData = App\TipoIdentificacion::getIdentificationType(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($key); ?>" <%- typeof(codigo_tipo_identificacion) !== 'undefined' ? codigo_tipo_identificacion == '<?php echo e($key); ?>' ? 'selected' : '' : ''%> ><?php echo e($value); ?></option>
+					 	<?php if($key==3): ?>
+						<option 
+							value="<?php echo e($key); ?>" 
+								<%- 
+									typeof(codigo_tipo_identificacion) !== 'undefined'
+									? codigo_tipo_identificacion == '<?php echo e($key); ?>'
+									? 'selected' : '' : ''
+								%> 
+						>
+							<?php echo e($value); ?>
+
+						</option>
+						<?php endif; ?>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
 				<label for="codigo_tipo_identificacion">Tipo de identificación (*)</label>
@@ -1788,7 +1800,7 @@
 						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label><?php echo e(transtp('entities.company.industry')); ?></label>
+				<label><?php echo e(transtp('entities.company.industry')); ?> (*)</label>
 			</div>
 		</div>
 		<div class="row">
