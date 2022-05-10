@@ -113,13 +113,13 @@ class AdjuntoUsuarioController extends Controller {
 
 	        		}elseif (Request::hasFile('file')) {
 						$file = Input::file('file');
-						$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+						$result = Adjunto::upload($file->getRealPath(), Input::get('qqfilename'), 'document');
 						if(is_object($result) && $result->success === true) {
 				   			// Adjunto
 				   			$attached = new Adjunto();
 							$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
 				   			$attached->direccion_adjunto = $result->file_path;
-							$attached->nombre_adjunto = $file->getClientOriginalName();
+							$attached->nombre_adjunto = Input::get('qqfilename');
                             $attached->fecha_adjunto = date('Y-m-d H:i:s');
 				   			$attached->save();
 						}
