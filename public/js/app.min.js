@@ -26962,11 +26962,15 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-           // if (this.model.get('owner')) {
+            if (this.model.get('owner')) {
                 $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-            /*} else {
-                $itemFile.find('.preview-link').replaceWith('<span>'+fileObj.name+'</span>');
-            }*/
+                $itemFile.find('#preview-name-archive').css('display', 'none');
+            } else {
+                $itemFile.find(".preview-link").css('display', 'none');
+
+                $itemFile.find('#preview-name-archive').append(fileObj.name);
+                $itemFile.find('#preview-name-archive').css('display', 'inline');
+            }
 
             if(!this.model.get('owner') ){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
