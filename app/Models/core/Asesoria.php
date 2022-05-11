@@ -86,7 +86,7 @@ class Asesoria extends Model {
 		$query->where('mentor.identificacion_usuario', $user);
 
 		$query->where('asesoria_institucion.codigo_estado', Estado::getState('active'));
-
+		$query->orderBy('nombre_emprendimiento', 'asc');
 		return $query->get();
 	}
 
