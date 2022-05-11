@@ -15,7 +15,7 @@
                </li>
                <li>
                    <h5>Cupos limitados</h5>
-                   <p>Para más información comunícate al correo electrónico <a>emprendimiento@compensar.com</a></p>
+                   <p>Para más información comunícate al correo electrónico <a>fomentoempresarial@compensar.com</a></p>
                </li>
             </ul>
        </div>
