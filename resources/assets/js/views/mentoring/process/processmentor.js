@@ -42,6 +42,7 @@ app || (app = {});
             'keypress #mentoring-tags-title': 'onAddTag',
             'click .add-mentoring-objetive-general-session': 'onAddGeneralObjetive',
             'click #button-accept-mentoring': 'onAcceptProccessMentoring',
+            'click .add-mentoring-duration-session': 'onAddDuration',
         },
         parameters: {
         	//
@@ -808,6 +809,57 @@ app || (app = {});
 
             // console.log('mentorin ', _this.mentoringSessionModel)
             _this.mentoringSessionModel.set({description: fieldDescriptionMentoring})
+
+            var text = resp.success ? resp.message : resp.errors,
+            type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                    listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( _this.configAlert, config );
+
+            window.Misc.showAlertBox( _this.configAlert );
+        });
+    },
+
+    onAddDuration: function (e) {
+        console.log(' in duration');
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var $fieldDurationHourMentoring =  this.$('.body-session-content').find('#mentoring-duration-hour-value');
+        var fieldDurationHourMentoring = $fieldDurationHourMentoring.val() || '',
+        fieldDurationHourMentoring = fieldDurationHourMentoring.trim();
+
+        var $fieldDurationMinutesMentoring =  this.$('.body-session-content').find('#mentoring-duration-minutes-value');
+        var fieldDurationMinutesMentoring = $fieldDurationMinutesMentoring.val() || '',
+        fieldDurationMinutesMentoring = fieldDurationMinutesMentoring.trim();
+        var data = {
+            'hour': fieldDurationHourMentoring,
+            'minutes': fieldDurationMinutesMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+        var _this = this;
+        $.post(document.url + Route.route('mentoria.sesiones.duration'), data, function(resp) {
+            window.Misc.setSpinner( this.$el );
+
+            // console.log('mentorin ', _this.mentoringSessionModel)
+            _this.mentoringSessionModel.set({
+                    hour: fieldDurationHourMentoring,
+                    minutes: fieldDurationMinutesMentoring,
+                })
 
             var text = resp.success ? resp.message : resp.errors,
             type = resp.success ? 'success' : 'alert';

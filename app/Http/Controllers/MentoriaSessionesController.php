@@ -450,4 +450,40 @@ class MentoriaSessionesController extends Controller
             return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
         }
     }
+    public function durationMentoring(Request $request) {
+        $duration = [];
+        array_push($duration, $request->hour, $request->minutes);
+        $duration = implode(",", $duration);
+
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@durationMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@durationMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                ->update([
+                    'duration_mentoring' => $duration
+                ]);
+
+            DB::commit();
+            return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Duración de la sesión agregada correctamente']);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@durationMentoring', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
+        }
+    }
 }
