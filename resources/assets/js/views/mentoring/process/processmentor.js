@@ -836,7 +836,6 @@ app || (app = {});
     },
 
     onAddDuration: function (e) {
-        console.log(' in duration');
         e.preventDefault();
         e.stopImmediatePropagation();
         var $fieldDurationHourMentoring =  this.$('.body-session-content').find('#mentoring-duration-hour-value');
@@ -864,6 +863,10 @@ app || (app = {});
             var text = resp.success ? resp.message : resp.errors,
             type = resp.success ? 'success' : 'alert';
 
+            if (!resp.success) {
+                console.log('error adentro');
+            }
+
             if( _.isObject(resp.errors) ){
 
                 var listError = '<ul>';
@@ -883,6 +886,25 @@ app || (app = {});
             _.extend( _this.configAlert, config );
 
             window.Misc.showAlertBox( _this.configAlert );
+        })
+        .fail(function(resp,data1,data2) {
+            console.log( "error1 ",  resp );
+            console.log( "error1 ",  resp.responseJSON.errors.hour[0] );
+
+            console.log( "error2 ",  data1 );
+            console.log( "error3 ",  data2 );
+
+
+            if (resp.status == 422) {
+                var config = {
+                    'text': 'La hora y los minutos deben ser números',
+                    'type': 'alert'
+                };
+                _.extend( _this.configAlert, config );
+    
+                window.Misc.showAlertBox( _this.configAlert );
+            }
+            
         });
     },
 

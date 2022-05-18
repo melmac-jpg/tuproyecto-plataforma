@@ -4,7 +4,18 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
 use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
-use App\Mentoria, App\MentoriaInstitucion, App\Evento, App\EventoInstitucion, App\ObjetivoMentoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Estado, App\Modulo, App\Asesoria, App\Institucion;
+use App\Mentoria,
+    App\MentoriaInstitucion,
+    App\Evento,
+    App\EventoInstitucion,
+    App\ObjetivoMentoria,
+    App\AsesoriaInstitucion,
+    App\RegistroSesion,
+    App\Estado,
+    App\Modulo,
+    App\Asesoria,
+    App\Institucion,
+    App\Http\Requests\StoreDurationMentoring;
 use App\Events\Notification;
 
 class MentoriaSessionesController extends Controller
@@ -450,7 +461,9 @@ class MentoriaSessionesController extends Controller
             return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
         }
     }
-    public function durationMentoring(Request $request) {
+    public function durationMentoring(StoreDurationMentoring $request) {
+        //dd($request);
+        $validated = $request->validated();
         $duration = [];
         array_push($duration, $request->hour, $request->minutes);
         $duration = implode(",", $duration);
