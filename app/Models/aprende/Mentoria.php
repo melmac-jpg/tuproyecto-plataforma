@@ -372,7 +372,12 @@ class Mentoria extends Model {
 		$mentorings = [];
 		$query = Mentoria::query();
 		$query->select(
-			'mentoria.codigo_mentoria', 'mentoria.objetivo_mentor', 'emprendedor.identificacion_usuario', 'mentoria.descripcion_mentoria as descripcion', 'mentoria.fecha_mentoria as fecha', 'mentoria.hora_mentoria as hora',
+			'mentoria.codigo_mentoria',
+			'mentoria.duration_mentoring',
+			'mentoria.objetivo_mentor', 'emprendedor.identificacion_usuario',
+			'mentoria.descripcion_mentoria as descripcion',
+			'mentoria.fecha_mentoria as fecha',
+			'mentoria.hora_mentoria as hora',
 			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
@@ -572,6 +577,18 @@ class Mentoria extends Model {
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
+		//$object->duration_mentoring = $mentoring->duration_mentoring;
+
+		//duración de mentoria
+		if (isset($mentoring->duration_mentoring)) {
+			$duration_mentoring = explode(",", $mentoring->duration_mentoring);
+		//dd( $object->duration_mentoring_hour = $duration_mentoring[0] );
+			$object->duration_mentoring_hour = trim($duration_mentoring[0]);
+			$object->duration_mentoring_minutes = trim($duration_mentoring[1]);
+		} else {
+			$object->duration_mentoring_hour = null;
+			$object->duration_mentoring_minutes = null;
+		}
 
 		//date event o session
 		$object->fecha_evento = $mentoring->fecha_evento;
