@@ -56,7 +56,7 @@ class EventoController extends Controller {
 	 */
 	public function store(Request $request)
 	{
-		//dd('en store', $request->codigo_tipo_evento);
+		//dd('en store', $request->get('fecha_inicio'), $request->get('fecha_fin') );
 		if ($request->ajax()) {
 			$data = $request->all();
 			$typeEvenCalendar = TipoEventoCalendario::getCalendarInstitution($request->codigo_tipo_evento);
