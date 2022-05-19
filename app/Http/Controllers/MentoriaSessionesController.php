@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Requests;
+use Illuminate\Support\Facades\Validator;
 use TuProyecto,  View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
 use App\Mentoria,
     App\MentoriaInstitucion,
@@ -14,8 +15,8 @@ use App\Mentoria,
     App\Estado,
     App\Modulo,
     App\Asesoria,
-    App\Institucion,
-    App\Http\Requests\StoreDurationMentoring;
+    App\Institucion;
+
 use App\Events\Notification;
 
 class MentoriaSessionesController extends Controller
@@ -461,9 +462,21 @@ class MentoriaSessionesController extends Controller
             return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
         }
     }
-    public function durationMentoring(StoreDurationMentoring $request) {
-        //dd($request);
-        $validated = $request->validated();
+    public function durationMentoring(Request $request) {
+
+      $validator = Validator::make($request->all(), [
+            'mentoria' => 'required',
+            'hour'     => 'required|integer',
+            'minutes'  => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return Response::json([
+                    'success' => false,
+                    'errors' => 'La hora y los minutos deben ser números'
+                ]);
+        }
+
         $duration = [];
         array_push($duration, $request->hour, $request->minutes);
         $duration = implode(",", $duration);
@@ -492,7 +505,11 @@ class MentoriaSessionesController extends Controller
                 ]);
 
             DB::commit();
-            return Response::json(['success' => true, 'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]), 'message' => 'Duración de la sesión agregada correctamente']);
+            return Response::json([
+                'success' => true,
+                'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
+                'message' => 'Duración de la sesión agregada correctamente'
+            ]);
         } catch (\Exception $e) {
             DB::rollback();
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@durationMentoring', $e->getMessage()));
