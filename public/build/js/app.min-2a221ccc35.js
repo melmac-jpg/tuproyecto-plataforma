@@ -33245,7 +33245,7 @@ app || (app = {});
             // Init Attributes
             this.configAlert = {
                 'wrapper': this.$el,
-                'closeTime': 10000,
+                'closeTime': 15000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
