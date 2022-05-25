@@ -2535,7 +2535,7 @@
 					<input 
 						value="<%- !_.isEmpty(duration_mentoring_minutes) ? duration_mentoring_minutes : '' %>"
 						min="0"
-						max="60"
+						max="59"
 						type="number"
 						id="mentoring-duration-minutes-value"
 						placeholder="Minutos"
