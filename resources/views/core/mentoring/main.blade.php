@@ -1515,6 +1515,7 @@
 							<div class="panel z-depth-1 no-padding">
 								<div class="panel-header gray-light-alt-bg">
 									<h4 class="dark-text thin-text title-session"><!-- renderizar #title-session-tpl --></h4>
+									<p class="dark-text thin-text">Etapa: <%- etapaProyecto %></p>
 								</div>
 								<% if(sessions.total_entries > 0) { %>
 
