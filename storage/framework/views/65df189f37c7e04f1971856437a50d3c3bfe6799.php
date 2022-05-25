@@ -2444,6 +2444,61 @@
 					<button class="btn radius add-mentoring-objetive-general-session" <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>><i class="mdi mdi-plus text-center" ></i></button>
 				</div>
 			</div>
+
+
+			<b>Duración de la sesión</b><br><br>
+			<div class="row">
+				<div class="large-5 columns">
+					<label for="mentoring-duration-minutes-value">Horas</label>
+					<input 
+						value="<%- !_.isEmpty(duration_mentoring_hour) ? duration_mentoring_hour : '' %>"
+						min="0"
+						max="99"
+						type="number"
+						id="mentoring-duration-hour-value"
+						placeholder="Horas"
+						<%- finished || estado === window._tp.getState['closed']
+							|| estado === window._tp.getState['pending_accept']
+							? 'disabled' : null 
+
+						%>
+
+						<%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'
+						%>
+				
+					> &nbsp;
+				</div>
+				<div class="large-5 columns">
+					<label for="mentoring-duration-minutes-value">Minutos</label>
+					<input 
+						value="<%- !_.isEmpty(duration_mentoring_minutes) ? duration_mentoring_minutes : '' %>"
+						min="0"
+						max="60"
+						type="number"
+						id="mentoring-duration-minutes-value"
+						placeholder="Minutos"
+						<%- finished || estado === window._tp.getState['closed']
+							|| estado === window._tp.getState['pending_accept']
+							? 'disabled' : null 
+						%>
+						<%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'
+						%>
+					> &nbsp;
+				</div>
+				<div class="large-2 columns">
+					<button
+						class="btn radius add-mentoring-duration-session"
+						<%- finished || estado === window._tp.getState['closed']
+							|| estado === window._tp.getState['pending_accept']
+							? 'disabled' : null 
+						%>
+						<%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'
+						%>
+					>
+						<i class="mdi mdi-plus text-center" ></i>
+					</button>
+				</div>
+			</div>
 		</div>
 	</script>
 

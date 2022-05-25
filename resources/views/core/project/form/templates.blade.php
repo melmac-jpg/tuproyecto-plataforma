@@ -424,6 +424,7 @@
 						<div class="tablet-6 columns">
 							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
 							<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
+							<span id="preview-name-archive"></span>
 							<a class="preview-link" target="_blank">
 								<span class="qq-upload-file-selector qq-upload-file"></span>
 							</a>

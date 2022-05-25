@@ -34,7 +34,7 @@ class Evento extends Model {
             'nombre_evento' => 'required|string|max:80',
             'descripcion_evento' => 'required|string',
         	'fecha_inicio' => 'required',
-			'fecha_fin' => 'after:fecha_inicio',
+			'fecha_fin' => 'required|after:fecha_inicio',
 			'codigo_asesoria' => 'required',
 
         );
@@ -45,6 +45,7 @@ class Evento extends Model {
 			'nombre_evento.required' => 'Escriba el titulo del Evento',
 			'fecha_inicio.required' => 'Seleccione fecha de inicio',
 			'fecha_fin.required' => 'Seleccione fecha fin',
+			'fecha_fin.after' => 'La fecha u hora fin debe ser una fecha posterior a la fecha inicio.',
 		];
 
      	$validator = Validator::make($data, $rules, $messages);

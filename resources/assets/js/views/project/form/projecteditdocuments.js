@@ -369,8 +369,12 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
             if (this.model.get('owner')) {
                 $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+                $itemFile.find('#preview-name-archive').css('display', 'none');
             } else {
-                $itemFile.find('.preview-link').replaceWith('<span>'+fileObj.name+'</span>');
+                $itemFile.find(".preview-link").css('display', 'none');
+
+                $itemFile.find('#preview-name-archive').append(fileObj.name);
+                $itemFile.find('#preview-name-archive').css('display', 'inline');
             }
 
             if(!this.model.get('owner') ){
@@ -384,8 +388,8 @@ app || (app = {});
 			// reload plugins function
 	        this.ready();
 
-            $itemFile.find('select').addClass('qq-hide')
-					 .next('.select2-container').addClass('qq-hide');
+           /* $itemFile.find('select').addClass('qq-hide')
+					 .next('.select2-container').addClass('qq-hide');*/
 
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')

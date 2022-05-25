@@ -11,6 +11,9 @@
 				<div id="login-content" class="inner-signin panel-info">
 					<?php echo $__env->make('auth.loginform', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 				</div>
+				<div class="panel-info text-center">
+					<p style="color: #FC2F26">En caso de no cargar el reCAPCHA, por favor recargue el navegador</p>
+				</div>
 			</div>
 		</div>
 
