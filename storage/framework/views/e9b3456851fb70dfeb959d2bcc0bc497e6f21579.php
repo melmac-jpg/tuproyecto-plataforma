@@ -3,7 +3,9 @@
 		<!-- Cordialmente te informamos que tu solicitud realizada al mentor <?php echo e($_requesting); ?> ha sido aceptada para iniciar el proceso de acompañamiento. -->
 
 		<!--<?php echo e(transtp('mentoring.processFinisihed', ['requesting' => $_requesting, 'tituloMentoria' => $_title_mentoring])); ?>-->
-		Tu Mentor <?php echo e($_requesting); ?> ha finalizado la sesión de mentoria <b>#<?php echo e($_sessionID); ?></b> <?php echo e($_title_mentoring); ?>, ingresa al siguiente link para validar y aceptar lo realizado.
+		Tu Mentor <?php echo e($_requesting); ?> ha finalizado la sesión de mentoria 
+		<b>#<?php echo e($_sessionID); ?></b> <?php echo e($_title_mentoring); ?>, 
+		ingresa al siguiente link para validar y aceptar lo realizado.
 	</p>
 	<ul>
 		<li>Fecha y hora programada para la sesión: <b><?php echo e($_dateAndHour); ?></b></li>
