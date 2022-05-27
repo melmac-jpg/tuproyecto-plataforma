@@ -291,7 +291,8 @@ class Producto extends BaseModel {
 		        break;
 			}
 		}
-		$query->orderBy('producto.codigo_producto','desc');
+		//$query->orderBy('producto.codigo_producto','asc');
+		$query->inRandomOrder();
 		$data = $query->get();
 
 		if(count($data) > 0) {
