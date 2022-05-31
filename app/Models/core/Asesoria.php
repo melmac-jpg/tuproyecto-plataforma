@@ -505,6 +505,10 @@ class Asesoria extends Model {
 			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor ? true : false;
 		}
 
+		if ($advice->url_emprendimiento != null) {
+			$etapaProyecto = Asesoria::getEtapaProyecto($advice->url_emprendimiento);
+			$object->etapaProyecto = $etapaProyecto;
+		}
 
 		$object->url_profile = $advice->usuario->getProfileUrl();
 
@@ -514,11 +518,36 @@ class Asesoria extends Model {
 		return $object;
 	}
 
+	//get etapa de mentoria
+	public static function getEtapaProyecto(string $nickname)
+	{
+		$query = Entidad::query();
+		$query->select('dato_entidad.codigo_etapa_proyecto');
+		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('core.usuario_institucion',  function($join) {
+			$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', RegistroSesion::getInstitution());
+		});
+
+		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion',
+			'=', 'dato_entidad.codigo_usuario_institucion');
+		$query->where('usuario.nickname_usuario', $nickname);
+		$codigo_etapa = $query->get();
+		 
+		$query = EtapaProyecto::query();
+		$query->select('nombre_etapa_proyecto');
+		$query->where('codigo_etapa_proyecto', $codigo_etapa[0]['codigo_etapa_proyecto']);
+		$query->where('codigo_institucion', RegistroSesion::getInstitution());
+		$etapa = $query->get();
+		return $etapa[0]['nombre_etapa_proyecto'];
+	}  
+
    	public function getAllowedUsers()
   	{
   		// by default, the creator of the resource is allowed
   		return [$this->attributes['codigo_usuario'], $this->attributes['seg_codigo_usuario']];
   	}
+
 
 
    	/**
