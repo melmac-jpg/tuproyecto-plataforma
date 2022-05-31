@@ -41220,6 +41220,30 @@ app || (app = {});
 						_this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
+					'cursosColaboradores' : function() {
+					    var paramsNoted = {
+                            el: _this.$('#content-section-courses-colaborators'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'coursesNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'coursesNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-courses')
+                            }
+                        };
+						var params = {
+							el: _this.$('#content-section-courses-colaborators'),
+							collection: _this.callListCourse,
+							parameters: {
+								type: 'cursos',
+								action: '',
+								dataFilter: { typeCourse: 'course' },
+								'ul-view': _this.$('#browse-list-courses')
+							}
+						};
+						_this.renderViewLearnNoted(paramsNoted);
+						_this.renderViewLearn(params);
+					},
 					'webinars' : function() {
                         var paramsNoted = {
                             el: _this.$('#content-section-webinars'),

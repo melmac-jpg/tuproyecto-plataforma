@@ -6,6 +6,14 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
+						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursoscolaborators' ? 'active' : '' %>">
+                            <a 
+								href="<%- Route.route('aprende.tipo', { 'type': 'cursoscolaborators'})%>" 
+								title="<?php echo e(transtp('learn.type.courses')); ?>" 
+								aria-controls="courses"><?php echo e(transtp('learn.type.coursesColaborators')); ?>
+
+							</a>
+                        </li>
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
                         </li>
@@ -126,6 +134,43 @@
 						<div class="fx-main-content">
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
+								
+									<section  id="content-section-courses-colaborators" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
+										<div class="row">
+											
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label><?php echo e(transtp('learn.filter.title')); ?></label><br><br>
+													<input id="payment-courses" type="checkbox"><label for="payment-courses"><?php echo e(transtp('learn.payment')); ?></label><br><br>
+													<input id="free-courses" type="checkbox"><label for="free-courses"><?php echo e(transtp('learn.free')); ?></label>
+												</form>
+												<br>
+												
+											</div>
+
+											
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
+													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+													<ul id='browse-list-courses' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												</div>
+											</div>
+											
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list"><?php echo e(transtp('learn.relevantcourses')); ?></span>
+													</h6>
+													<ul id='course-content-noted-courses' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												<div>
+											</div>
+										</div>
+									</section>
 									
 									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
 										<div class="row">

@@ -7,6 +7,13 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
+						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursoscolaborators' ? 'active' : '' %>">
+                            <a 
+								href="<%- Route.route('aprende.tipo', { 'type': 'cursoscolaborators'})%>" 
+								title="{{transtp('learn.type.courses')}}" 
+								aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
+							</a>
+                        </li>
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
                         </li>
@@ -135,6 +142,51 @@
 						<div class="fx-main-content">
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
+								{{-- courses Colaboradores--}}
+									<section  id="content-section-courses-colaborators" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
+										<div class="row">
+											{{-- course content main filters --}}
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label>{{ transtp('learn.filter.title') }}</label><br><br>
+													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
+													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
+												</form>
+												<br>
+												{{-- @if (isset($certificate))
+													@if ($certificate)
+														@if ( $url )
+															<a class="mdi mdi-download" href="https://comunidadpropace.com/convocatoria/test-de-zarit-2'" title="Test zarit 2">Test de Zarit 2</a>
+														@else
+															<a class="mdi mdi-download course-certificate-total" href="" title="Descargar">Descarga tu certificado</a>
+														@endif
+													@endif
+												@endif --}}
+											</div>
+
+											{{-- course content main items --}}
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='browse-list-courses' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												</div>
+											</div>
+											{{-- course content main noted items --}}
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list">{{ transtp('learn.relevantcourses')}}</span>
+													</h6>
+													<ul id='course-content-noted-courses' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												<div>
+											</div>
+										</div>
+									</section>
 									{{-- courses --}}
 									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
 										<div class="row">
