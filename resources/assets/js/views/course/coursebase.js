@@ -109,7 +109,6 @@ app || (app = {});
 		* @param String type
 		*/
 		stuffTab: function ( type ) {
-
 			var _this = this,
 				stuffTab = {
 					'principal' : function() {
@@ -144,20 +143,20 @@ app || (app = {});
                             el: _this.$('#content-section-courses-colaborators'),
                             collection: _this.callListNoted,
                             parameters: {
-                                type: 'coursesNoted',
+                                type: 'coursescolaboratorsNoted',
                                 action: '',
-                                dataFilter: {typeCourse: 'coursesNoted', limit: 3},
-                                'ul-view': _this.$('#course-content-noted-courses')
+                                dataFilter: {typeCourse: 'coursescolaboratorsNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-courses-colaborators')
                             }
                         };
 						var params = {
 							el: _this.$('#content-section-courses-colaborators'),
 							collection: _this.callListCourse,
 							parameters: {
-								type: 'cursos',
+								type: 'cursosColaboradores',
 								action: '',
-								dataFilter: { typeCourse: 'course' },
-								'ul-view': _this.$('#browse-list-courses')
+								dataFilter: { typeCourse: 'coursecolaborators' },
+								'ul-view': _this.$('#browse-list-courses-colaborators')
 							}
 						};
 						_this.renderViewLearnNoted(paramsNoted);
@@ -379,6 +378,13 @@ app || (app = {});
                     check1 = $('#payment-courses').prop("checked");
                     check2 = $('#free-courses').prop("checked");
                     break;
+				case "cursosColaboradores":
+					ul = _this.$('#browse-list-courses-colaborators');
+					container =  _this.$('#content-section-courses-colaborators');
+					type = "coursescolaborators";
+					check1 = $('#payment-courses-colaborators').prop("checked");
+					check2 = $('#free-courses-colaborators').prop("checked");
+					break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');
                     container =  _this.$('#content-section-webinars');
