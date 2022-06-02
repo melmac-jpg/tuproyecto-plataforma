@@ -100,18 +100,6 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 23 de junio de 2022</h5>
-                            <p class="talk-time">3:30 pm a 05:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
                             <h5>miércoles, 29 de junio de 2022</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
