@@ -27016,18 +27016,25 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-            if (this.model.get('owner')) {
-                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-                $itemFile.find('#preview-name-archive').css('display', 'none');
+         //   if (this.model.get('owner')) {
+            //    $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            /*   $itemFile.find('#preview-name-archive').css('display', 'none');
             } else {
                 $itemFile.find(".preview-link").css('display', 'none');
 
                 $itemFile.find('#preview-name-archive').append(fileObj.name);
                 $itemFile.find('#preview-name-archive').css('display', 'inline');
-            }
+            }*/
 
             if(!this.model.get('owner') ){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
+
+                $itemFile.find(".preview-link").css('display', 'none');
+
+                $itemFile.find('#preview-name-archive').append(fileObj.name);
+                $itemFile.find('#preview-name-archive').css('display', 'inline');
+            } else {
+                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
             }
 
             if(fileObj.documento_unico){
