@@ -155,7 +155,7 @@ app || (app = {});
 							parameters: {
 								type: 'cursosColaboradores',
 								action: '',
-								dataFilter: { typeCourse: 'coursecolaborators' },
+								dataFilter: { typeCourse: 'coursescolaborators' },
 								'ul-view': _this.$('#browse-list-courses-colaborators')
 							}
 						};

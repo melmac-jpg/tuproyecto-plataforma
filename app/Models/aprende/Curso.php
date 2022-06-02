@@ -33,6 +33,7 @@ class Curso extends Model {
 		    case 'course': return 1;
 		    case 'webinar': return 2;
 		    case 'lecture': return 3;
+		    case 'capacitacion': return 4;
 			default: return 'Not type course identified';
 		endswitch;
     }
@@ -156,6 +157,12 @@ class Curso extends Model {
 		$typeCourse = isset($filters['typeCourse']) && !empty($filters['typeCourse']) ? $filters['typeCourse'] : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
+				case 'coursescolaboratorsNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('capacitacion'));
+					break;
+				case 'coursescolaborators':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('capacitacion'));
+					break;
 			    case 'coursesNoted':
 			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 		 		break;
@@ -230,7 +237,7 @@ class Curso extends Model {
 		$total_entries = $query->get()->count();
 
 		// Get posts
-		if($typeCourse == 'coursesNoted' || $typeCourse == 'webinarsNoted' || $typeCourse == 'lecturesNoted'){
+		if($typeCourse == 'coursesNoted' || $typeCourse == 'webinarsNoted' || $typeCourse == 'lecturesNoted' || $typeCourse == 'coursesNoted'){
    			$query->orderBy('curso_institucion.contador_inscritos','desc');
 		}else{
 			$query->orderBy('curso.orden_curso', 'asc');
