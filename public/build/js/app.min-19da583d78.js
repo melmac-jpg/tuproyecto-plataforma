@@ -27016,18 +27016,25 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-            if (this.model.get('owner')) {
-                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
-                $itemFile.find('#preview-name-archive').css('display', 'none');
+         //   if (this.model.get('owner')) {
+            //    $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+            /*   $itemFile.find('#preview-name-archive').css('display', 'none');
             } else {
                 $itemFile.find(".preview-link").css('display', 'none');
 
                 $itemFile.find('#preview-name-archive').append(fileObj.name);
                 $itemFile.find('#preview-name-archive').css('display', 'inline');
-            }
+            }*/
 
             if(!this.model.get('owner') ){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
+
+                $itemFile.find(".preview-link").css('display', 'none');
+
+                $itemFile.find('#preview-name-archive').append(fileObj.name);
+                $itemFile.find('#preview-name-archive').css('display', 'inline');
+            } else {
+                $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
             }
 
             if(fileObj.documento_unico){
@@ -41190,7 +41197,6 @@ app || (app = {});
 		* @param String type
 		*/
 		stuffTab: function ( type ) {
-
 			var _this = this,
 				stuffTab = {
 					'principal' : function() {
@@ -41215,6 +41221,30 @@ app || (app = {});
 								action: '',
 								dataFilter: { typeCourse: 'course' },
 								'ul-view': _this.$('#browse-list-courses')
+							}
+						};
+						_this.renderViewLearnNoted(paramsNoted);
+						_this.renderViewLearn(params);
+					},
+					'cursosColaboradores' : function() {
+					    var paramsNoted = {
+                            el: _this.$('#content-section-courses-colaborators'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'coursescolaboratorsNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'coursescolaboratorsNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-courses-colaborators')
+                            }
+                        };
+						var params = {
+							el: _this.$('#content-section-courses-colaborators'),
+							collection: _this.callListCourse,
+							parameters: {
+								type: 'cursosColaboradores',
+								action: '',
+								dataFilter: { typeCourse: 'coursescolaborators' },
+								'ul-view': _this.$('#browse-list-courses-colaborators')
 							}
 						};
 						_this.renderViewLearnNoted(paramsNoted);
@@ -41436,6 +41466,13 @@ app || (app = {});
                     check1 = $('#payment-courses').prop("checked");
                     check2 = $('#free-courses').prop("checked");
                     break;
+				case "cursosColaboradores":
+					ul = _this.$('#browse-list-courses-colaborators');
+					container =  _this.$('#content-section-courses-colaborators');
+					type = "coursescolaborators";
+					check1 = $('#payment-courses-colaborators').prop("checked");
+					check2 = $('#free-courses-colaborators').prop("checked");
+					break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');
                     container =  _this.$('#content-section-webinars');

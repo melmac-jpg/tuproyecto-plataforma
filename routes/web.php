@@ -307,7 +307,7 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 	Route::get('{type}/{category}/{course}/contenido', ['as' => 'contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido|cursosColaboradores');
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso', 'as' => 'curso.'], function()
