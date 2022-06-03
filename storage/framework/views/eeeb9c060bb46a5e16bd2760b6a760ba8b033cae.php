@@ -491,17 +491,17 @@
 										<br />
 									</li>
 									<% if( _.isEmpty(haveProducts) &&  haveProducts ) { %>
-									<li>
-										<a 
-											target="_blank" 
-											href="<%- window.Misc.urlFull( 'marketplace?provider='+provider ) %>" 
-											class="icon-data-basic">
-											<i class="mdi mdi-cart  vcenter mdi-21 gutter-right gray-base-text"></i>
-											<spam class="dark-text bold-header">Visita mi tienda virtual</spam>
-										</a>
-										<br />
-										<br />
-									</li>
+										<li>
+											<a
+												target="_blank" 
+												href="<%- window.Misc.urlFull( 'marketplace?provider='+provider ) %>" 
+												class="icon-data-basic">
+												<i class="mdi mdi-cart  vcenter mdi-21 gutter-right gray-base-text"></i>
+												<spam class="dark-text bold-header">Visita mi tienda virtual</spam>
+											</a>
+											<br />
+											<br />
+										</li>
 									<% } %>
 									<li>
 										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.project.creator')); ?></h6>
