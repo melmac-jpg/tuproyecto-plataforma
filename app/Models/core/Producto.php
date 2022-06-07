@@ -308,6 +308,28 @@ class Producto extends BaseModel {
 
    	}
 
+	public static function haveProducts($codigo_usuario)
+	{
+		$query = Producto::query();
+		$query->select();
+		// User Product
+		$query->join('seguridad.usuario', 'producto.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
+		// Enterprise
+		$query->leftJoin('seguridad.usuario as entity', 'producto.seg_codigo_usuario', '=', 'entity.codigo_usuario');
+	 	$query->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
+	 	$query->where('producto.codigo_estado', Estado::getState('active'));
+
+		$query->where("usuario.codigo_usuario", '=', $codigo_usuario);
+	 	// Total entries
+	 	$total_entries = $query->count();
+		$total_entries = $total_entries > 0 ? true : false;
+		return $total_entries;
+	}
+
 	/*
 	* Product list all
 	*/

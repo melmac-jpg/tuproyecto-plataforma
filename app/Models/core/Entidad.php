@@ -8,7 +8,8 @@ use DB, Auth, Input, App, Lang, Validator, URL, SendEmail, Log, Cache, Cookie;
 
 use TuProyecto;
 
-use App\Rol;
+use App\Rol,
+	App\Producto;
 
 class Entidad extends BaseModel {
 
@@ -510,7 +511,8 @@ class Entidad extends BaseModel {
 		// Permissions
 		$object->permissions = self::getPermissions();
 		$object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
-
+		$object->haveProducts =	Producto::haveProducts($entity->codigo_usuario);
+		$object->provider = $entity->codigo_usuario;
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 		return $object;
