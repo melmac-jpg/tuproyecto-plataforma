@@ -7,13 +7,15 @@
             <div class="row">
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
-						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
-                            <a 
-								href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-								title="{{transtp('learn.type.courses')}}" 
-								aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
-							</a>
-                        </li>
+						@if (App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus'))
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
+								<a 
+									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
+									title="{{transtp('learn.type.courses')}}" 
+									aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
+								</a>
+							</li>
+						@endif
                         <li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
                             <a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
                         </li>
