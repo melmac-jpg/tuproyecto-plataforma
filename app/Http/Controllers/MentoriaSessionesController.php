@@ -485,16 +485,31 @@ class MentoriaSessionesController extends Controller
     }
     public function durationMentoring(Request $request) {
 
-      $validator = Validator::make($request->all(), [
-            'mentoria' => 'required',
-            'hour'     => 'required|integer',
-            'minutes'  => 'required|integer',
-        ]);
+        $messages = [
+            'required'    => 'El campo :attribute es requerido.',
+            'hour.min'    => 'El valor mínimo de la Hora es 0',
+            'hour.max'    => 'El valor máximo de la Hora es 99',
+            'minutes.min' => 'El valor mínimo de los Minutos es 0',
+            'minutes.max' => 'El valor máximo de los Minutos es 59',
+        ];
 
+        $rules = [
+            'mentoria' => 'required',
+            'hour'     => 'required|integer|min:0|max:99',
+            'minutes'  => 'required|integer|min:0|max:59',
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+        $errors = $validator->errors();
+        $error = '';
+        foreach ($errors->all() as $message) {
+            $error .= $message . '<br>';
+        }
+        
         if ($validator->fails()) {
             return Response::json([
                     'success' => false,
-                    'errors' => 'La hora y los minutos deben ser números'
+                    'errors' => $error
                 ]);
         }
 
