@@ -1682,7 +1682,7 @@
          * @param Object options
          */
         , showAlertBox: function ( options ) {
-
+            console.log(options);
                 options || (options = {});
 
                 var defaults = {
@@ -1707,19 +1707,22 @@
                 if( settings.close ) contentHtml += '<a href="#" class="close">&times;</a>';
 
                 $alertBox.html( contentHtml );
-
+            console.log(settings.wrapper);
                 //comprobar si ya existe la alerta en el elemento wrapper
                 if( $( settings.wrapper ).find('> .alert-box-tp').length ){
                     $alertBox = $( settings.wrapper ).find( '> .alert-box-tp' );
                     $alertBox.find( '> span' ).html( settings.text )
                              .end()
+                             .removeClass('success alert')
                              .addClass( settings.type )
                              .slideDown( settings.speedOpen );
+                    console.log('comprobando ',  $( settings.wrapper ).find('> .alert-box-tp').length );
                 } else{
+                    console.log('en else ', $( settings.wrapper ).find('> .alert-box-tp').length);
                     $( settings.wrapper ).prepend( $alertBox );
                     $alertBox.slideDown( settings.speedOpen );
                 }
-
+                console.log($alertBox);
                 if( settings.closeTime > 0 && $.isNumeric(settings.closeTime) ){
                     $alertBox.delay( settings.closeTime ).slideUp( settings.speedClose );
                 }
@@ -19671,18 +19674,52 @@ app || (app = {});
                     hour: fieldDurationHourMentoring,
                     minutes: fieldDurationMinutesMentoring,
                 })*/
-
+            console.log(resp.success);
             const text = resp.success ? resp.message : resp.errors;
             const type = resp.success ? 'success' : 'alert';
 
-            var config = {
-                'text': text,
-                'type': type
-            };
 
-            _.extend( _this.configAlert, config );
 
-            window.Misc.showAlertBox( _this.configAlert );
+
+            if (type == 'success') {
+                var config = {
+                    'text': text,
+                    'type': type
+                };
+                var configAlert = {
+                    'wrapper': '#mentoring-wrapper',
+                    'closeTime': 4000,
+                    'speedOpen': 500,
+                    'speedClose': 500,
+                    'text': text,
+                    'type': type
+                };
+              //  _.extend( _this.configAlert, config );
+                window.Misc.showAlertBox( configAlert );
+                console.log(config.type);
+
+
+            }else {
+                var config2 = {
+                    'text': text,
+                    'type': type
+                };
+
+                var configAlert2 = {
+                    'wrapper': '#mentoring-wrapper',
+                    'closeTime': 4000,
+                    'speedOpen': 500,
+                    'speedClose': 500,
+                    'text': text,
+                    'type': type
+                };
+                _.extend( _this.configAlert, config2 );
+                window.Misc.showAlertBox( configAlert2 );
+            console.log(config2.type);
+
+
+            }
+
 
         })
     },

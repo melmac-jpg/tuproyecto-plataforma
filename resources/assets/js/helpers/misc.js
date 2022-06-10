@@ -1041,6 +1041,7 @@
                     $alertBox = $( settings.wrapper ).find( '> .alert-box-tp' );
                     $alertBox.find( '> span' ).html( settings.text )
                              .end()
+                             .removeClass('success alert')
                              .addClass( settings.type )
                              .slideDown( settings.speedOpen );
                 } else{
