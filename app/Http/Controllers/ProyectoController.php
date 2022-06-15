@@ -117,7 +117,10 @@ ProyectoController extends Controller {
 					if( Input::has('telefono_usuario') && Input::get('telefono_usuario') != '' ){
 						$user->telefono_usuario = Input::get('telefono_usuario');
 					}
-
+					
+					if( Input::has('numero_whatsapp') && Input::get('numero_whatsapp') != '' ){
+						$user->numero_whatsapp = Input::get('numero_whatsapp');
+					}
 
 					if( Input::has('fecha_nacimiento_usuario') &&   preg_replace("/[^a-zA-Z0-9]/", "", Input::get('fecha_nacimiento_usuario')) != '' ){
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
