@@ -490,6 +490,13 @@
 										</div>
 										<br />
 									</li>
+									<li>
+										<h6 class="dark-text bold-header">Número de whatsapp</h6>
+										<div id="project-numerowhatsapp-container" class="editable-item">
+											
+										</div>
+										<br />
+									</li>
 									<% if( _.isEmpty(haveProducts) &&  haveProducts ) { %>
 										<li>
 											<a
