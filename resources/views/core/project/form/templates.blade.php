@@ -709,6 +709,31 @@
 		{{-- Render template edit form--}}
 	</div>
 </script>
+<script type="text/template" id="info-numerowhatsapp-project-tpl">
+	<div 
+		class="content-numerowhatsapp-project field-for-edit edit-field clearfix" 
+		data-edit-template="numerowhatsapp">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p 
+					class="text-numerowhatsapp-project block-text-medium project-top-info-item prepared-to-edit">
+					<span class="icon-data-basic">
+						<i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i>
+					</span>
+					<%= !_.isNull(numero_whatsapp) && numero_whatsapp.length ? numero_whatsapp : '' %>
+					<%= !_.isNull(numero_whatsapp) && !numero_whatsapp.length && owner ?
+					'<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %>
+				</p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
+</script>
 
 {{-- Info mail contact template --}}
 <script type="text/template" id="info-mail-contact-project-tpl">

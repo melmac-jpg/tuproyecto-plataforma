@@ -19,6 +19,7 @@ app || (app = {});
 		templateTopDetail: _.template( ($('#info-basic-project-tpl').html() || '') ),
 		templateSummary: _.template( ($('#info-summary-project-tpl').html() || '') ),
 		templatePageWeb: _.template( ($('#info-pageweb-project-tpl').html() || '') ),
+		templateNumeroWhatsapp: _.template( ($('#info-numerowhatsapp-project-tpl').html() || '') ),
 		templateMailContact: _.template( ($('#info-mail-contact-project-tpl').html() || '') ),
 		templateSocials: _.template( ($('#info-socials-project-tpl').html() || '') ),
 		templateLocation: _.template( ($('#info-location-project-tpl').html() || '') ),
@@ -112,6 +113,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:pagina_web_usuario', this.renderInfoPageWeb );
+			this.listenTo( this.model, 'change:numero_whatsapp', this.renderInfoNumeroWhatsapp );
 			this.listenTo( this.model, 'change:correo_contacto', this.renderMailContact );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -163,6 +165,7 @@ app || (app = {});
 				this.renderInfoSummary();
 				this.renderInfoPageWeb();
 				this.renderMailContact();
+				this.renderInfoNumeroWhatsapp();
 			}
 
 		},
@@ -854,7 +857,14 @@ app || (app = {});
 			this.$('#project-pageweb-container').removeClass('editing').html( this.templatePageWeb( this.model.toJSON() ) );
 			this.ready();
 		},
+		renderInfoNumeroWhatsapp: function (model, value, opts) {
+		    var attributes = this.model.toJSON();
+            var numero_whatsapp = attributes.numero_whatsapp || '' ;
 
+            attributes.numero_whatsapp = numero_whatsapp;
+			this.$('#project-numerowhatsapp-container').removeClass('editing').html( this.templateNumeroWhatsapp( this.model.toJSON() ) );
+			this.ready();
+		},
 		/**
 		 * Render Mail Contact
 		 */
