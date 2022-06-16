@@ -46,10 +46,7 @@ app || (app = {});
                 'summary': {'nameView': 'projectEditSummary', 'nameClassView': 'ProjectEditSummary', 'renderTo': '#project-summary-container .field-editing'},
                 'mail-contact': {'nameView': 'ProjectEditMailContact', 'nameClassView': 'ProjectEditMailContact', 'renderTo': '#project-mail-contact .field-editing'},
                 'pageweb': {'nameView': 'projectEditPageWeb', 'nameClassView': 'ProjectEditPageWeb', 'renderTo': '#project-pageweb-container .field-editing'},
-                'numerowhatsapp': {
-                    'nameView': 'projectEditNumeroWhatsapp',
-                    'nameClassView': 'ProjectEditNumeroWhatsapp',
-                    'renderTo': '#project-numerowhatsapp-container .field-editing'
+                'numerowhatsapp': {'nameView': 'projectEditNumeroWhatsapp','nameClassView': 'ProjectEditNumeroWhatsapp', 'renderTo': '#project-numerowhatsapp-container .field-editing'
                 }
             };
 

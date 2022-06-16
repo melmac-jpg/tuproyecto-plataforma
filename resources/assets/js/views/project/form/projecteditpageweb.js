@@ -25,7 +25,7 @@ app || (app = {});
         */
         initialize : function(opts) {
             // Init Attributes
-
+            console.log('en page web');
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );

@@ -226,6 +226,8 @@ app || (app = {});
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-pageweb-project'), 'maxlen': 350});
+
+			window.Misc.showMore({'container': this.$('.text-numerowhatsapp-project'), 'maxlen': 350});
 		},
 
 		/**

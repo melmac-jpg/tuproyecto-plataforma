@@ -340,6 +340,36 @@
 	{!! Form::close() !!}
 
 </script>
+<script type="text/template" id="edit-project-numerowhatsapp-form-tpl">
+	
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-numerowhatsapp') ) !!}
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<input
+					name="numero_whatsapp"
+					rows="4"
+					placeholder="Ingreso número whatsapp"
+					class="edit-field-text materialize-textarea"
+					required
+					data-abide-validator="maxLength"
+					maxlength="50"
+					data-maxlen="50"
+					value="<%- typeof numero_whatsapp != 'undefined' ? numero_whatsapp : '' %>"
+				>
+				<p  class="inst-color-secondary"
+					id="errorUrl"
+					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
+					Url invalida
+				</p>
+				 
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
+</script>
 
 <script type="text/template" id="edit-project-mail-contact-form-tpl">
 
@@ -720,9 +750,9 @@
 					<span class="icon-data-basic">
 						<i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i>
 					</span>
-					<%= !_.isNull(numero_whatsapp) && numero_whatsapp.length ? numero_whatsapp : '' %>
-					<%= !_.isNull(numero_whatsapp) && !numero_whatsapp.length && owner ?
-					'<span class="edit-no-result text-dmd">Ingresa URL</span>' : '' %>
+					<%= !_.isNull(numero_whatsapp) && numero_whatsapp > 0 ? numero_whatsapp : '' %>
+					<%= !_.isNull(numero_whatsapp) && !numero_whatsapp > 0 && owner ?
+					'<span class="edit-no-result text-dmd">Ingresa número de whatsapp</span>' : '' %>
 				</p>
 			</li>
 			<li class="has-image">

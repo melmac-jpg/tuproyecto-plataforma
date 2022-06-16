@@ -461,6 +461,7 @@ var PATHS = {
 			'views/project/form/projecteditsponsors.js',
 			'views/project/form/projecteditsummary.js',
 			'views/project/form/projecteditpageweb.js',
+			'views/project/form/projecteditnumerowhatsapp.js',
 			'views/project/form/projecteditmailcontact.js',
 			'views/project/form/projecteditdocuments.js',
 			'views/call/call.js',
