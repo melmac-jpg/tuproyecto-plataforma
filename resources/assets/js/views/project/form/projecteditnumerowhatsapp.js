@@ -25,7 +25,6 @@ app || (app = {});
         */
         initialize : function(opts) {
             // Init Attributes
-console.log('en edit numero ws');
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
@@ -36,7 +35,6 @@ console.log('en edit numero ws');
         */
         render: function() {
             var attributes = this.model.toJSON();
-            console.log(this.model.toJSON());
             this.$el.html( this.template(attributes) );
 
             // Initialize references
@@ -64,8 +62,11 @@ console.log('en edit numero ws');
 
                 return;
             }
-            console.log(this.validateNumeroWhatsapp(data));
-           if (this.validateNumeroWhatsapp(data)) {
+
+            if (this.validateNumeroWhatsapp(data)) {
+                if (data.numero_whatsapp == '') {
+                    data.numero_whatsapp = null;
+                }
                 this.model.save(data, {patch:true, wait:true});
                 $( "#errorNumWS" ).css( "display", "none" );
             } else {
@@ -80,7 +81,6 @@ console.log('en edit numero ws');
          validateNumeroWhatsapp: function (data) {
             if (data.numero_whatsapp != "") {
                 if (data.numero_whatsapp.toString().length == 10 && !isNaN(data.numero_whatsapp)) {
-                    console.log('si');
                     return true;
                 } else {
                     return false;

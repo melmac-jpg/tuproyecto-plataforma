@@ -771,10 +771,10 @@
 				<p 
 					class="text-numerowhatsapp-project block-text-medium project-top-info-item prepared-to-edit">
 					<span class="icon-data-basic">
-						<i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i>
+						<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
 					</span>
 					<%= !_.isNull(numero_whatsapp) && numero_whatsapp > 0 ? numero_whatsapp : '' %>
-					<%= !_.isNull(numero_whatsapp) && !numero_whatsapp > 0 && owner ?
+					<%= _.isNull(numero_whatsapp) && !numero_whatsapp > 0 && owner ?
 					'<span class="edit-no-result text-dmd">Ingresa número de whatsapp</span>' : '' %>
 				</p>
 			</li>
