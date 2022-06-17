@@ -884,7 +884,7 @@
 			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 		</li>
 		<li>
-			<a href="<%- instagram_usuario %>" title="Facebook" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
+			<a href="<%- instagram_usuario %>" title="Instagram" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
 		</li>
 		<li>
 			<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
