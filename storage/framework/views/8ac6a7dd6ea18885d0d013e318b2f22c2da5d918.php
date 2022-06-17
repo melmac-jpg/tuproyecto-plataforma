@@ -389,14 +389,14 @@
 					class="edit-field-text materialize-textarea"
 					required
 					data-abide-validator="maxLength"
-					maxlength="50"
-					data-maxlen="50"
+					maxlength="10"
+					data-maxlen="10"
 					value="<%- typeof numero_whatsapp != 'undefined' ? numero_whatsapp : '' %>"
 				>
 				<p  class="inst-color-secondary"
-					id="errorUrl"
+					id="errorNumWS"
 					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
-					Url invalida
+					Número incorrecto
 				</p>
 				 
 			</div>

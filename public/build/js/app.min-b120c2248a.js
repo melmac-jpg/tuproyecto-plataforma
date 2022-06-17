@@ -26616,25 +26616,23 @@ console.log('en edit numero ws');
 
                 return;
             }
-
-           /* if (this.validateUrl(data)) {
+            console.log(this.validateNumeroWhatsapp(data));
+           if (this.validateNumeroWhatsapp(data)) {
                 this.model.save(data, {patch:true, wait:true});
-                $( "#errorUrl" ).css( "display", "none" );
+                $( "#errorNumWS" ).css( "display", "none" );
             } else {
-                $( "#errorUrl" ).css( "display", "block" );
+                $( "#errorNumWS" ).css( "display", "block" );
 
-            }*/
+            }
         },
 
         /**
          * valida url ingresada
          */
-        validateUrl: function (data) {
+         validateNumeroWhatsapp: function (data) {
             if (data.numero_whatsapp != "") {
-                //var pattern = /^(http|https)\:\/\/[a-z0-9\.-]+\.[a-z]{2,4}/gi;
-                var pattern = /^((http|https)\:\/\/)?[a-z0-9\.-]+\.[a-z]{2,4}$/gi;
- 
-                if (data.numero_whatsapp.match(pattern) != null) {
+                if (data.numero_whatsapp.toString().length == 10 && !isNaN(data.numero_whatsapp)) {
+                    console.log('si');
                     return true;
                 } else {
                     return false;
