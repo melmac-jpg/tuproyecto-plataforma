@@ -397,7 +397,42 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti', 'producto.domicilio_producto', 'producto.codigo_producto', 'nombre_producto', 'modalidad_prestacion_servicio', 'acuerdo_producto', 'producto_oferta', 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto', 'valor_iva_producto', 'nombre_ciudad', 'nombre_pais', 'rol_usuario_institucion', 'usuario.profesion_usuario', 'usuario.nickname_usuario', 'usuario.imagen_usuario', 'resumen_producto', 'nombre_clase_producto', 'clase_producto.manejo_unidades', 'producto.codigo_usuario', 'producto.codigo_estado', 'entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'entity.codigo_usuario as seg_codigo_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user', 'usuario.correo_electronico', 'usuario.telefono_usuario', 'usuario.movil_usuario',
+		$query->select(
+			'producto.codigo_categoria_prod_insti',
+			'producto.domicilio_producto',
+			'producto.codigo_producto',
+			'nombre_producto',
+			'modalidad_prestacion_servicio',
+			'acuerdo_producto',
+			'producto_oferta',
+			'descripcion_producto',
+			'url_producto',
+			'categoria_producto.codigo_categoria_producto',
+			'nombre_categoria_producto',
+			'producto.contador_like',
+			'cantidad_producto',
+			'producto.codigo_clase_producto',
+			'producto.codigo_iva_producto',
+			'valor_iva_producto',
+			'nombre_ciudad',
+			'nombre_pais',
+			'rol_usuario_institucion',
+			'usuario.profesion_usuario',
+			'usuario.nickname_usuario',
+			'usuario.imagen_usuario',
+			'resumen_producto',
+			'nombre_clase_producto',
+			'clase_producto.manejo_unidades',
+			'producto.codigo_usuario',
+			'producto.codigo_estado',
+			'entity.nickname_usuario as nickname_entidad',
+			'entity.nombre_usuario as nombre_entidad',
+			'entity.codigo_usuario as seg_codigo_usuario',
+			'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
+			'usuario.correo_electronico',
+			'usuario.telefono_usuario',
+			'usuario.movil_usuario',
+			'usuario.numero_whatsapp',
 			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"),
 			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"),
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto','producto_sin_precio',
@@ -527,7 +562,7 @@ class Producto extends BaseModel {
 		$object->url_profile = $product->usuario->getProfileUrl();
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
 		$object->restriction_edit = RegistroSesion::institution()->restriccion_edicion_marketplace;
-
+		$object->numero_whatsapp = $product->numero_whatsapp;
         $object->visibility_info_provider = RegistroSesion::institution()->visibilidad_info_vendedor;
         if($object->visibility_info_provider){
             $object->movil_usuario = $product->movil_usuario;

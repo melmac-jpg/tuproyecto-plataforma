@@ -25,7 +25,6 @@ app || (app = {});
         */
         initialize : function(opts) {
             // Init Attributes
-
             // Events Listener
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );

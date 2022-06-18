@@ -825,6 +825,16 @@
 										</li>
 									<% } %>
 									<li>
+										<h6 class="dark-text bold-header">Número de whatsapp</h6>
+										<div id="product-infowhatsapp-container" class="editable-item">
+											
+											<span class="icon-data-basic">
+												<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
+											</span>
+											<%= !_.isNull(numero_whatsapp) ? numero_whatsapp : '' %>
+										</div>
+									</li>
+									<li>
 										<h6 class="dark-text bold-header">Otra información</h6>
 										<div id="product-infoclasification-container" class="editable-item">
 											

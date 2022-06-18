@@ -1782,9 +1782,29 @@
 		<div class="row">
 			<div class="small-6 columns input-field">
 				<div>
-					<input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>" class="phone-mask-co validate">
+					<input 
+						type="text" 
+						name="telefono_usuario" 
+						id="telefono_usuario" 
+						value="<%- telefono_usuario %>" 
+						class="phone-mask-co validate"
+					/>
+					<label class="active" for="telefono_usuario">
+						Teléfono empresa
+					</label>
 				</div>
-				<label class="active" for="telefono_usuario">Teléfono empresa</label>
+			</div>
+			<div class="small-6 columns input-field">
+				<input
+					type="text"
+					name="numero_whatsapp"
+					id="numero_whatsapp"
+					value=""
+					class="phone-mask-co validate"
+				/>
+				<label class="active" for="numero_whatsapp">
+					Número de whatsapp
+				</label>
 			</div>
 		</div>
 		<div class="row">

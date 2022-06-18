@@ -376,6 +376,39 @@
 
 
 </script>
+<script type="text/template" id="edit-project-numerowhatsapp-form-tpl">
+	
+	<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-numerowhatsapp') ); ?>
+
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<input
+					name="numero_whatsapp"
+					rows="4"
+					placeholder="Ingreso número whatsapp"
+					class="edit-field-text materialize-textarea"
+					required
+					data-abide-validator="maxLength"
+					maxlength="10"
+					data-maxlen="10"
+					value="<%- typeof numero_whatsapp != 'undefined' ? numero_whatsapp : '' %>"
+				>
+				<p  class="inst-color-secondary"
+					id="errorNumWS"
+					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
+					Número incorrecto
+				</p>
+				 
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
+
+			</div>
+		</div>
+	<?php echo Form::close(); ?>
+
+
+</script>
 
 <script type="text/template" id="edit-project-mail-contact-form-tpl">
 
@@ -729,6 +762,31 @@
 		
 	</div>
 </script>
+<script type="text/template" id="info-numerowhatsapp-project-tpl">
+	<div 
+		class="content-numerowhatsapp-project field-for-edit edit-field clearfix" 
+		data-edit-template="numerowhatsapp">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p 
+					class="text-numerowhatsapp-project block-text-medium project-top-info-item prepared-to-edit">
+					<span class="icon-data-basic">
+						<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
+					</span>
+					<%= !_.isNull(numero_whatsapp) && numero_whatsapp > 0 ? numero_whatsapp : '' %>
+					<%= _.isNull(numero_whatsapp) && !numero_whatsapp > 0 && owner ?
+					'<span class="edit-no-result text-dmd">Ingresa número de whatsapp</span>' : '' %>
+				</p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		
+	</div>
+</script>
 
 
 <script type="text/template" id="info-mail-contact-project-tpl">
@@ -826,7 +884,7 @@
 			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 		</li>
 		<li>
-			<a href="<%- instagram_usuario %>" title="Facebook" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
+			<a href="<%- instagram_usuario %>" title="Instagram" class="<%- instagram_usuario ? 'instagram' : 'disabled' %>" target="_blank"><i class="mdi mdi-instagram mdi-24 <%- instagram_usuario ? 'instagram' : '' %>"></i></a>
 		</li>
 		<li>
 			<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
