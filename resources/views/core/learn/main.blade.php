@@ -11,7 +11,7 @@
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
 								<a 
 									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-									title="{{transtp('learn.type.courses')}}" 
+									title="{{transtp('learn.type.coursesColaborators')}}" 
 									aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
 								</a>
 							</li>
@@ -80,6 +80,15 @@
 						<li class="tab-title left" id="button-hide" >
 							<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
+						@if (App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus'))
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'capacitacion' ? 'active' : '' %>">
+								<a 
+									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
+									title="{{transtp('learn.type.coursesColaborators')}}" 
+									aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
+								</a>
+							</li>
+						@endif
 						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="{{transtp('learn.type.courses')}}" aria-controls="courses">{{transtp('learn.type.courses')}}</a>
 						</li>

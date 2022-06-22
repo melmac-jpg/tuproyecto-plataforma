@@ -1782,11 +1782,11 @@
 		<div class="row">
 			<div class="small-6 columns input-field">
 				<div>
-					<input 
-						type="text" 
-						name="telefono_usuario" 
-						id="telefono_usuario" 
-						value="<%- telefono_usuario %>" 
+					<input
+						type="text"
+						name="telefono_usuario"
+						id="telefono_usuario"
+						value="<%- telefono_usuario %>"
 						class="phone-mask-co validate"
 					/>
 					<label class="active" for="telefono_usuario">

@@ -302,11 +302,11 @@ Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']])
 */
 Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 {
-    Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido');
-    Route::get('{type}/{category}/{course}/formulario/{survey}', array('as' => 'curso.tema.formulario', 'uses' => 'AprendeController@showCourseThemeSurvey'))->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
-	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
+    Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion');
+    Route::get('{type}/{category}/{course}/formulario/{survey}', array('as' => 'curso.tema.formulario', 'uses' => 'AprendeController@showCourseThemeSurvey'))->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion');
+	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion');
+	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion');
 	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido|cursosColaboradores');
 
 	//Prefix Curso
