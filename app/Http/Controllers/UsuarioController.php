@@ -566,9 +566,9 @@ class UsuarioController extends Controller {
 				'nickname' => 'required|min:3|regex:/^[a-zA-Z0-9_-]{0,15}$/'
 			];
 			$messages = [
-				'nickname.min' => 'El nombre de usuario es demasiado corto',
-				'nickname.required' => 'El nombre de usuario es demasiado corto',
-				'nickname.regex' => "Utiliza sólo letras, números y '_ -'",
+				'nickname.min' => 'El nombre de usuario es demasiado corto.<br>',
+				'nickname.required' => 'El nombre de usuario es requerido.<br>',
+				'nickname.regex' => "Utiliza sólo letras, números y '_ -' y un máximo de 16 carácteres.<br>",
 			];
 			$validator = Validator::make(['nickname' => trim(Input::get('nickname'))], $rules, $messages);
 			if (!$validator->passes()) {
@@ -582,7 +582,7 @@ class UsuarioController extends Controller {
 				if(Auth::user()->codigo_usuario == $user->codigo_usuario) {
 					return Response::json(['success' => true, 'message' => '¡Este/a eres tú!', 'path' => $path]);
 				}
-				return Response::json(['success' => false, 'message' => 'Este nombre de usuario ya está registrado', 'path' => $path]);
+				return Response::json(['success' => false, 'message' => 'Este nombre de usuario ya está registrado.<br>', 'path' => $path]);
 			}
 			return Response::json(['success' => true, 'message' => '¡Disponible!', 'path' => $path]);
 		}
