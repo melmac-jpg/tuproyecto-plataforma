@@ -10,7 +10,7 @@
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
 								<a 
 									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-									title="<?php echo e(transtp('learn.type.courses')); ?>" 
+									title="<?php echo e(transtp('learn.type.coursesColaborators')); ?>" 
 									aria-controls="courses"><?php echo e(transtp('learn.type.coursesColaborators')); ?>
 
 								</a>
@@ -76,6 +76,16 @@
 						<li class="tab-title left" id="button-hide" >
 							<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
+						<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'capacitacion' ? 'active' : '' %>">
+								<a 
+									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
+									title="<?php echo e(transtp('learn.type.coursesColaborators')); ?>" 
+									aria-controls="courses"><?php echo e(transtp('learn.type.coursesColaborators')); ?>
+
+								</a>
+							</li>
+						<?php endif; ?>
 						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
 						</li>
