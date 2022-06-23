@@ -526,10 +526,32 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	{
 		if(isset($nickname) && !empty($nickname)){
 
-			$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+			//$newnickname = $contador > 0 ? (strlen($nickname) >= 16) ? sprintf("%s%d",substr($nickname,0,-strlen($contador)),$contador) : sprintf("%s%d",$nickname, $contador) : $nickname;
+
+			if ($contador > 0) {
+				if (strlen($nickname) >= 16) {
+					$caracter = ['_', '-', '.'];
+					//$caracter = $caracter[rand(0,2)];
+
+					$newnickname = sprintf("%s%s%d%s",
+								       		substr(
+												$nickname,
+												0,
+												-strlen($contador + 2)
+											),
+												$caracter[rand(0,2)],
+												$contador,
+												$caracter[rand(0,2)]
+										);
+				} else {
+					$newnickname = sprintf("%s%d",$nickname, $contador);
+				}
+			} else {
+				$newnickname = $nickname;
+			}
 
 			$query = Usuario::query();
-			$query->select('usuario.*');
+			$query->select('nickname_usuario');
 			$query->whereRaw("trim(lower(nickname_usuario)) ilike trim(lower('$newnickname'))");
 			$user = $query->first();
 
