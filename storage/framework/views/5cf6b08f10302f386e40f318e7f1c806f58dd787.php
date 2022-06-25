@@ -6,7 +6,7 @@
 				<div class="row align-middle left">
 					<div class="mobile-12 tablet-8 tablet-offset-1 large-8 large-offset-1 columns">
 						<div class="slider-content">
-							<h1 class="slick-title-1">Agencia de Empleo y Emprendimiento</h1>
+							<h1 class="slick-title-1">Agencia de Empleo y Fomento Empresarial</h1>
 							<p class="slick-title-2">Trabajamos para que las ideas de negocio se conviertan en oportunidades de mercado y empresas sostenibles.</p>
 							
 						</div>
