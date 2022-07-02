@@ -2559,12 +2559,12 @@
 				</div>
 			</div>
 			
-				<div class="row">
-					<div class="small-12 columns">
-						<small><b>Emprendimiento: </b><%- nombre_emprendimiento %></small></br>
-						<small><b>Emprendedor: </b><%- nombre_usuario_emprendimiento %> <%- apellido_usuario_emprendimiento %></small>
-					</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<small><b>Emprendimiento: </b><%- nombre_emprendimiento %></small></br>
+					<small><b>Emprendedor: </b><%- nombre_usuario_emprendimiento %> <%- apellido_usuario_emprendimiento %></small>
 				</div>
+			</div>
 			
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
