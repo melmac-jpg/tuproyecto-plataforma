@@ -2558,19 +2558,14 @@
 					<% } %>
 				</div>
 			</div>
-			<% if(!owner){ %>
+			
 				<div class="row">
-					<div class="small-12 columns input-field">
-						<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required>
-							<option value="0" selected> Selecciona </option>
-							<?php $__currentLoopData = App\Asesoria::getAdvisoryEnterpreneur(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
-							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-						</select>
-						<label> Emprendimiento </label>
+					<div class="small-12 columns">
+						<small><b>Emprendimiento: </b><%- nombre_emprendimiento %></small></br>
+						<small><b>Emprendedor: </b><%- nombre_usuario_emprendimiento %> <%- apellido_usuario_emprendimiento %></small>
 					</div>
 				</div>
-			<% } %>
+			
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
 					<div class="small-12 columns">

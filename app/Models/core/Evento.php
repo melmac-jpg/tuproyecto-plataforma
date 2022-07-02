@@ -138,7 +138,16 @@ class Evento extends Model {
     public static function getEvent($event)
 	{
 		$query = Evento::query();
-		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento', DB::raw("trim(initcap(tema_principal_evento.nombre_tema_principal_evento)) as nombre_tema_principal_evento"), 'seo.*');
+		$query->select(
+			'evento.*',
+			'tipo_evento_calendario.codigo_tipo_evento',
+			DB::raw("trim(initcap(tema_principal_evento.nombre_tema_principal_evento))
+				as nombre_tema_principal_evento"),
+			'seo.*',
+			'emprendimiento.nombre_usuario as nombre_emprendimiento',
+			'usuario_em.nombre_usuario as nombre_usuario_emprendimiento',
+			'persona.primer_apellido_persona as apellido_usuario_emprendimiento'
+		);
 		$query->join('core.evento_institucion', function($join) {
        		$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
 				->where('evento_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -161,6 +170,15 @@ class Evento extends Model {
 			$join->on('evento.codigo_evento', '=', 'seo.id_recurso')
 				->where('seo.codigo_modulo', Modulo::getModule('calendar'));
 		});
+
+		$query->join('aprende.mentoria', 'mentoria.codigo_evento', '=', 'evento.codigo_evento');
+		$query->join('core.asesoria', 'asesoria.codigo_asesoria', '=', 'mentoria.codigo_asesoria');
+		$query->join('core.entidad', 'entidad.codigo_entidad', '=', 'asesoria.codigo_entidad');
+		$query->join('seguridad.usuario as emprendimiento', 'emprendimiento.codigo_usuario', '=', 'entidad.codigo_usuario');
+
+		$query->join('seguridad.usuario as usuario_em', 'usuario_em.codigo_usuario', '=', 'entidad.seg_codigo_usuario');
+		$query->join('core.persona', 'persona.codigo_usuario', '=', 'usuario_em.codigo_usuario');
+
 		$query->whereNotIn('evento.codigo_estado', [Estado::getState('removed')]);
 		$query->where('evento.codigo_evento', $event);
 		$query->orderBy('evento.codigo_evento','desc');
@@ -513,6 +531,9 @@ class Evento extends Model {
         $object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
         $object->clase_tipo_evento = $event->codigo_clase_tipo_evento;
 		$object->view = $event->fecha_fin_evento < date("Y-m-d") ? false : true;
+		$object->nombre_emprendimiento = $event->nombre_emprendimiento;
+		$object->nombre_usuario_emprendimiento = $event->nombre_usuario_emprendimiento;
+		$object->apellido_usuario_emprendimiento = $event->apellido_usuario_emprendimiento;
 
 		// SEO
 		$object->nombre_facebook = $event->nombre_facebook;

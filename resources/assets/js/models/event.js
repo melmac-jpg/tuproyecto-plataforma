@@ -41,7 +41,10 @@ app || (app = {});
             'etapas': [],
             'register': false,
             'view':false,
-            'nombre_organizador_principal': ''
+            'nombre_organizador_principal': '',
+            'nombre_emprendimiento': '',
+            'nombre_usuario_emprendimiento': '',
+            'apellido_usuario_emprendimiento': ''
         },
 
         /**
