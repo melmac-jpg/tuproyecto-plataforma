@@ -231,10 +231,10 @@ class Contenido extends Model {
 		    case 'mostViewed':
      			$query->where(function($query)
 		        {
-		            $query->where('contenido.contador_like', '>', 0)
-		                  ->orWhere('contenido.contador_comentario', '>', 0);
+		            $query->where('contenido_institucion.contador_like', '>', 0)
+		                  ->orWhere('contenido_institucion.contador_comentario', '>', 0);
 		        });
-	        	$query->whereRaw('(contenido.contador_like + ( contenido.contador_comentario/5 )) > 0');
+	        	$query->whereRaw('(contenido_institucion.contador_like + ( contenido_institucion.contador_comentario/5 )) > 0');
 		    	break;
 		}
 
