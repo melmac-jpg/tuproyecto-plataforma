@@ -86,6 +86,8 @@ class Institucion extends Model {
 			return 'ninojesus';
 		}elseif (strpos(Request::getHost(), 'atrevetemipyme') !== false) {
 			return 'atrevetemipyme';
+		}elseif (strpos(Request::getHost(), 'rutan') !== false) {
+			return 'rutan';
 		}
 
 		// elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
@@ -139,6 +141,7 @@ class Institucion extends Model {
 			case 'muy': return 47;
 			case 'ninojesus': return 59;
 			case 'atrevetemipyme': return 60;
+			case 'rutan': return 61;
 			default: return 'Not institution identified';
 		endswitch;
     }
