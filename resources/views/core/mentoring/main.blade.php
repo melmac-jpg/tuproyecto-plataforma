@@ -2619,19 +2619,14 @@
 					<% } %>
 				</div>
 			</div>
-			<% if(!owner){ %>
-				<div class="row">
-					<div class="small-12 columns input-field">
-						<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required>
-							<option value="0" selected> Selecciona </option>
-							@foreach (App\Asesoria::getAdvisoryEnterpreneur(Auth::user()->identificacion_usuario) as $item)
-							<option value={{ $item->codigo_asesoria }}> {{ $item->nombre_emprendimiento }} </option>
-							@endforeach
-						</select>
-						<label> Emprendimiento </label>
-					</div>
+			
+			<div class="row">
+				<div class="small-12 columns">
+					<small><b>Emprendimiento: </b><%- nombre_emprendimiento %></small></br>
+					<small><b>Emprendedor: </b><%- nombre_usuario_emprendimiento %> <%- apellido_usuario_emprendimiento %></small>
 				</div>
-			<% } %>
+			</div>
+			
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
 					<div class="small-12 columns">

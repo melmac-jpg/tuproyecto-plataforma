@@ -432,7 +432,7 @@ class Producto extends BaseModel {
 			'usuario.correo_electronico',
 			'usuario.telefono_usuario',
 			'usuario.movil_usuario',
-			'usuario.numero_whatsapp',
+			'entity.numero_whatsapp',
 			DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"),
 			DB::raw("(CASE entity.tipo_usuario WHEN ".Usuario::typeUser('entity')." THEN entity.tipo_usuario ELSE usuario.tipo_usuario END) as tipo_usuario"),
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'precio_producto','producto_sin_precio',

@@ -1037,6 +1037,16 @@
 		<input type="hidden" id="imagen_promocion" name="imagen_promocion" value="<%- imagen_promocion %>">
 	</script>
 
+	
+	<script type="text/template" id="product-detail-attachment-item-tpl">
+		<div class="product-gallery-image <%- editable ? 'image-area-drop' : 'light-preview-image' %>" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '<?php echo e(config('tuproyecto.no_image')); ?>' %>">
+			<a href="#" class="<%- editable ? 'change-image-gallery' : '' %>" data-gallery-img="g-img-<%- codigo_adjunto %>">
+				<img src="<%- direccion_adjunto ? direccion_adjunto : '<?php echo e(config('tuproyecto.no_image')); ?>' %>" alt="">
+				<i class="mdi mdi-plus hidesoft"></i>
+			</a>
+		</div>
+	</script>
+
 	<?php if( Auth::check() ): ?>
 		
 		<script type="text/template" id="my-buy-item-list-tpl">
@@ -1458,14 +1468,6 @@
 					<input type="hidden" name="images_gallery" class="img_gallery" value="<%- direccion_adjunto %>">
 					<img src="<%- direccion_adjunto ? direccion_adjunto : '<?php echo e(config('tuproyecto.no_image')); ?>' %>" alt="">
 					<i class="mdi mdi-plus"></i>
-				</a>
-			</div>
-		</script>
-		<script type="text/template" id="product-detail-attachment-item-tpl">
-			<div class="product-gallery-image <%- editable ? 'image-area-drop' : 'light-preview-image' %>" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '<?php echo e(config('tuproyecto.no_image')); ?>' %>">
-				<a href="#" class="<%- editable ? 'change-image-gallery' : '' %>" data-gallery-img="g-img-<%- codigo_adjunto %>">
-					<img src="<%- direccion_adjunto ? direccion_adjunto : '<?php echo e(config('tuproyecto.no_image')); ?>' %>" alt="">
-					<i class="mdi mdi-plus hidesoft"></i>
 				</a>
 			</div>
 		</script>
