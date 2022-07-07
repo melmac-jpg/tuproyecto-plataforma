@@ -8,20 +8,23 @@
 		// top program detail
 		.top-program-detail {
 			padding-top: rem-calc(45);
-      #anounciement-calls{
-        background: #FFDB70;
-        padding: 1rem 3rem;
-        margin: 1rem 0rem 1rem 0rem;
-        border-radius: 3px;
-        > p {
-          font-size: 0.8rem;
-          line-height: 1rem;
-        }
-        @media #{$mobile-only}, #{$small-only}, #{$tablet-only},#{$medium-only} {
-          margin: 1rem 1rem 1rem 1rem;
-          padding: 0.3rem 1rem;
-        }
-      }
+			
+			#anounciement-calls{
+				background: #FFDB70;
+				padding: 1rem 3rem;
+				margin: 1rem 0rem 1rem 0rem;
+				border-radius: 3px;
+				> p {
+				font-size: 0.8rem;
+				line-height: 1rem;
+				}
+				@media #{$mobile-only}, #{$small-only}, #{$tablet-only},#{$medium-only} {
+					margin: 1rem 1rem 1rem 1rem;
+					padding: 0.3rem 1rem;
+				}
+
+			}
+
 			#content-img-call {
 				position: relative;
 				@include radius;
@@ -113,6 +116,10 @@
 				.text-participants {
 					white-space: nowrap;
 				}
+			}
+
+			@media (min-width: 768px){
+				padding-bottom: 4.5rem !important;
 			}
 		}
 
