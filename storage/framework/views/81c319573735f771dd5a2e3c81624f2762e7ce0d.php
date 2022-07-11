@@ -81,7 +81,7 @@
 								<?php echo Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']); ?>
 
 								<div class="field-search text-left">
-									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." >
+									<input type="text" name="search" id="search-txt" value="" placeholder="Buscar en la red." style="display: none">
 									
 								</div>
 								<?php echo Form::close(); ?>
