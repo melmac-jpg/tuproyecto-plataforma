@@ -115,7 +115,19 @@
 
 						<div class="row">
 							<div class="tablet-6 columns input-field">
-								<input type="text" name="nickname_usuario" id="nickname_usuario" value=" <%- nickname_usuario ? nickname_usuario : '<?php echo e($userNicknameProvisional); ?>' %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
+								<input
+                                    type="text"
+                                    name="nickname_usuario"
+                                    id="nickname_usuario"
+                                    value="<%- nickname_usuario
+                                        ? nickname_usuario
+                                        : '<?php echo e($userNicknameProvisional); ?>' %>"
+                                    pattern="nickname"
+                                    class="validate change-nickname-profile"
+                                    data-abide-validator="usernameAvailable"
+                                    maxlength="15"
+                                    required
+                                >
 								<label for="nickname_usuario">Nickname (*)</label>
 								<span class="nickname-field-message success-text hidesoft"></span>
 								<span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>

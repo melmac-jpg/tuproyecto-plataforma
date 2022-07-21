@@ -254,9 +254,22 @@
 				<div class="item-field-search">
 					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 						<div class="field-search text-left">
-							<input type="text" name="search" id="small-search-txt" value="{{ request('search') }}" placeholder="Buscar en la red." autofocus>
+							<input
+								type="text"
+								name="search"
+								id="small-search-txt"
+								value="{{ request('search') }}"
+								placeholder="Buscar en la red."
+								autofocus
+								style="display: none"
+							>
 							<input type="hidden" name="type" value="{{ request('type') }}">
-							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
+							<button 
+								type="button"
+								class="btn-search text-left"
+								data-focuses="small-search-txt"
+								style="display: none"
+							>
 								<i class="mdi mdi-24 mdi-magnify icon-search"></i>
 							</button>
 						</div>
