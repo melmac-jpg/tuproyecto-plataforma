@@ -57304,7 +57304,13 @@ app || (app = {});
             'invalid.fndtn.abide #form-survey-base': 'onInvalidData',
             'click #continue-after': 'onStore',
             'click .cancel-survey-action': 'onCancel',
-            'keyup .grid-matriz-survey input[type=text]': 'onCalculate'
+            'keyup .grid-matriz-survey input[type=text]': 'onCalculate',
+            'change #wrapper-question-5878 input': 'onValidateQuestionRol',
+            'change #wrapper-question-5910 input': 'onValidateQuestionRol',
+            'change #wrapper-question-5944 input': 'onValidateQuestionRol',
+            'change #wrapper-question-5978 input': 'onValidateQuestionRol',
+            'change #wrapper-question-5821 input': 'onValidateQuestionObjectives'
+
         },
         parameters: {
             'dataFilter' : {},
@@ -58193,6 +58199,64 @@ app || (app = {});
 
                     });
                 });
+            }
+        },
+
+        onValidateQuestionRol: function (e) {
+
+            var sons_checked = '';
+            var parent = $(e.target).parents()[4].id; // 'wrapper-question-5878';
+            var elementsChecked = $('#'+parent+' input:checked');
+
+            if (elementsChecked.length == 2) {
+                for (let index = 0; index < elementsChecked.length; index++) {
+                    if (index == 0) {
+                        sons_checked = '#' + $('#' + parent + ' input:checked')[index].id;
+                    } else if (index == 1) {
+                        sons_checked += ', #' + $('#' + parent + ' input:checked')[index].id;
+                    }
+                }
+
+                $('#'+parent+' input').not($(sons_checked)).attr( "disabled", true ); //ocultar elementos
+
+            } else {
+                $('#'+parent+' input').not($(sons_checked)).attr( "disabled", false ); //mostrar todos elementos
+            }
+
+            if (elementsChecked.length > 2) {
+                $('#'+parent+' input').attr( "checked", false ); //mostrar todos elementos
+            }
+           // console.log($('#wrapper-question-5878 input:checked') );
+            
+          //  console.log($(e.target).parents()[4].id); //saber parent
+           //var contenido = document.querySelectorAll('#wrapper-question-5878 input:checked');
+        },
+
+        onValidateQuestionObjectives: function (e) {
+
+            var sons_checked = '';
+            var parent = $(e.target).parents()[4].id; // 'wrapper-question-5821';
+            var elementsChecked = $('#'+parent+' input:checked');
+
+            if (elementsChecked.length == 3) {
+                for (let index = 0; index < elementsChecked.length; index++) {
+                    if (index == 0) {
+                        sons_checked = '#' + $('#' + parent + ' input:checked')[index].id;
+                    } else if (index == 1) {
+                        sons_checked += ', #' + $('#' + parent + ' input:checked')[index].id;
+                    } else if (index == 2) {
+                        sons_checked += ', #' + $('#' + parent + ' input:checked')[index].id;
+                    }
+                }
+
+                $('#'+parent+' input').not($(sons_checked)).attr( "disabled", true ); //disabled elementos
+
+            } else {
+                $('#'+parent+' input').not($(sons_checked)).attr( "disabled", false ); //not disabled all elements
+            }
+
+            if (elementsChecked.length > 3) {
+                $('#'+parent+' input').attr( "checked", false ); //mostrar todos elementos
             }
         },
 
