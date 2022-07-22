@@ -22,7 +22,7 @@
 		<img src="{{ $graph }}" style="width: 710px; height: 300px; border: none">
 		<br><br>
 		<p>Programa de Emprendimiento</p>
-		<p>Agencia de Empelo y Emprendimiento Compensar</p>
+		<p>Agencia de Empelo y Fomento Empresarial</p>
 		<br><br>
 		<p> Gracias. </p>
 	</div>
