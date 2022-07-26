@@ -4,7 +4,7 @@ return [
 	// Aprende
     'learn' => [
         'type' => [
-            'coursesColaborators' => 'Colaboradores FNJ',
+            'coursesColaborators' => 'Acción Emprendedora',
             'courses' => 'Emprendedores comunitarios',
             'webinars'=> 'Fortalecimiento para emprendedores',
             'conferences'=>'Adulto mayor'
