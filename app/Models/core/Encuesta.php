@@ -434,7 +434,13 @@ class Encuesta extends Model {
 				// Queue email Nucleo
 				Queue::push('Custom\Innpulsa@notificationNucleo', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else{
-                Queue::push('App\Convocatoria@notification', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+                Queue::push('App\Convocatoria@notification', [
+						'codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria,
+						'codigo_usuario' => $user->codigo_usuario,
+						'codigo_convocatoria' => $call->codigo_convocatoria,
+						'codigo_institucion' => RegistroSesion::getInstitution(),
+						'nombre_convocatoria' => $call->nombre_convocatoria
+					]);
             }
 
 		}
@@ -675,7 +681,6 @@ class Encuesta extends Model {
 	*/
    	public function calculateScore(UsuarioEncuesta $userSurvey)
 	{
-
 		$score = 0;
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			$score = Innpulsa::scoreChallenge_1($userSurvey);
@@ -687,6 +692,8 @@ class Encuesta extends Model {
 			$score = Innpulsa::scoringAldea20($userSurvey);
 		} else if(in_array($this->codigo_encuesta, [Innpulsa::$final_evaluation_empresarios])) {
 			$score = Innpulsa::changePhaseFour($userSurvey);
+		} else if (in_array($this->codigo_encuesta, [Innpulsa::$program_appsco])) {
+			$score = Innpulsa::scoringProgramAppsco($userSurvey);
 		} else if (in_array($this->codigo_encuesta, [Propace::$surveySelectedCourses])) {
 			Propace::notificationSelectedCourses($score, $userSurvey->codigo_usuario, $this->nombre_encuesta);
 		} else if (!in_array($this->codigo_encuesta, Propace::$surveySelectExcept)) {
