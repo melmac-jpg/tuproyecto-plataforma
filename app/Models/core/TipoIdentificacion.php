@@ -46,6 +46,10 @@ class TipoIdentificacion extends Model
 			$to   = new DateTime('today');
 			$interval = $from->diff($to);
 
+			if ($institution->codigo_institucion == Institucion::getInstitution('compensar') && $interval->format('%y') < '18') {
+				return [["id"=> null,"text" => ""]];
+			}
+
 			if($interval->format('%y') < '18'){
 				$query->whereIn('tipo_identificacion.codigo_tipo_identificacion', [self::type('ti'), self::type('rc')]);
 			}
