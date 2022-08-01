@@ -445,7 +445,7 @@ class Mentoria extends Model {
 			$query->where( 'mentoria.fecha_mentoria', '>=', $date = date('Y m d') );
 		}
 		
-
+		$query->orderBy('codigo_mentoria', 'desc');
 		// Get total posts
 		$total_entries = $query->get()->count();
 		$data = $query->get();
