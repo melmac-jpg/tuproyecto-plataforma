@@ -2020,7 +2020,7 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [5880, 5912]);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
-		$query->where(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'), '>', 5);
+		$query->where(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'), '>=', 5);
 		$scoring_5880_5912 = $query->count();
 
 		if ($scoring_5880_5912 > 0) {
@@ -2055,21 +2055,30 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', 5806);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring_5806 = $query->first();
-		$scoring_5806 = $scoring_5806->count_5806;
+		$scoring_5806 = isset($scoring_5806) ? $scoring_5806->count_5806 : 0;
 
 		$query = RespuestaEncuesta::query();
-		$query->select(DB::raw('(
-							CASE
-								WHEN respuesta_encuesta.codigo_opcion_encuesta=11324 THEN 1
-								WHEN respuesta_encuesta.codigo_opcion_encuesta=11325 THEN 7
-								WHEN respuesta_encuesta.codigo_opcion_encuesta=11326 THEN 14
-								ELSE 0
-							END	) AS count_5809'));
+		$query->select('texto_respuesta_encuesta');
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', 5809);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
 		$scoring_5809 = $query->first();
-		$scoring_5809 = $scoring_5809->count_5809;
+
+		if (isset($scoring_5809) && isset($scoring_5809->texto_respuesta_encuesta)) {
+			if ($scoring_5809->texto_respuesta_encuesta > 1 && $scoring_5809->texto_respuesta_encuesta <= 59) {
+				$scoring_5809 = 1;
+			} elseif ($scoring_5809->texto_respuesta_encuesta > 60 && $scoring_5809->texto_respuesta_encuesta <= 100) {
+				$scoring_5809 = 7;
+			} elseif ($scoring_5809->texto_respuesta_encuesta > 100) {
+				$scoring_5809 = 14;
+			} else {
+				$scoring_5809 = 0;
+			}
+		} else {
+			$scoring_5809 = 0;
+		}
+		//$scoring_5809 = $scoring_5809->count_5809;
+
 
 		$query = RespuestaEncuesta::query();
 		$query->select();
@@ -2115,7 +2124,7 @@ class Innpulsa
 		$scoring_5832 = $scoring_5832->count_5832;
 
 		return $scoring = $scoring_total_5867_5902 + $scoring_total_5880_5912 + $scoring_total_5881_5913
-		+ $scoring_5806 + $scoring_5809 + $scoring_total_5812 + $scoring_total_5819 + $scoring_5832;
+			+ $scoring_5806 + $scoring_5809 + $scoring_total_5812 + $scoring_total_5819 + $scoring_5832;
 	}
 
 	/**
