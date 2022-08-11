@@ -829,8 +829,8 @@
 										<div id="product-infowhatsapp-container" class="editable-item">
 											{{-- Render info entity --}}
 											<a
-												href='<%= !_.isNull(numero_whatsapp) ? "https://wa.me/57"+numero_whatsapp : "" %>'
 												target="_blank"
+												<%= !_.isNull(numero_whatsapp) ? "href=https://wa.me/57"+numero_whatsapp : "" %>
 											>
 												<span class="icon-data-basic">
 													<i
@@ -839,7 +839,9 @@
 													>
 													</i>
 												</span>
-												<%= !_.isNull(numero_whatsapp) ? numero_whatsapp : '' %>
+												<%= !_.isNull(numero_whatsapp)
+													? numero_whatsapp+'<i class="mdi mdi-gesture-double-tap  vcenter mdi-15 gutter-right  gray-base-text"></i>'
+													: '' %>
 											</a>
 										</div>
 									</li>
