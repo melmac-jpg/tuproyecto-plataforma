@@ -15,10 +15,12 @@ class TipoIdentificacionController extends Controller
 	 */
 	public function index(Request $request)
 	{
-		$date = $request->all();
-		$values = explode('-', $date['data']);
-		if (empty($values[0]) || empty($values[1]) || empty($values[2])) {
-			return;
+		if ($request->has('data')) {
+			$date = $request->all();
+			$values = explode('-', $date['data']);
+			if (empty($values[0]) || empty($values[1]) || empty($values[2])) {
+				return;
+			}
 		}
 
 		if($request->ajax()){
