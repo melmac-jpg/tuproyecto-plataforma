@@ -828,10 +828,15 @@
 										<h6 class="dark-text bold-header">Número de whatsapp</h6>
 										<div id="product-infowhatsapp-container" class="editable-item">
 											{{-- Render info entity --}}
-											<span class="icon-data-basic">
-												<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
-											</span>
-											<%= !_.isNull(numero_whatsapp) ? numero_whatsapp : '' %>
+											<a
+												href='<%= !_.isNull(numero_whatsapp) ? "https://wa.me/57"+numero_whatsapp : "" %>'
+												target="_blank"
+											>
+												<span class="icon-data-basic">
+													<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
+												</span>
+												<%= !_.isNull(numero_whatsapp) ? numero_whatsapp : '' %>
+											</a>
 										</div>
 									</li>
 									<li>
