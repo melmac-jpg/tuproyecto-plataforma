@@ -833,7 +833,11 @@
 												target="_blank"
 											>
 												<span class="icon-data-basic">
-													<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
+													<i
+														class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"
+														style="color: #45C655 !important;"
+													>
+													</i>
 												</span>
 												<%= !_.isNull(numero_whatsapp) ? numero_whatsapp : '' %>
 											</a>
