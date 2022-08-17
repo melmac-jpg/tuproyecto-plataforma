@@ -28,9 +28,15 @@
 			*/
 			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
 		</script>
-	</head>
+		@if ($app->environment('production'))
+			@if (App\RegistroSesion::getIdFacebookPixel() !== null)
+				{{-- Pixel Facebook --}}
+				@include('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()])
+			@endif
+		@endif
+ 	</head>
 	<body>
-
+	<!--	{{ App\RegistroSesion::getIdFacebookPixel() }} -->
 		@yield('GoogleTagManagerBody')
 
 		<!--[if lt IE 7]>

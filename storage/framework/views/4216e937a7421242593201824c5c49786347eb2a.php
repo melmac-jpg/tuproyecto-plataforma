@@ -31,9 +31,15 @@
 			*/
 			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
 		</script>
-	</head>
+		<?php if($app->environment('production')): ?>
+			<?php if(App\RegistroSesion::getIdFacebookPixel() !== null): ?>
+				
+				<?php echo $__env->make('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+			<?php endif; ?>
+		<?php endif; ?>
+ 	</head>
 	<body>
-
+	<!--	<?php echo e(App\RegistroSesion::getIdFacebookPixel()); ?> -->
 		<?php echo $__env->yieldContent('GoogleTagManagerBody'); ?>
 
 		<!--[if lt IE 7]>
@@ -59,9 +65,7 @@
 			<script src="<?php echo e(elixir('js/realtime.app.js')); ?>"></script>
 		<?php endif; ?>
 
-		<?php if($app->environment('production')): ?>
 			
 			<?php echo $__env->make('public.googleanalytics', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
-		<?php endif; ?>
 	</body>
 </html>

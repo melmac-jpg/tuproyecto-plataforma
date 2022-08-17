@@ -74,6 +74,10 @@ class RegistroSesion extends Model {
 		Session::put('_votacion_entidad', $institution->votacion_entidades);
 		Session::put('_fecha_cierre_votaciones', $institution->fecha_cierre_votaciones);
 
+		if (isset($institution->id_facebook_pixel)) {
+			Session::put('_id_facebook_pixel', $institution->id_facebook_pixel);
+		}
+
 		if ($type_payment instanceof TipoPagoInstitucion) {
 			Session::put('_inst_coin', $type_payment->coin);
 		}
@@ -187,6 +191,10 @@ class RegistroSesion extends Model {
 
 	public static function getGoogleAnalytics() {
 		return session('_google_analytics', config('tuproyecto.google_analytics'));
+	}
+
+	public static function getIdFacebookPixel() {
+		return session('_id_facebook_pixel');
 	}
 
     public static function getLoginSocial() {
