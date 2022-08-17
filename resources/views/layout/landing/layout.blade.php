@@ -5,8 +5,6 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 
-		@yield('GoogleTagManagerHeader')
-
 		@include('public.meta')
 
 		<link rel="stylesheet " href="{{ elixir('css/vendor-landing.min.css') }}">
@@ -36,9 +34,6 @@
 		@endif
  	</head>
 	<body>
-	<!--	{{ App\RegistroSesion::getIdFacebookPixel() }} -->
-		@yield('GoogleTagManagerBody')
-
 		<!--[if lt IE 7]>
 			<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 		<![endif]-->
