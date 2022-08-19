@@ -141,6 +141,20 @@
 								<small class="error">Debe Ingresar un número telefónico</small>
 							</div>
                         </div>
+                        <div class="row">
+                            <div class="tablet-6 columns input-field">
+                                <div>
+									<input
+                                        type="text"
+                                        name="telefono_fijo"
+                                        id="telefono_fijo"
+                                        value="<%- telefono_fijo %>"
+                                        class="phone-mask-co validate error"
+                                    >
+								</div>
+								<label class="active" for="telefono_fijo">Teléfono fijo</label>
+                            </div>
+                        </div>
 
                         @if($institution->datos_complementarios)
                             <div class="row">
