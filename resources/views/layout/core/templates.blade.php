@@ -1817,10 +1817,19 @@
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
+				<select
+					id="codigo_categoria_proyecto"
+					name="codigo_categoria_proyecto"
+					class="choice-select browser-default"
+					data-placeholder="{{ transtp('entities.company.placeholder.industry') }}"
+					placeholder="{{ transtp('entities.company.placeholder.industry') }}"
+					required
+				>
 					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
-						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
+						<option
+							value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}
+						</option>
 					@endforeach
 				</select>
 				<label>{{ transtp('entities.company.industry') }} (*)</label>
@@ -1828,13 +1837,22 @@
 		</div>
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
-					<option value="" disabled selected>Selecciona etapa</option>
+				<select
+					id="codigo_etapa_proyecto"
+					name="codigo_etapa_proyecto"
+					class=""
+					required
+					data-placeholder="{{ transtp('entities.company.placeholder.stage') }}"
+					placeholder="{{ transtp('entities.company.placeholder.stage') }}"
+				>
+					<option value="" disabled selected>{{ transtp('entities.company.placeholder.stage') }}</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
+						<option
+							value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}
+						</option>
 					@endforeach
 				</select>
-				<label>Etapa (*)</label>
+				<label>{{transtp('entities.company.stage')}} (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>

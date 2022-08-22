@@ -114,9 +114,11 @@ return [
 		],
 
 		'company' => [
+			'stage' => 'Etapa',
 			'industry' => 'Industria',
 			'placeholder' => [
-				'industry' => 'Selecciona industria'
+				'industry' => 'Selecciona industria',
+				'stage' => 'Selecciona etapa',
 			]
 		],
 
