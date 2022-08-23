@@ -304,7 +304,7 @@ class EncuestaController extends Controller
 
 					if(!$result->success){
 						Log::error(sprintf('%s:Invalid Survey! %s', 'EncuestaController update',  $result->error));
-						return response()->json(['success' => false,  'errors' => 'Invalid Survey! ' . $result->error]);
+						return response()->json(['success' => false,  'errors' => $result->error]);
 					}
 				}catch(\Exception $e){
                     Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));

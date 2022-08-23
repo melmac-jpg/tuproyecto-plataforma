@@ -29,7 +29,8 @@ app || (app = {});
             'change #wrapper-question-5910 input': 'onValidateQuestionRol',
             'change #wrapper-question-5944 input': 'onValidateQuestionRol',
             'change #wrapper-question-5978 input': 'onValidateQuestionRol',
-            'change #wrapper-question-5821 input': 'onValidateQuestionObjectives'
+            'change #wrapper-question-5821 input': 'onValidateQuestionObjectives',
+            'change #wrapper-question-6026 input': 'onValidateFirstQuestionRutaN'
         },
         parameters: {
             'dataFilter' : {},
@@ -84,6 +85,7 @@ app || (app = {});
 
             this.on('beforeRender', this.beforeRender);
             this.on('afterRender', this.afterRender);
+
         },
 
         /**
@@ -95,7 +97,6 @@ app || (app = {});
             attributes.review = this.parameters.review;
             attributes.dataFilter = this.parameters.dataFilter;
             this.$el.html( this.template(attributes) );
-
             // Initialize renference to elements
             this.$contentQuestions = this.$('#content-asked-questions');
             this.$btnsActions = this.$('.buttons-action-survey');
@@ -110,6 +111,8 @@ app || (app = {});
                 // redefine the URI
                 this.model.returnToUrlRoot();
             }
+
+            this.onValidateFirstQuestionRutaN2(attributes);
         },
 
         /**
@@ -1014,6 +1017,37 @@ app || (app = {});
 
             if (elementsChecked.length > 3) {
                 $('#'+parent+' input').attr( "checked", false ); //mostrar todos elementos
+            }
+        },
+
+        onValidateFirstQuestionRutaN: function (e) {
+            if (e.target.id == 'pregunta_6026_opcion_11846') {
+                $(".page-next-survey").attr( "disabled", true ); //disabled button
+
+                const text = '¡Lo sentimos! El formulario debe ser diligenciado por una persona que viva en Medellin. Dile a alguien de tu equipo de trabajo que resida en la ciudad que se encargue del registro';
+                const type = 'alert';
+
+                var config = {
+                    'text': text,
+                    'type': type
+                };
+      
+                _.extend( this.configAlert, config );
+      
+                window.Misc.showAlertBox( this.configAlert );
+
+            } else {
+                $(".page-next-survey").attr( "disabled", false ); //disabled button
+            }
+        },
+
+        onValidateFirstQuestionRutaN2: function (attributes) {
+            if (attributes.url_encuesta == 'ruta-n' && attributes.preguntas) {
+                if (attributes.preguntas[0].respuesta && attributes.preguntas[0].respuesta == 11846) {
+                    $(".page-next-survey").attr( "disabled", true ); //disabled button
+                } else {
+                    $(".page-next-survey").attr( "disabled", false ); //disabled button
+                }
             }
         }
 

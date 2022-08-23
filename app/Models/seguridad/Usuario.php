@@ -75,8 +75,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		'codigo_barrio_localidad',
 		'codigo_localidad_ciudad',
 		'sync_algolia',
-		'numero_whatsapp',
-		'telefono_fijo'
+		'numero_whatsapp'
 	];
 
 	/**
@@ -729,7 +728,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				$object->barrio_usuario = $user->barrio_usuario;
 				$object->telefono_usuario = $user->telefono_usuario;
 				$object->movil_usuario = $user->movil_usuario;
-				$object->telefono_fijo = $user->telefono_fijo;
 
 				$object->estado_civil_persona = $user->estado_civil_persona;
 				$object->nombre_estado_civil = Usuario::getMaritalStatus($user->estado_civil_persona);
