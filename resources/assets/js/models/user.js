@@ -61,8 +61,7 @@ app || (app = {});
             'forma_ayuda_mentoria': '',
             'descripcion_adicional_usuario': '',
             'stage_mentoring': 0,
-            'aceptacion_terminos':false,
-            'telefono_fijo': ''
+            'aceptacion_terminos':false
         },
 
         /**
