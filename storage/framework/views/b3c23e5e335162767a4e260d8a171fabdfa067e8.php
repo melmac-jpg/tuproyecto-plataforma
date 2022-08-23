@@ -1814,10 +1814,20 @@
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="choice-select browser-default" data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>" required>
+				<select
+					id="codigo_categoria_proyecto"
+					name="codigo_categoria_proyecto"
+					class="choice-select browser-default"
+					data-placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>"
+					placeholder="<?php echo e(transtp('entities.company.placeholder.industry')); ?>"
+					required
+				>
 					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.industry')); ?></option>
 					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
+						<option
+							value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?>
+
+						</option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
 				<label><?php echo e(transtp('entities.company.industry')); ?> (*)</label>
@@ -1825,13 +1835,23 @@
 		</div>
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
-					<option value="" disabled selected>Selecciona etapa</option>
+				<select
+					id="codigo_etapa_proyecto"
+					name="codigo_etapa_proyecto"
+					class=""
+					required
+					data-placeholder="<?php echo e(transtp('entities.company.placeholder.stage')); ?>"
+					placeholder="<?php echo e(transtp('entities.company.placeholder.stage')); ?>"
+				>
+					<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.stage')); ?></option>
 					<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+						<option
+							value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?>
+
+						</option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
-				<label>Etapa (*)</label>
+				<label><?php echo e(transtp('entities.company.stage')); ?> (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
