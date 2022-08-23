@@ -190,6 +190,7 @@ class RegistroSesion extends Model {
 	}
 
     public static function getLoginSocial() {
+
     	return session('_login_social', true);
     }
 

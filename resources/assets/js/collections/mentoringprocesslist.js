@@ -12,6 +12,7 @@ app || (app = {});
     app.MentorignProcessList = Backbone.Collection.extend({
 
         url: function() {
+
             return window.Misc.urlFull( Route.route('mentoria.mentores.procesos.index') );
         },
         model: app.MentoringProcess,

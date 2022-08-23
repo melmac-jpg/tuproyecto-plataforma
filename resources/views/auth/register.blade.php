@@ -23,7 +23,7 @@
 										<span class="confirm-circle circle-reflex-bottom">
 											<i class="mdi mdi-account-key"></i>
 										</span>
-									</div>									
+									</div>
 									{!! transtp('register.invitation', ['institution' => ucwords( App\RegistroSesion::getInstitutionName() )]) !!}
 									{!! $institution->contenido_registro_institucion !!}
 								</div>

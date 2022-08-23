@@ -159,7 +159,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			//contact email
 			switch ( RegistroSesion::getInstitution() ) {
 				case 30: //compensar
-					$contactEmail = 'emprendimiento@compensar.com';
+					$contactEmail = 'fomentoempresarial@compensar.com';
 					break;
 				case 60: //atrévete mipyme
 					$contactEmail = 'emprendimiento@ventures.com.co';
