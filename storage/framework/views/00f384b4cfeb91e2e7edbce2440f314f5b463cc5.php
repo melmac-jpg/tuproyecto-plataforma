@@ -145,13 +145,13 @@
                                 <div>
 									<input
                                         type="text"
-                                        name="telefono_fijo"
-                                        id="telefono_fijo"
-                                        value="<%- telefono_fijo %>"
+                                        name="telefono_usuario"
+                                        id="telefono_usuario"
+                                        value="<%- telefono_usuario %>"
                                         class="phone-mask-co validate error"
                                     >
 								</div>
-								<label class="active" for="telefono_fijo">Teléfono fijo</label>
+								<label class="active" for="telefono_usuario">Teléfono fijo</label>
                             </div>
                         </div>
 
