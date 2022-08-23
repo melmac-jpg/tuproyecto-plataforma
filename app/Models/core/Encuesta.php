@@ -19,7 +19,12 @@ use App\Institucion;
 
 use Auth, URL, DB, Input, Queue, Log;
 
-use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria, Custom\Dinamiza, Custom\Propace;
+use Custom\Terpel,
+	Custom\Innpulsa,
+	Custom\RedBavaria,
+	Custom\Dinamiza,
+	Custom\Propace,
+	App\Custom\Rutan;
 
 class Encuesta extends Model {
 	/**
@@ -577,6 +582,13 @@ class Encuesta extends Model {
 			// 	return $response;
 			// }
 
+		} elseif (in_array($this->codigo_encuesta, [Rutan::$program_ruta_del_emprendimiento])) {
+			//validacion program_ruta_del_emprendimiento
+			$valid = Rutan::validFirstRutaEmprendimiento($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
 		}
 
 		$response->success = true;
