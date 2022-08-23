@@ -5,8 +5,6 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 
-		@yield('GoogleTagManagerHeader')
-
 		@include('public.meta')
 
 		<link rel="stylesheet " href="{{ elixir('css/vendor-landing.min.css') }}">
@@ -28,11 +26,14 @@
 			*/
 			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
 		</script>
-	</head>
+		@if ($app->environment('production'))
+			@if (App\RegistroSesion::getIdFacebookPixel() !== null)
+				{{-- Pixel Facebook --}}
+				@include('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()])
+			@endif
+		@endif
+ 	</head>
 	<body>
-
-		@yield('GoogleTagManagerBody')
-
 		<!--[if lt IE 7]>
 			<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 		<![endif]-->

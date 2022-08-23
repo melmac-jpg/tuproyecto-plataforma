@@ -2085,7 +2085,7 @@ class Innpulsa
 		$query->where('respuesta_encuesta.codigo_estado', '=', Estado::getState('active'));
 		$query->where('respuesta_encuesta.codigo_pregunta_encuesta', 5812);
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta);
-		$query->where(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::INTEGER'), '>=', 3000000);
+		$query->where(DB::raw('respuesta_encuesta.texto_respuesta_encuesta::BIGINT'), '>=', 3000000);
 		$scoring_5812 = $query->count();
 
 		if ($scoring_5812 > 0) {
