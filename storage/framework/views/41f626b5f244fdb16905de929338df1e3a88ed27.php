@@ -5,8 +5,6 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 
-		<?php echo $__env->yieldContent('GoogleTagManagerHeader'); ?>
-
 		<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 		<link rel="stylesheet " href="<?php echo e(elixir('css/vendor-landing.min.css')); ?>">
@@ -31,11 +29,14 @@
 			*/
 			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
 		</script>
-	</head>
+		<?php if($app->environment('production')): ?>
+			<?php if(App\RegistroSesion::getIdFacebookPixel() !== null): ?>
+				
+				<?php echo $__env->make('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+			<?php endif; ?>
+		<?php endif; ?>
+ 	</head>
 	<body>
-
-		<?php echo $__env->yieldContent('GoogleTagManagerBody'); ?>
-
 		<!--[if lt IE 7]>
 			<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 		<![endif]-->
