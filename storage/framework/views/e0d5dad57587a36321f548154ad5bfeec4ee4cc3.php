@@ -42,6 +42,16 @@
 					<dl class="sub-nav">
 						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
 						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+							<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
+									<a 
+										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
+										title="<?php echo e(transtp('learn.type.coursesColaborators')); ?>" 
+										aria-controls="courses"><?php echo e(transtp('learn.type.coursesColaborators')); ?>
+
+									</a>
+								</li>
+							<?php endif; ?>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
 							</li>
