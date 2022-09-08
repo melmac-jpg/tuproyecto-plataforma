@@ -224,11 +224,6 @@ class MentorController extends Controller
                 DB::beginTransaction();
                 try{
                     $person->fill($data);
-                    if($request->has('codigo_especialidad')){
-                        $data['codigo_especialidad_destacada'] = $request->input("codigo_especialidad");
-                    }else{
-                        $data['codigo_especialidad_destacada'] = $person->codigo_especialidad;
-                    }
 
                     if($request->has('forma_ayuda_mentoria')){
                         $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
