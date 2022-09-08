@@ -20,7 +20,6 @@ class Institution
         if( !is_numeric(RegistroSesion::getInstitution()) ) {
             
             $institution = Institucion::getInstitutionSlug( Institucion::getInstitutionHost() );
-            
             // Compile style institution
             Institucion::compileStyle($institution);
 

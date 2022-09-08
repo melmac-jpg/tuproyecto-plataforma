@@ -2,6 +2,10 @@
 
 return [
     'entities' => [
+
+		'create' => 'Registro de proyecto',
+        'submit' => 'Registrar',
+
 		'project' => [
 			'stage' => 'Macrosector',
 			'industry' => 'Microsector',

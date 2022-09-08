@@ -2,7 +2,8 @@
 <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
 <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="es"> <!--<![endif]-->
 <head>
 	@include('public.meta')
 
@@ -42,6 +43,13 @@
 		}
 
 	</style>
+
+	@if ($app->environment('production'))
+		@if (App\RegistroSesion::getIdFacebookPixel() !== null)
+			{{-- Pixel Facebook --}}
+			@include('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()])
+		@endif
+	@endif
 
 </head>
 <body>
