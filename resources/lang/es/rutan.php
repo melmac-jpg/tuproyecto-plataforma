@@ -7,20 +7,20 @@ return [
         'submit' => 'Registrar',
 
 		'project' => [
-			'stage' => 'Macrosector',
-			'industry' => 'Microsector',
+			'stage' => 'Fase',
+			'industry' => 'Macrosector-Microsector',
             'placeholder' => [
-				'industry' => 'Selecciona Microsector',
-				'stage' => 'Selecciona Macrosector',
+				'industry' => 'Selecciona Macrosector-Microsector',
+				'stage' => 'Selecciona Fase',
 			]
 
         ],
         'company' => [
-			'stage' => 'Macrosector',
-			'industry' => 'Microsector',
+			'stage' => 'Fase',
+			'industry' => 'Macrosector-Microsector',
             'placeholder' => [
-				'industry' => 'Selecciona Microsector',
-				'stage' => 'Selecciona Macrosector',
+				'industry' => 'Selecciona Macrosector-Microsector',
+				'stage' => 'Selecciona Fase',
 			]
         ]
     ]
