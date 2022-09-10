@@ -7,6 +7,14 @@
                 <div class="small-12 columns">
                     <ul id="learn-tabs-filter" class="learn-submenu-tabs tabs-sub-nav-alt tabs tabs-route text-right">
 						<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
+								<a
+									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+									title="<?php echo e(transtp('learn.type.bienestar')); ?>"
+									aria-controls="courses"><?php echo e(transtp('learn.type.bienestar')); ?>
+
+								</a>
+							</li>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
 								<a 
 									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
@@ -43,6 +51,14 @@
 						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
 						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
 							<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
+									<a
+										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+										title="<?php echo e(transtp('learn.type.bienestar')); ?>"
+										aria-controls="courses"><?php echo e(transtp('learn.type.bienestar')); ?>
+
+									</a>
+								</li>
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
 									<a 
 										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
@@ -87,6 +103,14 @@
 							<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback"><i class="mdi mdi-chevron-left">Volver</i></a>
 						</li>
 						<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
+								<a
+									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+									title="<?php echo e(transtp('learn.type.bienestar')); ?>"
+									aria-controls="courses"><?php echo e(transtp('learn.type.bienestar')); ?>
+
+								</a>
+							</li>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'capacitacion' ? 'active' : '' %>">
 								<a 
 									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
@@ -123,6 +147,24 @@
 						<a href="<%- Route.route('aprende.cursos.index', { 'type': 'cursos'})%>" id="onback" class="button left"><i class="mdi mdi-chevron-left mdi-18 gutter-left vcenter">Volver</i></a>
 						<button data-dropdown="drop-main-menu" aria-controls="drop-main-menu" aria-expanded="false" class="button dropdown right">Aprende<i class="mdi mdi-chevron-down mdi-18 gutter-left vcenter"></i></button>
 						<ul id="drop-main-menu" data-dropdown-content class="f-dropdown dropdown-main inst-bgcolor-secondary" aria-hidden="true">
+							<?php if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('ninojesus')): ?>
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
+									<a
+										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+										title="<?php echo e(transtp('learn.type.bienestar')); ?>"
+										aria-controls="courses"><?php echo e(transtp('learn.type.bienestar')); ?>
+
+									</a>
+								</li>
+								<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
+									<a 
+										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
+										title="<?php echo e(transtp('learn.type.coursesColaborators')); ?>" 
+										aria-controls="courses"><?php echo e(transtp('learn.type.coursesColaborators')); ?>
+
+									</a>
+								</li>
+							<?php endif; ?>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
 							</li>
@@ -198,6 +240,51 @@
 											</div>
 										</div>
 									</section>
+
+									
+									<section
+										id="content-section-courses-bienestar" 
+										class="content <%- $.inArray(type,['bienestar']) != -1 ? 'active' : '' %>"
+									>
+									 	<div class="row">
+											
+											<div class="large-2 mobile-12 columns filters"><br>
+												<form action="" id="form-filter-courses" name="form-filter-courses">
+													<label><?php echo e(transtp('learn.filter.title')); ?></label><br><br>
+													<input id="payment-courses-bienestar" type="checkbox">
+													<label for="payment-courses-bienestar"><?php echo e(transtp('learn.payment')); ?></label>
+													<br><br>
+													<input id="free-courses-bienestar" type="checkbox">
+													<label for="free-courses-bienestar"><?php echo e(transtp('learn.free')); ?></label>
+												</form>
+												<br>
+											</div>
+
+											
+											<div class="medium-12 large-7 columns">
+												<div id="contentnav-course-list" class="content-data-list">
+													<?php echo $__env->make('public.noresults', ['message' => 'No hay resultados'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+													<ul id='browse-list-courses-bienestar' class="browse-list-learn browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												</div>
+											</div>
+											
+											<div class="mobile-3 columns show-for-large-up">
+												<div id="contentnav-noted-list" class="content-data-list">
+													<h6 class="title-panel lighter-header clean-bottom text-sm gray-base-text">
+														<i class="mdi mdi-star mdi-24 gray-light vtop"></i>
+														<span class="bold-text black-text text-md vtop title-panel-list"><?php echo e(transtp('learn.relevantcourses')); ?></span>
+													</h6>
+													<ul id='course-content-noted-courses-bienestar' class="browse-list-learn browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												<div>
+											</div>
+										</div>
+									</section>
+									
+
 									
 									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" >
 										<div class="row">
