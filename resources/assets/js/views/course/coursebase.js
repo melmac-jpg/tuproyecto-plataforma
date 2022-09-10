@@ -162,6 +162,30 @@ app || (app = {});
 						_this.renderViewLearnNoted(paramsNoted);
 						_this.renderViewLearn(params);
 					},
+					'bienestar' : function() {
+					    var paramsNoted = {
+                            el: _this.$('#content-section-courses-bienestar'),
+                            collection: _this.callListNoted,
+                            parameters: {
+                                type: 'bienestarNoted',
+                                action: '',
+                                dataFilter: {typeCourse: 'bienestarNoted', limit: 3},
+                                'ul-view': _this.$('#course-content-noted-courses-bienestar')
+                            }
+                        };
+						var params = {
+							el: _this.$('#content-section-courses-bienestar'),
+							collection: _this.callListCourse,
+							parameters: {
+								type: 'bienestar',
+								action: '',
+								dataFilter: { typeCourse: 'bienestar' },
+								'ul-view': _this.$('#browse-list-courses-bienestar')
+							}
+						};
+						_this.renderViewLearnNoted(paramsNoted);
+						_this.renderViewLearn(params);
+					},
 					'webinars' : function() {
                         var paramsNoted = {
                             el: _this.$('#content-section-webinars'),
@@ -384,6 +408,13 @@ app || (app = {});
 					type = "coursescolaborators";
 					check1 = $('#payment-courses-colaborators').prop("checked");
 					check2 = $('#free-courses-colaborators').prop("checked");
+					break;
+				case "bienestar":
+					ul = _this.$('#browse-list-courses-bienestar');
+					container =  _this.$('#content-section-courses-bienestar');
+					type = "bienestar";
+					check1 = $('#payment-courses-bienestar').prop("checked");
+					check2 = $('#free-courses-bienestar').prop("checked");
 					break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');

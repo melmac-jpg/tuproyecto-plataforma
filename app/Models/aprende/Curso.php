@@ -10,7 +10,7 @@ use App\Institucion;
 
 use TuProyecto;
 
-use DB, Auth, Cookie;
+use DB, Auth, Cookie, Log;
 
 use Carbon\Carbon;
 
@@ -34,6 +34,7 @@ class Curso extends Model {
 		    case 'webinar': return 2;
 		    case 'lecture': return 3;
 		    case 'capacitacion': return 4;
+		    case 'bienestar': return 5;
 			default: return 'Not type course identified';
 		endswitch;
     }
@@ -157,6 +158,12 @@ class Curso extends Model {
 		$typeCourse = isset($filters['typeCourse']) && !empty($filters['typeCourse']) ? $filters['typeCourse'] : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
+				case 'bienestarNoted':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('bienestar'));
+					break;
+				case 'bienestar':
+					$query->where('curso.tipo_curso', '=', Curso::typeCourse('bienestar'));
+					break;
 				case 'coursescolaboratorsNoted':
 					$query->where('curso.tipo_curso', '=', Curso::typeCourse('capacitacion'));
 					break;
