@@ -131,7 +131,6 @@ app || (app = {});
             if(checked)
             {      
                 data['aceptacion_terminos'] = true;
-                data['codigo_especialidad_destacada'] = this.model.get('codigo_especialidad');
                 _this = this;
                 this.model.save(data,
                     {

@@ -119,14 +119,12 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function isValidMentor($data)
 	{
 		$rules = [
-			'codigo_especialidad_destacada'=> 'required',
 			'experiencia_usuario'	=> 'required',
 			'forma_ayuda_mentoria'	=> 'required',
 			'stage_mentoring'		=> 'required',
 		];
 
 		$messages = [
-			'codigo_especialidad_destacada.required' => 'Debe seleccionar una especialidad destacada',
 			'experiencia_usuario.required'	=> 'El campo "experiencia" es obligatorio',
 			'forma_ayuda_mentoria.required'	=> 'El campo "Forma de ayuda de la mentoría" es obligatorio',
 			'stage_mentoring.required'		=> 'Debe seleccionar un nivel de desarrollo ',
