@@ -1986,7 +1986,7 @@
 					<label>{{ transtp('entities.project.industry') }}</label>
 				</div>
 		{{-- 	@endif --}}
-			@if (App\RegistroSesion::getInstitutionSlug() != 'rutan')
+			{{-- @if (App\RegistroSesion::getInstitutionSlug() != 'rutan') --}}
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
 						<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
@@ -1996,7 +1996,7 @@
 					</select>
 					<label>{{ transtp('entities.project.stage') }} (*)</label>
 				</div>
-			@endif
+			{{-- @endif --}}
 		</div>
 			<div class="row">
 			<div class="tablet-6 columns input-field">

@@ -1973,7 +1973,7 @@
 					<label><?php echo e(transtp('entities.project.industry')); ?></label>
 				</div>
 		
-			<?php if(App\RegistroSesion::getInstitutionSlug() != 'rutan'): ?>
+			
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
@@ -1983,7 +1983,7 @@
 					</select>
 					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
 				</div>
-			<?php endif; ?>
+			
 		</div>
 			<div class="row">
 			<div class="tablet-6 columns input-field">
