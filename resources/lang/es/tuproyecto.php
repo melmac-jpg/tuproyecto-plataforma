@@ -116,9 +116,12 @@ return [
 		'company' => [
 			'stage' => 'Etapa',
 			'industry' => 'Industria',
+			'nit' =>  'Número de identificación',
+			'covering' =>  'Cubrimiento',
 			'placeholder' => [
 				'industry' => 'Selecciona industria',
 				'stage' => 'Selecciona etapa',
+			    'covering' => 'Seleccione cubrimiento',
 			]
 		],
 

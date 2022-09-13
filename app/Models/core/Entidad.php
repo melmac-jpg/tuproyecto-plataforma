@@ -33,6 +33,13 @@ class Entidad extends BaseModel {
 	 */
 	public static $cover = [1 => 'Local', 2 => 'Regional', 3 => 'Nacional', 4 => 'Internacional'];
 
+	/**
+	 * Cover
+	 *
+	 * @var array
+	 */
+	public static $size = [1 => 'Micro', 2 => 'Pequeña', 3 => 'Mediana', 4 => 'Grande'];
+
    	/**
 	* Valid create Entity.
 	*/

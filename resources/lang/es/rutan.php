@@ -7,20 +7,24 @@ return [
         'submit' => 'Registrar',
 
 		'project' => [
-			'stage' => 'Fase',
+			'stage' => 'Naturaleza Jurídica',
 			'industry' => 'Macrosector-Microsector',
             'placeholder' => [
 				'industry' => 'Selecciona Macrosector-Microsector',
-				'stage' => 'Selecciona Fase',
+				'stage' => 'Naturaleza Jurídica',
 			]
 
         ],
         'company' => [
-			'stage' => 'Fase',
+			'stage' => 'Naturaleza Jurídica',
 			'industry' => 'Macrosector-Microsector',
+			'nit' => 'Número de identificación sin dígito de verificación',
+			'covering' => 'Tamaño de la empresa',
             'placeholder' => [
 				'industry' => 'Selecciona Macrosector-Microsector',
-				'stage' => 'Selecciona Fase',
+				'stage' => 'Naturaleza Jurídica',
+			    'covering' => 'Seleccione tamaño de la empresa',
+
 			]
         ]
     ]

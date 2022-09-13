@@ -1865,32 +1865,47 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="codigo_tipo_sociedad">Tipo sociedad (*)</label>
-			</div>
-			<div class="tablet-6 columns input-field">
-				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-					<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="cubrimiento_entidad">Cubrimiento (*)</label>
-			</div>
+				<?php if(App\RegistroSesion::getInstitutionSlug() != 'rutan'): ?>
+					<div class="tablet-6 columns input-field">
+						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
+							<option value=""></option>
+							<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
+							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						</select>
+						<label for="codigo_tipo_sociedad">Tipo sociedad (*)</label>
+					</div>
+				<?php endif; ?>
+					<div class="tablet-6 columns input-field">
+						<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
+								data-placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>"
+								placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>">
+						<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.covering')); ?></option>
+							<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+								<?php $__currentLoopData = App\Entidad::$size; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							<?php else: ?>
+								<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
+								<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							<?php endif; ?>
+						</select>
+						<label for="cubrimiento_entidad"><?php echo e(transtp('entities.company.covering')); ?> (*)</label>
+					</div>
+					
+						
+					
 		</div>
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
-				<label for="correo_contacto">Correo de contacto</label>
-				<small class="error">¡El correo es obligatorio!</small>
+		
+			<div class="row">
+				<div class="tablet-6 columns input-field">
+					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
+					<label for="correo_contacto">Correo de contacto</label>
+					<small class="error">¡El correo es obligatorio!</small>
+				</div>
 			</div>
-		</div>
+		
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
@@ -1945,24 +1960,30 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>">
-					<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.industry')); ?></option>
-					<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label><?php echo e(transtp('entities.project.industry')); ?></label>
-			</div>
-			<div class="tablet-6 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
-					<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
-					<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
-			</div>
+		
+			
+			
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>">
+						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.industry')); ?></option>
+						<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<option value="<?php echo e($value->key); ?>" <%- codigo_categoria_proyecto == '<?php echo e($value->key); ?>' ? 'selected' : ''%> ><?php echo e($value->value); ?></option>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</select>
+					<label><?php echo e(transtp('entities.project.industry')); ?></label>
+				</div>
+		
+			<?php if(App\RegistroSesion::getInstitutionSlug() != 'rutan'): ?>
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
+						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
+						<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</select>
+					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
+				</div>
+			<?php endif; ?>
 		</div>
 			<div class="row">
 			<div class="tablet-6 columns input-field">
@@ -2101,8 +2122,11 @@
 
 	
 	<script type="text/template" id="identification-type-tpl">
-		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="13" required>
-		<label for="identificacion_usuario">Número de identificación (*)</label>
-		<small class="error">¡El numero de identificación es obligatorio!</small>
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario"
+					value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>"
+					class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right"
+					maxlength="13" required>
+				<label><?php echo e(transtp('entities.company.nit')); ?> (*)</label>
+				<small class="error">¡El número de identificación es obligatorio!</small>
 	</script>
 <?php endif; ?>
