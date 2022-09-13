@@ -118,10 +118,12 @@ return [
 			'industry' => 'Industria',
 			'nit' =>  'Número de identificación',
 			'covering' =>  'Cubrimiento',
+			'society_type' => 'Tipo sociedad',
 			'placeholder' => [
 				'industry' => 'Selecciona industria',
 				'stage' => 'Selecciona etapa',
 			    'covering' => 'Seleccione cubrimiento',
+				'society_type' => 'Seleccione tipo sociedad',
 			]
 		],
 

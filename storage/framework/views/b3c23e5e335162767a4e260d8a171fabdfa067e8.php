@@ -1865,17 +1865,18 @@
 		</div>
 
 		<div class="row">
-				<?php if(App\RegistroSesion::getInstitutionSlug() != 'rutan'): ?>
 					<div class="tablet-6 columns input-field">
-						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
+						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
+						class="choice-select browser-default"
+						data-placeholder="<?php echo e(transtp('entities.company.society_type')); ?>"
+						placeholder="<?php echo e(transtp('entities.company.society_type')); ?>" required>
 							<option value=""></option>
 							<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 								<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
 							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 						</select>
-						<label for="codigo_tipo_sociedad">Tipo sociedad (*)</label>
+						<label for="codigo_tipo_sociedad"><?php echo e(transtp('entities.company.society_type')); ?> (*)</label>
 					</div>
-				<?php endif; ?>
 					<div class="tablet-6 columns input-field">
 						<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
 								data-placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>"
@@ -1893,11 +1894,7 @@
 						</select>
 						<label for="cubrimiento_entidad"><?php echo e(transtp('entities.company.covering')); ?> (*)</label>
 					</div>
-					
-						
-					
 		</div>
-		
 			<div class="row">
 				<div class="tablet-6 columns input-field">
 					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
@@ -1905,7 +1902,6 @@
 					<small class="error">¡El correo es obligatorio!</small>
 				</div>
 			</div>
-		
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
@@ -1958,11 +1954,7 @@
 				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
 		</div>
-
 		<div class="row">
-		
-			
-			
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>">
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.industry')); ?></option>
@@ -1972,8 +1964,6 @@
 					</select>
 					<label><?php echo e(transtp('entities.project.industry')); ?></label>
 				</div>
-		
-			
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
@@ -1983,7 +1973,6 @@
 					</select>
 					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
 				</div>
-			
 		</div>
 			<div class="row">
 			<div class="tablet-6 columns input-field">

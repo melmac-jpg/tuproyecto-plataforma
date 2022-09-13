@@ -1866,17 +1866,18 @@
 		</div>
 
 		<div class="row">
-				@if (App\RegistroSesion::getInstitutionSlug() != 'rutan')
 					<div class="tablet-6 columns input-field">
-						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
+						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
+						class="choice-select browser-default"
+						data-placeholder="{{transtp('entities.company.society_type')}}"
+						placeholder="{{transtp('entities.company.society_type')}}" required>
 							<option value=""></option>
 							@foreach( App\TipoSociedad::typeSociety() as $typesocie)
 								<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
 							@endforeach
 						</select>
-						<label for="codigo_tipo_sociedad">Tipo sociedad (*)</label>
+						<label for="codigo_tipo_sociedad">{{transtp('entities.company.society_type')}} (*)</label>
 					</div>
-				@endif
 					<div class="tablet-6 columns input-field">
 						<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
 								data-placeholder="{{ transtp('entities.company.placeholder.covering') }}"
@@ -1894,15 +1895,7 @@
 						</select>
 						<label for="cubrimiento_entidad">{{ transtp('entities.company.covering') }} (*)</label>
 					</div>
-					{{-- @if (App\RegistroSesion::getInstitutionSlug() == 'rutan') --}}
-						{{-- <div class="tablet-6 columns input-field">
-							<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
-							<label for="correo_contacto">Correo de contacto</label>
-							<small class="error">¡El correo es obligatorio!</small>
-						</div> --}}
-					{{-- @endif --}}
 		</div>
-		{{-- @if (App\RegistroSesion::getInstitutionSlug() != 'rutan') --}}
 			<div class="row">
 				<div class="tablet-6 columns input-field">
 					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
@@ -1910,7 +1903,6 @@
 					<small class="error">¡El correo es obligatorio!</small>
 				</div>
 			</div>
-		{{-- @endif --}}
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
@@ -1963,19 +1955,7 @@
 				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
 		</div>
-
 		<div class="row">
-		{{-- 	@if (App\RegistroSesion::getInstitutionSlug() == 'rutan') --}}
-			{{-- 	<div class="tablet-12 columns input-field">
-					<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
-						<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
-						@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
-							<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
-						@endforeach
-					</select>
-					<label>{{ transtp('entities.project.industry') }}</label>
-				</div> --}}
-			{{-- @else --}}
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
 						<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
@@ -1985,8 +1965,6 @@
 					</select>
 					<label>{{ transtp('entities.project.industry') }}</label>
 				</div>
-		{{-- 	@endif --}}
-			{{-- @if (App\RegistroSesion::getInstitutionSlug() != 'rutan') --}}
 				<div class="tablet-6 columns input-field">
 					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
 						<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
@@ -1996,7 +1974,6 @@
 					</select>
 					<label>{{ transtp('entities.project.stage') }} (*)</label>
 				</div>
-			{{-- @endif --}}
 		</div>
 			<div class="row">
 			<div class="tablet-6 columns input-field">
