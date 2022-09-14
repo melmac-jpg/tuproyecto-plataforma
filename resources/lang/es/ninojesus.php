@@ -7,7 +7,7 @@ return [
             'coursesColaborators' => 'Acción Emprendedora',
             'courses' => 'Emprendedores comunitarios',
             'webinars'=> 'Fortalecimiento para emprendedores',
-            'conferences'=>'Adulto mayor',
+            'conferences'=>'Formación a colaboradores',
             'bienestar' => 'Facilitadores de bienestar'
 		]
     ]
