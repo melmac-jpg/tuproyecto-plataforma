@@ -171,14 +171,15 @@
                             <div id="step-profile-professions">
                                 
                             </div>
-
-                            <div class="row">
-                                <div class="tablet-12 columns input-field">
-                                    <select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_ocupacion_persona) !== 'undefined' ? codigo_ocupacion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
-                                    </select>
-                                    <label for="codigo_ocupacion_persona">Ocupación</label>
+                            <?php if($institution->codigo_institucion == 51): ?>
+                                <div class="row">
+                                    <div class="tablet-12 columns input-field">
+                                        <select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_ocupacion_persona) !== 'undefined' ? codigo_ocupacion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                                        </select>
+                                        <label for="codigo_ocupacion_persona">Ocupación</label>
+                                    </div>
                                 </div>
-                            </div>
+                            <?php endif; ?>
                         <?php endif; ?>
 
                         
