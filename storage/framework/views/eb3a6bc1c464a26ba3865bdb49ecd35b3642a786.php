@@ -183,7 +183,6 @@
 			<div class="small-12 columns">
 
 				<div id="wrap-edit-entity-program">
-				<div id="wrap-edit-entity-program">
 					
 				</div>
 
