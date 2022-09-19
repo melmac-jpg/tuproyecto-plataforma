@@ -384,7 +384,8 @@
                                 	</div> <!--end content resources call-->
 
 								</div>
-								<a href="#" class="close content-close">&times;</a>
+								{{-- <a href="#" class="close content-close">&times;</a> --}}
+								<a href="#" class="close content-close"><i class="mdi mdi-close-box sky-blue"></i></a>
 							</div>
 						<% }); %>
 					</div>
