@@ -107,11 +107,11 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="">
-							<% if( !this.model.get('permanente_convocatoria') ) { %>
-								<div class="countdown-program-closing show-for-tablet-up">
+							{{-- <% if( !this.model.get('permanente_convocatoria') ) { %> --}}
+							{{-- 	<div class="countdown-program-closing show-for-tablet-up"> --}}
 									{{-- Render coundown --}}
-								</div>
-							<% }%>
+							{{-- 	</div> --}}
+						{{-- 	<% }%> --}}
 							<div class="row collapse col-equal-height">
                            		 <% if( this.model.get('texto_alerta_convocaotoria') ) { %>
 								<div class="tablet-12 mobile-12 columns" id="anounciement-calls">
