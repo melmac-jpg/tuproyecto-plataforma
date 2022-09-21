@@ -5,6 +5,13 @@
 <!--[if gt IE 8]><!-->
 <html class="no-js" lang="es"> <!--<![endif]-->
 <head>
+	<?php if($app->environment('production')): ?>
+		<?php if(App\RegistroSesion::getIdTagManager() !== null): ?>
+			
+			<?php echo $__env->make('public.tagmanager_head', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php endif; ?>
+	<?php endif; ?>
+
 	<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 
 	<link rel="stylesheet" href="<?php echo e(elixir('css/vendor.min.css')); ?>">
@@ -44,6 +51,12 @@
 
 </head>
 <body>
+	<?php if($app->environment('production')): ?>
+		<?php if(App\RegistroSesion::getIdTagManager() !== null): ?>
+			
+			<?php echo $__env->make('public.tagmanager_body', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php endif; ?>
+	<?php endif; ?>
 	<!--[if lt IE 7]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->

@@ -5,6 +5,13 @@
 <!--[if gt IE 8]><!-->
 <html class="no-js" lang="es"> <!--<![endif]-->
 <head>
+	@if($app->environment('production'))
+		@if (App\RegistroSesion::getIdTagManager() !== null)
+			{{-- Google tag manager --}}
+			@include('public.tagmanager_head', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()])
+		@endif
+	@endif
+
 	@include('public.meta')
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
@@ -44,6 +51,12 @@
 
 </head>
 <body>
+	@if($app->environment('production'))
+		@if (App\RegistroSesion::getIdTagManager() !== null)
+			{{-- Google tag manager --}}
+			@include('public.tagmanager_body', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()])
+		@endif
+	@endif
 	<!--[if lt IE 7]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->

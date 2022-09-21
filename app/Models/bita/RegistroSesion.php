@@ -78,6 +78,10 @@ class RegistroSesion extends Model {
 			Session::put('_id_facebook_pixel', $institution->id_facebook_pixel);
 		}
 
+		if (isset($institution->id_tag_manager)) {
+			Session::put('_id_tag_manager', $institution->id_tag_manager);
+		}
+
 		if ($type_payment instanceof TipoPagoInstitucion) {
 			Session::put('_inst_coin', $type_payment->coin);
 		}
@@ -195,6 +199,10 @@ class RegistroSesion extends Model {
 
 	public static function getIdFacebookPixel() {
 		return session('_id_facebook_pixel');
+	}
+
+	public static function getIdTagManager() {
+		return session('_id_tag_manager');
 	}
 
     public static function getLoginSocial() {
