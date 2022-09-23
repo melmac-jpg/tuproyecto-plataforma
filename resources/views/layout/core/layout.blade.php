@@ -5,14 +5,15 @@
 <!--[if gt IE 8]><!-->
 <html class="no-js" lang="es"> <!--<![endif]-->
 <head>
+
+	@include('public.meta')
+
 	@if($app->environment('production'))
 		@if (App\RegistroSesion::getIdTagManager() !== null)
 			{{-- Google tag manager --}}
 			@include('public.tagmanager_head', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()])
 		@endif
 	@endif
-
-	@include('public.meta')
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 	<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
