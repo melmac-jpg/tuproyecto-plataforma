@@ -5,14 +5,15 @@
 <!--[if gt IE 8]><!-->
 <html class="no-js" lang="es"> <!--<![endif]-->
 <head>
-	
+
+	<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+
+	<?php if($app->environment('production')): ?>
 		<?php if(App\RegistroSesion::getIdTagManager() !== null): ?>
 			
 			<?php echo $__env->make('public.tagmanager_head', ['id_tag_manager' => App\RegistroSesion::getIdTagManager()], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 		<?php endif; ?>
-	
-
-	<?php echo $__env->make('public.meta', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+	<?php endif; ?>
 
 	<link rel="stylesheet" href="<?php echo e(elixir('css/vendor.min.css')); ?>">
 	<link rel="stylesheet" href="<?php echo e(elixir('css/application.css')); ?>">
