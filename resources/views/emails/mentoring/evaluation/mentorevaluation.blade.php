@@ -7,7 +7,7 @@
 		</p>
 		<p style="text-align:center">
             {{-- <b> {{ $_commentary }} - {{ $_type_commentary }} </b> --}}
-			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com']) }}}
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'fomentoempresarial@compensar.com']) }}}
 		</p>
 	</p>
 @stop

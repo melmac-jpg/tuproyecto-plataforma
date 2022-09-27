@@ -13,7 +13,7 @@
 		</p>
 
 		<p style="text-align:center">
-			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com']) }}}
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'fomentoempresarial@compensar.com']) }}}
 		</p>
 	</p>
 @stop

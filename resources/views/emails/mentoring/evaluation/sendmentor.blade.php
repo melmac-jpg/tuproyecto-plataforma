@@ -13,7 +13,11 @@
 		</p>
 		<br>
 		<p style="text-align:center">
-			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'emprendimiento@compensar.com']) }}}
+			@if (App\RegistroSesion::getInstitution() == 30)
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => 'fomentoempresarial@compensar.com']) }}}
+			@else
+			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => '']) }}}
+			@endif
 		</p>
 	</p>
 @stop

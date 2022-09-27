@@ -25,10 +25,11 @@ return array(
 	'mail.request.survey' => 'Para diligenciar el modelo de negocio haga click aquí',
 
 	'mail.confirm.subject' => ':user ha confirmado tu solicitud de programar una sesión de mentoría.',
+	'mail.confirm.subject.compensar' => ':user ha programado una sesión de mentoría.',
 	'mail.mentorconfirm.subject' => 'Has programado una sesión de mentoría con :user .',
     'mail.confirm.body' => 'ha programado una sesión de mentoría',
     'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar la sesión de mentoría #:number_session con ',
-    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico :email',
+    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico: :email',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Conectate en el siguiente link:',

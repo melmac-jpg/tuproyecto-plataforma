@@ -36,6 +36,8 @@ return [
 		]
 	],
 	'mentoring' => [
+		
+		'subjectAcceptMentoring' => 'Asignación Mentoría Emprendimiento Compensar',
 		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 5 días hábiles.',
 		'processFinisihed' => 'Tu Mentor :requesting ha finalizado la sesión de mentoria :tituloMentoria, ingresa al siguiente link para validar y aceptar lo realizado.',
 		'processAccept' => 'El emprendedor :requesting aceptó lo realizado en la sesión :tituloMentoria.',
@@ -52,7 +54,7 @@ return [
 	],
 	// Pricing
 	'pricing' => [
-		'title' => 'Para acceder a este servicio, debes estar activo en nuestro programa de emprendimiento. Ingresa  <a href="https://corporativo.compensar.com/agencia-empleo/emprendimiento" target="_blank" class="sky-blue-text bold-text">aquí</a> para mayor información y acompáñanos en una de nuestras charlas informativas. Si estas interesado, escríbenos a <span class="sky-blue-text bold-text">emprendimiento@compensar.com</span>',
+		'title' => 'Para acceder a este servicio, debes estar activo en nuestro programa de emprendimiento. Ingresa  <a href="https://corporativo.compensar.com/agencia-empleo/emprendimiento" target="_blank" class="sky-blue-text bold-text">aquí</a> para mayor información y acompáñanos en una de nuestras charlas informativas. Si estas interesado, escríbenos a <span class="sky-blue-text bold-text">fomentoempresarial@compensar.com</span>',
 	],
 	// Programas
 	'programs' => [

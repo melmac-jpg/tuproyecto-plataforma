@@ -169,11 +169,37 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 					$contactEmail = ' ';
 					break;
 			}
+			//
+			function shortrUrl($url){
+				$len = strlen($url);
+				if($len > 45){
+					$len = $len - 30;
+					$ini_url = substr($url, 0, -$len);
+					$fin_url = substr($url, -15);
+					$new_url = $ini_url;
+					return $new_url;
+				}else{
+					return $url;
+				}
+			}
+			
+			//$url_larga = "http://www.google.com.pe/search?hl=en&q=ribosomatic&btnG=Google+Search&meta=";
 
 			// User Mail Notification
 			$data = [];
 			$data['_contactEmail'] = $contactEmail;
-			$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
+			if ($institutionID == 30) {
+				$data['_subject'] = Lang::get('mentoring.mail.confirm.subject.compensar',['user' => $session->usuario->nombre_usuario]);
+				$place = trim((string) $session->lugar_evento);
+				if (stristr($place, 'http://')){
+					$short_url = shortrUrl($place);
+					$data['_lugar_evento'] = $short_url;
+				}else{
+					$data['_lugar_evento'] = $session->lugar_evento;
+				}
+			} else {
+				$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
+			}
 			$data['_template'] = 'emails.mentoring.confirm';
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);

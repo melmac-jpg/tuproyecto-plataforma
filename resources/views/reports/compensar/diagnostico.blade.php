@@ -16,7 +16,7 @@
 		</p>
 		<br>
 		<p> 
-			Si tienes alguna duda o comentario, por favor escríbenos al correo <b> emprendimiento@compensar.com </b>
+			Si tienes alguna duda o comentario, por favor escríbenos al correo <b> fomentoempresarial@compensar.com </b>
 		</p>
 		<br>
 		<img src="{{ $graph }}" style="width: 710px; height: 300px; border: none">

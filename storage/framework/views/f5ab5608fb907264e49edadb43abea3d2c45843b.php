@@ -2684,13 +2684,20 @@
 									<i class="mdi <%- emprendedor ? 'mdi-tie' : 'mdi-lightbulb' %>"></i>
 								</span>
 							</div>
-
 							<div class="hpanel-title">
 								<span class="text-md thin-text gray-dark-text">Evalúa a tu <% if(emprendedor) { %> <?php echo e(transtp('mentoring.evaluateTo')); ?> <% } else { %>  <?php echo e(transtp('mentoring.evaluateEntrepreneurship')); ?>  <% } %></span>
 								<h3 class="thin-header clean-bottom dark-text"><%- emprendedor ? nombre_usuario_mentor :  nombre_usuario_emprendedor %></h3>
 							</div>
 						</div>
-
+						<?php if(App\RegistroSesion::getInstitution() == 30): ?>
+							<div class="row">
+								<div class="small-12 columns paragraph-hpadding-both">
+										<h5 class="thin-header sky-blue-text">Apreciado Emprendedor:</h5><br>
+										<p>Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento
+											continuo, le agradecemos realizar la evaluación del mentor. </p>
+								</div>
+							</div>
+						<?php endif; ?>
 						<div class="row">
 							<div class="small-12 columns paragraph-hpadding-both">
 								<ul id="" class="list-mentor-evaluation-item list-separator list-ordering list-highlighted light-text no-bullet">
@@ -2733,17 +2740,32 @@
 						</div>
 
 						<div class="row col-equal-height align-bottom">
-							<div class="small-8 columns">
+							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">Comentario</h4>
-
+							</div>
+						</div>
+						<br>
+						<div class="row col-equal-height align-bottom">
+							<div class="small-8 columns">
 								<div class="row">
 									<div class="small-12 columns input-field">
 										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
 
-										<% if(typeof mentor !=='undefined' && mentor ) { %>
-											<label for="comentario_evaluacion_asesoria">Escribe tus recomendaciones finales.</label>
+										<% if(typeof mentor !=='undefined' && mentor ) {  %>
+												<?php if(App\RegistroSesion::getInstitution() == 30): ?>
+													<label for="comentario_evaluacion_asesoria">Detalla las recomendaciones finales que consideras
+														importantes y generan valor al emprendedor.</label>
+												<?php else: ?>
+													<label for="comentario_evaluacion_asesoria">Escribe tus recomendaciones finales.</label>
+												<?php endif; ?>
 										<% } else {%>
-											<label for="comentario_evaluacion_asesoria">Descripción</label>
+												<?php if(App\RegistroSesion::getInstitution() == 30): ?>
+													<label for="comentario_evaluacion_asesoria">¿Tiene usted alguna sugerencia o comentario que nos sirva para mejorar
+														el servicio brindado por el programa de emprendimiento de la Agencia de Empleo y Emprendimiento de COMPENSAR?
+													</label>
+												<?php else: ?>
+													<label for="comentario_evaluacion_asesoria">Descripción.</label>
+												<?php endif; ?>
 										<%}%>
 									</div>
 								</div>
@@ -2751,7 +2773,7 @@
 							<div class="small-4 columns input-field">
 								<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_asesoria">
 									<option value="" selected disabled>Elige tipo de comentario</option>
-		 							<?php $__currentLoopData = App\Comentario::$evaluation; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+		 								<?php $__currentLoopData = App\Comentario::$evaluation; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 										<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
 									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 								</select>
