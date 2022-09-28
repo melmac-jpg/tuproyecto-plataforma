@@ -15,7 +15,7 @@
 			Encontrarás también, aquellas fortalezas que debes seguir cultivando (en la gráfica se encuentran hacia el centro) y enriqueciendo.
 		</p>
 		<br>
-		<p> 
+		<p>
 			Si tienes alguna duda o comentario, por favor escríbenos al correo <b> fomentoempresarial@compensar.com </b>
 		</p>
 		<br>

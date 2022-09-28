@@ -8,7 +8,7 @@ use App\Models;
 
 use Cache, DB;
 
-use App\Estado;
+use App\Estado, App\RegistroSesion;
 
 class ItemGeneralMentoria extends Model {
 	/**
@@ -27,15 +27,18 @@ class ItemGeneralMentoria extends Model {
     */
     public static function getItemMentoriaList()
     {
+
         if (Cache::has('_itemevalmentoring_list')) {
-          return Cache::get('_itemevalmentoring_list');    
+            return Cache::get('_itemevalmentoring_list');
         }
 
         return Cache::rememberForever('_itemevalmentoring_list', function() {
             $query = ItemGeneralMentoria::query();
-            $query->where('codigo_estado', '=', Estado::getState('active'));
+            $query->where('codigo_estado', '=', Estado::getState('active'))
+                    ->where('codigo_institucion','=',RegistroSesion::getInstitution());
             $query->orderby('nombre_item_general_mentoria', 'asc');
-            return $query->get();    
+           //dd($query->get());
+            return $query->get();
         });
     }
 
