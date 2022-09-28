@@ -268,7 +268,6 @@ class Asesoria extends Model {
 	*/
 	public static function getPostsMentoring()
 	{
-
 		$mentorings = [];
 		$query = Asesoria::query();
 		$query->select(
@@ -308,7 +307,8 @@ class Asesoria extends Model {
 		DB::raw("imentor.ultimo_ingreso_usuario as ultimo_ingreso_mentor"),
 
 		DB::raw('(CASE WHEN evaluacion_mentor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_mentor'),
-		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur'));
+		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur')
+	);
 
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
@@ -426,25 +426,29 @@ class Asesoria extends Model {
 			$query->whereRaw("emprendedor.identificacion_usuario::text ilike '%".Input::get('identification')."%' ");
 		}
 
-		
+
+		if (Input::has('number_document') && !empty(Input::get('number_document'))) {
+			$query->whereRaw("emprendedor.identificacion_usuario::text like '%".Input::get('number_document')."%' ");
+		}
+
+		if (Input::has('name_entrepreneurship') && !empty(Input::get('name_entrepreneurship'))) {
+			$query->whereRaw("emprendimiento.nombre_usuario::text ilike '%".Input::get('name_entrepreneurship')."%' ");
+		}
 
 		$query->orderBy('fecha_asesoria', 'desc');
 		$query->orderBy('hora_asesoria', 'desc');
 
-      	// Get total posts
-		$total_entries = $query->get()->count();
-
 		// Get posts
 		// $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-	 
 		$data = $query->get();
- 
+		// Get total posts
+		$total_entries = $data->count();
+
 		if(count($data) > 0) {
 			foreach ($data as $mentoring) {
 				$mentorings[] = Asesoria::buildAdvice($mentoring);
 			}
 		}
-
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $mentorings;
@@ -470,7 +474,6 @@ class Asesoria extends Model {
         if(in_array($advice->codigo_estado,[Estado::getState('inactive'),Estado::getState('dropped'), Estado::getState('closed'), Estado::getState('removed')])){
             $object->is_open = false;
         }
-
 		// data entrepreneur
 		$object->nombre_usuario_emprendedor = $advice->nombre_usuario_emprendedor;
 		$object->identificacion_usuario = $advice->identificacion_usuario;

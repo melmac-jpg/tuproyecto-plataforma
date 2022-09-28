@@ -463,7 +463,54 @@
 	{{--  mentoring questions view --}}
 	<script type="text/template" id="mentoring-viewquestions-tpl">
 		<div id="container-sections-mentoring" class="no-padding">
+
 			<div class="row" id="container-tab-main">
+				@if ($mentor)
+				<!-- filtro -->
+				<div class="small-12 medium-12 large-3 columns">
+					<div class="small-11 ">
+						<div class="block-filters-choice panel radius z-depth-1">
+
+							{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-mentoring'))  !!}
+								<!-- input para busqueda por numero documento-->
+								<div class="row">
+									<div class="small-12 columns input-field">
+										<input
+											autoFocus
+											id="number_document"
+											maxlength="15"
+											name="number_document"
+											placeholder="{{ transtp('mentoring.filters.number_document') }}"
+											type="text"
+										>
+										<span class="count-field-char count_number_document"></span>
+										<span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
+									</div>
+								</div>
+								<!-- input para busqueda por nombre emprendimiento -->
+								<div class="row">
+									<div class="small-12 columns input-field">
+										<input
+											id="name_entrepreneurship"
+											maxlength="30"
+											name="name_entrepreneurship"
+											placeholder="{{ transtp('mentoring.filters.name_entrepreneurship') }}"
+											type="text"
+										>
+										<span class="count-field-char count_name_entrepreneurship"></span>
+										<span class="mdi mdi-magnify" id="mentoring-name-search-icon"></span>
+									</div>
+								</div>
+							{!! Form::close() !!}
+						</div>
+					</div>
+				</div>
+				<!-- end filtro -->
+				
+				<div class="small-12 medium-12 large-9 columns content-data-mentoring">
+				@else
+				<div class="small-12 medium-12 large-12 columns content-data-mentoring">
+				@endif
 					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.active') }}</h4>
 					<div id="container-active-mentoring" class="row no-padding z-depth-1">
 						{{-- Render template active-mentoring --}}
@@ -486,7 +533,7 @@
 					<div id="container-mentoring-pending" class="no-padding row z-depth-1">
 						{{-- Render template mentoring-pending --}}
 					</div>
-
+				</div>
 
 				<!-- mentores destacados -->
 

@@ -15,8 +15,11 @@ app || (app = {});
         template: _.template( ($('#mentoring-viewquestions-tpl').html() || '') ),
         templateNotResultMentoring: _.template( ($('#not-result-mentoring-tpl').html() || '') ),
         templateNotResultSessions: _.template( ($('#not-result-sessions-tpl').html() || '') ),
+        templateContenDataMentoring: '.content-data-mentoring',
         events: {
             'click .redirect___Mentoring': 'onRedirectMentoring',
+			'keyup #number_document': 'onFilterActiveMentoring',
+			'keyup #name_entrepreneurship': 'onFilterActiveMentoring'
         },
         parameters: {
             dataFilter: {}
@@ -69,6 +72,10 @@ app || (app = {});
             if(this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid'){
                 $( window ).on("scroll", this.onLoadMore);
             }
+
+            this.$count = 0;
+            this.$contentFilter = '#form-filters-mentoring';
+
         },
 
         /*
@@ -119,22 +126,22 @@ app || (app = {});
             //     });
             // }
 
-            // // set block filter
-            // this.$blockFilters.each(function(index, el) {
-            //     var blockFilter = new app.FilterData({
-            //         el: el,
-            //         collection: _this.collection,
-            //         parameters: {
-            //             'nameForm': '#form-filter-questions',
-            //             'callBackFilter': function (newDataFilter) {
-            //                 app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
-            //                 _this.trigger('getData', newDataFilter, true);
-            //             },
-            //             'dataFilter': _.extend({
-            //             }, _this.parameters.dataFilter)
-            //         }
-            //     });
-            // });
+            // set block filter
+            //this.$blockFilters.each(function(index, el) {
+            //    var blockFilter = new app.FilterData({
+            //        el: el,
+            //        collection: _this.collection,
+            //        parameters: {
+            //            'nameForm': '#form-filters-mentoring',
+            //            'callBackFilter': function (newDataFilter) {
+            //                app.AppRouter.navigate( Route.route('mentoria.preguntas.index', newDataFilter), {trigger: false, replace: true} );
+            //                _this.trigger('getData', newDataFilter, true);
+            //            },
+            //            'dataFilter': _.extend({
+            //            }, _this.parameters.dataFilter)
+            //        }
+            //    });
+            //});
 
             return this;
         },
@@ -184,19 +191,18 @@ app || (app = {});
         * @param Object dataFilter
         */
         getFirstData: function (dataFilter, replace) {
-
             dataFilter || (dataFilter = {});
             replace || (replace = false);
-
+            
+            this.parameters.dataFilter.state = window._tp.getState['pending'];
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
             }else{
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
-            this.parameters.dataFilter.state = window._tp.getState['pending'];
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
-            this.parameters.fetching = 'mentoring_pending';
+            //this.parameters.fetching = 'mentoring_pending';
         },
 
         getFirstDataSessions: function(dataFilter, replace) {
@@ -269,18 +275,20 @@ app || (app = {});
         addAll: function () {
             this.$wrapperData.html('');
             if (this.collection.length > 0) {
+                this.$wrapActiveMentoring.html('');
                 this.collection.forEach( this.addOne, this );
             } else {
+                this.$wrapActiveMentoring.html('');
                 this.notResultMentoring();
             }
         },
 
         notResultMentoring: function() {
-            // if (this.parameters.fetching == "mentoring_active") {
-            //     this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
-            // } else if (this.parameters.fetching == "mentoring_pending"){
-            //     this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
-            // }
+                if (this.parameters.fetching == "mentoring_active") {
+                    this.$wrapActiveMentoring.html( this.templateNotResultMentoring() );
+                } else if (this.parameters.fetching == "mentoring_pending"){
+                    this.$wrapMentoringPending.html( this.templateNotResultMentoring() );
+                }
         },
 
         addOneSession: function (mentoringModel) {
@@ -330,7 +338,7 @@ app || (app = {});
             //     }
             // }
 
-            window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.templateContenDataMentoring );
         },
 
         /**
@@ -339,7 +347,7 @@ app || (app = {});
         responseServer: function ( target, resp, opts ) {
 
             window.Misc.removeSpinner({
-                'wrap': this.$el,
+                'wrap': this.templateContenDataMentoring,
                 'direct': false
             });
         },
@@ -379,6 +387,68 @@ app || (app = {});
             // Redirect to Mentoring Content
             url = Route.route('mentoria.mentores.procesos.show', { procesos: mentoring }) ;
             Backbone.history.navigate(url, { trigger:true });
+        },
+
+        onFilterActiveMentoring: function (e) {
+			e.preventDefault();
+
+            var currentTarget = e.currentTarget;
+			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentoring'));
+            this.$count++;
+
+            this.countCharacters(currentTarget, dataFilter);
+            if (this.standby(currentTarget.id, this.$count)) {
+                if (this.onValidateDataInput(dataFilter, currentTarget.id)) {
+                    dataFilter.state = window._tp.getState['active'];
+                    this.getFirstData(dataFilter);
+                }
+            }
+		},
+
+        onValidateDataInput: function (dataFilter, target) {
+            if (target == 'number_document') {
+                if (dataFilter.number_document.length >= 15 || dataFilter.number_document.length < 1) {
+                    return false;
+                }
+            }
+            if (target == 'name_entrepreneurship') {
+                if (dataFilter.name_entrepreneurship.length >= 30 || dataFilter.name_entrepreneurship.length < 1) {
+                    return false;
+                }
+            }
+
+            return true;
+        },
+
+        standby: function (currentTarget, count) {
+            if (count > 100) {
+                $( "#"+currentTarget ).prop( "disabled", true );
+                //window.Misc.setSpinner( this.$contentFilter );
+
+                setTimeout(() => {
+                //    window.Misc.removeSpinner({
+                //        'wrap': this.$contentFilter,
+                //        'direct': false
+                //    });
+
+                    $( "#"+currentTarget ).prop( "disabled", false );
+
+                }, 15000);
+                this.$count = 0;
+            } else {
+                return true;
+            }
+        },
+
+        countCharacters: function (currentTarget, dataFilter) {
+            //dataFilter.number_document.length
+
+            if (currentTarget.id == 'number_document') {
+                $('.count_number_document').html((currentTarget.maxLength - dataFilter.number_document.length) + ' ' + 'Caracteres');
+            }
+            if (currentTarget.id == 'name_entrepreneurship') {
+                $('.count_name_entrepreneurship').html((currentTarget.maxLength - dataFilter.name_entrepreneurship.length ) + ' ' + 'Caracteres');
+            }
         }
     });
 
