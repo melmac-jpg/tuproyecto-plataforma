@@ -2689,15 +2689,14 @@
 								<h3 class="thin-header clean-bottom dark-text"><%- emprendedor ? nombre_usuario_mentor :  nombre_usuario_emprendedor %></h3>
 							</div>
 						</div>
-						<?php if(App\RegistroSesion::getInstitution() == 30): ?>
-							<div class="row">
-								<div class="small-12 columns paragraph-hpadding-both">
-										<h5 class="thin-header sky-blue-text">Apreciado Emprendedor:</h5><br>
-										<p>Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento
-											continuo, le agradecemos realizar la evaluación del mentor. </p>
-								</div>
+						<% if(emprendedor) { %>
+						<div class="row">
+							<div class="small-12 columns paragraph-hpadding-both">
+								<h5 class="thin-header sky-blue-text">Apreciado Emprendedor:</h5><br>
+								<p><?php echo e(transtp('mentoring.evaluation.noteEntrepreneur')); ?></p>
 							</div>
-						<?php endif; ?>
+						</div>
+						<% } %>
 						<div class="row">
 							<div class="small-12 columns paragraph-hpadding-both">
 								<ul id="" class="list-mentor-evaluation-item list-separator list-ordering list-highlighted light-text no-bullet">
@@ -2750,22 +2749,10 @@
 								<div class="row">
 									<div class="small-12 columns input-field">
 										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
-
 										<% if(typeof mentor !=='undefined' && mentor ) {  %>
-												<?php if(App\RegistroSesion::getInstitution() == 30): ?>
-													<label for="comentario_evaluacion_asesoria">Detalla las recomendaciones finales que consideras
-														importantes y generan valor al emprendedor.</label>
-												<?php else: ?>
-													<label for="comentario_evaluacion_asesoria">Escribe tus recomendaciones finales.</label>
-												<?php endif; ?>
+										<label for="comentario_evaluacion_asesoria"><?php echo e(transtp('mentoring.evaluation.noteMentor')); ?></label>
 										<% } else {%>
-												<?php if(App\RegistroSesion::getInstitution() == 30): ?>
-													<label for="comentario_evaluacion_asesoria">¿Tiene usted alguna sugerencia o comentario que nos sirva para mejorar
-														el servicio brindado por el programa de emprendimiento de la Agencia de Empleo y Emprendimiento de COMPENSAR?
-													</label>
-												<?php else: ?>
-													<label for="comentario_evaluacion_asesoria">Descripción.</label>
-												<?php endif; ?>
+										<label for="comentario_evaluacion_asesoria"><?php echo e(transtp('mentoring.evaluation.suggestionEntrepreneur')); ?></label>
 										<%}%>
 									</div>
 								</div>

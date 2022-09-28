@@ -224,7 +224,12 @@ return [
 			'title' => 'Buscar un mentor'
 		],
 		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.',
-		'processRefused' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting de a cuerdo a su criterio de evaluacion no ha sido aceptada. Te invitamos a consultar otros Mentores para dar continuidad a tu proceso de acompañamiento.'
+		'processRefused' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting de a cuerdo a su criterio de evaluacion no ha sido aceptada. Te invitamos a consultar otros Mentores para dar continuidad a tu proceso de acompañamiento.',
+		'evaluation' => [
+			'noteEntrepreneur' => 'Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento continuo, le agradecemos realizar la evaluación del mentor.',
+			'noteMentor' => 'Escribe tus recomendaciones finales.',
+			'suggestionEntrepreneur' => 'Descripción.'
+		]
 	],
 
 	// Marketplace

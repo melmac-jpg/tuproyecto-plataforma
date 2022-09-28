@@ -20,8 +20,8 @@ class ItemGeneralMentoriaController extends Controller {
 	 */
 	public function index()
 	{
+		//$tipo_item_general_mentoria = RegistroSesion::getInstitution();
 		if (Request::ajax()) {
-			//dd('si');
 			return Response::json(ItemGeneralMentoria::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_general_mentoria','desc')->get());
 		}
 		App::abort(404);

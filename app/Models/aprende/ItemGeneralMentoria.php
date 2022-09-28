@@ -37,7 +37,6 @@ class ItemGeneralMentoria extends Model {
             $query->where('codigo_estado', '=', Estado::getState('active'))
                     ->where('codigo_institucion','=',RegistroSesion::getInstitution());
             $query->orderby('nombre_item_general_mentoria', 'asc');
-           //dd($query->get());
             return $query->get();
         });
     }

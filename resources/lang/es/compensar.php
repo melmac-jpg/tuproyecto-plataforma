@@ -43,6 +43,11 @@ return [
 		'processAccept' => 'El emprendedor :requesting aceptó lo realizado en la sesión :tituloMentoria.',
 		'emails' => [
 			'discution' => ':owner_mail ha realizado un comentario relacionado con tu proceso de acompañamiento en la ruta de emprendimiento.'
+		],
+		'evaluation' => [
+			'noteEntrepreneur' => 'Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento continuo, le agradecemos realizar la evaluación del mentor.',
+			'noteMentor' => 'Detalla las recomendaciones finales que consideras importantes y generan valor al emprendedor.',
+			'suggestionEntrepreneur' => '¿Tiene usted alguna sugerencia o comentario que nos sirva para mejorar el servicio brindado por el programa de emprendimiento de la Agencia de Empleo y Emprendimiento de COMPENSAR?'
 		]
 	],
 
