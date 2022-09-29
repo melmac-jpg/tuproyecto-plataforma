@@ -10,7 +10,8 @@
 					<li>
 						<span class="text-md lighter-text gray-base-text">
 							@if(Auth::check()) Hola <span class="dark-text normal-text">{{ Auth::user()->nombre_usuario }}</span>, @endif
-							Bienvenido a <span class="sky-blue-text">{{ App\RegistroSesion::getInstitutionName() }}</span>.
+							{{-- Bienvenido a <span class="sky-blue-text">{{ App\RegistroSesion::getInstitutionName() }}</span>. --}}
+							Bienvenido a <span class="sky-blue-text">{{ App\Http\Controllers\HomeController::getWelcomeNameInstitution() }}</span>.
 						</span>
 					</li>
 				</ul>

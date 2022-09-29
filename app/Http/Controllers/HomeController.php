@@ -124,4 +124,11 @@ class HomeController extends Controller {
         $data['terminos'] = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
         return View::make('public/terms', $data);
     }
+
+    public static function getWelcomeNameInstitution(){
+
+        $codigo_institucion = RegistroSesion::getInstitution();
+        $WelcomeName = Institucion::getWelcomeNameInstitution($codigo_institucion);
+        return $WelcomeName;
+    }
 }
