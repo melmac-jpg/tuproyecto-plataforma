@@ -21,11 +21,13 @@ return [
 			'nit' => 'Número de identificación sin dígito de verificación',
 			'covering' => 'Tamaño de la empresa',
 			'society_type' => 'Naturaleza Jurídica',
+			'cellphone' =>  'Número de celular de la empresa',
             'placeholder' => [
 				'industry' => 'Seleccione Macrosector-Microsector',
 				'stage' => 'Seleccione tipo empresa',
 			    'covering' => 'Seleccione tamaño de la empresa',
 				'society_type' => 'Seleccione naturaleza jurídica',
+				
 			]
         ]
     ]

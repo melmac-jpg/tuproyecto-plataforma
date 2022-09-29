@@ -119,6 +119,7 @@ return [
 			'nit' =>  'Número de identificación',
 			'covering' =>  'Cubrimiento',
 			'society_type' => 'Tipo sociedad',
+			'cellphone' =>  'Número de whatsapp',
 			'placeholder' => [
 				'industry' => 'Selecciona industria',
 				'stage' => 'Selecciona etapa',

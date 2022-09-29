@@ -825,7 +825,7 @@
 										</li>
 									<% } %>
 									<li>
-										<h6 class="dark-text bold-header">Número de whatsapp</h6>
+										<h6 class="dark-text bold-header">{{ transtp('entities.company.cellphone') }}</h6>
 										<div id="product-infowhatsapp-container" class="editable-item">
 											{{-- Render info entity --}}
 											<a

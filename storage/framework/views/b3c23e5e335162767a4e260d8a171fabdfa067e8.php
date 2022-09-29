@@ -1794,6 +1794,22 @@
 					</label>
 				</div>
 			</div>
+			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+			<div class="small-6 columns input-field">
+				<input
+					type="text"
+					name="numero_whatsapp"
+					id="numero_whatsapp"
+					value=""
+					class="phone-mask-co validate"
+					required
+				/>
+				<label class="active" for="numero_whatsapp">
+					<?php echo e(transtp('entities.company.cellphone')); ?> (*)
+				</label>
+				<small class="error">¡El número de celular es obligatorio!</small>
+			</div>
+			<?php else: ?>
 			<div class="small-6 columns input-field">
 				<input
 					type="text"
@@ -1803,9 +1819,11 @@
 					class="phone-mask-co validate"
 				/>
 				<label class="active" for="numero_whatsapp">
-					Número de whatsapp
+					<?php echo e(transtp('entities.company.cellphone')); ?>
+
 				</label>
 			</div>
+			<?php endif; ?>
 		</div>
 		<div class="row">
 			<div class="tablet-6 columns input-field">
@@ -1895,15 +1913,22 @@
 						<label for="cubrimiento_entidad"><?php echo e(transtp('entities.company.covering')); ?> (*)</label>
 					</div>
 		</div>
+			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
-					<input type="text" name="correo_contacto" id="correo_contacto"
-						value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>"
-						class="validate" length="80" maxlength="80" required/>
-					<label for="correo_contacto">Correo de contacto</label>
+					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" required/>
+					<label for="correo_contacto">Correo de contacto (*)</label>
 					<small class="error">¡El correo es obligatorio!</small>
 				</div>
 			</div>
+			<?php else: ?>
+			<div class="row">
+				<div class="tablet-6 columns input-field">
+					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
+					<label for="correo_contacto">Correo de contacto</label>
+				</div>
+			</div>
+			<?php endif; ?>
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>

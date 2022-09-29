@@ -491,7 +491,7 @@
 										<br />
 									</li>
 									<li>
-										<h6 class="dark-text bold-header">Número de whatsapp</h6>
+										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.company.cellphone')); ?></h6>
 										<div id="project-numerowhatsapp-container" class="editable-item">
 											
 										</div>

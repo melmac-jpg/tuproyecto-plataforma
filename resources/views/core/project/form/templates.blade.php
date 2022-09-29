@@ -341,27 +341,40 @@
 
 </script>
 <script type="text/template" id="edit-project-numerowhatsapp-form-tpl">
-	
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-numerowhatsapp') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns">
+				@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
 				<input
 					name="numero_whatsapp"
 					rows="4"
-					placeholder="Ingreso número whatsapp"
+					placeholder="Ingreso número de celular de la empresa"
 					class="edit-field-text materialize-textarea"
-					required
 					data-abide-validator="maxLength"
 					maxlength="10"
+					required
 					data-maxlen="10"
 					value="<%- typeof numero_whatsapp != 'undefined' ? numero_whatsapp : '' %>"
-				>
+				/>
+				<small class="error">¡El número de celular es obligatorio!</small>
+				@else
+				<input
+				name="numero_whatsapp"
+				rows="4"
+				placeholder="Ingreso número whatsapp"
+				class="edit-field-text materialize-textarea"
+				required
+				data-abide-validator="maxLength"
+				maxlength="10"
+				data-maxlen="10"
+				value="<%- typeof numero_whatsapp != 'undefined' ? numero_whatsapp : '' %>"
+				/>
+				@endif
 				<p  class="inst-color-secondary"
 					id="errorNumWS"
 					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
 					Número incorrecto
 				</p>
-				 
 			</div>
 			<div class="mobile-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}

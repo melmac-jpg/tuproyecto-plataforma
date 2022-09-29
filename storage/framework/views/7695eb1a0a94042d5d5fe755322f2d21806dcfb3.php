@@ -101,7 +101,7 @@
                                         placeholder="Seleccione" 
                                         required>
 									</select>
-									<label for="tipo_identificacion_usuario">Tipo de identificación  as(*)</label>
+									<label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
 									<small class="error">Debe seleccionar un tipo de identificación</small>
 								</div>
 
