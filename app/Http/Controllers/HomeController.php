@@ -125,10 +125,4 @@ class HomeController extends Controller {
         return View::make('public/terms', $data);
     }
 
-    public static function getWelcomeNameInstitution(){
-
-        $codigo_institucion = RegistroSesion::getInstitution();
-        $WelcomeName = Institucion::getWelcomeNameInstitution($codigo_institucion);
-        return $WelcomeName;
-    }
 }

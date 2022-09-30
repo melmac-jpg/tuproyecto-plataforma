@@ -370,16 +370,6 @@ class Institucion extends Model {
 	   		->pluck('valor_red_social_institucion', 'nombre_red_social')->toArray();
 	}
 
-	public static function getWelcomeNameInstitution($codigo_institucion){
-
-		$query = Institucion::query();
-		$query->where('codigo_institucion', $codigo_institucion);
-		return $query->pluck('nombre_bienvenida')->first();
-
-		/* $query = DB::table('param.institucion')->select('nombre_bienvenida')
-		->where('codigo_institucion', $codigo_institucion)->get();
-		return  $query; */
-	}
     /**
     * Checks if the role institution has a permission by its name.
     *

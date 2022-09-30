@@ -85,6 +85,12 @@ class RegistroSesion extends Model {
 		if ($type_payment instanceof TipoPagoInstitucion) {
 			Session::put('_inst_coin', $type_payment->coin);
 		}
+
+		if (isset($institution->nombre_bienvenida)) {
+			Session::put('_nombre_bienvenida', $institution->nombre_bienvenida);
+		} else {
+			Session::put('_nombre_bienvenida', null);
+		}
 	}
 
 	public static function entrySteps()
@@ -203,6 +209,14 @@ class RegistroSesion extends Model {
 
 	public static function getIdTagManager() {
 		return session('_id_tag_manager');
+	}
+
+	public static function getWelcomeName() {
+		if (session('_nombre_bienvenida') !== null) {
+			return session('_nombre_bienvenida');
+		} else {
+			return $name = self::getInstitutionName();
+		}
 	}
 
     public static function getLoginSocial() {
