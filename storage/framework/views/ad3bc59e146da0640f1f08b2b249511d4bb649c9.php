@@ -14,7 +14,6 @@
                         <ul class="inline-list-grid align-top">
                             <li class="has-image">
                                 <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/faq/faq-1.jpg" />
-                                                                            
                             </li>
                             <li class="collapsible-list-item">
                                 <p>Es un programa diseñado para promover el <strong>emprendimiento</strong> y lograr que las ideas de negocio se conviertan en <strong>oportunidades de mercado</strong> y empresas sostenibles. Incorpora una ruta de servicios que le permite al emprendedor ir paso a paso en su proceso, desde la definición de su perfil emprendedor hasta lograr la puesta en marcha de su iniciativa empresarial.</p>
@@ -39,7 +38,7 @@
                                                                             
                             </li>
                             <li class="collapsible-list-item">
-                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a <strong>emprendimiento@compensar.com</strong>.</p>
+                                <p>Para acceder a la Ruta de emprendimiento de Compensar debes inscribirte en la Agencia de Empleo y Emprendimiento de Compensar. Puedes hacerlo de manera presencial en alguna de nuestras sedes o de manera virtual enviando un correo electrónico a <strong>fomentoempresarial@compensar.com</strong>.</p>
                             </li>
                         </ul>
                     </div>
