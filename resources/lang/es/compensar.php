@@ -53,7 +53,7 @@ return [
 			'number_document' => '# documento',
 			'name_entrepreneurship' => 'Nombre emprendimiento'
 		],
-
+	],
 	// Marketplace
 	'marketplace' => [
 		'create' => [
