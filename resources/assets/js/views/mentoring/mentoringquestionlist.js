@@ -425,7 +425,7 @@ app || (app = {});
                 $( "#"+currentTarget ).prop( "disabled", true );
                 //window.Misc.setSpinner( this.$contentFilter );
 
-                setTimeout(() => {
+                setTimeout(function() {
                 //    window.Misc.removeSpinner({
                 //        'wrap': this.$contentFilter,
                 //        'direct': false
