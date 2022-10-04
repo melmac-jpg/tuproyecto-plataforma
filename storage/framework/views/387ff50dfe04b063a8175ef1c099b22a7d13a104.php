@@ -223,7 +223,7 @@
 							<div class="row">
 								<div class="small-12 columns">
 									<div id="content-marketplace-promotions-list" class="content-data-list content-marketplace-promotions-list h-hollow-bottom">
-										<?php echo $__env->make('public.noresults', ['message' => 'No hay promociones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+										
 										<ul id='marketplace-product-promotions-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
 											<!-- Render marketplace promotions list -->
 										</ul>
