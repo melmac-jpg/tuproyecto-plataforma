@@ -10,10 +10,6 @@
 					<li>
 						<span class="text-md lighter-text gray-base-text">
 							<?php if(Auth::check()): ?> Hola <span class="dark-text normal-text"><?php echo e(Auth::user()->nombre_usuario); ?></span>, <?php endif; ?>
-<<<<<<< HEAD
-							
-=======
->>>>>>> 3aacbddf4 (Ajuste campo promociones-mse ajusta el campo para permitir su visualizacion en el catalogo de marketplace solo si existen promociones, por otro lado se elimina lina comentada de HomeController metodo getName... se deja solo el implementado por Ayriel)
 							Bienvenido a <span class="sky-blue-text"><?php echo e(App\RegistroSesion::getWelcomeName()); ?></span>.
 						</span>
 					</li>
