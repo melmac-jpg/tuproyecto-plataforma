@@ -223,7 +223,7 @@
 							<div class="row">
 								<div class="small-12 columns">
 									<div id="content-marketplace-promotions-list" class="content-data-list content-marketplace-promotions-list h-hollow-bottom">
-										<?php echo $__env->make('public.noresults', ['message' => 'No hay promociones'], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+										
 										<ul id='marketplace-product-promotions-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
 											<!-- Render marketplace promotions list -->
 										</ul>
@@ -825,7 +825,7 @@
 										</li>
 									<% } %>
 									<li>
-										<h6 class="dark-text bold-header">Número de whatsapp</h6>
+										<h6 class="dark-text bold-header"><?php echo e(transtp('entities.company.cellphone')); ?></h6>
 										<div id="product-infowhatsapp-container" class="editable-item">
 											
 											<a
