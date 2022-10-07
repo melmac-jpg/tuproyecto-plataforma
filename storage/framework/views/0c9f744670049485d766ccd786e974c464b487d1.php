@@ -11,7 +11,7 @@
 						<span class="text-md lighter-text gray-base-text">
 							<?php if(Auth::check()): ?> Hola <span class="dark-text normal-text"><?php echo e(Auth::user()->nombre_usuario); ?></span>, <?php endif; ?>
 							
-							Bienvenido a <span class="sky-blue-text"><?php echo e(App\Http\Controllers\HomeController::getWelcomeNameInstitution()); ?></span>.
+							Bienvenido a <span class="sky-blue-text"><?php echo e(App\RegistroSesion::getWelcomeName()); ?></span>.
 						</span>
 					</li>
 				</ul>
