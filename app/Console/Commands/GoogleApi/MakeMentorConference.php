@@ -158,15 +158,15 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 			//contact email
 			switch ( RegistroSesion::getInstitution() ) {
-				case 30: //compensar
+
+				case 30: //compensar ajuste del correo notificacion sesiones
 					$contactEmail = 'fomentoempresarial@compensar.com';
 					break;
 				case 60: //atrévete mipyme
 					$contactEmail = 'emprendimiento@ventures.com.co';
 					break;
-
 				default:
-					$contactEmail = ' ';
+					$contactEmail = '';
 					break;
 			}
 			//
