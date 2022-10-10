@@ -465,7 +465,10 @@
 		<div id="container-sections-mentoring" class="no-padding">
 
 			<div class="row" id="container-tab-main">
-				@if ($mentor)
+			@php
+				$mentor = Auth::user()->hasRole(['mentor']);
+			@endphp
+			@if($mentor)
 				<!-- filtro -->
 				<div class="small-12 medium-12 large-3 columns">
 					<div class="small-11 ">
@@ -506,11 +509,11 @@
 					</div>
 				</div>
 				<!-- end filtro -->
-				
+
 				<div class="small-12 medium-12 large-9 columns content-data-mentoring">
-				@else
+			@else
 				<div class="small-12 medium-12 large-12 columns content-data-mentoring">
-				@endif
+			@endif
 					<h4 class="text-lg gray-base-text title-main">{{ transtp('mentoring.active') }}</h4>
 					<div id="container-active-mentoring" class="row no-padding z-depth-1">
 						{{-- Render template active-mentoring --}}

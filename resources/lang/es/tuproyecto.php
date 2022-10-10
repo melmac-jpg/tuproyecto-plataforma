@@ -221,7 +221,9 @@ return [
 			'notification' => 'Se ha cargado un archivo adjunto en el siguiente proceso: '
 		],
 		'filters' => [
-			'title' => 'Buscar un mentor'
+			'title' => 'Buscar un mentor',
+			'number_document' => '# documento',
+			'name_entrepreneurship' => 'Nombre emprendimiento'
 		],
 		'process' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting ha sido aceptada para iniciar el proceso de acompañamiento.',
 		'processRefused' => 'Cordialmente te informamos que tu solicitud realizada al mentor :requesting de a cuerdo a su criterio de evaluacion no ha sido aceptada. Te invitamos a consultar otros Mentores para dar continuidad a tu proceso de acompañamiento.',
