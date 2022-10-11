@@ -221,7 +221,8 @@ class EvaluacionEmprendimientoController extends Controller
                     $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
                     $response->success = true;
                     $response->message = transtp('evaluations.success');
-
+					
+					
 					activity()
 						->performedOn($assignment)
 						->withProperties([
@@ -229,6 +230,9 @@ class EvaluacionEmprendimientoController extends Controller
 								'project' => $user_project->nombre_usuario
 							] ])
 						->log('activitylog.assign.evaluated');
+
+					//se hace llamado de método con codigo de respuesta
+					ResultadoEvaluacionEmprendimiento::sendNotificationsOfEvaluation($data, $user_project->nombre_usuario);
 
 					// Commit Transaction
 					DB::commit();

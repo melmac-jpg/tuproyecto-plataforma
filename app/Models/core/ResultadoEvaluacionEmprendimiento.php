@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator, SendEmail;
 
-use Custom\Innpulsa;
+use Custom\Innpulsa,
+	App\Custom\Rutan;
 
 //use App\ResultadoEvaluacionEmprendimiento;
 
@@ -228,5 +229,19 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			$keys = Innpulsa::keysMomentFour__Aldea20($register);
 		}
 		return $keys;
+	}
+
+	/**
+	 * envia notificaciones al evaluar emprendimiento
+	 */
+	public static function sendNotificationsOfEvaluation($data, $user_project)
+	{
+		switch ($data['codigo_evaluacion_emprendimiento']) {
+			case Rutan::$codigo_evaluacion_emprendimiento_rutan: //codigo_evaluacion_emprendimiento 28
+				Rutan::notificationsOfEvaluation(Rutan::$codigo_evaluacion_emprendimiento_rutan, $data, $user_project);
+				break;
+			default:
+				return;
+		}
 	}
 }
