@@ -55,18 +55,40 @@ class Rutan
 	}
 
 	public static function notificationsOfEvaluation(int $codigo_evaluacion_emprendimiento, $data, $user_project)
-	{//codigo_evaluacion_item_259
+	{
 		switch ($codigo_evaluacion_emprendimiento) {
 			case '28':
 				switch ($data['codigo_evaluacion_item_259']) {
 					case 608: //ideacion
-						Log::info('ideacion');
+						Log::info("ideacion");
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.ideacion.subject');
+						$info['template'] = 'Ideacion';
 						$name_imail = 'Ideación';
+						self::sendNotification($info);
 						break;
 					case 609: //preincubacion
+						Log::info("preincubacion");
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'];
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.preincubacion.subject');
+						$info['template'] = 'Preincubacion';
+						self::sendNotification($info);
 						$name_imail = 'Preincubación';
 						break;
 					case 611: //incubacion
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'];
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.incubacion.subject');
+						$info['template'] = 'Incubacion';
+						self::sendNotification($info);
 						$name_imail = 'Incubación';
 						break;
 					case 612: //aceleracoin
@@ -87,13 +109,7 @@ class Rutan
 					default:
 						return;
 				}
-				/*\Artisan::queue('reports:convocatoriarutan', [
-					'user' => \Auth::user()->codigo_usuario,
-					'institution' => session('institution')->codigo_institucion,
-					'program' => 634
-				  ]);
-				break;
-				*/
+			break;
 			default:
 				return;
 		}
@@ -107,13 +123,36 @@ class Rutan
 			->performedOn($user)
 			->withProperties([
 				'attributes' => [
-					//'user' 		 => $user->nombre_usuario,
-					'name_imail' => $name_imail,
-					'project' => $user_project
+					'name_email' => $name_imail,
+					'project' => $user_project->nombre_usuario
 
 				] ])
 			->log('activitylog.assign.notification');
 		return;
+	}
+
+
+	public static function sendNotification($info)
+	{
+		// User Mail Notification
+		$data = [];
+		$data['_subject'] = $info['subject'];
+		$data['_template'] = 'emails.project.evaluation.notification'.$info['template'];
+		$data['_to'] = $info['to'];
+		$data['_to_name'] = $info['to_name'];
+		SendEmail::notification($data);
+
+		return;
+	}
+
+	private static function getUser(int $codigo_usuario)
+	{
+		$query = Usuario::select('usuario1.*')
+			->join('core.entidad', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario')
+			->join('core.persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
+			->join('seguridad.usuario as usuario1', 'usuario1.codigo_usuario', '=', 'persona.codigo_usuario')
+			->where('usuario.codigo_usuario', $codigo_usuario);
+		return $data = $query->first();
 	}
 
 }

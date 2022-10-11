@@ -232,7 +232,7 @@ class EvaluacionEmprendimientoController extends Controller
 						->log('activitylog.assign.evaluated');
 
 					//se hace llamado de método con codigo de respuesta
-					ResultadoEvaluacionEmprendimiento::sendNotificationsOfEvaluation($data, $user_project->nombre_usuario);
+					ResultadoEvaluacionEmprendimiento::sendNotificationsOfEvaluation($data, $user_project);
 
 					// Commit Transaction
 					DB::commit();

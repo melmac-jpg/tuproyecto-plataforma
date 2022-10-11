@@ -30,5 +30,19 @@ return [
 				
 			]
         ]
-    ]
+	],
+	'evaluation' => [
+		'notification' => [
+				'ideacion' => [
+					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				],
+				'preincubacion' => [
+					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				],
+				'incubacion' => [
+					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				]
+		]
+		
+	]
 ];
