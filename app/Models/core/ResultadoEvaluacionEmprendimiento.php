@@ -4,7 +4,8 @@ namespace App;
 
 use App\Custom\Compensar, Custom\Terpel;
 use App\Usuario, App\PuntajeRegistroFase;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Model,
+	Illuminate\Http\Request;
 
 use Validator, SendEmail;
 
@@ -234,7 +235,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 	/**
 	 * envia notificaciones al evaluar emprendimiento
 	 */
-	public static function sendNotificationsOfEvaluation($data, $user_project)
+	public static function sendNotificationsOfEvaluation($data, Usuario $user_project)
 	{
 		switch ($data['codigo_evaluacion_emprendimiento']) {
 			case Rutan::$codigo_evaluacion_emprendimiento_rutan: //codigo_evaluacion_emprendimiento 28

@@ -2,7 +2,8 @@
 
 namespace App\Custom;
 
-use Illuminate\Support\Collection;
+use Illuminate\Support\Collection,
+	Illuminate\Http\Request;
 
 use TuProyecto;
 
@@ -10,7 +11,10 @@ use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
 
 use App\Usuario,
     App\Encuesta,
-    App\UsuarioEncuesta;
+    App\UsuarioEncuesta,
+	App\RegistroFaseUsuario,
+	App\Estado,
+	App\Fase;
 
 class Rutan
 {
@@ -54,8 +58,11 @@ class Rutan
 		return $response;
 	}
 
-	public static function notificationsOfEvaluation(int $codigo_evaluacion_emprendimiento, $data, $user_project)
-	{
+	public static function notificationsOfEvaluation(
+		int $codigo_evaluacion_emprendimiento,
+		$data,
+		Usuario $user_project
+	): void {
 		switch ($codigo_evaluacion_emprendimiento) {
 			case '28':
 				switch ($data['codigo_evaluacion_item_259']) {
@@ -68,6 +75,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.ideacion.subject');
 						$info['template'] = 'Ideacion';
 						$name_imail = 'Ideación';
+						self::updateToPhase($user_project, 'ideacion_ruta_emprendimiento');
 						self::sendNotification($info);
 						break;
 					case 609: //preincubacion
@@ -78,6 +86,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.preincubacion.subject');
 						$info['template'] = 'Preincubacion';
+						self::updateToPhase($user_project, 'preincubacion_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'Preincubación';
 						break;
@@ -88,6 +97,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.incubacion.subject');
 						$info['template'] = 'Incubacion';
+						self::updateToPhase($user_project, 'incubacion_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'Incubación';
 						break;
@@ -98,6 +108,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.aceleracion.subject');
 						$info['template'] = 'Aceleracion';
+						self::updateToPhase($user_project, 'aceleracion_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'Aceleración';
 						break;
@@ -108,6 +119,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.consolidacion.subject');
 						$info['template'] = 'Consolidacion';
+						self::updateToPhase($user_project, 'consolidacion_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'Consolidación';
 						break;
@@ -118,6 +130,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.edad.subject');
 						$info['template'] = 'Edad';
+						self::updateToPhase($user_project, 'na_edad_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'No aplica por edad';
 						break;
@@ -128,6 +141,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.ciudad.subject');
 						$info['template'] = 'Ciudad';
+						self::updateToPhase($user_project, 'na_ciudad_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'No aplica por ciudad de residencia';
 						break;
@@ -137,6 +151,7 @@ class Rutan
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
 						$info['template'] = 'BaseTecnologica';
+						self::updateToPhase($user_project, 'sin_base_tecnologica_ruta_emprendimiento');
 						self::sendNotification($info);
 						$name_imail = 'Sin base tecnológica';
 						break;
@@ -162,7 +177,7 @@ class Rutan
 
 				] ])
 			->log('activitylog.assign.notification');
-		return;
+		//return;
 	}
 
 
@@ -188,5 +203,79 @@ class Rutan
 			->where('usuario.codigo_usuario', $codigo_usuario);
 		return $data = $query->first();
 	}
+
+	public static function updateToPhase($user_project, string $perfilamiento)
+	{
+			DB::beginTransaction();
+		try {
+			//recuperar ultima phase que tiene registrada el usuario
+			$registerPhase = RegistroFaseUsuario::join('core.registro_convocatoria',
+														'registro_convocatoria.codigo_registro_convocatoria',
+														'=', 'registro_fase_usuario.codigo_registro_convocatoria'
+														)
+													->where('registro_fase_usuario.codigo_usuario', $user_project->codigo_usuario)
+													->orderBy('codigo_registro_fase_usuario', 'desc')
+													->first();
+
+			$phase = Fase::find($registerPhase->codigo_fase);
+			if(!$phase instanceof Fase) {
+				DB::rollback();
+				return response()->json(['success' => false, 'errors' => 'No se encontró la fase']);
+			}
+
+
+			if(!$registerPhase instanceof RegistroFaseUsuario) {
+				DB::rollback();
+				return response()->json(['success' => false, 'errors' => "El código de registro fase ($codigo_registro_fase_usuario) no se encuentra en el sistema."]);
+			}
+
+			//acutalizamos phase actual
+			$registerPhase->codigo_estado = Estado::getState('finalized');
+			$registerPhase->visualizacion_usuario = true;
+			$registerPhase->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
+			$registerPhase->notificacion_registro_fase_usuario = true;
+			$registerPhase->seg_codigo_usuario = Auth::user()->codigo_usuario;
+			$registerPhase->save();
+
+			//creamos nueva phase
+			$register = new RegistroFaseUsuario;
+			$register->codigo_fase = self::getIdPhase($perfilamiento);
+			$register->codigo_usuario = $registerPhase->codigo_usuario;
+			$register->fecha_registro_fase_usuario = date('Y-m-d');
+			$register->hora_registro_fase_usuario = date('H:i:s');
+			$register->codigo_estado = Estado::getState('active');
+			$register->codigo_registro_convocatoria = $registerPhase->codigo_registro_convocatoria;
+			$register->visualizacion_usuario = false;
+			$register->save();
+
+			// Commit Transaction
+			DB::commit();
+		}catch(\Exception $e){
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'Actualizar perfilamiento: ', $e->getMessage()));
+			return response()->json([
+										'success' => false,
+										'errors' => 'Ocurrio un error al momento de actualizar phase en perfilamiento.'
+									]);
+		}
+
+	}
+
+	public static function getIdPhase(string $phase): int
+	{
+    	switch ($phase) :
+		    case 'registro_ruta_emprendimiento': return 345;
+		    case 'ideacion_ruta_emprendimiento': return 350;
+		    case 'preincubacion_ruta_emprendimiento': return 351;
+		    case 'incubacion_ruta_emprendimiento': return 352;
+		    case 'aceleracion_ruta_emprendimiento': return 353;
+		    case 'consolidacion_ruta_emprendimiento': return 354;
+		    case 'sin_base_tecnologica_ruta_emprendimiento': return 355;
+		    case 'na_edad_ruta_emprendimiento': return 356;
+		    case 'na_ciudad_ruta_emprendimiento': return 357;
+		    case 'laboratorio_innovacion_ruta_emprendimiento': return 358;
+			default: return 'Not phase identified';
+		endswitch;
+    }
 
 }
