@@ -11,7 +11,7 @@
                 </p>
                 <br>
                 <p style="text-align: center">
-                    <a href="https://appcvs.rutan.co/convocatoria/rutan-emprendimiento">¡INSCRIBETE AQUÍ!</a>
+                    <a href="https://appcvs.rutan.co/convocatoria/rutan-emprendimiento" target="_blank">¡INSCRIBETE AQUÍ!</a>
                 </p>
                 <p>
                     Una vez realicen la inscripción, validaremos nuevamente su postulación.
