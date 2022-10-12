@@ -74,7 +74,7 @@ class Rutan
 						Log::info("preincubacion");
 						$emprendedor = self::getUser($user_project->codigo_usuario);
 						$info = [];
-						$info['to_name'] = $emprendedor['nombre_usuario'];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.preincubacion.subject');
 						$info['template'] = 'Preincubacion';
@@ -84,26 +84,60 @@ class Rutan
 					case 611: //incubacion
 						$emprendedor = self::getUser($user_project->codigo_usuario);
 						$info = [];
-						$info['to_name'] = $emprendedor['nombre_usuario'];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.incubacion.subject');
 						$info['template'] = 'Incubacion';
 						self::sendNotification($info);
 						$name_imail = 'Incubación';
 						break;
-					case 612: //aceleracoin
+					case 612: //aceleracion
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.aceleracion.subject');
+						$info['template'] = 'Aceleracion';
+						self::sendNotification($info);
 						$name_imail = 'Aceleración';
 						break;
 					case 613: //consolidacion
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.consolidacion.subject');
+						$info['template'] = 'Consolidacion';
+						self::sendNotification($info);
 						$name_imail = 'Consolidación';
 						break;
 					case 619: //no aplica por edad
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.edad.subject');
+						$info['template'] = 'Edad';
+						self::sendNotification($info);
 						$name_imail = 'No aplica por edad';
 						break;
 					case 620: //no aplica ciudad residencia
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.ciudad.subject');
+						$info['template'] = 'Ciudad';
+						self::sendNotification($info);
 						$name_imail = 'No aplica por ciudad de residencia';
 						break;
 					case 621: //sin base tecnológica
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
+						$info['template'] = 'BaseTecnologica';
+						self::sendNotification($info);
 						$name_imail = 'Sin base tecnológica';
 						break;
 					default:

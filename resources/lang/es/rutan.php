@@ -41,6 +41,21 @@ return [
 				],
 				'incubacion' => [
 					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				],
+				'aceleracion' => [
+					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				],
+				'consolidacion' => [
+					'subject' => '¡Bienvenido(a) a la Ruta del emprendimiento! 🙋🏾‍♀️🚀🙋🏽‍♂️',
+				],
+				'sin_base_tecnologica' => [
+					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
+				],
+				'edad' => [
+					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
+				],
+				'ciudad' => [
+					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
 				]
 		]
 		
