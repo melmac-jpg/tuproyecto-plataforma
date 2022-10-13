@@ -155,6 +155,16 @@ class Rutan
 						self::sendNotification($info);
 						$name_imail = 'Sin base tecnológica';
 						break;
+					case 614: //laboratorio innovación - para este no se envia correo
+						//$emprendedor = self::getUser($user_project->codigo_usuario);
+						//$info = [];
+						//$info['to'] = $emprendedor['correo_electronico'];
+						//$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
+						//$info['template'] = 'BaseTecnologica';
+						self::updateToPhase($user_project, 'laboratorio_innovacion_ruta_emprendimiento');
+						//self::sendNotification($info);
+						//$name_imail = 'Sin base tecnológica';
+						break;
 					default:
 						return;
 				}
@@ -229,7 +239,7 @@ class Rutan
 				return response()->json(['success' => false, 'errors' => "El código de registro fase ($codigo_registro_fase_usuario) no se encuentra en el sistema."]);
 			}
 
-			//acutalizamos phase actual
+			//actualizamos phase actual
 			$registerPhase->codigo_estado = Estado::getState('finalized');
 			$registerPhase->visualizacion_usuario = true;
 			$registerPhase->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
@@ -273,7 +283,7 @@ class Rutan
 		    case 'sin_base_tecnologica_ruta_emprendimiento': return 355;
 		    case 'na_edad_ruta_emprendimiento': return 356;
 		    case 'na_ciudad_ruta_emprendimiento': return 357;
-		    case 'laboratorio_innovacion_ruta_emprendimiento': return 358;
+		    case 'laboratorio_innovacion_ruta_emprendimiento': return 364;
 			default: return 'Not phase identified';
 		endswitch;
     }
