@@ -1780,6 +1780,7 @@
 			</div>
 		</div>
 		<div class="row">
+			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 			<div class="small-6 columns input-field">
 				<div>
 					<input
@@ -1788,13 +1789,14 @@
 						id="telefono_usuario"
 						value="<%- telefono_usuario %>"
 						class="phone-mask-co validate"
+						required
 					/>
 					<label class="active" for="telefono_usuario">
-						Teléfono empresa
+						Teléfono empresa (*)
 					</label>
+					<small class="error">¡El número de telefono es obligatorio!</small>
 				</div>
 			</div>
-			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 			<div class="small-6 columns input-field">
 				<input
 					type="text"
@@ -1810,6 +1812,20 @@
 				<small class="error">¡El número de celular es obligatorio!</small>
 			</div>
 			<?php else: ?>
+			<div class="small-6 columns input-field">
+				<div>
+					<input
+						type="text"
+						name="telefono_usuario"
+						id="telefono_usuario"
+						value="<%- telefono_usuario %>"
+						class="phone-mask-co validate"
+					/>
+					<label class="active" for="telefono_usuario">
+						Teléfono empresa
+					</label>
+				</div>
+			</div>
 			<div class="small-6 columns input-field">
 				<input
 					type="text"
