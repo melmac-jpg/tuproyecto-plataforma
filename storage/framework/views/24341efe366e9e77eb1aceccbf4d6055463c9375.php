@@ -1,6 +1,8 @@
 <?php $__env->startSection('content'); ?>
         <div style="text-align:justify">
-                <b>Estamos felices porque ya haces parte de este gran sueño.</b>
+                <p style="text-align: center">
+                    <b>Estamos felices porque ya haces parte de este gran sueño.</b>
+                </p>
                 <p>
                     En la etapa de ideación te acompañaremos en la exploración de tu idea de negocio,
                      de la mano de un acompañamiento especializado de expertos en desarrollo de negocios

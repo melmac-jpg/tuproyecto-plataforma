@@ -148,6 +148,7 @@ class Rutan
 					case 621: //sin base tecnológica
 						$emprendedor = self::getUser($user_project->codigo_usuario);
 						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
 						$info['to'] = $emprendedor['correo_electronico'];
 						$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
 						$info['template'] = 'BaseTecnologica';
@@ -164,7 +165,8 @@ class Rutan
 						self::updateToPhase($user_project, 'laboratorio_innovacion_ruta_emprendimiento');
 						//self::sendNotification($info);
 						//$name_imail = 'Sin base tecnológica';
-						break;
+					return;
+					break;
 					default:
 						return;
 				}

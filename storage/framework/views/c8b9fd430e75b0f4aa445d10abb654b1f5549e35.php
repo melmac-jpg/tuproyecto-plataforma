@@ -1,6 +1,8 @@
 <?php $__env->startSection('content'); ?>
         <div style="text-align:justify">
-                <b style="text-align: center">Estamos felices porque ya haces parte de este gran sueño.</b>
+                <p style="text-align: center">
+                    <b>Estamos felices porque ya haces parte de este gran sueño.</b>
+                </p>
                 <p>
                     En la etapa de preincubación recibirás los siguientes beneficios:
                 </p>
