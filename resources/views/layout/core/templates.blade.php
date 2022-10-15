@@ -2154,7 +2154,7 @@
 				<i class="icon-alert mdi-24"></i>
 				<span class="reset-case-text text-xmd normal-text">No haz permitido las notificaciones en tu navegador. Necesitaras abrir las preferencias de tu navegador para cambiar esto.</span>
 			</div>
-		<% } else if(permissionLevel === 'unknown') { %>
+		<% } else (permissionLevel === 'unknown') { %>
 			<div class="notice-outline-tp gray-light radius">
 				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
 			</div>

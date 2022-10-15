@@ -1780,10 +1780,7 @@
 			</div>
 		</div>
 		<div class="row">
-<<<<<<< HEAD
 			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
-=======
->>>>>>> 170e5d15f (Notificaciones perfilamiento-mse agregan las notificaciones de edad, residencia, aceleracion, base tecnologica y consolidacion)
 			<div class="small-6 columns input-field">
 				<div>
 					<input
@@ -1792,7 +1789,6 @@
 						id="telefono_usuario"
 						value="<%- telefono_usuario %>"
 						class="phone-mask-co validate"
-<<<<<<< HEAD
 						required
 					/>
 					<label class="active" for="telefono_usuario">
@@ -1801,15 +1797,6 @@
 					<small class="error">¡El número de telefono es obligatorio!</small>
 				</div>
 			</div>
-=======
-					/>
-					<label class="active" for="telefono_usuario">
-						Teléfono empresa
-					</label>
-				</div>
-			</div>
-			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
->>>>>>> 170e5d15f (Notificaciones perfilamiento-mse agregan las notificaciones de edad, residencia, aceleracion, base tecnologica y consolidacion)
 			<div class="small-6 columns input-field">
 				<input
 					type="text"
@@ -1826,7 +1813,6 @@
 			</div>
 			<?php else: ?>
 			<div class="small-6 columns input-field">
-<<<<<<< HEAD
 				<div>
 					<input
 						type="text"
@@ -1841,8 +1827,6 @@
 				</div>
 			</div>
 			<div class="small-6 columns input-field">
-=======
->>>>>>> 170e5d15f (Notificaciones perfilamiento-mse agregan las notificaciones de edad, residencia, aceleracion, base tecnologica y consolidacion)
 				<input
 					type="text"
 					name="numero_whatsapp"
@@ -2171,7 +2155,7 @@
 				<i class="icon-alert mdi-24"></i>
 				<span class="reset-case-text text-xmd normal-text">No haz permitido las notificaciones en tu navegador. Necesitaras abrir las preferencias de tu navegador para cambiar esto.</span>
 			</div>
-		<% } else if(permissionLevel === 'unknown') { %>
+		<% } else (permissionLevel === 'unknown') { %>
 			<div class="notice-outline-tp gray-light radius">
 				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
 			</div>
