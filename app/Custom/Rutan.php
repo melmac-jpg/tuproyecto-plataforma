@@ -156,6 +156,17 @@ class Rutan
 						self::sendNotification($info);
 						$name_imail = 'Sin base tecnológica';
 						break;
+					case 623: //no edad no ciudad
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.edad.subject');
+						$info['template'] = 'Edad'; //se envia el mismo correo de Edad
+						self::updateToPhase($user_project, 'na_edad_ciudad');
+						self::sendNotification($info);
+						$name_imail = 'No aplica por edad y por ciudad de residencia';
+						break;
 					case 614: //laboratorio innovación - para este no se envia correo
 						//$emprendedor = self::getUser($user_project->codigo_usuario);
 						//$info = [];
@@ -286,6 +297,7 @@ class Rutan
 		    case 'na_edad_ruta_emprendimiento': return 356;
 		    case 'na_ciudad_ruta_emprendimiento': return 357;
 		    case 'laboratorio_innovacion_ruta_emprendimiento': return 364;
+		    case 'na_edad_ciudad': return 363;
 			default: return 'Not phase identified';
 		endswitch;
     }

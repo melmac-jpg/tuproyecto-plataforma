@@ -13,7 +13,6 @@ return [
 				'industry' => 'Seleccione Macrosector-Microsector',
 				'stage' => 'Seleccione tipo emprendimiento',
 			]
-
         ],
         'company' => [
 			'stage' => 'Tipo Empresa',
@@ -27,7 +26,6 @@ return [
 				'stage' => 'Seleccione tipo empresa',
 			    'covering' => 'Seleccione tamaño de la empresa',
 				'society_type' => 'Seleccione naturaleza jurídica',
-				
 			]
         ]
 	],
@@ -58,6 +56,9 @@ return [
 					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
 				]
 		]
-		
+	],
+	//step/perfil
+	'perfil' => [
+		'city' => 'Ciudad de nacimiento'
 	]
 ];

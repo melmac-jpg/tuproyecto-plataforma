@@ -474,5 +474,10 @@ return [
 	'users' => [
 		'entrepreneurship' => 'Emprendimientos',
 		'program' => 'Convocatorias'
+	],
+
+	//step/perfil
+	'perfil' => [
+		'city' => 'Ciudad'
 	]
 ];
