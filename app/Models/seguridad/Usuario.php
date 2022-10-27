@@ -13,13 +13,17 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 use phpDocumentor\Reflection\Types\Null_;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 use App\Models;
-use App\RolUsuario, App\Producto, App\Estado;
+use App\RolUsuario,
+	App\Producto,
+	App\Estado,
+	App\Models\Seguridad\SexoInstitucion;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
 	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
@@ -323,6 +327,23 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			return Usuario::$gender[$gender];
 		}
 		return '';
+	}
+
+	public static function getArrayGender(): array
+	{
+		$query = SexoInstitucion::select('sexo.id', 'nombre_sexo')
+									->where('codigo_institucion', RegistroSesion::getInstitution())
+									->join('seguridad.sexo', 'sexo.id', '=', 'sexo_institucion.sexo_id')
+									->get();
+		if ($query->count() > 0) {
+			$array = [];
+			foreach ($query as $key => $value) {
+				$array[$value->id] = $value->nombre_sexo;
+			}
+			return $array;
+		}
+
+		return self::$gender;
 	}
 
 	public function setNicknameUsuarioAttribute($nickname)

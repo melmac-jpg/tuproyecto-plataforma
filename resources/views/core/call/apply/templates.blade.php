@@ -314,11 +314,11 @@
 			<div class="columns tablet-4 input-field">
 				<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
 					<option value="" disabled selected>Seleccione género</option>
-					@foreach( App\Usuario::$gender as $key => $value)
+					@foreach( App\Usuario::getArrayGender() as $key => $value)
 						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 					@endforeach
 				</select>
-				<label>Género</label>
+				<label>Sexo</label>
 			</div>
 			<div class="columns tablet-8 input-field">
 				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">

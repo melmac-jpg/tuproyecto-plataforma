@@ -45,7 +45,7 @@
 							<div class="tablet-6 columns input-field">
 								<select name="genero_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
 									<option value="" disabled selected>Seleccione</option>
-									<?php $__currentLoopData = App\Usuario::$gender; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+									<?php $__currentLoopData = App\Usuario::getArrayGender(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 										<option value="<?php echo e($key); ?>" <%- genero_persona == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
 									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 								</select>
@@ -56,7 +56,7 @@
 							<div class="tablet-6 columns input-field">
 								<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 								</select>
-								<label for="codigo_ciudad">Ciudad (*)</label>
+								<label for="codigo_ciudad"><?php echo e(transtp('perfil.city')); ?>  (*)</label>
 								<small class="error">Debe seleccionar una ciudad</small>
 							</div>
 

@@ -319,7 +319,7 @@
 			<div class="columns tablet-4 input-field">
 				<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
 					<option value="" disabled selected>Seleccione género</option>
-					<?php $__currentLoopData = App\Usuario::$gender; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+					<?php $__currentLoopData = App\Usuario::getArrayGender(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<option value="<?php echo e($key); ?>" <%- genero_persona == '<?php echo e($key); ?>' ? 'selected': ''%>><?php echo e($value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>

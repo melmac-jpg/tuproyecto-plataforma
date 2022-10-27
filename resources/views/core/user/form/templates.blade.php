@@ -138,13 +138,13 @@
 
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<select name="genero_persona" class="" required data-placeholder="Seleccione genero" placeholder="Seleccione genero">
-					<option value="" disabled selected>Seleccione genero</option>
-					@foreach( App\Usuario::$gender as $key => $value)
+				<select name="genero_persona" class="" required data-placeholder="Seleccione" placeholder="Seleccione">
+					<option value="" disabled selected>Seleccione</option>
+					@foreach( App\Usuario::getArrayGender() as $key => $value)
 						<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
-				<label>Genero:</label>
+				<label>Sexo</label>
 			</div>
 			<div class="small-6 columns input-field">
 				<select name="estado_civil_persona" class="" required data-placeholder="Seleccione estado civil" placeholder="Seleccione estado civil">

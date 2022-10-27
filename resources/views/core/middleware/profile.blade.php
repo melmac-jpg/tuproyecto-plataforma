@@ -46,7 +46,7 @@
 							<div class="tablet-6 columns input-field">
 								<select name="genero_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
 									<option value="" disabled selected>Seleccione</option>
-									@foreach( App\Usuario::$gender as $key => $value)
+									@foreach( App\Usuario::getArrayGender() as $key => $value)
 										<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 									@endforeach
 								</select>
