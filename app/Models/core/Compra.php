@@ -94,10 +94,25 @@ class Compra extends Model
 
     public static function getProductsUser($typeuser)
    	{
+
    		$buys = [];
 		$query = Compra::query();
-		$query->select('usuario.codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'usuario.imagen_usuario', 'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'usuario.telefono_usuario', 'usuario.movil_usuario', 'usuario.correo_electronico', 'acuerdo_producto', 'nombre_ciudad','nombre_pais', 'url_producto', 'imagen_producto', 'nombre_producto','precio_producto','producto.producto_sin_precio', 'compra.codigo_tipo_pago', 'nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
+		$query->select('usuario.codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva',
+					    'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'usuario.imagen_usuario',
+						'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')."
+						THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' ||
+						COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),
+						'usuario.telefono_usuario', 'usuario.movil_usuario', 'usuario.correo_electronico', 'acuerdo_producto',
+						'nombre_ciudad','nombre_pais', 'url_producto', 'imagen_producto', 'nombre_producto','precio_producto',
+						'producto.producto_sin_precio', 'compra.codigo_tipo_pago', 'nombre_tipo_pago','nombre_tipo_envio',
+						'compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL
+						THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad',
+						'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad',
+						'clase_emprendimiento.nombre_clase_emprendimiento',
+						(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')),
+			 		    'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL
+						THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo',
+						'clase_emprendimiento_insti.nombre_clase_empren_insti');
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
@@ -184,7 +199,7 @@ class Compra extends Model
 				$buys[] = Compra::buildProductUser($buy);
 			}
 		}
-
+	
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $buys;
@@ -209,6 +224,7 @@ class Compra extends Model
 	*/
 	public static function getPurchase($purchase)
 	{
+
 		$query = Compra::query();
 		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.producto_sin_precio','producto.codigo_producto', 'acuerdo_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo', 'acuerdo_compra.codigo_adjunto',
@@ -289,6 +305,7 @@ class Compra extends Model
 	*/
    	public static function buildProductUser($purchase)
    	{
+
 		$object = new \stdClass();
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$purchase->codigo_acuerdo_compra]);
@@ -335,6 +352,7 @@ class Compra extends Model
 		$object->nickname_entidad = $purchase->nickname_entidad;
 		$object->imagen_entidad = $purchase->imagen_entidad;
         $object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
+        $object->nombre_clase_empren_insti = $purchase->nombre_clase_empren_insti;
         $object->entregables_servicio = [];
         $object->actividades_servicio = [];
 
