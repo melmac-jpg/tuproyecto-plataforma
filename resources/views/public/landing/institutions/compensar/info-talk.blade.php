@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 2 de noviembre de 2022</h5>
+                            <h5>miércoles, 3 de noviembre de 2022</h5>
                             <p class="talk-time">9:00 am a 10:30 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
