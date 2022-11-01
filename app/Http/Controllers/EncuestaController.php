@@ -14,7 +14,29 @@ use Auth, Cache, DB, Log, Lang, URL;
 
 use TuProyecto, Custom\Terpel, Custom\Innpulsa;
 
-use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, Appcatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
+use App\Encuesta,
+	App\PasoIngresoInstitucion,
+	App\PasoUsuario,
+	App\RegistroSesion,
+	App\Estado,
+	App\Modulo,
+	App\RequisitoFase,
+	App\OrientacionConvocatoria,
+	App\Proyecto,
+	App\UsuarioEncuesta,
+	App\PreguntaEncuesta,
+	App\RespuestaEncuesta,
+	App\Usuario,
+	App\Adjunto,
+	App\TipoAdjunto,
+	App\AdjuntoRespuestaEncuesta,
+	Appcatoria,
+	App\Fase,
+	App\RegistroFaseUsuario,
+	App\OpcionPreguntaEncuesta,
+	App\RegistroConvocatoria,
+	App\AsignacionJurado,
+	App\Convocatoria;
 
 class EncuestaController extends Controller
 {
@@ -530,8 +552,13 @@ class EncuestaController extends Controller
 					// Commit Transaction
 					DB::commit();
 
+
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
+					
+						$this->evaluatorAssignment($request, $userSurvey);
+						DB::commit();
+
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
@@ -794,5 +821,51 @@ class EncuestaController extends Controller
     		}
     	}
     	abort(404,'no existe la ruta ajax');
+	}
+
+	public function evaluatorAssignment(Request $request, $userSurvey): void
+	{
+		$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
+		$convocatoria = Convocatoria::find($registro_convocatoria->codigo_convocatoria);
+
+		//evaluador configurado para convocatoria?
+		if (empty($convocatoria->asignacion_auto_evaluador) ) {
+			return;
+		}
+
+		$user = Usuario::where('correo_electronico', $convocatoria->asignacion_auto_evaluador)->first();
+		if(!$user instanceof Usuario) {
+			return;
+
+		}
+
+		// Valid fase
+		$registroFase = RegistroFaseUsuario::join('core.registro_convocatoria', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria')
+							->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
+							->where('registro_fase_usuario.codigo_registro_convocatoria', $registro_convocatoria->codigo_registro_convocatoria)
+							->first();
+		if(!$registroFase instanceof RegistroFaseUsuario) {
+			return;
+		}
+
+		$assignmentJury = AsignacionJurado::where('codigo_usuario', '=', $user->codigo_usuario)
+                    ->where('codigo_registro_fase_usuario', '=', $registroFase->codigo_registro_fase_usuario)
+                    ->whereIn('codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
+                    ->first();
+
+		//Este jurado ya se encuentra asignado?
+		if( ($assignmentJury instanceof AsignacionJurado) && in_array($assignmentJury->codigo_estado, [Estado::getState('active'), Estado::getState('evaluated')]) ) {
+			return;
+		}
+
+		$assignmentJury = new AsignacionJurado;
+		$assignmentJury->codigo_usuario =  $user->codigo_usuario;
+		$assignmentJury->codigo_registro_fase_usuario = $registroFase->codigo_registro_fase_usuario;
+		$assignmentJury->asignacion_jurado_virtual = true;
+		$assignmentJury->codigo_estado = Estado::getState('active');
+		$assignmentJury->fecha_asignacion_jurado = date('Y-m-d');
+		$assignmentJury->hora_asignacion_jurado = date('H:i:s');
+		$assignmentJury->hora_desarrollo_asignacion =  date('H:i:s');
+		$assignmentJury->save();
 	}
 }
