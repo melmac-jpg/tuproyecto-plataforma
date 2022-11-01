@@ -1,4 +1,4 @@
- <section id="compensar-info-talk">
+<section id="compensar-info-talk">
     <div class="row">
         <div class="mobile-12 tablet-8 tablet-centered columns">
             <div class="text-center">
@@ -46,22 +46,22 @@
                         </li>
                     </ul>
                 </li>
-				<li>
-					<ul class="inline-list-grid align-top info-events-list">
-						<li class="has-image">
-							<i class="mdi mdi-calendar mdi-24"></i>
-						</li>
-						<li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
                             <h5>jueves, 24 de noviembre de 2022</h5>
                             <p class="talk-time">3:30 pm a 5:00 pm</p>
-							<p class="talk-place">VIRTUAL</p>
-						</li>
-					</ul>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
                 </li>
                 <li>
                     <ul class="inline-list-grid align-top info-events-list">
                         <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-22"></i>
+                            <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
                             <h5>miércoles, 30 de noviembre de 2022</h5>
