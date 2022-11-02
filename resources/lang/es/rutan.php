@@ -54,6 +54,9 @@ return [
 				],
 				'ciudad' => [
 					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
+				],
+				'SinCamaraComercio' => [
+					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
 				]
 		]
 	],
