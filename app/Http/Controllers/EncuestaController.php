@@ -556,8 +556,9 @@ class EncuestaController extends Controller
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
 					
+						//Add evaluador automaticamente cuando se registra
 						$this->evaluatorAssignment($request, $userSurvey);
-						DB::commit();
+						// DB::commit();
 
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
@@ -827,16 +828,10 @@ class EncuestaController extends Controller
 	{
 		$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 		$convocatoria = Convocatoria::find($registro_convocatoria->codigo_convocatoria);
-
+		
 		//evaluador configurado para convocatoria?
 		if (empty($convocatoria->asignacion_auto_evaluador) ) {
 			return;
-		}
-
-		$user = Usuario::where('correo_electronico', $convocatoria->asignacion_auto_evaluador)->first();
-		if(!$user instanceof Usuario) {
-			return;
-
 		}
 
 		// Valid fase
@@ -848,8 +843,19 @@ class EncuestaController extends Controller
 			return;
 		}
 
+        $emails = explode(',', $convocatoria->asignacion_auto_evaluador);
+
+		$email_evaluator = $this->selectEvaluator($emails, $convocatoria->codigo_convocatoria);
+
+		//evaluador
+		$user = Usuario::where('correo_electronico', $email_evaluator)->first();
+		if(!$user instanceof Usuario) {
+			return;
+		}
+
 		$assignmentJury = AsignacionJurado::where('codigo_usuario', '=', $user->codigo_usuario)
                     ->where('codigo_registro_fase_usuario', '=', $registroFase->codigo_registro_fase_usuario)
+					->where('codigo_convocatoria', $convocatoria->codigo_convocatoria)
                     ->whereIn('codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
                     ->first();
 
@@ -862,10 +868,74 @@ class EncuestaController extends Controller
 		$assignmentJury->codigo_usuario =  $user->codigo_usuario;
 		$assignmentJury->codigo_registro_fase_usuario = $registroFase->codigo_registro_fase_usuario;
 		$assignmentJury->asignacion_jurado_virtual = true;
+		$assignmentJury->codigo_convocatoria = $convocatoria->codigo_convocatoria;
 		$assignmentJury->codigo_estado = Estado::getState('active');
 		$assignmentJury->fecha_asignacion_jurado = date('Y-m-d');
 		$assignmentJury->hora_asignacion_jurado = date('H:i:s');
 		$assignmentJury->hora_desarrollo_asignacion =  date('H:i:s');
 		$assignmentJury->save();
+	}
+
+	private function selectEvaluator(array $emails, int $codigo_convocatoria): string
+	{
+		$users = Usuario::select(
+					'codigo_usuario',
+					'correo_electronico'
+				)
+			->whereIn('correo_electronico', $emails)
+			->get();
+
+		$codigos_usuarios = [];
+		foreach ($users as $key ) {
+			$codigos_usuarios[] = $key->codigo_usuario;
+		}
+
+		$assignmentJury = AsignacionJurado::select(
+												DB::raw('count(*) as assing_count'),
+												'codigo_usuario'
+											)
+											->where('codigo_convocatoria', $codigo_convocatoria)
+											->whereIn('codigo_usuario', $codigos_usuarios)
+											->whereIn('codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
+											->groupBy('codigo_usuario')
+											->get();
+
+		//validar si hay asignados, si no hay retornar el primer usuario/evaluador
+		if ($assignmentJury->count() == 0) {
+			return $users[0]->correo_electronico;
+		}
+
+		//validar si de los asignados falta uno de los usuarios
+		if ($assignmentJury->count() > 0) {
+			$codigos_usuarios_jury = [];
+
+			foreach ($assignmentJury as $key => $value) {
+				$codigos_usuarios_jury[] = $value->codigo_usuario;
+			}
+
+			$resul = array_diff($codigos_usuarios, $codigos_usuarios_jury);
+
+			//
+			if (count($resul) > 0) {
+				foreach ($users as $key) {
+					if ($key->codigo_usuario == current($resul[0])) {
+						return $key->correo_electronico;
+					}
+				}
+			} else {
+
+				$assing_count = $assignmentJury->min('assing_count');
+
+				$filtered = $assignmentJury->filter(function ($value, $key) use ($assing_count) {
+					return $value->assing_count == $assing_count;
+				});
+				$filter = current($filtered->toArray());
+				foreach ($users as $key) {
+					if ($key->codigo_usuario == $filter['codigo_usuario']) {
+						return $key->correo_electronico;
+					}
+				}
+			}
+		}
 	}
 }
