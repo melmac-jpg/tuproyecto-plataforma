@@ -57,6 +57,9 @@ return [
 				],
 				'SinCamaraComercio' => [
 					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
+				],
+				'lab_innovacion' => [
+					'subject' => 'Tenemos noticias sobre tu postulación a la Ruta del emprendimiento',
 				]
 		]
 	],

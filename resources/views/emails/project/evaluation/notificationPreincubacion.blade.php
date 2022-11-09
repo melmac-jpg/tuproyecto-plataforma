@@ -16,13 +16,13 @@
                     <li>Encuentros con representantes de gremios y grupos empresariales, actores del ecosistema CTI+E y demás grupos de interés.</li>
                 </ul>
                 <p>
-                    Ten presente que este programa no incluye financiación directa para tu iniciativa de negocio.
+                    Ten presente que este programa no incluye financiación directa para tu iniciativa de negocio por parte de los operadores.
+                    Sin embargo, podrás acceder a Capital Semilla e incentivos de economías creativas y culturales (según términos y condiciones).
                 </p>
                 <p>
-                    Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se unan
-                     también a esta gran convocatoria de los Centros del Valle del Software. Es por esto
-                     que te invitamos a que compartas en tus redes sociales la siguiente E-Card con los hashtags
-                     #RutadelEmprendimiento #ValledelSoftware.
+                    Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se unan también a esta gran convocatoria de los
+                    Centros del Valle del Software. Es por esto que te invitamos a que compartas en tus redes sociales la siguiente E-Card con
+                    los hashtags #RutadelEmprendimiento #ValledelSoftware.
                 </p>
         </div>
 	

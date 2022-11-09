@@ -167,15 +167,16 @@ class Rutan
 						self::sendNotification($info);
 						$name_imail = 'Sin cámara de comercio en Medellín';
 					break;
-					case 614: //laboratorio innovación - para este no se envia correo
-						//$emprendedor = self::getUser($user_project->codigo_usuario);
-						//$info = [];
-						//$info['to'] = $emprendedor['correo_electronico'];
-						//$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
-						//$info['template'] = 'BaseTecnologica';
+					case 614: //laboratorio innovación
+						$emprendedor = self::getUser($user_project->codigo_usuario);
+						$info = [];
+						$info['to_name'] = $emprendedor['nombre_usuario'] . ' 🧠⚡️';
+						$info['to'] = $emprendedor['correo_electronico'];
+						$info['subject'] = Lang::get('rutan.evaluation.notification.lab_innovacion.subject');
+						$info['template'] = 'LabInnovacion';
 						self::updateToPhase($user_project, 'laboratorio_innovacion_ruta_emprendimiento');
-						//self::sendNotification($info);
-						//$name_imail = 'Sin base tecnológica';
+						self::sendNotification($info);
+						$name_imail = 'Laboratorio Innovacion';
 					return;
 					break;
 					default:
