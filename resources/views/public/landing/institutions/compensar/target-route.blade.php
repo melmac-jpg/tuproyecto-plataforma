@@ -10,7 +10,7 @@
             <ul class="mobile-block-grid-2 medium-block-grid-4 target-items-list text-center">
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/cube-icon.png" />
-                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">8907</strong><br> Orientados en Emprendimiento.</p>
+                    <p class="paragraph-vpadding-both paragraph-hpadding-both"><strong class="text-xbg">7890</strong><br> Orientados en Emprendimiento.</p>
                 </li>
                 <li>
                     <img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/compensar/target-header/icons/cubes-icon.png" />
