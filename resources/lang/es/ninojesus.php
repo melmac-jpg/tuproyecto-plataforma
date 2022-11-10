@@ -10,5 +10,15 @@ return [
             'conferences'=>'Formación a colaboradores',
             'bienestar' => 'Facilitadores de bienestar'
 		]
+    ],
+
+    // Entidades
+	'entities' => [
+
+		'project' => [
+			'required' => '',
+			'error_industry' => '',
+			'error_stage' => '¡La etapa es obligatoria!'
+        ]
     ]
 ];

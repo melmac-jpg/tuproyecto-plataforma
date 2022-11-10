@@ -25,6 +25,7 @@ return [
 	'entities' => [
 		'entity' => 'Empresa',
 		'project' => [
+			'error_stage' => '¡La etapa es obligatoria!',
 			'description' => 'Descripción general ( Propuesta de valor )',
 			'city' => 'Ciudad de la empresa',
 			'city_entrepreneurship' => 'Ciudad del proyecto'

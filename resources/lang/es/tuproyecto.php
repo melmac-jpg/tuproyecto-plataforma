@@ -91,6 +91,9 @@ return [
 		'placecholder' => 'Selecciona una entidad',
 
 		'project' => [
+			'required' => '',
+			'error_industry' => '',
+			'error_stage' => '',
 			'description' => 'Descripción general',
 			'stage' => 'Etapa',
 			'category'=>'Categoría',

@@ -2005,6 +2005,7 @@
 						class="choice-select browser-default"
 						data-placeholder="{{ transtp('entities.project.placeholder.industry') }}"
 						placeholder="{{ transtp('entities.project.placeholder.industry') }}"
+						{{ transtp('entities.project.required') }}
 					>
 						<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 						@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
@@ -2015,15 +2016,24 @@
 						@endforeach
 					</select>
 					<label>{{ transtp('entities.project.industry') }}</label>
+					<small class="error">{{ transtp('entities.project.error_industry') }}</small>
 				</div>
 				<div class="tablet-6 columns input-field">
-					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+					<select
+					 	id="codigo_etapa_proyecto"
+						name="codigo_etapa_proyecto"
+						class="choice-select browser-default"
+						data-placeholder="{{ transtp('entities.project.placeholder.stage') }}"
+						placeholder="{{ transtp('entities.project.placeholder.stage') }}"
+						required
+					>
 						<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
 						@foreach( App\EtapaProyecto::getStages() as $value)
 							<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 						@endforeach
 					</select>
 					<label>{{ transtp('entities.project.stage') }} (*)</label>
+					<small class="error">{{ transtp('entities.project.error_stage') }}</small>
 				</div>
 		</div>
 			<div class="row">
@@ -2052,6 +2062,7 @@
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
 				<label>{{ transtp('entities.project.city_entrepreneurship') }} (*)</label>
+				<small class="error">¡La ciudad es obligatoria!</small>
 			</div>
 		</div>
 			<div class="tablet-6 columns input-field">
@@ -2059,8 +2070,6 @@
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }} (*)</label>
 				<small class="error">¡La descripción es obligatoria!</small>
 			</div>
-
-			<small class="alert-text">(*) Campo obligatorio</small>
 	</script>
 
 	{{-- Templates for create group --}}

@@ -7,11 +7,14 @@ return [
         'submit' => 'Registrar',
 
 		'project' => [
+			'required' => 'required',
+			'error_industry' => '¡Macrosector-Microsector es obligatorio!',
+			'error_stage' => '¡Tipo Emprendimiento es obligatorio!',
 			'stage' => 'Tipo Emprendimiento',
-			'industry' => 'Macrosector-Microsector',
+			'industry' => 'Macrosector-Microsector (*)',
             'placeholder' => [
 				'industry' => 'Seleccione Macrosector-Microsector',
-				'stage' => 'Seleccione tipo emprendimiento',
+				'stage' => 'Seleccione Tipo Emprendimiento',
 			]
         ],
         'company' => [
