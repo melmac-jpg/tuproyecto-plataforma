@@ -14,5 +14,13 @@
                     laboratoristas para conocer un poco más de tu emprendimiento, realizar el perfilamiento y contarte más
                     sobre el programa. Mientras tanto te invitamos a seguir atento a la oferta que los Centros del Valle del Software tienen para ti.
                 </p>
+                <p style="text-align: center">
+                    <a
+                        href="https://cvs.rutan.co"
+                        target="_blank"
+                    >
+                        AGENDA CVS
+                    </a>
+                </p>
         </div>
 @stop
