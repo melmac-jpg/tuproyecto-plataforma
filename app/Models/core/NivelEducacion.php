@@ -8,6 +8,8 @@ use App\Models;
 
 use Cache;
 
+use App\Models\core\NivelEducacionInstitucion;
+
 class NivelEducacion extends Model {
 
 	/**
@@ -24,8 +26,11 @@ class NivelEducacion extends Model {
         if (Cache::has('_levels_education')) {
             return Cache::get('_levels_education');
         }
-
         return Cache::rememberForever('_levels_education', function() {
+            $getLevelEducation = NivelEducacionInstitucion::getLevelEducation();
+            if ($getLevelEducation->count() > 0) {
+                return $getLevelEducation;
+            }
             $query = NivelEducacion::query();
             $query->select('codigo_nivel_educacion', 'nombre_nivel_educacion');
             $query->orderby('orden_nivel_educacion', 'asc');

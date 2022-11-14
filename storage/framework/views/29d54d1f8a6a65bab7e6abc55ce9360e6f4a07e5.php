@@ -16,8 +16,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 3 de noviembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <h5>jueves, 3 de noviembre de 2022</h5>
+                            <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -29,7 +29,7 @@
                         </li>
                         <li>
                             <h5>jueves, 10 de noviembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                        <h5>martes, 15 de noviembre de 2022</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                        <h5>jueves, 17 de noviembre de 2022</h5>
+                            <p class="talk-time">9:00 pm a 11:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -53,7 +53,7 @@
                         </li>
                         <li>
                             <h5>jueves, 24 de noviembre de 2022</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                            <p class="talk-time">9:00 pm a 11:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -65,7 +65,7 @@
                         </li>
                         <li>
                             <h5>miércoles, 30 de noviembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -77,7 +77,7 @@
                         </li>
                         <li>
                             <h5>martes, 6 de diciembre de 2022</h5>
-                            <p class="talk-time">3:30 pm a 5:00 pm</p>
+                            <p class="talk-time">9:00 pm a 11:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -88,8 +88,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 15 de diciembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <h5>martes, 13 de diciembre de 2022</h5>
+                            <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -101,7 +101,7 @@
                         </li>
                         <li>
                             <h5>martes, 20 de diciembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -113,7 +113,7 @@
                         </li>
                         <li>
                             <h5>lunes, 26 de diciembre de 2022</h5>
-                            <p class="talk-time">9:00 am a 10:30 am</p>
+                            <p class="talk-time">3:00 pm a 5:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
