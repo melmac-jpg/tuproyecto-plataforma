@@ -2005,6 +2005,8 @@
 						class="choice-select browser-default"
 						data-placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>"
 						placeholder="<?php echo e(transtp('entities.project.placeholder.industry')); ?>"
+						<?php echo e(transtp('entities.project.required')); ?>
+
 					>
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.industry')); ?></option>
 						<?php $__currentLoopData = App\CategoriaProyecto::getCategoriesList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
@@ -2016,15 +2018,24 @@
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</select>
 					<label><?php echo e(transtp('entities.project.industry')); ?></label>
+					<small class="error"><?php echo e(transtp('entities.project.error_industry')); ?></small>
 				</div>
 				<div class="tablet-6 columns input-field">
-					<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>">
+					<select
+					 	id="codigo_etapa_proyecto"
+						name="codigo_etapa_proyecto"
+						class="choice-select browser-default"
+						data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
+						placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
+						required
+					>
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
 						<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 							<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</select>
 					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
+					<small class="error"><?php echo e(transtp('entities.project.error_stage')); ?></small>
 				</div>
 		</div>
 			<div class="row">
@@ -2053,6 +2064,7 @@
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
 				<label><?php echo e(transtp('entities.project.city_entrepreneurship')); ?> (*)</label>
+				<small class="error">¡La ciudad es obligatoria!</small>
 			</div>
 		</div>
 			<div class="tablet-6 columns input-field">
@@ -2060,8 +2072,6 @@
 				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?> (*)</label>
 				<small class="error">¡La descripción es obligatoria!</small>
 			</div>
-
-			<small class="alert-text">(*) Campo obligatorio</small>
 	</script>
 
 	
