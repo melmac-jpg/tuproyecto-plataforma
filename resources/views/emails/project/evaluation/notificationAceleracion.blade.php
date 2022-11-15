@@ -14,9 +14,11 @@
                 </p>
                 <p>
                     Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se 
-                    unan también a esta gran convocatoria de los Centros del Valle del Software. Es 
-                    por esto que te invitamos a que compartas en tus redes sociales la siguiente E-Card 
-                    con los hashtags #RutadelEmprendimiento #ValledelSoftware.
+                    unan también a esta gran convocatoria de los Centros del Valle del Software.
+                </p>
+                <p style="text-align: center">
+                    <b> Entre todos aportamos a la construcción de ciudad y de país.</b>
+                    <b> ¡Contamos contigo!</b>
                 </p>
         </div>
 	

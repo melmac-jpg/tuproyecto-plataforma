@@ -17,12 +17,15 @@
                 </ul>
                 <p>
                     Ten presente que este programa no incluye financiación directa para tu iniciativa de negocio por parte de los operadores.
-                    Sin embargo, podrás acceder a Capital Semilla e incentivos de economías creativas y culturales (según términos y condiciones).
+                    Sin embargo, podrás acceder a capital semilla e incentivos de economías creativas y culturales (según términos y condiciones).
                 </p>
                 <p>
                     Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se unan también a esta gran convocatoria de los
-                    Centros del Valle del Software. Es por esto que te invitamos a que compartas en tus redes sociales la siguiente E-Card con
-                    los hashtags #RutadelEmprendimiento #ValledelSoftware.
+                    Centros del Valle del Software.
+                </p>
+                <p style="text-align: center">
+                    <b> Entre todos aportamos a la construcción de ciudad y de país.</b>
+                    <b> ¡Contamos contigo!</b>
                 </p>
         </div>
 	

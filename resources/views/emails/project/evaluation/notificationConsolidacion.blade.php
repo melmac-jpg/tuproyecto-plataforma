@@ -9,14 +9,16 @@
                     En esta etapa de consolidación recibirás un acompañamiento personalizado, 
                     a partir de un diagnóstico que permita la identificación de las principales 
                     brechas para el crecimiento de tu negocio, un plan de trabajo especializado, 
-                    un sistema de redención de váucher, y entrega de incentivos potencializadores 
+                    un sistema de redención de váucher y entrega de incentivos potencializadores 
                     (según términos y condiciones).
                 </p>
                 <p>
                     Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se unan 
-                    también a esta gran convocatoria de los Centros del Valle del Software. Es por esto 
-                    que te invitamos a que compartas en tus redes sociales la siguiente E-Card con los 
-                    hashtags #RutadelEmprendimiento #ValledelSoftware.
+                    también a esta gran convocatoria de los Centros del Valle del Software.
+                </p>
+                <p style="text-align: center">
+                    <b> Entre todos aportamos a la construcción de ciudad y de país.</b>
+                    <b> ¡Contamos contigo!</b>
                 </p>
         </div>
 @stop

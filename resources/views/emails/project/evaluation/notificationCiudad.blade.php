@@ -4,8 +4,8 @@
         <div style="text-align:justify">
                 <p>
                     Agradecemos tu interés por hacer parte de la Ruta del Emprendimiento, en esta oportunidad tu
-                    emprendimiento no fue seleccionado para iniciar el proceso de acompañamiento debido a que la
-                    persona que realizó la inscripción no tiene domicilio en Medellín, tal como lo indican los términos
+                    emprendimiento <b>no fue seleccionado para iniciar el proceso de acompañamiento debido a que la
+                    persona que realizó la inscripción no tiene domicilio en Medellín,</b> tal como lo indican los términos
                     de referencia que rigen la convocatoria. Sin embargo, si alguien de tu equipo emprendedor vive en
                     la ciudad de Medellín, lo invitamos a que realice la inscripción en el siguiente link:
                 </p>
