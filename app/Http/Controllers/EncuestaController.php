@@ -557,7 +557,7 @@ class EncuestaController extends Controller
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
 					
 						//Add evaluador automaticamente cuando se registra
-						$this->evaluatorAssignment($request, $userSurvey);
+						//$this->evaluatorAssignment($request, $userSurvey);
 						// DB::commit();
 
 						// DB::rollback();
