@@ -550,23 +550,23 @@ class EncuestaController extends Controller
 
 
 					// Commit Transaction
-					DB::commit();
+					//DB::commit();
 
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
-					
 						//Add evaluador automaticamente cuando se registra
-						//$this->evaluatorAssignment($request, $userSurvey);
+						$this->evaluatorAssignment($userSurvey);
 						// DB::commit();
 
 						// DB::rollback();
 						// return response()->json(['success' => false,'errors' => 'Prueba Error: '.$respuesta]);
 					}
 
+					DB::commit();
+
 					// DB::rollback();
 					// return response()->json(['success' => false,'errors' => trans('app.exception')]);
-
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
@@ -824,11 +824,10 @@ class EncuestaController extends Controller
     	abort(404,'no existe la ruta ajax');
 	}
 
-	public function evaluatorAssignment(Request $request, $userSurvey): void
+	public function evaluatorAssignment($userSurvey): void
 	{
 		$registro_convocatoria = RegistroConvocatoria::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 		$convocatoria = Convocatoria::find($registro_convocatoria->codigo_convocatoria);
-		
 		//evaluador configurado para convocatoria?
 		if (empty($convocatoria->asignacion_auto_evaluador) ) {
 			return;
@@ -844,9 +843,7 @@ class EncuestaController extends Controller
 		}
 
         $emails = explode(',', $convocatoria->asignacion_auto_evaluador);
-
 		$email_evaluator = $this->selectEvaluator($emails, $convocatoria->codigo_convocatoria);
-
 		//evaluador
 		$user = Usuario::where('correo_electronico', $email_evaluator)->first();
 		if(!$user instanceof Usuario) {
@@ -884,7 +881,6 @@ class EncuestaController extends Controller
 				)
 			->whereIn('correo_electronico', $emails)
 			->get();
-
 		$codigos_usuarios = [];
 		foreach ($users as $key ) {
 			$codigos_usuarios[] = $key->codigo_usuario;
@@ -899,7 +895,6 @@ class EncuestaController extends Controller
 											->whereIn('codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
 											->groupBy('codigo_usuario')
 											->get();
-
 		//validar si hay asignados, si no hay retornar el primer usuario/evaluador
 		if ($assignmentJury->count() == 0) {
 			return $users[0]->correo_electronico;
@@ -914,11 +909,10 @@ class EncuestaController extends Controller
 			}
 
 			$resul = array_diff($codigos_usuarios, $codigos_usuarios_jury);
-
 			//
 			if (count($resul) > 0) {
 				foreach ($users as $key) {
-					if ($key->codigo_usuario == current($resul[0])) {
+					if ($key->codigo_usuario == current($resul)) {
 						return $key->correo_electronico;
 					}
 				}
