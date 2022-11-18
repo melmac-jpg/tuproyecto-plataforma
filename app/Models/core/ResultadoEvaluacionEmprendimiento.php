@@ -235,11 +235,11 @@ class ResultadoEvaluacionEmprendimiento extends Model
 	/**
 	 * envia notificaciones al evaluar emprendimiento
 	 */
-	public static function sendNotificationsOfEvaluation($data, Usuario $user_project)
+	public static function sendNotificationsOfEvaluation($data, Usuario $user_project, $codigo_registro_convocatoria)
 	{
 		switch ($data['codigo_evaluacion_emprendimiento']) {
 			case Rutan::$codigo_evaluacion_emprendimiento_rutan: //codigo_evaluacion_emprendimiento 28
-				Rutan::notificationsOfEvaluation(Rutan::$codigo_evaluacion_emprendimiento_rutan, $data, $user_project);
+				Rutan::notificationsOfEvaluation(Rutan::$codigo_evaluacion_emprendimiento_rutan, $data, $user_project, $codigo_registro_convocatoria);
 				break;
 			default:
 				return;
