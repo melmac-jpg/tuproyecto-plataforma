@@ -10,8 +10,7 @@ use TuProyecto, SendEmail, Config, Queue, Session;
 
 use App\ModeloNegocio, App\Estado, App\RegistroSesion, App\PrivacidadContenido, App\ClaseEmprendimiento, App\GrupoProyecto, App\Tag, App\TagUsuario, App\Entidad, App\Usuario, App\UsuarioInstitucion, App\Rol, App\DatoEntidad, App\Grupo, App\Institucion, App\ClaseEmprendimientoInstitucion;
 
-class
-ProyectoController extends Controller {
+class ProyectoController extends Controller {
 
     /**
      * Instantiate a new ProyectoController instance.

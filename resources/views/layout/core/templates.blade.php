@@ -1805,7 +1805,7 @@
 					type="text"
 					name="numero_whatsapp"
 					id="numero_whatsapp"
-					value=""
+					value="<%- numero_whatsapp %>"
 					class="phone-mask-co validate"
 					required
 				/>
