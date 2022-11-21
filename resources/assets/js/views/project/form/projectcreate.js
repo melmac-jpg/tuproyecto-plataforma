@@ -301,7 +301,14 @@ app || (app = {});
                                 }
 
 							}else{
-								window.Misc.showAlertBox( config );
+								var configShowAlertBox = {
+									'closeTime': 7000,
+									'speedOpen': 500,
+									'speedClose': 500
+								};
+								_.extend( configShowAlertBox, config );
+
+								window.Misc.showAlertBox( configShowAlertBox );
 							}
 						}
 					};
