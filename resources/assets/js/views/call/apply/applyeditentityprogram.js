@@ -201,9 +201,9 @@ app || (app = {});
 
 						if( re.success !== undefined ) {
 							if( re.success ){
-								$formReset[0].reset();
-								$formReset.find('.chosen-select')
-										  .trigger("chosen:updated");
+								// $formReset[0].reset();
+								// $formReset.find('.chosen-select')
+								// 		  .trigger("chosen:updated");
 
 							}else{
 								window.Misc.showAlertBox( conf );
