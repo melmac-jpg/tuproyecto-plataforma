@@ -67,7 +67,8 @@ app || (app = {});
             'codigo_tipo_id_institucion': 0,
             'cargo_entidad': 0,
             'distrito_ciudad_founder': '',
-            'permissions': []
+            'permissions': [],
+			'numero_whatsapp' : ''
 		},
 
 		/**
