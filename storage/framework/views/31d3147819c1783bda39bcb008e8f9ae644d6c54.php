@@ -1932,7 +1932,16 @@
 			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
-					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" required/>
+					<input
+						type="text"
+						name="correo_contacto"
+						id="correo_contacto"
+						value="<%- correo_contacto %>"
+						class="validate"
+						length="80"
+						maxlength="80"
+						required
+					/>
 					<label for="correo_contacto">Correo de contacto (*)</label>
 					<small class="error">¡El correo es obligatorio!</small>
 				</div>
@@ -1940,7 +1949,15 @@
 			<?php else: ?>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
-					<input type="text" name="correo_contacto" id="correo_contacto" value="<%- typeof correo_contacto !== 'undefined' ? correo_contacto : '' %>" class="validate" length="80" maxlength="80" />
+					<input
+						type="text"
+						name="correo_contacto"
+						id="correo_contacto"
+						value="<%- correo_contacto %>"
+						class="validate"
+						length="80"
+						maxlength="80"
+					/>
 					<label for="correo_contacto">Correo de contacto</label>
 				</div>
 			</div>

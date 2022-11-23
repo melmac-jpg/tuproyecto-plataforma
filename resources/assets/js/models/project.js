@@ -68,7 +68,8 @@ app || (app = {});
             'cargo_entidad': 0,
             'distrito_ciudad_founder': '',
             'permissions': [],
-			'numero_whatsapp' : ''
+			'numero_whatsapp' : '',
+			'correo_contacto' : ''
 		},
 
 		/**
