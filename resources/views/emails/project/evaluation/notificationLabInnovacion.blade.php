@@ -20,5 +20,9 @@
                         AGENDA CVS
                     </a>
                 </p>
+                <p style="text-align: center">
+                    <b> Entre todos aportamos a la construcción de ciudad y de país.</b>
+                    <b> ¡Contamos contigo!</b>
+                </p>
         </div>
 @stop
