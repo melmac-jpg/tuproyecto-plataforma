@@ -23,18 +23,14 @@ class NivelEducacion extends Model {
 
     public static function getLevels()
     {
-        if (Cache::has('_levels_education')) {
-            return Cache::get('_levels_education');
-        }
-        return Cache::rememberForever('_levels_education', function() {
             $getLevelEducation = NivelEducacionInstitucion::getLevelEducation();
             if ($getLevelEducation->count() > 0) {
                 return $getLevelEducation;
             }
             $query = NivelEducacion::query();
             $query->select('codigo_nivel_educacion', 'nombre_nivel_educacion');
+            $query->whereIn('codigo_nivel_educacion', [ 12, 13, 14, 8, 1, 15, 9, 2, 3, 4, 11, 6, 5, 10, 7 ]);
             $query->orderby('orden_nivel_educacion', 'asc');
             return $query->get();
-        });
     }
 }
