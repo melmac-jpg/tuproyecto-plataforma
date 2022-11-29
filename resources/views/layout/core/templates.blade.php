@@ -1795,7 +1795,7 @@
 						required
 					/>
 					<label class="active" for="telefono_usuario">
-						Teléfono empresa (*) bb
+						Teléfono empresa (*)
 					</label>
 					<small class="error">¡El número de telefono es obligatorio!</small>
 				</div>

@@ -2949,7 +2949,6 @@ app || (app = {});
 		},
 
 		onChangeClass: function (e) {
-			console.log('onChangeClass');
 			e.preventDefault();
 			var _this = this;
 			var projectEmpty = new app.ProjectModel();

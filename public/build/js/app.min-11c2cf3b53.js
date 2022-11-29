@@ -24381,7 +24381,6 @@ app || (app = {});
 		},
 
 		onChangeClass: function (e) {
-			console.log('onChangeClass');
 			e.preventDefault();
 			var _this = this;
 			var projectEmpty = new app.ProjectModel();
@@ -29882,14 +29881,13 @@ app || (app = {});
 		* render entity edit form
 		*/
 		renderEditEntity: function () {
-			console.log('renderEditEntity');
 			switch( parseInt(this.model.get('codigo_clase_emprendimiento')) ) {
 				case window._tp.getClassEntrepreneurship['company']:
 						this.$wrapEditEntity.html( this.templateFormCompany(this.model.toJSON()) );
                         // if( !_.isUndefined(this.model.get('codigo_tipo_identificacion')) && !_.isNull(this.model.get('codigo_tipo_identificacion')) && this.model.get('codigo_tipo_identificacion') != 0 ){
                         //     this.validateInputIdentity( this.model.get('codigo_tipo_identificacion') );
                         // }else{
-                        //     this.validateInputIdentity();
+                            this.validateInputIdentity();
                         // }
 					break;
 
@@ -30159,7 +30157,8 @@ app || (app = {});
             }
 
             this.$('#identification-type').html( this.templateIdentifications( attributes ) );
-            this.$('#identificacion_usuario').attr( 'readonly', true );
+            this.$('#identificacion_usuario').attr( 'disabled', true ).css('border-bottom', "1px solid rgba(0, 0, 0, 0.3)");
+            this.$('#codigo_tipo_identificacion').attr( 'disabled', true ).css('border-bottom', "1px solid rgba(0, 0, 0, 0.3)");
             this.ready();
         }
 	});
