@@ -497,6 +497,7 @@ app || (app = {});
             }
 
             this.$('#identification-type').html( this.templateIdentifications( attributes ) );
+            this.$('#identificacion_usuario').attr( 'readonly', true );
             this.ready();
         }
 	});
