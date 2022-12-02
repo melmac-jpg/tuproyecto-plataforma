@@ -370,7 +370,37 @@ class UsuarioController extends Controller {
 			$userNickname = TuProyecto::unwantedCharacters($userMailExpldoe[0]);
 			$userNicknameProvisional = Usuario::validateNinckname(str_slug(str_limit($userNickname, 16), ""));
 		}
-		return view('core.middleware.profile', compact('institution', 'zone', 'stratum', 'locations', 'housingType', 'workSector', 'selfDomination', 'populationGroup', 'communityGroup', 'socialGroup', 'languageLevel', 'homeboss', 'disability', 'maritalStatus', 'userNicknameProvisional'));
+
+		$templateForm = '';
+		switch ($institution->codigo_institucion) {
+			case Institucion::getInstitution('siinova'):
+				$templateForm = 'formSiinova';
+				break;
+			default:
+				$templateForm = 'formGeneral';
+				break;
+		}
+
+		// dd($templateForm);
+
+		return view('core.middleware.profile', compact(
+												'institution',
+												'zone',
+												'stratum',
+												'locations',
+												'housingType',
+												'workSector',
+												'selfDomination',
+												'populationGroup',
+												'communityGroup',
+												'socialGroup',
+												'languageLevel',
+												'homeboss',
+												'disability',
+												'maritalStatus',
+												'userNicknameProvisional',
+												'templateForm'
+											));
 	}
 
 	/**
