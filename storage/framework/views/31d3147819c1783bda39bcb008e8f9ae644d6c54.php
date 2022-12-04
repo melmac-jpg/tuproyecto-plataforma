@@ -1741,7 +1741,7 @@
 		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_tipo_identificacion" name="codigo_tipo_identificacion" class="" data-placeholder="Tipo de identificación" placeholder="Tipo de identificación" required>
-					<option value="" disabled selected>Seleccione tipo de identificación</option>
+					<option value="" disabled selected>Seleccione tipo de identificación rrr</option>
 					<?php $__currentLoopData = App\TipoIdentificacion::getIdentificationType(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					 	<?php if($key==3): ?>
 						<option 

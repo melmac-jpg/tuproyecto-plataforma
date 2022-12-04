@@ -1784,63 +1784,63 @@
 		</div>
 		<div class="row">
 			@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
-			<div class="small-6 columns input-field">
-				<div>
+				<div class="small-6 columns input-field">
+					<div>
+						<input
+							type="text"
+							name="telefono_usuario"
+							id="telefono_usuario"
+							value="<%- telefono_usuario %>"
+							class="phone-mask-co validate"
+							required
+						/>
+						<label class="active" for="telefono_usuario">
+							Teléfono empresa (*)
+						</label>
+						<small class="error">¡El número de telefono es obligatorio!</small>
+					</div>
+				</div>
+				<div class="small-6 columns input-field">
 					<input
 						type="text"
-						name="telefono_usuario"
-						id="telefono_usuario"
-						value="<%- telefono_usuario %>"
+						name="numero_whatsapp"
+						id="numero_whatsapp"
+						value="<%- numero_whatsapp %>"
 						class="phone-mask-co validate"
 						required
 					/>
-					<label class="active" for="telefono_usuario">
-						Teléfono empresa (*)
+					<label class="active" for="numero_whatsapp">
+						{{ transtp('entities.company.cellphone') }} (*)
 					</label>
-					<small class="error">¡El número de telefono es obligatorio!</small>
+					<small class="error">¡El número de celular es obligatorio!</small>
 				</div>
-			</div>
-			<div class="small-6 columns input-field">
-				<input
-					type="text"
-					name="numero_whatsapp"
-					id="numero_whatsapp"
-					value="<%- numero_whatsapp %>"
-					class="phone-mask-co validate"
-					required
-				/>
-				<label class="active" for="numero_whatsapp">
-					{{ transtp('entities.company.cellphone') }} (*)
-				</label>
-				<small class="error">¡El número de celular es obligatorio!</small>
-			</div>
 			@else
-			<div class="small-6 columns input-field">
-				<div>
+				<div class="small-6 columns input-field">
+					<div>
+						<input
+							type="text"
+							name="telefono_usuario"
+							id="telefono_usuario"
+							value="<%- telefono_usuario %>"
+							class="phone-mask-co validate"
+						/>
+						<label class="active" for="telefono_usuario">
+							Teléfono empresa
+						</label>
+					</div>
+				</div>
+				<div class="small-6 columns input-field">
 					<input
 						type="text"
-						name="telefono_usuario"
-						id="telefono_usuario"
-						value="<%- telefono_usuario %>"
+						name="numero_whatsapp"
+						id="numero_whatsapp"
+						value=""
 						class="phone-mask-co validate"
 					/>
-					<label class="active" for="telefono_usuario">
-						Teléfono empresa
+					<label class="active" for="numero_whatsapp">
+						{{ transtp('entities.company.cellphone') }}
 					</label>
 				</div>
-			</div>
-			<div class="small-6 columns input-field">
-				<input
-					type="text"
-					name="numero_whatsapp"
-					id="numero_whatsapp"
-					value=""
-					class="phone-mask-co validate"
-				/>
-				<label class="active" for="numero_whatsapp">
-					{{ transtp('entities.company.cellphone') }}
-				</label>
-			</div>
 			@endif
 		</div>
 		<div class="row">
@@ -1899,37 +1899,37 @@
 		</div>
 
 		<div class="row">
-					<div class="tablet-6 columns input-field">
-						<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
-						class="choice-select browser-default"
-						data-placeholder="{{transtp('entities.company.society_type')}}"
-						placeholder="{{transtp('entities.company.society_type')}}" required>
-							<option value=""></option>
-							@foreach( App\TipoSociedad::typeSociety() as $typesocie)
-								<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
-							@endforeach
-						</select>
-						<label for="codigo_tipo_sociedad">{{transtp('entities.company.society_type')}} (*)</label>
-					</div>
-					<div class="tablet-6 columns input-field">
-						<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
-								data-placeholder="{{ transtp('entities.company.placeholder.covering') }}"
-								placeholder="{{ transtp('entities.company.placeholder.covering') }}">
-						<option value="" disabled selected>{{ transtp('entities.company.placeholder.covering') }}</option>
-							@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
-								@foreach( App\Entidad::$size as $key => $value)
-								<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
-								@endforeach
-							@else
-								@foreach( App\Entidad::$cover as $key => $value)
-								<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
-								@endforeach
-							@endif
-						</select>
-						<label for="cubrimiento_entidad">{{ transtp('entities.company.covering') }} (*)</label>
-					</div>
+			<div class="tablet-6 columns input-field">
+				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
+				class="choice-select browser-default"
+				data-placeholder="{{transtp('entities.company.society_type')}}"
+				placeholder="{{transtp('entities.company.society_type')}}" required>
+					<option value=""></option>
+					@foreach( App\TipoSociedad::typeSociety() as $typesocie)
+						<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
+					@endforeach
+				</select>
+				<label for="codigo_tipo_sociedad">{{transtp('entities.company.society_type')}} (*)</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
+						data-placeholder="{{ transtp('entities.company.placeholder.covering') }}"
+						placeholder="{{ transtp('entities.company.placeholder.covering') }}">
+				<option value="" disabled selected>{{ transtp('entities.company.placeholder.covering') }}</option>
+					@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
+						@foreach( App\Entidad::$size as $key => $value)
+						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
+						@endforeach
+					@else
+						@foreach( App\Entidad::$cover as $key => $value)
+						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
+						@endforeach
+					@endif
+				</select>
+				<label for="cubrimiento_entidad">{{ transtp('entities.company.covering') }} (*)</label>
+			</div>
 		</div>
-			@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
+		@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
 			<div class="row">
 				<div class="tablet-6 columns input-field">
 					<input
@@ -1946,7 +1946,7 @@
 					<small class="error">¡El correo es obligatorio!</small>
 				</div>
 			</div>
-			@else
+		@else
 			<div class="row">
 				<div class="tablet-6 columns input-field">
 					<input
@@ -1961,7 +1961,7 @@
 					<label for="correo_contacto">Correo de contacto</label>
 				</div>
 			</div>
-			@endif
+		@endif
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
