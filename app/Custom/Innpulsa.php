@@ -1976,7 +1976,7 @@ class Innpulsa
 				END ) -
 				(CASE WHEN respuesta_encuesta.codigo_pregunta_encuesta = 5633 AND respuesta_encuesta.codigo_opcion_encuesta = 10760
 				THEN
-					80
+					0
 				ELSE
 					0
 				END ) +
