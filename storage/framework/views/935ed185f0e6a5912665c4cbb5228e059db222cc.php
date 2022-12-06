@@ -125,12 +125,14 @@
 						<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursos' ? 'active' : '' %>">
 							<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="<?php echo e(transtp('learn.type.courses')); ?>" aria-controls="courses"><?php echo e(transtp('learn.type.courses')); ?></a>
 						</li>
-						<li class="tab-title <%- typeof type !== 'undefined' && type == 'webinars' ? 'active' : '' %>">
-							<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="<?php echo e(transtp('learn.type.webinars')); ?>" aria-controls="webinars"><?php echo e(transtp('learn.type.webinars')); ?></a>
-						</li>
-						<li class="tab-title <%- typeof type !== 'undefined' && type == 'conferencias' ? 'active' : '' %>">
-							<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="<?php echo e(transtp('learn.type.conferences')); ?>" aria-controls="conferencias"><?php echo e(transtp('learn.type.conferences')); ?></a>
-						</li>
+						<?php if(App\RegistroSesion::getInstitution() != App\Institucion::getInstitution('propace')): ?>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'webinars' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars'})%>" title="<?php echo e(transtp('learn.type.webinars')); ?>" aria-controls="webinars"><?php echo e(transtp('learn.type.webinars')); ?></a>
+							</li>
+							<li class="tab-title <%- typeof type !== 'undefined' && type == 'conferencias' ? 'active' : '' %>">
+								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias'})%>" title="<?php echo e(transtp('learn.type.conferences')); ?>" aria-controls="conferencias"><?php echo e(transtp('learn.type.conferences')); ?></a>
+							</li>
+						<?php endif; ?>
 						<?php if(Auth::check()): ?>
 							
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'micontenido' ? 'active' : '' %>">
