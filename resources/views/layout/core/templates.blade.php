@@ -1815,8 +1815,21 @@
 					<small class="error">¡El número de celular es obligatorio!</small>
 				</div>
 			@elseif (App\RegistroSesion::getInstitutionSlug() != 'siinova')
-			<div class="small-12 tablet-6 columns input-field">
-				<div>
+				<div class="small-12 tablet-6 columns input-field">
+					<div>
+						<input
+							type="text"
+							name="numero_whatsapp"
+							id="numero_whatsapp"
+							value=""
+							class="phone-mask-co validate"
+						/>
+						<label class="active" for="numero_whatsapp">
+							{{ transtp('entities.company.cellphone') }}
+						</label>
+					</div>
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
 					<input
 						type="text"
 						name="numero_whatsapp"
@@ -1828,19 +1841,6 @@
 						{{ transtp('entities.company.cellphone') }}
 					</label>
 				</div>
-			</div>
-			<div class="small-12 tablet-6 columns input-field">
-				<input
-					type="text"
-					name="numero_whatsapp"
-					id="numero_whatsapp"
-					value=""
-					class="phone-mask-co validate"
-				/>
-				<label class="active" for="numero_whatsapp">
-					{{ transtp('entities.company.cellphone') }}
-				</label>
-			</div>
 			@endif
 		</div>
 		<div class="row">
