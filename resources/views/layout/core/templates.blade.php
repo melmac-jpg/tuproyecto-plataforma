@@ -1734,7 +1734,7 @@
 	{{-- Templates for create company --}}
 	<script type="text/template" id="form-create-company-tpl">
 		<div class="row">
-			<div class="small-12 columns">
+			<div class="small-12 tablet-12 columns">
 				<div class="class-detail-container">
 					<p class="text-sm gray-base-text">{{ @App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
 					&nbsp;
@@ -1763,7 +1763,7 @@
 				</select>
 				<label for="codigo_tipo_identificacion">Tipo de identificación (*)</label>
 			</div>
-			<div class="tablet-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<div id="identification-type">
 					{{-- Render template id=identification-type-tpl--}}
 				</div>
@@ -2000,7 +2000,7 @@
 	<script type="text/template" id="form-create-entrepreneurship-tpl">
 
 		<div class="row">
-			<div class="small-12 columns">
+			<div class="small-12 tablet-12 columns">
 				<div class="class-detail-container">
 					<p class="text-sm gray-light-text">{{ @App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('entrepreneurship'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
@@ -2008,7 +2008,7 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-12 columns input-field">
+			<div class="small-12 tablet-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre (*)</label>
 				<small class="error">¡El nombre es obligatorio!</small>
@@ -2016,7 +2016,7 @@
 		</div>
 		<div class="row">
 			@if (App\RegistroSesion::getInstitutionSlug() != 'siinova')
-				<div class="small-12 tablet-6 columns input-field">
+				<div class="small-12 tablet-12 columns input-field">
 					<select
 						id="codigo_categoria_proyecto"
 						name="codigo_categoria_proyecto"
@@ -2036,24 +2036,7 @@
 					<label>{{ transtp('entities.project.industry') }}</label>
 					<small class="error">{{ transtp('entities.project.error_industry') }}</small>
 				</div>
-				<div class="small-12 tablet-6 columns input-field">
-					<select
-						id="codigo_etapa_proyecto"
-						name="codigo_etapa_proyecto"
-						class="choice-select browser-default"
-						data-placeholder="{{ transtp('entities.project.placeholder.stage') }}"
-						placeholder="{{ transtp('entities.project.placeholder.stage') }}"
-						required
-					>
-						<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
-							@foreach( App\EtapaProyecto::getStages() as $value)
-								<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
-							@endforeach
-					</select>
-					<label>{{ transtp('entities.project.stage') }} (*)</label>
-					<small class="error">{{ transtp('entities.project.error_stage') }}</small>
-				</div>
-			@else
+			@endif
 				<div class="small-12 tablet-12 columns input-field">
 					<select
 						id="codigo_etapa_proyecto"
@@ -2071,7 +2054,6 @@
 					<label>{{ transtp('entities.project.stage') }} (*)</label>
 					<small class="error">{{ transtp('entities.project.error_stage') }}</small>
 				</div>
-			@endif
 		</div>
 		@if (App\RegistroSesion::getInstitutionSlug() != 'siinova')
 			<div class="row">
