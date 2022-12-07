@@ -1768,12 +1768,12 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<input required type="text" name="nombre_usuario" id="nombre_usuario" value="<%- typeof nombre_usuario !== 'undefined' ? nombre_usuario : '' %>" class="validate" length="80" maxlength="80" />
 				<label for="nombre_usuario">Nombre (*)</label>
 				<small class="error">¡El nombre es obligatorio!</small>
 			</div>
-			<div class="small-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
 				<label><?php echo e(transtp('entities.project.city')); ?> (*)</label>
@@ -1781,7 +1781,11 @@
 		</div>
 		<div class="row">
 			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+<<<<<<< HEAD
 				<div class="small-6 columns input-field">
+=======
+				<div class="small-12 tablet-6 columns input-field">
+>>>>>>> 42a640c41 (Se valida la visualización de)
 					<div>
 						<input
 							type="text"
@@ -1797,7 +1801,11 @@
 						<small class="error">¡El número de telefono es obligatorio!</small>
 					</div>
 				</div>
+<<<<<<< HEAD
 				<div class="small-6 columns input-field">
+=======
+				<div class="small-12 tablet-6 columns input-field">
+>>>>>>> 42a640c41 (Se valida la visualización de)
 					<input
 						type="text"
 						name="numero_whatsapp"
@@ -1811,6 +1819,7 @@
 					</label>
 					<small class="error">¡El número de celular es obligatorio!</small>
 				</div>
+<<<<<<< HEAD
 			<?php else: ?>
 				<div class="small-6 columns input-field">
 					<div>
@@ -1827,6 +1836,11 @@
 					</div>
 				</div>
 				<div class="small-6 columns input-field">
+=======
+			<?php elseif(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
+			<div class="small-12 tablet-6 columns input-field">
+				<div>
+>>>>>>> 42a640c41 (Se valida la visualización de)
 					<input
 						type="text"
 						name="numero_whatsapp"
@@ -1839,15 +1853,32 @@
 
 					</label>
 				</div>
+<<<<<<< HEAD
+=======
+			</div>
+			<div class="small-12 tablet-6 columns input-field">
+				<input
+					type="text"
+					name="numero_whatsapp"
+					id="numero_whatsapp"
+					value=""
+					class="phone-mask-co validate"
+				/>
+				<label class="active" for="numero_whatsapp">
+					<?php echo e(transtp('entities.company.cellphone')); ?>
+
+				</label>
+			</div>
+>>>>>>> 42a640c41 (Se valida la visualización de)
 			<?php endif; ?>
 		</div>
 		<div class="row">
-			<div class="tablet-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<label for="fecha_nacimiento_usuario">Fecha inicio de operación (*)</label>
 				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}"  required>
 				<small class="error">¡La fecha de inicio es obligatoria!</small>
 			</div>
-			<div class="tablet-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<select
 					id="codigo_categoria_proyecto"
 					name="codigo_categoria_proyecto"
@@ -1868,7 +1899,7 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="tablet-6 columns input-field">
+			<div class="small-12 tablet-6 columns input-field">
 				<select
 					id="codigo_etapa_proyecto"
 					name="codigo_etapa_proyecto"
@@ -1899,6 +1930,7 @@
 		</div>
 
 		<div class="row">
+<<<<<<< HEAD
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
 				class="choice-select browser-default"
@@ -1912,10 +1944,26 @@
 				<label for="codigo_tipo_sociedad"><?php echo e(transtp('entities.company.society_type')); ?> (*)</label>
 			</div>
 			<div class="tablet-6 columns input-field">
+=======
+			<div class="small-12 tablet-6 columns input-field">
+				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
+						class="choice-select browser-default"
+						data-placeholder="<?php echo e(transtp('entities.company.society_type')); ?>"
+						placeholder="<?php echo e(transtp('entities.company.society_type')); ?>" required>
+				<option value=""></option>
+				<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+					<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
+				<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				</select>
+				<label for="codigo_tipo_sociedad"><?php echo e(transtp('entities.company.society_type')); ?> (*)</label>
+			</div>
+			<div class="small-12 tablet-6 columns input-field">
+>>>>>>> 42a640c41 (Se valida la visualización de)
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
 						data-placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>"
 						placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>">
 				<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.covering')); ?></option>
+<<<<<<< HEAD
 					<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 						<?php $__currentLoopData = App\Entidad::$size; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
@@ -1925,27 +1973,57 @@
 						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
 						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					<?php endif; ?>
+=======
+				<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+					<?php $__currentLoopData = App\Entidad::$size; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				<?php else: ?>
+					<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+					<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
+					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+				<?php endif; ?>
+>>>>>>> 42a640c41 (Se valida la visualización de)
 				</select>
 				<label for="cubrimiento_entidad"><?php echo e(transtp('entities.company.covering')); ?> (*)</label>
 			</div>
 		</div>
+<<<<<<< HEAD
 		<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+=======
+>>>>>>> 42a640c41 (Se valida la visualización de)
 			<div class="row">
-				<div class="tablet-6 columns input-field">
-					<input
-						type="text"
-						name="correo_contacto"
-						id="correo_contacto"
-						value="<%- correo_contacto %>"
-						class="validate"
-						length="80"
-						maxlength="80"
-						required
-					/>
-					<label for="correo_contacto">Correo de contacto (*)</label>
-					<small class="error">¡El correo es obligatorio!</small>
-				</div>
+				<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+					<div class="small-12 tablet-12 columns input-field">
+						<input
+							type="text"
+							name="correo_contacto"
+							id="correo_contacto"
+							value="<%- correo_contacto %>"
+							class="validate"
+							length="80"
+							maxlength="80"
+							required
+						/>
+						<label for="correo_contacto">Correo de contacto (*)</label>
+						<small class="error">¡El correo es obligatorio!</small>
+					</div>
+				<?php elseif(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
+					<div class="small-12 tablet-12 columns input-field">
+						<input
+							type="text"
+							name="correo_contacto"
+							id="correo_contacto"
+							value="<%- correo_contacto %>"
+							class="validate"
+							length="80"
+							maxlength="80"
+						/>
+						<label for="correo_contacto">Correo de contacto</label>
+					</div>
+				<?php endif; ?>
 			</div>
+<<<<<<< HEAD
 		<?php else: ?>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
@@ -1962,38 +2040,42 @@
 				</div>
 			</div>
 		<?php endif; ?>
+=======
+>>>>>>> 42a640c41 (Se valida la visualización de)
 		<div class="row">
-			<div class="small-12 columns input-field">
+			<div class="small-12 tablet-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa (*)</label>
 			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="facebook">Facebook</label>
-				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
-			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Twitter</label>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
-			</div>
 		</div>
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Instagram</label>
-				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+		<?php if(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
+			<div class="row">
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="facebook">Facebook</label>
+					<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Twitter</label>
+					<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+				</div>
 			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Linkedin</label>
-				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+			<div class="row">
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Instagram</label>
+					<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Linkedin</label>
+					<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+				</div>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Página web</label>
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
+			<div class="row">
+				<div class="small-12 tablet-12 columns input-field">
+					<label for="start-event">Página web</label>
+					<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
+				</div>
 			</div>
-		</div>
-
+		<?php endif; ?>
 	</script>
 
 	
@@ -2015,7 +2097,8 @@
 			</div>
 		</div>
 		<div class="row">
-				<div class="tablet-6 columns input-field">
+			<?php if(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
+				<div class="small-12 tablet-6 columns input-field">
 					<select
 						id="codigo_categoria_proyecto"
 						name="codigo_categoria_proyecto"
@@ -2037,9 +2120,9 @@
 					<label><?php echo e(transtp('entities.project.industry')); ?></label>
 					<small class="error"><?php echo e(transtp('entities.project.error_industry')); ?></small>
 				</div>
-				<div class="tablet-6 columns input-field">
+				<div class="small-12 tablet-6 columns input-field">
 					<select
-					 	id="codigo_etapa_proyecto"
+						id="codigo_etapa_proyecto"
 						name="codigo_etapa_proyecto"
 						class="choice-select browser-default"
 						data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
@@ -2047,48 +2130,70 @@
 						required
 					>
 						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
-						<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-							<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
-						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+							<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 					</select>
 					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
 					<small class="error"><?php echo e(transtp('entities.project.error_stage')); ?></small>
 				</div>
+			<?php else: ?>
+				<div class="small-12 tablet-12 columns input-field">
+					<select
+						id="codigo_etapa_proyecto"
+						name="codigo_etapa_proyecto"
+						class="choice-select browser-default"
+						data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
+						placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
+						required
+					>
+						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
+							<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+								<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
+							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+					</select>
+					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
+					<small class="error"><?php echo e(transtp('entities.project.error_stage')); ?></small>
+				</div>
+			<?php endif; ?>
 		</div>
+		<?php if(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
 			<div class="row">
-			<div class="tablet-6 columns input-field">
-				<label for="facebook">Facebook</label>
-				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="facebook">Facebook</label>
+					<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Twitter</label>
+					<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+				</div>
 			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Twitter</label>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
+			<div class="row">
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Instagram</label>
+					<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">Linkedin</label>
+					<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+				</div>
 			</div>
-		</div>
+		<?php endif; ?>
 		<div class="row">
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Instagram</label>
-				<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
-			</div>
-			<div class="tablet-6 columns input-field">
-				<label for="start-event">Linkedin</label>
-				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="tablet-12 columns input-field">
+			<div class="small-12 tablet-12 columns input-field">
 				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" placeholder="<?php echo e(transtp('entities.project.placeholder.city')); ?>" required>
 				</select>
 				<label><?php echo e(transtp('entities.project.city_entrepreneurship')); ?> (*)</label>
 				<small class="error">¡La ciudad es obligatoria!</small>
 			</div>
 		</div>
-			<div class="tablet-6 columns input-field">
+		<div class="row">
+			<div class="small-12 tablet-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?> (*)</label>
 				<small class="error">¡La descripción es obligatoria!</small>
 			</div>
+		</div>
 	</script>
 
 	
