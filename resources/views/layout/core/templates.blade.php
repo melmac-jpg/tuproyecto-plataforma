@@ -1819,13 +1819,13 @@
 					<div>
 						<input
 							type="text"
-							name="numero_whatsapp"
-							id="numero_whatsapp"
-							value=""
+							name="telefono_usuario"
+							id="telefono_usuario"
+							value="<%- telefono_usuario %>"
 							class="phone-mask-co validate"
 						/>
-						<label class="active" for="numero_whatsapp">
-							{{ transtp('entities.company.cellphone') }}
+						<label class="active" for="telefono_usuario">
+							Teléfono empresa
 						</label>
 					</div>
 				</div>
@@ -1914,7 +1914,8 @@
 			<div class="small-12 tablet-6 columns input-field">
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
 						data-placeholder="{{ transtp('entities.company.placeholder.covering') }}"
-						placeholder="{{ transtp('entities.company.placeholder.covering') }}">
+						placeholder="{{ transtp('entities.company.placeholder.covering') }}"
+						required>
 				<option value="" disabled selected>{{ transtp('entities.company.placeholder.covering') }}</option>
 				@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
 					@foreach( App\Entidad::$size as $key => $value)

@@ -1744,17 +1744,17 @@
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					<?php $__currentLoopData = App\TipoIdentificacion::getIdentificationType(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					 	<?php if($key==3): ?>
-						<option 
-							value="<?php echo e($key); ?>" 
-								<%- 
-									typeof(codigo_tipo_identificacion) !== 'undefined'
-									? codigo_tipo_identificacion == '<?php echo e($key); ?>'
-									? 'selected' : '' : ''
-								%> 
-						>
-							<?php echo e($value); ?>
+							<option 
+								value="<?php echo e($key); ?>" 
+									<%- 
+										typeof(codigo_tipo_identificacion) !== 'undefined'
+										? codigo_tipo_identificacion == '<?php echo e($key); ?>'
+										? 'selected' : '' : ''
+									%> 
+							>
+								<?php echo e($value); ?>
 
-						</option>
+							</option>
 						<?php endif; ?>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				</select>
@@ -1781,15 +1781,7 @@
 		</div>
 		<div class="row">
 			<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
-<<<<<<< HEAD
-<<<<<<< HEAD
-				<div class="small-6 columns input-field">
-=======
 				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 42a640c41 (Se valida la visualización de)
-=======
-				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 					<div>
 						<input
 							type="text"
@@ -1805,15 +1797,7 @@
 						<small class="error">¡El número de telefono es obligatorio!</small>
 					</div>
 				</div>
-<<<<<<< HEAD
-<<<<<<< HEAD
-				<div class="small-6 columns input-field">
-=======
 				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 42a640c41 (Se valida la visualización de)
-=======
-				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 					<input
 						type="text"
 						name="numero_whatsapp"
@@ -1827,14 +1811,8 @@
 					</label>
 					<small class="error">¡El número de celular es obligatorio!</small>
 				</div>
-<<<<<<< HEAD
-<<<<<<< HEAD
-			<?php else: ?>
-				<div class="small-6 columns input-field">
-=======
 			<?php elseif(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
 				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 					<div>
 						<input
 							type="text"
@@ -1848,16 +1826,7 @@
 						</label>
 					</div>
 				</div>
-<<<<<<< HEAD
-				<div class="small-6 columns input-field">
-=======
-			<?php elseif(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
-			<div class="small-12 tablet-6 columns input-field">
-				<div>
->>>>>>> 42a640c41 (Se valida la visualización de)
-=======
 				<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 					<input
 						type="text"
 						name="numero_whatsapp"
@@ -1870,23 +1839,6 @@
 
 					</label>
 				</div>
-<<<<<<< HEAD
-=======
-			</div>
-			<div class="small-12 tablet-6 columns input-field">
-				<input
-					type="text"
-					name="numero_whatsapp"
-					id="numero_whatsapp"
-					value=""
-					class="phone-mask-co validate"
-				/>
-				<label class="active" for="numero_whatsapp">
-					<?php echo e(transtp('entities.company.cellphone')); ?>
-
-				</label>
-			</div>
->>>>>>> 42a640c41 (Se valida la visualización de)
 			<?php endif; ?>
 		</div>
 		<div class="row">
@@ -1947,26 +1899,6 @@
 		</div>
 
 		<div class="row">
-<<<<<<< HEAD
-<<<<<<< HEAD
-			<div class="tablet-6 columns input-field">
-=======
-			<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
-				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
-				class="choice-select browser-default"
-				data-placeholder="<?php echo e(transtp('entities.company.society_type')); ?>"
-				placeholder="<?php echo e(transtp('entities.company.society_type')); ?>" required>
-					<option value=""></option>
-					<?php $__currentLoopData = App\TipoSociedad::typeSociety(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $typesocie): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($typesocie->codigo_tipo_sociedad); ?>" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == <?php echo e($typesocie->codigo_tipo_sociedad); ?> ? 'selected' : '' : '' %>><?php echo e($typesocie->nombre_tipo_sociedad); ?></option>
-					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-				</select>
-				<label for="codigo_tipo_sociedad"><?php echo e(transtp('entities.company.society_type')); ?> (*)</label>
-			</div>
-<<<<<<< HEAD
-			<div class="tablet-6 columns input-field">
-=======
 			<div class="small-12 tablet-6 columns input-field">
 				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad"
 						class="choice-select browser-default"
@@ -1980,25 +1912,11 @@
 				<label for="codigo_tipo_sociedad"><?php echo e(transtp('entities.company.society_type')); ?> (*)</label>
 			</div>
 			<div class="small-12 tablet-6 columns input-field">
->>>>>>> 42a640c41 (Se valida la visualización de)
-=======
-			<div class="small-12 tablet-6 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default"
 						data-placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>"
-						placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>">
+						placeholder="<?php echo e(transtp('entities.company.placeholder.covering')); ?>"
+						required>
 				<option value="" disabled selected><?php echo e(transtp('entities.company.placeholder.covering')); ?></option>
-<<<<<<< HEAD
-					<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
-						<?php $__currentLoopData = App\Entidad::$size; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
-						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-					<?php else: ?>
-						<?php $__currentLoopData = App\Entidad::$cover; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
-						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-					<?php endif; ?>
-=======
 				<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 					<?php $__currentLoopData = App\Entidad::$size; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 						<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
@@ -2008,17 +1926,11 @@
 					<option value="<?php echo e($key); ?>" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == <?php echo e($key); ?> ? 'selected' : '' : '' %>><?php echo e($value); ?></option>
 					<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 				<?php endif; ?>
->>>>>>> 42a640c41 (Se valida la visualización de)
 				</select>
 				<label for="cubrimiento_entidad"><?php echo e(transtp('entities.company.covering')); ?> (*)</label>
 			</div>
 		</div>
-<<<<<<< HEAD
-		<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
-=======
->>>>>>> 42a640c41 (Se valida la visualización de)
 			<div class="row">
-<<<<<<< HEAD
 				<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
 					<div class="small-12 tablet-12 columns input-field">
 						<input
@@ -2049,43 +1961,6 @@
 					</div>
 				<?php endif; ?>
 			</div>
-<<<<<<< HEAD
-		<?php else: ?>
-=======
-				<div class="small-12 tablet-12 columns input-field">
-					<input
-						type="text"
-						name="correo_contacto"
-						id="correo_contacto"
-						value="<%- correo_contacto %>"
-						class="validate"
-						length="80"
-						maxlength="80"
-						required
-					/>
-					<label for="correo_contacto">Correo de contacto (*)</label>
-					<small class="error">¡El correo es obligatorio!</small>
-				</div>
-			</div>
-		<?php elseif(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
-			<div class="row">
-				<div class="small-12 tablet-12 columns input-field">
-					<input
-						type="text"
-						name="correo_contacto"
-						id="correo_contacto"
-						value="<%- correo_contacto %>"
-						class="validate"
-						length="80"
-						maxlength="80"
-					/>
-					<label for="correo_contacto">Correo de contacto</label>
-				</div>
-			</div>
-		<?php endif; ?>
-=======
->>>>>>> 42a640c41 (Se valida la visualización de)
 		<div class="row">
 			<div class="small-12 tablet-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
@@ -2120,10 +1995,6 @@
 				</div>
 			</div>
 		<?php endif; ?>
-<<<<<<< HEAD
-=======
-
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 	</script>
 
 	
@@ -2146,11 +2017,7 @@
 		</div>
 		<div class="row">
 			<?php if(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
-<<<<<<< HEAD
-				<div class="small-12 tablet-6 columns input-field">
-=======
 				<div class="small-12 tablet-12 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 					<select
 						id="codigo_categoria_proyecto"
 						name="codigo_categoria_proyecto"
@@ -2172,29 +2039,7 @@
 					<label><?php echo e(transtp('entities.project.industry')); ?></label>
 					<small class="error"><?php echo e(transtp('entities.project.error_industry')); ?></small>
 				</div>
-<<<<<<< HEAD
-				<div class="small-12 tablet-6 columns input-field">
-=======
 			<?php endif; ?>
-				<div class="small-12 tablet-12 columns input-field">
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
-					<select
-						id="codigo_etapa_proyecto"
-						name="codigo_etapa_proyecto"
-						class="choice-select browser-default"
-						data-placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
-						placeholder="<?php echo e(transtp('entities.project.placeholder.stage')); ?>"
-						required
-					>
-						<option value="" disabled selected><?php echo e(transtp('entities.project.placeholder.stage')); ?></option>
-							<?php $__currentLoopData = App\EtapaProyecto::getStages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-								<option value="<?php echo e($value->codigo_etapa_proyecto); ?>" <%- codigo_etapa_proyecto == '<?php echo e($value->codigo_etapa_proyecto); ?>' ? 'selected' : '' %> ><?php echo e($value->nombre_etapa_proyecto); ?></option>
-							<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-					</select>
-					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
-					<small class="error"><?php echo e(transtp('entities.project.error_stage')); ?></small>
-				</div>
-			<?php else: ?>
 				<div class="small-12 tablet-12 columns input-field">
 					<select
 						id="codigo_etapa_proyecto"
@@ -2212,7 +2057,6 @@
 					<label><?php echo e(transtp('entities.project.stage')); ?> (*)</label>
 					<small class="error"><?php echo e(transtp('entities.project.error_stage')); ?></small>
 				</div>
-			<?php endif; ?>
 		</div>
 		<?php if(App\RegistroSesion::getInstitutionSlug() != 'siinova'): ?>
 			<div class="row">
@@ -2244,10 +2088,7 @@
 				<small class="error">¡La ciudad es obligatoria!</small>
 			</div>
 		</div>
-<<<<<<< HEAD
 		<div class="row">
-=======
->>>>>>> 2e14704b2 (Validación para ocultar campos siinova)
 			<div class="small-12 tablet-12 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario"><?php echo e(transtp('entities.project.placeholder.description')); ?> (*)</label>
