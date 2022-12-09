@@ -368,7 +368,7 @@ class UsuarioController extends Controller {
 		if (!Auth::user()->nickname_usuario) {
 			$userMailExpldoe = explode('@', Auth::user()->correo_electronico);
 			$userNickname = TuProyecto::unwantedCharacters($userMailExpldoe[0]);
-			$userNicknameProvisional = Usuario::validateNinckname(str_slug(str_limit($userNickname, 16), ""));
+			$userNicknameProvisional = Usuario::validateNinckname(str_slug(str_limit($userNickname, 10), ""));
 		}
 
 		$templateForm = '';
