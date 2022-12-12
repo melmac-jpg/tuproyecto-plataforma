@@ -361,9 +361,15 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.254.1"
             },
             "time": "2022-12-20T19:28:05+00:00"
+=======
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.252.6"
+            },
+            "time": "2022-12-09T19:21:09+00:00"
+>>>>>>> b84ec510d (Pull Oigin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -926,9 +932,15 @@
             ],
             "support": {
                 "issues": "https://github.com/firebase/php-jwt/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/firebase/php-jwt/tree/v6.3.2"
             },
             "time": "2022-12-19T17:10:46+00:00"
+=======
+                "source": "https://github.com/firebase/php-jwt/tree/v6.3.1"
+            },
+            "time": "2022-11-01T21:20:08+00:00"
+>>>>>>> b84ec510d (Pull Oigin)
         },
         {
             "name": "google/apiclient",
@@ -996,6 +1008,7 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/googleapis/google-api-php-client/tree/v2.13.0"
             },
             "time": "2022-12-19T22:17:11+00:00"
@@ -1012,6 +1025,24 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/googleapis/google-api-php-client-services/zipball/2105f08f4ee00c5847f980b5b4491346f4ceb60d",
                 "reference": "2105f08f4ee00c5847f980b5b4491346f4ceb60d",
+=======
+                "source": "https://github.com/googleapis/google-api-php-client/tree/v2.12.6"
+            },
+            "time": "2022-06-06T20:00:19+00:00"
+        },
+        {
+            "name": "google/apiclient-services",
+            "version": "v0.278.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/googleapis/google-api-php-client-services.git",
+                "reference": "3da85d2066b5a8042663e96e7cba3a3f83655961"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/googleapis/google-api-php-client-services/zipball/3da85d2066b5a8042663e96e7cba3a3f83655961",
+                "reference": "3da85d2066b5a8042663e96e7cba3a3f83655961",
+>>>>>>> b84ec510d (Pull Oigin)
                 "shasum": ""
             },
             "require": {
@@ -1040,9 +1071,15 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.279.0"
             },
             "time": "2022-12-18T01:18:15+00:00"
+=======
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.278.0"
+            },
+            "time": "2022-12-12T01:28:13+00:00"
+>>>>>>> b84ec510d (Pull Oigin)
         },
         {
             "name": "google/auth",
@@ -3357,7 +3394,11 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/phpseclib/phpseclib/tree/3.0.18"
+=======
+                "source": "https://github.com/phpseclib/phpseclib/tree/3.0.17"
+>>>>>>> b84ec510d (Pull Oigin)
             },
             "funding": [
                 {
@@ -3373,7 +3414,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2022-12-17T18:26:50+00:00"
+=======
+            "time": "2022-10-24T10:51:50+00:00"
+>>>>>>> b84ec510d (Pull Oigin)
         },
         {
             "name": "predis/predis",
@@ -3956,7 +4001,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2022-12-19T21:55:10+00:00"
+=======
+            "time": "2021-09-25T23:07:42+00:00"
+>>>>>>> b84ec510d (Pull Oigin)
         },
         {
             "name": "sabberworm/php-css-parser",
