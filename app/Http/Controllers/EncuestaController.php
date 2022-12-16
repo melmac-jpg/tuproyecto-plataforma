@@ -556,8 +556,11 @@ class EncuestaController extends Controller
 
 					if ($request->has('ended')) {
 						$survey->afterApplyDiagnostic($user, $request, $userSurvey);
-						//Add evaluador automaticamente cuando se registra
-						$this->evaluatorAssignment($userSurvey);
+						//Add evaluador automaticamente cuando se registra,  validamos si codigo_convocatoria existe
+						//para determinar si se està postulando a convocatoria
+						if($request->has('codigo_convocatoria')){
+							$this->evaluatorAssignment($userSurvey);
+						}
 						// DB::commit();
 
 						// DB::rollback();
