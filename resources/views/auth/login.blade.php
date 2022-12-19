@@ -14,9 +14,19 @@
 					@include ('auth.loginform')
 				</div>
 				<div class="panel-info text-center">
-					<p class="sky-blue-text">
-					En caso de no cargar el reCAPCHA, por favor recargue el navegador
-					</p>
+					<div class="row">
+						<div class="small-12 tablet-12 tablet-centered columns">
+							<span class="sky-blue-text">
+								<strong>¡Por favor, recargue el navegador en caso de no cargar el reCAPTCHA!</strong>
+							</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="small-12 tablet-12 tablet-centered columns">
+							<img src="https://netbulbsocialmedia.com/noticias/wp-content/uploads/2020/01/hero-recaptcha-invisible.gif"
+                                width="10%" height="10%" alt="reCAPTCHA">
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -113,5 +113,7 @@ return array(
 
     'attributes' => [],
 
-    'recaptcha' => 'El reCAPTCHA no se ingresó correctamente. Por favor inténtalo de nuevo.'
+    //'recaptcha' => 'El reCAPTCHA no se ingresó correctamente. Por favor inténtalo de nuevo.'
+    'recaptcha' => 'El reCAPTCHA no se ingresó correctamente. Por favor, ingresa nuevamente tu
+    contreaseña e inicia sesión.'
 );
