@@ -375,6 +375,7 @@
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.255.5"
             },
             "time": "2022-12-28T19:21:16+00:00"
@@ -383,6 +384,11 @@
             },
             "time": "2022-12-27T19:22:28+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.254.0"
+            },
+            "time": "2022-12-19T19:23:23+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -1059,9 +1065,15 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.280.0"
             },
             "time": "2022-12-24T01:38:12+00:00"
+=======
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.279.0"
+            },
+            "time": "2022-12-18T01:18:15+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "google/auth",
@@ -2585,6 +2597,7 @@
             "support": {
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/mongodb/mongo-php-library/tree/1.9.0"
             },
             "time": "2021-07-13T20:03:24+00:00"
@@ -2593,6 +2606,11 @@
             },
             "time": "2022-09-08T03:32:09+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
+            },
+            "time": "2022-09-08T03:32:09+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "monolog/monolog",
@@ -4439,7 +4457,11 @@
             "description": "Converts CSS selectors to XPath expressions",
             "homepage": "https://symfony.com",
             "support": {
+<<<<<<< HEAD
                 "source": "https://github.com/symfony/css-selector/tree/v5.4.17"
+=======
+                "source": "https://github.com/symfony/css-selector/tree/v5.4.11"
+>>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -4455,7 +4477,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2022-12-23T11:40:44+00:00"
+=======
+            "time": "2022-06-27T16:58:25+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "symfony/debug",
@@ -8253,8 +8279,12 @@
     },
     "platform-dev": [],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "plugin-api-version": "2.1.0"
 =======
     "plugin-api-version": "2.3.0"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+    "plugin-api-version": "2.3.0"
+>>>>>>> 8b081b32d (Pull Origin)
 }
