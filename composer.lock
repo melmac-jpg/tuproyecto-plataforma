@@ -389,6 +389,7 @@
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.255.8"
             },
             "time": "2023-01-03T19:21:55+00:00"
@@ -402,6 +403,11 @@
             },
             "time": "2022-12-27T19:22:28+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.254.0"
+            },
+            "time": "2022-12-19T19:23:23+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -547,6 +553,7 @@
         {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             "name": "doctrine/deprecations",
             "version": "v1.0.0",
             "source": {
@@ -594,6 +601,8 @@
 >>>>>>> 30fd234f4 (Pull Origin)
 =======
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+>>>>>>> 8b081b32d (Pull Origin)
             "name": "doctrine/inflector",
             "version": "1.4.4",
             "source": {
@@ -751,6 +760,7 @@
                 "issues": "https://github.com/doctrine/lexer/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/doctrine/lexer/tree/2.1.0"
 =======
                 "source": "https://github.com/doctrine/lexer/tree/1.2.3"
@@ -758,6 +768,9 @@
 =======
                 "source": "https://github.com/doctrine/lexer/tree/1.2.3"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/doctrine/lexer/tree/1.2.3"
+>>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -775,10 +788,13 @@
             ],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             "time": "2022-12-14T08:49:07+00:00"
 =======
 =======
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+>>>>>>> 8b081b32d (Pull Origin)
             "time": "2022-02-28T11:07:21+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
         },
@@ -913,6 +929,7 @@
                 "issues": "https://github.com/egulias/EmailValidator/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/egulias/EmailValidator/tree/3.2.5"
 =======
                 "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
@@ -920,6 +937,9 @@
 =======
                 "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
+>>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -929,10 +949,13 @@
             ],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             "time": "2023-01-02T17:26:14+00:00"
 =======
 =======
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+>>>>>>> 8b081b32d (Pull Origin)
             "time": "2022-06-18T20:57:19+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
         },
@@ -1168,6 +1191,7 @@
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.281.0"
 =======
                 "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.280.0"
@@ -1177,6 +1201,11 @@
 >>>>>>> 30fd234f4 (Pull Origin)
             },
             "time": "2022-12-24T01:38:12+00:00"
+=======
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.279.0"
+            },
+            "time": "2022-12-18T01:18:15+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "google/auth",
@@ -2701,6 +2730,7 @@
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/mongodb/mongo-php-library/tree/1.9.0"
             },
             "time": "2021-07-13T20:03:24+00:00"
@@ -2714,6 +2744,11 @@
             },
             "time": "2022-09-08T03:32:09+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
+            },
+            "time": "2022-09-08T03:32:09+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "monolog/monolog",
@@ -4560,7 +4595,11 @@
             "description": "Converts CSS selectors to XPath expressions",
             "homepage": "https://symfony.com",
             "support": {
+<<<<<<< HEAD
                 "source": "https://github.com/symfony/css-selector/tree/v5.4.17"
+=======
+                "source": "https://github.com/symfony/css-selector/tree/v5.4.11"
+>>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -4576,7 +4615,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2022-12-23T11:40:44+00:00"
+=======
+            "time": "2022-06-27T16:58:25+00:00"
+>>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "symfony/debug",
@@ -6191,12 +6234,15 @@
                 "issues": "https://github.com/tijsverkoyen/CssToInlineStyles/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.6"
             },
             "time": "2023-01-03T09:29:04+00:00"
 =======
 =======
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+>>>>>>> 8b081b32d (Pull Origin)
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.5"
             },
             "time": "2022-09-12T13:28:28+00:00"
@@ -6485,6 +6531,7 @@
                 "issues": "https://github.com/doctrine/instantiator/issues",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/doctrine/instantiator/tree/1.5.0"
 =======
                 "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
@@ -6492,6 +6539,9 @@
 =======
                 "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+                "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
+>>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -6509,10 +6559,13 @@
             ],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             "time": "2022-12-30T00:15:36+00:00"
 =======
 =======
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+>>>>>>> 8b081b32d (Pull Origin)
             "time": "2022-03-03T08:28:38+00:00"
 >>>>>>> 30fd234f4 (Pull Origin)
         },
@@ -8399,6 +8452,7 @@
     "platform-dev": [],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "plugin-api-version": "2.1.0"
 =======
     "plugin-api-version": "2.3.0"
@@ -8406,4 +8460,7 @@
 =======
     "plugin-api-version": "2.3.0"
 >>>>>>> 30fd234f4 (Pull Origin)
+=======
+    "plugin-api-version": "2.3.0"
+>>>>>>> 8b081b32d (Pull Origin)
 }
