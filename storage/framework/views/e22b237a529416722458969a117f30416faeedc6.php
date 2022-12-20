@@ -21,7 +21,7 @@
 					</div>
 					<div class="row">
 						<div class="small-12 tablet-12 tablet-centered columns">
-							<img src="https://netbulbsocialmedia.com/noticias/wp-content/uploads/2020/01/hero-recaptcha-invisible.gif"
+							<img src="https://s3.us-west-2.amazonaws.com/static.tuproyecto.com/images/general/hero-recaptcha-invisible.gif"
                                 width="10%" height="10%" alt="reCAPTCHA">
 						</div>
 					</div>
