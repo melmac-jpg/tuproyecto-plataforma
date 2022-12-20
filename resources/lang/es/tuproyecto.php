@@ -482,5 +482,9 @@ return [
 	//step/perfil
 	'perfil' => [
 		'city' => 'Ciudad'
+	],
+	//mentoria
+	'mentoria' => [
+		'texto' => 'Proceso De Mentoria'
 	]
 ];

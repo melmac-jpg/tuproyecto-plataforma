@@ -69,5 +69,9 @@ return [
 	//step/perfil
 	'perfil' => [
 		'city' => 'Ciudad de nacimiento'
+	],
+	//mentoria
+	'mentoria' => [
+		'texto' => 'Proceso De Acompañamiento'
 	]
 ];

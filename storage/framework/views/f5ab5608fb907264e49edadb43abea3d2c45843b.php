@@ -776,7 +776,7 @@
 						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
 					</div>
 					<div class="large-4 mobile-9 columns">
-						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><?php echo e(transtp('mentoria.texto')); ?></h4></a>
 						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 					
@@ -810,7 +810,7 @@
 					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
 				</div>
 				<div class="large-4 mobile-9 columns">
-					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><?php echo e(transtp('mentoria.texto')); ?></h4></a>
 					<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 				</div>
 				<% if(emprendedor) { %>
@@ -866,7 +866,7 @@
 				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>" title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
 			</div>
 			<div class="large-4 mobile-9 columns">
-				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+				<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><?php echo e(transtp('mentoria.texto')); ?></h4></a>
 				<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
 			<% if(emprendedor) { %>
@@ -920,6 +920,7 @@
 				<img src="<%- imagen_usuario_emprendedor %>"  class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')">
 			</div>
 			<div class="large-4 mobile-9 columns">
+				
 				<h4 class="text-md gray-base-text"><%- description %></h4>
 				<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_usuario_emprendedor}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
@@ -987,7 +988,7 @@
 						<h4 class="text-md gray-base-text"><%- descripcion_asesoria %>
 					</a>
 				<% } else { %>
-					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><%- descripcion_asesoria %></h4></a>
+					<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process"><?php echo e(transtp('mentoria.texto')); ?></h4></a>
 				<% } %>
 				<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 			</div>
@@ -1049,7 +1050,7 @@
 						<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': emprendedor ? nickname_usuario_mentor : nickname_usuario_emprendedor }) )  %>"><img src="<%- emprendedor ? imagen_usuario_mentor : imagen_usuario_emprendedor %>"  title="<%- emprendedor ? nombre_usuario_mentor : nombre_usuario_emprendedor %>" class="img-carduser size50 rounded-img center-block" onerror="imageDefault(this,'<?php echo e(config('tuproyecto.avatar_image')); ?>')"></a>
 					</div>
 					<div class="large-4 mobile-9 column">
-						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4></a>
+						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text"><?php echo e(transtp('mentoria.texto')); ?></h4></a>
 						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
 
@@ -1112,7 +1113,7 @@
 					</div>
 					<div class="large-4 mobile-9 column">
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>">
-							<h4 class="text-md gray-base-text"><%- descripcion_asesoria %></h4>
+							<h4 class="text-md gray-base-text"><?php echo e(transtp('mentoria.texto')); ?></h4>
 						</a>
 						<p class="text-sm gray-base-text"><?php echo e(transtp('mentoring.entrepreneurship')); ?> 
 							<a 	href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  
