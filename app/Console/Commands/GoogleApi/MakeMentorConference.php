@@ -165,6 +165,9 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 				case 60: //atrévete mipyme
 					$contactEmail = 'emprendimiento@ventures.com.co';
 					break;
+				case 60: //ruta n
+					$contactEmail = 'rutan@rutan.co';
+					break;
 				default:
 					$contactEmail = '';
 					break;
