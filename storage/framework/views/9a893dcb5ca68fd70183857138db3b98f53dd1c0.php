@@ -23,12 +23,16 @@
 		<br>
 		<?php echo e(Lang::get('mentoring.mail.body.site')); ?>
 
-		<?php echo e($_lugar_evento); ?>
-
+		<a href="<?php echo e($_lugar_evento); ?>" target="_blank" class="text-skyblue upper-text text-lg normal-text">Da click aquí</a>
 		<br>
 		<br>
-			<?php echo e(Lang::get('mentoring.mail.doubts.contact', ['email' => $_contactEmail])); ?>
+		<?php echo e(Lang::get('mentoring.mail.doubts.contact')); ?>
 
+		<br>
+		<p style="text-align:justify">
+			<?php echo e($_contactEmail); ?>
+
+		</p>
 		<br>
 	</p>
 	

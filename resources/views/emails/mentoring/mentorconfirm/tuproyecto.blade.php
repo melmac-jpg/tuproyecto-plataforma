@@ -18,10 +18,15 @@
 		<br>
 		<br>
 		{{{ Lang::get('mentoring.mail.body.site') }}}
-		{{{$_lugar_evento}}}
+		<a href="{{{$_lugar_evento}}}" target="_blank" class="text-skyblue upper-text text-lg normal-text">Da click aquí</a>
 		<br>
 		<br>
-			{{{ Lang::get('mentoring.mail.doubts.contact', ['email' => $_contactEmail]) }}}
+		{{{ Lang::get('mentoring.mail.doubts.contact') }}}
+		<br>
+		<br>
+		<p style="text-align:justify">
+			{{{$_contactEmail}}}
+		</p>
 		<br>
 	</p>
 	{{-- @if(isset($_url) && !empty($_url))

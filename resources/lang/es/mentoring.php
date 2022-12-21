@@ -31,7 +31,7 @@ return array(
     'mail.mentorconfirm.body' => 'Has confirmado la solicitud de programar la sesión de mentoría #:number_session con ',
     'mail.mentorconfirm.body.compensar' => 'Has confirmado la solicitud de programar la sesión de mentoría #:number_session con ',
     'mail.mentorconfirm.body.rutan' => 'Se ha programado la sesión de mentoría con #:number_session con ',
-    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico: :email',
+    'mail.doubts.contact' => 'Cualquier inquietud comunícate al correo electrónico: ',
     'mail.body.time.start' => 'Inicio:',
     'mail.body.time.end' => 'Fin:',
     'mail.body.site' => 'Conectate en el siguiente link:',
