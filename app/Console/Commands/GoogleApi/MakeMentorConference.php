@@ -165,7 +165,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 				case 60: //atrévete mipyme
 					$contactEmail = 'emprendimiento@ventures.com.co';
 					break;
-				case 60: //ruta n
+				case 61: //ruta n
 					$contactEmail = 'rutan@rutan.co';
 					break;
 				default:
@@ -206,7 +206,6 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 					break;
 			}
 			$data['_contactEmail'] = $contactEmail;
-			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
