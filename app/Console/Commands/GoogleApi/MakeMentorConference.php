@@ -187,20 +187,23 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 			// User Mail Notification
 			$data = [];
-			$data['_contactEmail'] = $contactEmail;
-			if ($institutionID == 30) {
-				$data['_subject'] = Lang::get('mentoring.mail.confirm.subject.compensar',['user' => $session->usuario->nombre_usuario]);
-				$place = trim((string) $session->lugar_evento);
-				if (stristr($place, 'http://')){
-					$short_url = shortrUrl($place);
-					$data['_lugar_evento'] = $short_url;
-				}else{
-					$data['_lugar_evento'] = $session->lugar_evento;
-				}
-			} else {
-				$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
+			switch ($institutionID) {
+				case '30':
+					$data['_template'] = 'emails.mentoring.confirm.compensar';
+					$data['_subject'] = Lang::get('mentoring.mail.confirm.subject.compensar',['user' => $session->usuario->nombre_usuario]);
+					break;
+				case '61':
+					Log::info('template de ruta n');
+					$data['_template'] = 'emails.mentoring.confirm.rutan';
+					$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
+					break;
+				default:
+					$data['_template'] = 'emails.mentoring.confirm';
+					$data['_subject'] = Lang::get('mentoring.mail.confirm.subject',['user' => $session->usuario->nombre_usuario]);
+					break;
 			}
-			$data['_template'] = 'emails.mentoring.confirm';
+			$data['_contactEmail'] = $contactEmail;
+			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
@@ -214,9 +217,20 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 
 
 			// Mentor Mail Notification
+			switch ($institutionID) {
+				case '30':
+					$data['_template'] = 'emails.mentoring.mentorconfirm.compensar';
+					break;
+				case '61':
+					Log::info('template de ruta n');
+					$data['_template'] = 'emails.mentoring.mentorconfirm.rutan';
+					break;
+				default:
+					$data['_template'] = 'emails.mentoring.mentorconfirm.tuproyecto';
+					break;
+			}
 			$data['_contactEmail'] = $contactEmail;
 			$data['_subject'] = Lang::get('mentoring.mail.mentorconfirm.subject',['user' => $mentoring->usuario->nombre_usuario]);
-			$data['_template'] = 'emails.mentoring.mentorconfirm';
 			$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
 			$data['_url'] = $url_conference ;
