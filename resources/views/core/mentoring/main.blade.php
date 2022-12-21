@@ -1585,13 +1585,15 @@
 									<div class="row">
 										<div class="large-11 columns">
 												<% if (mentor) { %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
+													<small class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</small>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="right button tiny sky-blue radius btn-shadow btn-lowerc"><span>Agenda Sesión</span></a>
 												<% } else { %>
 													<% if(estado === window._tp.getState['active']) { %>
 														{{-- <p class="text-md gray-base-text"><%- short_name_mentor %> ha aceptado tu solicitud de mentoria</p> --}}
 														<p class="text-md gray-base-text">Mentoría en proceso</p>
 													<% } %>
-													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+													<small class="text-sm sky-blue-text">Haz clic aquí y revisa la agenda de <%- short_name_mentor %> en el calendario</small>
+													<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="right button tiny sky-blue radius btn-shadow btn-lowerc"><span>Revisar Agenda</span></a>
 												<% } %>
 										</div>
 									</div>
@@ -1603,12 +1605,14 @@
 											</div>
 											<div class="large-11 columns">
 													<% if (mentor) { %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</a>
+														<small class="text-sm sky-blue-text">Haz clic aquí y revisa tu disponibilidad en el calendario</small>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="right button tiny sky-blue radius btn-shadow btn-lowerc"><span>Agenda Sesión</span></a>
 													<% } else { %>
 														<% if(estado === window._tp.getState['active']) { %>
 															<p class="text-md gray-base-text">Mentoría en proceso</p>
 														<% } %>
-														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="text-sm sky-blue-text">Haz clic aquí y revisa la disponibilidad de <%- short_name_mentor %> en el calendario</a>
+														<small class="text-sm sky-blue-text">Haz clic aquí y revisa la agenda de <%- short_name_mentor %> en el calendario</small>
+														<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario_mentor}) %>" class="right button tiny sky-blue radius btn-shadow btn-lowerc"><span>Revisar Agenda</span></a>
 													<% } %>
 											</div>
 										</div>
