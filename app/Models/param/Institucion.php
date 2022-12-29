@@ -88,7 +88,7 @@ class Institucion extends Model {
 			return 'atrevetemipyme';
 		}elseif (strpos(Request::getHost(), 'rutan') !== false) {
 			return 'rutan';
-		}elseif (strpos(Request::getHost(), 'siinova') !== false) {
+		}elseif (strpos(Request::getHost(), 'mipymeinnovabolivar') !== false) {
 			return 'siinova';
 		}
 
