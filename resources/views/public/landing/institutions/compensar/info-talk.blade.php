@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 3 de noviembre de 2022</h5>
+                            <h5>martes, 3 de enero de 2023</h5>
                             <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,7 +28,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 10 de noviembre de 2022</h5>
+                            <h5>jueves, 12 de enero de 2023</h5>
+                            <p class="talk-time">3:00 pm a 05:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                        <h5>martes, 17 de enero de 2023</h5>
                             <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,8 +52,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                        <h5>jueves, 17 de noviembre de 2022</h5>
-                            <p class="talk-time">9:00 pm a 11:00 pm</p>
+                            <h5>jueves, 26 de enero de 2023</h5>
+                            <p class="talk-time">3:00 pm a 05:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -52,25 +64,13 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 24 de noviembre de 2022</h5>
-                            <p class="talk-time">9:00 pm a 11:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>miércoles, 30 de noviembre de 2022</h5>
+                            <h5>martes, 31 de enero de 2023</h5>
                             <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
                 </li>
-                <li>
+           {{--      <li>
                     <ul class="inline-list-grid align-top info-events-list">
                         <li class="has-image">
                             <i class="mdi mdi-calendar mdi-24"></i>
@@ -117,7 +117,7 @@
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
-                </li>
+                </li> --}}
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
