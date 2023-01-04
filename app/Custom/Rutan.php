@@ -46,10 +46,19 @@ class Rutan
 		// Validacion inconsistencia empresa, pagina 3
 		if(isset($request['current_page']) && $request['current_page'] == 3) {
 			if($user->codigo_clase_empre_insti == 60) { // es proyecto?
-                if($request['pregunta_6044_opcion'] == 12261){
+                if($request['pregunta_6044_opcion'] == 12261){ // ¿Tienes empresa constituida y registrada? si
                     $response->success = false;
                     $response->data = "Usted está registrando datos de una empresa, sin embargo, 
                         su registro se realizó con un proyecto. Por favor validar.";
+                    return $response;
+                }
+			}
+
+			if($user->codigo_clase_empre_insti == 61) { // es empresa?
+                if($request['pregunta_6044_opcion'] == 12262){ // ¿Tienes empresa constituida y registrada? no
+                    $response->success = false;
+                    $response->data = "Usted está realizando el registro con una empresa, sin embargo,
+					está indicando \"No\" en la pregunta ¿Tienes empresa constituida y registrada?. Por favor validar.";
                     return $response;
                 }
 			}
