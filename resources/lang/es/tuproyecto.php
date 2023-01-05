@@ -486,5 +486,7 @@ return [
 	//mentoria
 	'mentoria' => [
 		'texto' => 'Proceso De Mentoria'
-	]
+	],
+	//blog
+	'likes' => 'emprendedores',
 ];

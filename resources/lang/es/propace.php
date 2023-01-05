@@ -46,5 +46,7 @@ return [
 			'error_industry' => '',
 			'error_stage' => '¡La etapa es obligatoria!'
         ]
-    ]
+	],
+	//blog
+	'likes' => 'cuidadores',
 ];
