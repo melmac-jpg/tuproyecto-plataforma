@@ -273,42 +273,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-<<<<<<< HEAD
-<<<<<<< HEAD
-            "version": "3.255.8",
+            "version": "3.255.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "6cfc9c8b63105bafb537964dd94d1f4070be172c"
+                "reference": "e851af4d7d2d95b131db344430384ae7cc04758e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/6cfc9c8b63105bafb537964dd94d1f4070be172c",
-                "reference": "6cfc9c8b63105bafb537964dd94d1f4070be172c",
-=======
-            "version": "3.255.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "56fe0ef4f192536daa7c301b731559fb275aed84"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/56fe0ef4f192536daa7c301b731559fb275aed84",
-                "reference": "56fe0ef4f192536daa7c301b731559fb275aed84",
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-            "version": "3.255.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "56fe0ef4f192536daa7c301b731559fb275aed84"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/56fe0ef4f192536daa7c301b731559fb275aed84",
-                "reference": "56fe0ef4f192536daa7c301b731559fb275aed84",
->>>>>>> 30fd234f4 (Pull Origin)
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/e851af4d7d2d95b131db344430384ae7cc04758e",
+                "reference": "e851af4d7d2d95b131db344430384ae7cc04758e",
                 "shasum": ""
             },
             "require": {
@@ -387,27 +361,9 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.255.8"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.255.11"
             },
-            "time": "2023-01-03T19:21:55+00:00"
-=======
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.255.4"
-            },
-            "time": "2022-12-27T19:22:28+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.255.4"
-            },
-            "time": "2022-12-27T19:22:28+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.254.0"
-            },
-            "time": "2022-12-19T19:23:23+00:00"
->>>>>>> 8b081b32d (Pull Origin)
+            "time": "2023-01-06T19:22:07+00:00"
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -551,9 +507,6 @@
             "time": "2020-09-07T11:50:18+00:00"
         },
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
             "name": "doctrine/deprecations",
             "version": "v1.0.0",
             "source": {
@@ -597,12 +550,6 @@
             "time": "2022-05-02T15:47:09+00:00"
         },
         {
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 8b081b32d (Pull Origin)
             "name": "doctrine/inflector",
             "version": "1.4.4",
             "source": {
@@ -758,19 +705,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/lexer/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/doctrine/lexer/tree/2.1.0"
-=======
-                "source": "https://github.com/doctrine/lexer/tree/1.2.3"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/doctrine/lexer/tree/1.2.3"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/doctrine/lexer/tree/1.2.3"
->>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -786,17 +721,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
             "time": "2022-12-14T08:49:07+00:00"
-=======
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 8b081b32d (Pull Origin)
-            "time": "2022-02-28T11:07:21+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
         },
         {
             "name": "dompdf/dompdf",
@@ -927,19 +852,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/egulias/EmailValidator/tree/3.2.5"
-=======
-                "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/egulias/EmailValidator/tree/3.2.1"
->>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -947,17 +860,7 @@
                     "type": "github"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
             "time": "2023-01-02T17:26:14+00:00"
-=======
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 8b081b32d (Pull Origin)
-            "time": "2022-06-18T20:57:19+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
         },
         {
             "name": "erusev/parsedown",
@@ -1143,15 +1046,7 @@
         },
         {
             "name": "google/apiclient-services",
-<<<<<<< HEAD
-<<<<<<< HEAD
             "version": "v0.281.0",
-=======
-            "version": "v0.280.0",
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-            "version": "v0.280.0",
->>>>>>> 30fd234f4 (Pull Origin)
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-api-php-client-services.git",
@@ -1189,23 +1084,9 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.281.0"
-=======
-                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.280.0"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.280.0"
->>>>>>> 30fd234f4 (Pull Origin)
             },
             "time": "2022-12-24T01:38:12+00:00"
-=======
-                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.279.0"
-            },
-            "time": "2022-12-18T01:18:15+00:00"
->>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "google/auth",
@@ -2728,27 +2609,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                "source": "https://github.com/mongodb/mongo-php-library/tree/1.9.0"
-            },
-            "time": "2021-07-13T20:03:24+00:00"
-=======
                 "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
             },
             "time": "2022-09-08T03:32:09+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
-            },
-            "time": "2022-09-08T03:32:09+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
-            },
-            "time": "2022-09-08T03:32:09+00:00"
->>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "monolog/monolog",
@@ -4595,11 +4458,7 @@
             "description": "Converts CSS selectors to XPath expressions",
             "homepage": "https://symfony.com",
             "support": {
-<<<<<<< HEAD
                 "source": "https://github.com/symfony/css-selector/tree/v5.4.17"
-=======
-                "source": "https://github.com/symfony/css-selector/tree/v5.4.11"
->>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -4615,11 +4474,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
             "time": "2022-12-23T11:40:44+00:00"
-=======
-            "time": "2022-06-27T16:58:25+00:00"
->>>>>>> 8b081b32d (Pull Origin)
         },
         {
             "name": "symfony/debug",
@@ -6232,21 +6087,9 @@
             "homepage": "https://github.com/tijsverkoyen/CssToInlineStyles",
             "support": {
                 "issues": "https://github.com/tijsverkoyen/CssToInlineStyles/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.6"
             },
             "time": "2023-01-03T09:29:04+00:00"
-=======
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 8b081b32d (Pull Origin)
-                "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.5"
-            },
-            "time": "2022-09-12T13:28:28+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
         },
         {
             "name": "tymon/jwt-auth",
@@ -6529,19 +6372,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/instantiator/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/doctrine/instantiator/tree/1.5.0"
-=======
-                "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-                "source": "https://github.com/doctrine/instantiator/tree/1.4.1"
->>>>>>> 8b081b32d (Pull Origin)
             },
             "funding": [
                 {
@@ -6557,17 +6388,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
             "time": "2022-12-30T00:15:36+00:00"
-=======
-=======
->>>>>>> 30fd234f4 (Pull Origin)
-=======
->>>>>>> 8b081b32d (Pull Origin)
-            "time": "2022-03-03T08:28:38+00:00"
->>>>>>> 30fd234f4 (Pull Origin)
         },
         {
             "name": "filp/whoops",
@@ -8450,17 +8271,5 @@
         "php": ">=7.0.0"
     },
     "platform-dev": [],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "plugin-api-version": "2.1.0"
-=======
     "plugin-api-version": "2.3.0"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-    "plugin-api-version": "2.3.0"
->>>>>>> 30fd234f4 (Pull Origin)
-=======
-    "plugin-api-version": "2.3.0"
->>>>>>> 8b081b32d (Pull Origin)
 }
