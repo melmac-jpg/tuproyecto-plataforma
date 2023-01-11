@@ -1,29 +1,22 @@
-<div class="footer-info">
+<div
+	class="footer-info full-width"
+	style="position: fixed;bottom: 0px; z-index: 5">
 	<div class="md-wrapper">
 		<div class="row">
-			<div class="mobile-12 mobile-text-center tablet-7 columns">
-				<ul class="left info-footer-copy">
-					<li><span class="light-text bold-text text-md">&copy; 2014-2015 {{ App\RegistroSesion::getInstitutionName() }} - Todos los derechos reservados</span></li>
-				</ul>
-			</div>
-			<div class="mobile-12 mobile-text-center tablet-5 columns">
-				<ul class="right list-footer-social" @if(Auth::check()) style="padding-right:0px" @endif>
-					<li>
-						<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="circle-social youtube">
-							<i class="mdi mdi-youtube-play"></i>
-						</a>
-					</li>
-					<li>
-						<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="circle-social twitter">
-							<i class="mdi mdi-twitter"></i>
-						</a>
-					</li>
-					<li>
-						<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="circle-social facebook">
-							<i class="mdi mdi-facebook"></i>
-						</a>
-					</li>
-				</ul>
+			<div class="mobile-12 mobile-text-center columns">
+				<div
+					data-alert class="alert-box warning"
+					style="color: black;"
+					>
+					{{ $mensaje }}
+					<a
+						href="#"
+						class="close"
+						style="border: 1px solid white;"
+					>
+						&times;
+					</a>
+				  </div>
 			</div>
 		</div>
 	</div>

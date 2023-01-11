@@ -108,6 +108,12 @@
 
 	</div>
 
+	@if (Auth::check() && App\RegistroSesion::getMessageInstitution() !== null)
+		<footer>
+			@include('layout.core.footer', ['mensaje' => App\RegistroSesion::getMessageInstitution()])
+		</footer>
+	@endif
+
 	{{-- js libraries --}}
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
 	{{-- Libraries like: jQuery, foundation, underscore, backbone --}}

@@ -5,7 +5,9 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use App\Voucher, App\TipoPagoInstitucion;
+use App\Voucher,
+	App\TipoPagoInstitucion,
+	App\Models\core\MensajeInstitucion;
 
 use Session, Cookie, Config, Auth, Cache, Log, DB;
 
@@ -74,12 +76,21 @@ class RegistroSesion extends Model {
 		Session::put('_votacion_entidad', $institution->votacion_entidades);
 		Session::put('_fecha_cierre_votaciones', $institution->fecha_cierre_votaciones);
 
+		//mensaje institucion
+		$mensaje = MensajeInstitucion::select('texto', 'codigo_estado')
+										->where('codigo_institucion', $institution->codigo_institucion)
+										->first();
+
 		if (isset($institution->id_facebook_pixel)) {
 			Session::put('_id_facebook_pixel', $institution->id_facebook_pixel);
 		}
 
 		if (isset($institution->id_tag_manager)) {
 			Session::put('_id_tag_manager', $institution->id_tag_manager);
+		}
+		
+		if (isset($mensaje) && $mensaje->codigo_estado == Estado::getState('active')) {
+			Session::put('_message_institution', $mensaje->texto);
 		}
 
 		if ($type_payment instanceof TipoPagoInstitucion) {
@@ -209,6 +220,10 @@ class RegistroSesion extends Model {
 
 	public static function getIdTagManager() {
 		return session('_id_tag_manager');
+	}
+
+	public static function getMessageInstitution() {
+		return session('_message_institution');
 	}
 
 	public static function getWelcomeName() {
