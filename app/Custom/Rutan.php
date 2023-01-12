@@ -14,7 +14,9 @@ use App\Usuario,
     App\UsuarioEncuesta,
 	App\RegistroFaseUsuario,
 	App\Estado,
-	App\Fase;
+	App\Fase,
+	App\Entidad,
+	App\RespuestaEncuesta;
 
 class Rutan
 {
@@ -312,6 +314,46 @@ class Rutan
 		    case 'na_camara_comercio': return 363;
 			default: return 'Not phase identified';
 		endswitch;
+    }
+
+	/**
+	 * validar si usuario está participando en convocatoria
+	 *
+	 * @return bool
+	 */
+	public static function validateApplication()
+	{
+
+		//obtiene las entidades del usuario autenticado
+		$entyties = Entidad::getEntitysList();
+
+		if ($entyties->count() == 0) {
+			return false;
+		}
+		$count = 0;
+
+
+		//valida si existe registro en la ruta emprendedora, encuesta 249
+		foreach ($entyties as $id_user) {
+			$query = RespuestaEncuesta::query();
+			$query->where("codigo_encuesta", 249);
+			$query->where("codigo_usuario", $id_user);
+			$query->where("codigo_estado", Estado::getState('inactive'));
+			$query->get();
+
+			if (empty($query)) {
+				Log::info("No hay registros del usuario en la ruta emprendedora, ruta n");
+				$count ++;
+			}
+		}
+
+		if ($count == $query->count()){
+			Log::info("No te encuentras registrado en la ruta del emprendimiento. Cantidad de registros $count");
+			return true;
+		}
+
+		Log::info("Hay registros del usuario en la ruta emprendedora, ruta n");
+		return false;
     }
 
 }

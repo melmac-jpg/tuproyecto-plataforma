@@ -7,7 +7,8 @@ use App\Models;
 
 use App\Voucher,
 	App\TipoPagoInstitucion,
-	App\Models\core\MensajeInstitucion;
+	App\Models\core\MensajeInstitucion,
+	App\Custom\Rutan;
 
 use Session, Cookie, Config, Auth, Cache, Log, DB;
 
@@ -90,7 +91,18 @@ class RegistroSesion extends Model {
 		}
 		
 		if (isset($mensaje) && $mensaje->codigo_estado == Estado::getState('active')) {
-			Session::put('_message_institution', $mensaje->texto);
+			$mostrar = false;
+			if (Auth::check()) {
+				switch ($institution->codigo_institucion) {
+					case 61:
+						$mostrar = Rutan::validateApplication();
+						dd($mostrar, $mensaje->texto );
+						break;
+				}
+
+				if ($mostrar) Session::put('_message_institution', $mensaje->texto);
+
+			}
 		}
 
 		if ($type_payment instanceof TipoPagoInstitucion) {
