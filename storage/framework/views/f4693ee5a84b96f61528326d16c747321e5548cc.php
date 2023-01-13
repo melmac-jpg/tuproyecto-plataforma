@@ -8,8 +8,7 @@
 					data-alert class="alert-box warning"
 					style="color: black;"
 					>
-					<?php echo e($mensaje); ?>
-
+					<div style="margin-left: 20px;margin-right: 20px;"><?php echo e($mensaje); ?></div>
 					<a
 						href="#"
 						class="close"

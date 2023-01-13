@@ -16,7 +16,7 @@ use App\Usuario,
 	App\Estado,
 	App\Fase,
 	App\Entidad,
-	App\RespuestaEncuesta;
+	App\PreguntaEncuesta;
 
 class Rutan
 {
@@ -323,7 +323,6 @@ class Rutan
 	 */
 	public static function validateApplication()
 	{
-
 		//obtiene las entidades del usuario autenticado
 		$entyties = Entidad::getEntitysList();
 
@@ -332,27 +331,25 @@ class Rutan
 		}
 		$count = 0;
 
-
 		//valida si existe registro en la ruta emprendedora, encuesta 249
-		foreach ($entyties as $id_user) {
-			$query = RespuestaEncuesta::query();
-			$query->where("codigo_encuesta", 249);
-			$query->where("codigo_usuario", $id_user);
-			$query->where("codigo_estado", Estado::getState('inactive'));
-			$query->get();
+		foreach ($entyties as $entiti) {
 
-			if (empty($query)) {
-				Log::info("No hay registros del usuario en la ruta emprendedora, ruta n");
+			$query = PreguntaEncuesta::query();
+			$query->join('core.respuesta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta','=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+			$query->where("pregunta_encuesta.codigo_encuesta", 249);
+			$query->where("respuesta_encuesta.codigo_usuario", $entiti->key);
+			$query->where("pregunta_encuesta.codigo_estado", Estado::getState('active'));
+			$query = $query->get();
+
+			if ($query->count() == 0) {
 				$count ++;
 			}
 		}
 
-		if ($count == $query->count()){
-			Log::info("No te encuentras registrado en la ruta del emprendimiento. Cantidad de registros $count");
+		if ($count == $entyties->count()){
 			return true;
 		}
 
-		Log::info("Hay registros del usuario en la ruta emprendedora, ruta n");
 		return false;
     }
 

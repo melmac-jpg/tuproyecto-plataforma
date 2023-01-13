@@ -89,14 +89,13 @@ class RegistroSesion extends Model {
 		if (isset($institution->id_tag_manager)) {
 			Session::put('_id_tag_manager', $institution->id_tag_manager);
 		}
-		
+
 		if (isset($mensaje) && $mensaje->codigo_estado == Estado::getState('active')) {
 			$mostrar = false;
 			if (Auth::check()) {
 				switch ($institution->codigo_institucion) {
 					case 61:
 						$mostrar = Rutan::validateApplication();
-						dd($mostrar, $mensaje->texto );
 						break;
 				}
 

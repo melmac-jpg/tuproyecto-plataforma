@@ -8,7 +8,7 @@
 					data-alert class="alert-box warning"
 					style="color: black;"
 					>
-					{{ $mensaje }}
+					<div style="margin-left: 20px;margin-right: 20px;">{{ $mensaje }}</div>
 					<a
 						href="#"
 						class="close"
