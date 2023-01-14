@@ -272,6 +272,17 @@ class BlogController extends Controller {
 		if(!$typeCategory instanceof TipoContenido) {
             App::abort(404);
 		}
-		return View::make('public/blog/main');
+		$institution = RegistroSesion::getInstitution();
+		switch ($institution) {
+			case 75:
+				$user_type = ' cuidadores';
+				break;
+
+			default:
+				$user_type = ' emprendedores';
+				break;
+		}
+
+		return View::make('public/blog/main', compact('user_type'));
 	}
 }
