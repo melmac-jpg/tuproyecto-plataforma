@@ -376,6 +376,9 @@ class UsuarioController extends Controller {
 			case Institucion::getInstitution('siinova'):
 				$templateForm = 'formSiinova';
 				break;
+			case Institucion::getInstitution('rutan'):
+				$templateForm = 'formRutan';
+					break;
 			default:
 				$templateForm = 'formGeneral';
 				break;
