@@ -273,6 +273,7 @@
         },
         {
             "name": "aws/aws-sdk-php",
+<<<<<<< HEAD
             "version": "3.257.10",
             "source": {
                 "type": "git",
@@ -283,6 +284,18 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/c1168bc3f6a6f370ff400774fdf421c57db31707",
                 "reference": "c1168bc3f6a6f370ff400774fdf421c57db31707",
+=======
+            "version": "3.257.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/aws/aws-sdk-php.git",
+                "reference": "fa7db9aedcc171e617a529c2ea9af6747335f0ec"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/fa7db9aedcc171e617a529c2ea9af6747335f0ec",
+                "reference": "fa7db9aedcc171e617a529c2ea9af6747335f0ec",
+>>>>>>> 2bd2f1362 (Pull origin)
                 "shasum": ""
             },
             "require": {
@@ -361,9 +374,15 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.257.10"
             },
             "time": "2023-01-27T19:23:30+00:00"
+=======
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.257.3"
+            },
+            "time": "2023-01-18T19:19:59+00:00"
+>>>>>>> 2bd2f1362 (Pull origin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -2546,6 +2565,7 @@
         },
         {
             "name": "mongodb/mongodb",
+<<<<<<< HEAD
             "version": "1.15.0",
             "source": {
                 "type": "git",
@@ -2556,12 +2576,28 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/3a681a3b2f2c0ebac227a3b86bb9057d0e6eb8f8",
                 "reference": "3a681a3b2f2c0ebac227a3b86bb9057d0e6eb8f8",
+=======
+            "version": "1.13.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/mongodb/mongo-php-library.git",
+                "reference": "0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0",
+                "reference": "0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0",
+>>>>>>> 2bd2f1362 (Pull origin)
                 "shasum": ""
             },
             "require": {
                 "ext-hash": "*",
                 "ext-json": "*",
+<<<<<<< HEAD
                 "ext-mongodb": "^1.15.0",
+=======
+                "ext-mongodb": "^1.14.0",
+>>>>>>> 2bd2f1362 (Pull origin)
                 "jean85/pretty-package-versions": "^1.2 || ^2.0.1",
                 "php": "^7.2 || ^8.0",
                 "symfony/polyfill-php80": "^1.19"
@@ -2575,7 +2611,11 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
+<<<<<<< HEAD
                     "dev-master": "1.15.x-dev"
+=======
+                    "dev-master": "1.13.x-dev"
+>>>>>>> 2bd2f1362 (Pull origin)
                 }
             },
             "autoload": {
@@ -2610,9 +2650,15 @@
             ],
             "support": {
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
+<<<<<<< HEAD
                 "source": "https://github.com/mongodb/mongo-php-library/tree/1.15.0"
             },
             "time": "2022-11-23T04:45:35+00:00"
+=======
+                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
+            },
+            "time": "2022-09-08T03:32:09+00:00"
+>>>>>>> 2bd2f1362 (Pull origin)
         },
         {
             "name": "monolog/monolog",
