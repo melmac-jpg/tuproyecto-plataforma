@@ -378,6 +378,7 @@ class Mentoria extends Model {
 			'mentoria.descripcion_mentoria as descripcion',
 			'mentoria.fecha_mentoria as fecha',
 			'mentoria.hora_mentoria as hora',
+			'mentoria.fase',
 			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
@@ -577,6 +578,7 @@ class Mentoria extends Model {
 		$object->date = $mentoring->fecha;
 		$object->hour = $mentoring->hora;
 		$object->estado = $mentoring->codigo_estado;
+		$object->phase = $mentoring->fase;
 		//$object->duration_mentoring = $mentoring->duration_mentoring;
 
 		//duración de mentoria

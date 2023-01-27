@@ -383,6 +383,47 @@ class MentoriaSessionesController extends Controller
         }
     }
 
+    /**
+     * guarda la fase de la mentoria
+     * función solicitada por Rutan para el campo fase del proceso
+     * @param $request
+     * @return Response
+     */
+    public function phaseMentoring(Request $request) {
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@phaseMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@phaseMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                ->update([ 'fase' => $request->phase]);
+
+            DB::commit();
+            return Response::json([
+                    'success' => true,
+                    'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
+                    'message' => 'Fase agregada correctamente'
+                ]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@phaseMentoring', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
+        }
+    }
+
     public function finishedMentoring(Request $request) {
         list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
         list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->asesoria);

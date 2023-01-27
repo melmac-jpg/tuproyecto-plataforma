@@ -100,6 +100,7 @@ Route::group(['middleware' => 'auth'], function()
 			Route::post('descripcion', ['as' => 'descripcion', 'uses' => 'MentoriaSessionesController@descriptionMentoring']);
 			Route::post('finalizar', ['as' => 'finalizar', 'uses' => 'MentoriaSessionesController@finishedMentoring']);
 			Route::post('duration', ['as' => 'duration', 'uses' => 'MentoriaSessionesController@durationMentoring']);
+			Route::post('phase', ['as' => 'phase', 'uses' => 'MentoriaSessionesController@phaseMentoring']);
 		});
 		Route::resource('sessiones', 'MentoriaSessionesController', ['except' => ['edit']]);
 	});

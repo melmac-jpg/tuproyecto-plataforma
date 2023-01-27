@@ -43,6 +43,8 @@ app || (app = {});
             'click .add-mentoring-objetive-general-session': 'onAddGeneralObjetive',
             'click #button-accept-mentoring': 'onAcceptProccessMentoring',
             'click .add-mentoring-duration-session': 'onAddDuration',
+            'click .add-mentoring-phase-session': 'onAddPhase',
+
         },
         parameters: {
         	//
@@ -829,6 +831,82 @@ app || (app = {});
                 'text': text,
                 'type': type
             };
+            _.extend( _this.configAlert, config );
+
+            window.Misc.showAlertBox( _this.configAlert );
+        });
+    },
+
+    /**
+     * 
+     * @param {event} e 
+     */
+    onAddPhase: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldPhaseMentoring =  this.$('.body-session-content').find('#mentoring-phase');
+        var fieldPhaseMentoring = $fieldPhaseMentoring.val(),
+            fieldPhaseMentoring = fieldPhaseMentoring.trim();
+
+        var data = {
+            'phase': fieldPhaseMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+        var _this = this;
+
+        var route = 'mentoria.sesiones.phase';
+
+        this.onRequest(data, route, {description: fieldPhaseMentoring});
+
+    },
+
+    /**
+     * se encarga se hacer la solicitud al controlador
+     * @param {object} data datos para enviar en la solicitud
+     * @param {string} route ruta que atienda la solicitud
+     * @param {object} fielObject para actualizar datos del campo
+     * @return {void} void
+     */
+    onRequest: function (data, route, fielObject) {
+        $.post(document.url + Route.route(route), data, function(resp) {
+            window.Misc.setSpinner( this.$el );
+
+            _this.mentoringSessionModel.set(fielObject)
+
+            var text = resp.success ? resp.message : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject(resp.errors) ){
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                    listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( _this.configAlert, config );
+
+            window.Misc.showAlertBox( _this.configAlert );
+        })
+        .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
+
+            const text = 'Contacte con el administrador';
+            const type = 'alert';
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+
             _.extend( _this.configAlert, config );
 
             window.Misc.showAlertBox( _this.configAlert );
