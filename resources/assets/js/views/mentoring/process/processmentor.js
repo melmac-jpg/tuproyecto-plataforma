@@ -4,6 +4,7 @@
 * @link http://TuProyecto.com
 */
 
+
 //Global App Backbone
 app || (app = {});
 
@@ -44,6 +45,7 @@ app || (app = {});
             'click #button-accept-mentoring': 'onAcceptProccessMentoring',
             'click .add-mentoring-duration-session': 'onAddDuration',
             'click .add-mentoring-phase-session': 'onAddPhase',
+            'click .add-mentoring-recommends-session': 'onAddRecommends',
 
         },
         parameters: {
@@ -838,7 +840,7 @@ app || (app = {});
     },
 
     /**
-     * 
+     * guarda fase del proceso, campo de rutan
      * @param {event} e 
      */
     onAddPhase: function (e) {
@@ -848,7 +850,7 @@ app || (app = {});
         var $fieldPhaseMentoring =  this.$('.body-session-content').find('#mentoring-phase');
         var fieldPhaseMentoring = $fieldPhaseMentoring.val(),
             fieldPhaseMentoring = fieldPhaseMentoring.trim();
-
+            
         var data = {
             'phase': fieldPhaseMentoring,
             'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
@@ -857,7 +859,30 @@ app || (app = {});
 
         var route = 'mentoria.sesiones.phase';
 
-        this.onRequest(data, route, {description: fieldPhaseMentoring});
+        this.onRequest(data, route, {phase: fieldPhaseMentoring});
+
+    },
+
+    /**
+     * guarda pregunta : ¿Se recomienda para la siguiente etapa?, campo de rutan
+     * @param {event} e 
+     */
+    onAddRecommends: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldRecommendsMentoring =  this.$('.body-session-content').find('#mentoring-recommends');
+        var fieldRecommendsMentoring = $fieldRecommendsMentoring.val(),
+            fieldRecommendsMentoring = fieldRecommendsMentoring.trim();
+
+        var data = {
+            'recommends': fieldRecommendsMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        var route = 'mentoria.sesiones.recommends';
+
+        this.onRequest(data, route, {recommends: fieldRecommendsMentoring});
 
     },
 
@@ -868,14 +893,20 @@ app || (app = {});
      * @param {object} fielObject para actualizar datos del campo
      * @return {void} void
      */
-    onRequest: function (data, route, fielObject) {
-        $.post(document.url + Route.route(route), data, function(resp) {
-            window.Misc.setSpinner( this.$el );
+    onRequest: function (data, route, fielObject) {console.log(fielObject);
+        var _this = this;
+        window.Misc.setSpinner( $('.body-session-content') );
 
-            _this.mentoringSessionModel.set(fielObject)
+        $.post(document.url + Route.route(route), data, function(resp) {
+                _this.mentoringSessionModel.set(fielObject)
 
             var text = resp.success ? resp.message : resp.errors,
                 type = resp.success ? 'success' : 'alert';
+
+            window.Misc.removeSpinner({
+                'wrap': $('.body-session-content'),
+                'direct': false
+            });
 
             if( _.isObject(resp.errors) ){
 
@@ -898,7 +929,7 @@ app || (app = {});
             window.Misc.showAlertBox( _this.configAlert );
         })
         .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
-
+            console.log('error');
             const text = 'Contacte con el administrador';
             const type = 'alert';
 

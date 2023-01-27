@@ -191,4 +191,49 @@
             </button>
         </div>
     </div>
+
+    <div class="row">
+        <div class="large-10 columns">
+            <strong>¿Se recomienda para la siguiente etapa?</strong>
+            <div class="input-field">
+                <select
+                    id="mentoring-recommends"
+                    class="validate">
+                    <option value="" <%- recommends.length ? '' : 'selected' %>> Selecciona</option>
+                    <option
+                        value="Finalizó y se propone siguiente etapa"
+                        <%- (recommends.length && recommends === 'Finalizó y se propone siguiente etapa') ? 'selected' : '' %>>Finalizó y se propone siguiente etapa
+                    </option>
+                    <option
+                        value="Finalizó, pero no continua"
+                        <%- (recommends.length && recommends === 'Finalizó, pero no continua') ? 'selected' : '' %>>Finalizó, pero no continua
+                    </option>
+                    <option
+                        value="No finalizó"
+                        <%- (recommends.length && recommends === 'No finalizó') ? 'selected' : '' %>>No finalizó
+                    </option>
+                    <option
+                        value="Redireccionado"
+                        <%- (recommends.length && recommends === 'Redireccionado') ? 'selected' : '' %>>Redireccionado
+                    </option>
+                    <option
+                        value="Otro"
+                        <%- (recommends.length && recommends === 'Otro') ? 'selected' : '' %>>Otro
+                    </option>
+                    <option
+                        value="En acompañamiento"
+                        <%- (recommends.length && recommends === 'En acompañamiento') ? 'selected' : '' %>>En acompañamiento
+                    </option>
+            </select>
+            <label for="mentoring-recommends"></label>
+            </div>
+        </div>
+        <div class="large-2 columns">
+            <button
+                class="btn radius add-mentoring-recommends-session"
+                <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                <i class="mdi mdi-plus text-center" ></i>
+            </button>
+        </div>
+    </div>
 </div>
