@@ -46,6 +46,8 @@ app || (app = {});
             'click .add-mentoring-duration-session': 'onAddDuration',
             'click .add-mentoring-phase-session': 'onAddPhase',
             'click .add-mentoring-recommends-session': 'onAddRecommends',
+            'click .add-mentoring-tracing-session': 'onAddTracing',
+            'change #add-mentoring-assigvoucher-session': 'onAddAssigVoucher',
 
         },
         parameters: {
@@ -887,13 +889,55 @@ app || (app = {});
     },
 
     /**
+     * guarda pregunta : Seguimiento, campo de rutan
+     * @param {event} e 
+     */
+    onAddTracing: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldTracingMentoring =  this.$('.body-session-content').find('#mentoring-tracing');
+        var fieldTracingMentoring = $fieldTracingMentoring.val(),
+            fieldTracingMentoring = fieldTracingMentoring.trim();
+
+        var data = {
+            'tracing': fieldTracingMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        var route = 'mentoria.sesiones.tracing';
+
+        this.onRequest(data, route, {tracing: fieldTracingMentoring});
+
+    },
+
+    /**
+     * guarda pregunta : asignacion de voucher, campo de rutan
+     * @param {event} e 
+     */
+    onAddAssigVoucher: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var data = {
+            'assigvoucher': e.target.checked,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        var route = 'mentoria.sesiones.assigvoucher';
+
+        this.onRequest(data, route, {assigvoucher: e.target.checked});
+
+    },
+
+    /**
      * se encarga se hacer la solicitud al controlador
      * @param {object} data datos para enviar en la solicitud
      * @param {string} route ruta que atienda la solicitud
      * @param {object} fielObject para actualizar datos del campo
      * @return {void} void
      */
-    onRequest: function (data, route, fielObject) {console.log(fielObject);
+    onRequest: function (data, route, fielObject) {
         var _this = this;
         window.Misc.setSpinner( $('.body-session-content') );
 

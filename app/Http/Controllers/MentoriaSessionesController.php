@@ -455,12 +455,92 @@ class MentoriaSessionesController extends Controller
             return Response::json([
                     'success' => true,
                     'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
-                    'message' => 'Reomendación agregada correctamente'
+                    'message' => 'Recomendación agregada correctamente'
                 ]);
         } catch (\Exception $e) {
             DB::rollback();
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@recommendsMentoring', $e->getMessage()));
             return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
+        }
+    }
+
+    /**
+     * guarda pregunta : Seguimento, campo de rutan
+     * @param Request $request
+     * @return Response
+     */
+    public function tracingMentoring(Request $request) {
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@tracingMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@tracingMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                ->update([ 'seguimiento' => $request->tracing]);
+
+            DB::commit();
+            return Response::json([
+                    'success' => true,
+                    'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
+                    'message' => 'Seguimiento agregado correctamente'
+                ]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@tracingMentoring', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' => 'No se pudo agregar Seguimiento'));
+        }
+    }
+
+    /**
+     * guarda pregunta : asignacion de voucher, campo de rutan
+     * @param Request $request
+     * @return Response
+     */
+    public function assigvoucherMentoring(Request $request) {
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@assigvoucherMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@assigvoucherMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                ->update([ 'asignacion_voucher' => $request->assigvoucher]);
+
+            DB::commit();
+            return Response::json([
+                    'success' => true,
+                    'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
+                    'message' => 'Voucher asignado correctamente'
+                ]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@assigvoucherMentoring', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' => 'No se pudo agregar Voucher'));
         }
     }
 

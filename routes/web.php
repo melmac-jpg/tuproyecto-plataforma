@@ -102,6 +102,8 @@ Route::group(['middleware' => 'auth'], function()
 			Route::post('duration', ['as' => 'duration', 'uses' => 'MentoriaSessionesController@durationMentoring']);
 			Route::post('phase', ['as' => 'phase', 'uses' => 'MentoriaSessionesController@phaseMentoring']);
 			Route::post('recommends', ['as' => 'recommends', 'uses' => 'MentoriaSessionesController@recommendsMentoring']);
+			Route::post('tracing', ['as' => 'tracing', 'uses' => 'MentoriaSessionesController@tracingMentoring']);
+			Route::post('assigvoucher', ['as' => 'assigvoucher', 'uses' => 'MentoriaSessionesController@assigvoucherMentoring']);
 		});
 		Route::resource('sessiones', 'MentoriaSessionesController', ['except' => ['edit']]);
 	});

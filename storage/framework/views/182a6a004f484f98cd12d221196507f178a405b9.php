@@ -160,7 +160,9 @@
             <div class="input-field">
                 <select
                     id="mentoring-phase"
-                    class="validate">
+                    class="validate"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>
+                    >
                     <option value="" <%- phase.length ? '' : 'selected' %>> Selecciona</option>
                     <option value="promoción" <%- (phase.length && phase === 'promoción') ? 'selected' : '' %>>Promoción</option>
                     <option
@@ -179,7 +181,7 @@
                         value="prestación de servicio"
                         <%- (phase.length && phase === 'prestación de servicio') ? 'selected' : '' %>>Prestación de servicio
                     </option>
-            </select>
+                </select>
             <label for="mentoring-phase"></label>
             </div>
         </div>
@@ -198,7 +200,9 @@
             <div class="input-field">
                 <select
                     id="mentoring-recommends"
-                    class="validate">
+                    class="validate"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>
+                    >
                     <option value="" <%- recommends.length ? '' : 'selected' %>> Selecciona</option>
                     <option
                         value="Finalizó y se propone siguiente etapa"
@@ -224,7 +228,7 @@
                         value="En acompañamiento"
                         <%- (recommends.length && recommends === 'En acompañamiento') ? 'selected' : '' %>>En acompañamiento
                     </option>
-            </select>
+                </select>
             <label for="mentoring-recommends"></label>
             </div>
         </div>
@@ -234,6 +238,44 @@
                 <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
                 <i class="mdi mdi-plus text-center" ></i>
             </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="large-10 columns">
+            <strong>Seguimiento</strong>
+            <div class="input-field">
+                <textarea
+                    id="mentoring-tracing"
+                    class="materialize-textarea"
+                    maxlength="255"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>
+                    max="255"
+                    ><%- typeof tracing != 'undefined' ?  tracing : '' %></textarea>
+                <label for="mentorign-tracing"></label>
+            </div>
+        </div>
+        <div class="large-2 columns">
+            <button
+                class="btn radius add-mentoring-tracing-session"
+                <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                <i class="mdi mdi-plus text-center" ></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="large-10 columns">
+            <strong>Asignación de VOUCHER</strong>
+            <div class="input-field">
+                <input
+                    id="add-mentoring-assigvoucher-session"
+                    type="checkbox"
+                    <%- assigvoucher ? 'checked' : '' %>
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'disabled' : null %>
+                    />
+                <label for="add-mentoring-assigvoucher-session">¿Sugerir Voucher?</label>
+            </div>
         </div>
     </div>
 </div>
