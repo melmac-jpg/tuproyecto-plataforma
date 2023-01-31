@@ -85,7 +85,7 @@
                 placeholder="Seleccione"
                 required>
             </select>
-            <label for="codigo_tema_principal_evento">Tema Principal del Evento</label>
+            <label for="codigo_tema_principal_evento">Nombre del Beneficio Otorgado</label>
         </div>
     </div>
     <div class="row">

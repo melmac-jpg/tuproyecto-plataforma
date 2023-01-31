@@ -156,7 +156,7 @@
 
     <div class="row">
         <div class="large-10 columns">
-            <strong>Fases del Proceso</strong>
+            <strong>Fase del Proceso</strong>
             <div class="input-field">
                 <select
                     id="mentoring-phase"
