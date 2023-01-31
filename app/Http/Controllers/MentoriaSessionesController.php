@@ -411,6 +411,12 @@ class MentoriaSessionesController extends Controller
             Mentoria::where('codigo_mentoria', $codigo_mentoria)
                 ->update([ 'fase' => $request->phase]);
 
+            //si la fase no es "diagnostico", seteamos campo en DB a ''
+            if ($request->phase !== 'diagnóstico') {
+                Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                            ->update([ 'diagnostico' => '']);
+            }
+
             DB::commit();
             return Response::json([
                     'success' => true,
@@ -501,6 +507,46 @@ class MentoriaSessionesController extends Controller
             DB::rollback();
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@tracingMentoring', $e->getMessage()));
             return Response::json(array('success' => false, 'errors' => 'No se pudo agregar Seguimiento'));
+        }
+    }
+
+    /**
+     * guarda pregunta : Diagóstico, campo de rutan
+     * @param Request $request
+     * @return Response
+     */
+    public function diagnosisMentoring(Request $request) {
+        list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
+        
+        if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
+            $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@diagnosisMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        $mentorias = Mentoria::where('codigo_mentoria', $codigo_mentoria)->get();
+        if (!count($mentorias)) {
+            $errormsg = "No se encuentra la Mentoria" . $codigo_mentoria;
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@diagnosisMentoring', $errormsg));
+            return Response::json(array('success' => false, 'errors' => $errormsg));
+        }
+
+        try {
+            DB::beginTransaction();
+
+            Mentoria::where('codigo_mentoria', $codigo_mentoria)
+                ->update([ 'diagnostico' => $request->diagnosis]);
+
+            DB::commit();
+            return Response::json([
+                    'success' => true,
+                    'codigo_mentoria' => TuProyecto::encryptSrcParams([$codigo_mentoria]),
+                    'message' => 'Diagnóstico agregado correctamente'
+                ]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error(sprintf('%s:%s', 'MentoriaSessionesController@diagnosisMentoring', $e->getMessage()));
+            return Response::json(array('success' => false, 'errors' => 'No se pudo agregar Diagnóstico'));
         }
     }
 

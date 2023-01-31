@@ -48,6 +48,8 @@ app || (app = {});
             'click .add-mentoring-recommends-session': 'onAddRecommends',
             'click .add-mentoring-tracing-session': 'onAddTracing',
             'change #add-mentoring-assigvoucher-session': 'onAddAssigVoucher',
+            'click .add-mentoring-diagnosis-session': 'onAddDiagnosis',
+            'change #mentoring-phase' : 'onAddDiagnosisChange',
 
         },
         parameters: {
@@ -144,7 +146,6 @@ app || (app = {});
         this.$('#discusionMentoring').html(this.templateDiscusionMentoring(attributes));
 
         this.mentoringSessionList.fetch({reset:true, data: { advisory: attributes.codigo_asesoria }});
-        console.log('en processmentor: ',attributes)
 
 
         this.referenceView();
@@ -852,12 +853,11 @@ app || (app = {});
         var $fieldPhaseMentoring =  this.$('.body-session-content').find('#mentoring-phase');
         var fieldPhaseMentoring = $fieldPhaseMentoring.val(),
             fieldPhaseMentoring = fieldPhaseMentoring.trim();
-            
+
         var data = {
             'phase': fieldPhaseMentoring,
             'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
         }
-        var _this = this;
 
         var route = 'mentoria.sesiones.phase';
 
@@ -930,6 +930,45 @@ app || (app = {});
 
     },
 
+    onAddDiagnosisChange: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldPhaseMentoring =  this.$('.body-session-content').find('#mentoring-phase');
+        var fieldPhaseMentoring = $fieldPhaseMentoring.val(),
+            fieldPhaseMentoring = fieldPhaseMentoring.trim();
+
+        //si la fase es 'diagnostico' muestra campo Diagnostico
+        if (fieldPhaseMentoring === 'diagnóstico') {
+            $('#field-diagnosis').css("display", "block");
+        } else {
+            $('#field-diagnosis').css("display", "none");
+        }
+    },
+
+    /**
+     * guarda pregunta : Diagnóstico, campo de rutan
+     * @param {event} e
+     */
+    onAddDiagnosis: function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        var $fieldDiagnosisMentoring =  this.$('.body-session-content').find('#mentoring-diagnosis');
+        var fieldDiagnosisMentoring = $fieldDiagnosisMentoring.val(),
+            fieldDiagnosisMentoring = fieldDiagnosisMentoring.trim();
+
+        var data = {
+            'diagnosis': fieldDiagnosisMentoring,
+            'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
+        }
+
+        var route = 'mentoria.sesiones.diagnosis';
+
+        this.onRequest(data, route, {diagnosis: fieldDiagnosisMentoring});
+
+    },
+
     /**
      * se encarga se hacer la solicitud al controlador
      * @param {object} data datos para enviar en la solicitud
@@ -973,7 +1012,6 @@ app || (app = {});
             window.Misc.showAlertBox( _this.configAlert );
         })
         .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
-            console.log('error');
             const text = 'Contacte con el administrador';
             const type = 'alert';
 

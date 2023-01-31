@@ -585,6 +585,7 @@ class Mentoria extends Model {
 		$object->recommends = $mentoring->recomendacion ?: '';
 		$object->tracing = $mentoring->seguimiento ?: '';
 		$object->assigvoucher = $mentoring->asignacion_voucher ?: false;
+		$object->diagnosis = $mentoring->diagnostico ?: '';
 		//$object->duration_mentoring = $mentoring->duration_mentoring;
 
 		//duración de mentoria

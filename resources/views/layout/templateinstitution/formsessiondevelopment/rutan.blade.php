@@ -193,6 +193,44 @@
             </button>
         </div>
     </div>
+    <div class="row" id="field-diagnosis" style="display:  <%- (phase.length && phase === 'diagnóstico') ? 'block' : 'none' %>" >
+        <div class="large-10 columns">
+            <strong>Diagnóstico</strong>
+            <div class="input-field">
+                <select
+                    id="mentoring-diagnosis"
+                    class="validate"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'readonly' : null %>
+                    >
+                    <option value="" <%- diagnosis.length ? '' : 'selected' %>> Selecciona</option>
+                    <option
+                        value="Contexto del emprendimiento"
+                        <%- (diagnosis.length && diagnosis === 'Contexto del emprendimiento') ? 'selected' : '' %>>Contexto del emprendimiento
+                    </option>
+                    <option
+                        value="Brechas identifica"
+                        <%- (diagnosis.length && diagnosis === 'Brechas identifica') ? 'selected' : '' %>>Brechas identificadas
+                    </option>
+                    <option
+                        value="Brechas priorizadas"
+                        <%- (diagnosis.length && diagnosis === 'Brechas priorizadas') ? 'selected' : '' %>>Brechas priorizadas
+                    </option>
+                    <option
+                        value="Aspectos adicionales"
+                        <%- (diagnosis.length && diagnosis === 'Aspectos adicionales') ? 'selected' : '' %>>Aspectos adicionales
+                    </option>
+                </select>
+            <label for="mentoring-diagnosis"></label>
+            </div>
+        </div>
+        <div class="large-2 columns">
+            <button
+                class="btn radius add-mentoring-diagnosis-session"
+                <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                <i class="mdi mdi-plus text-center" ></i>
+            </button>
+        </div>
+    </div>
 
     <div class="row">
         <div class="large-10 columns">
