@@ -52,7 +52,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jmartes, 14 de febrero de 2023</h5>
+                            <h5>martes, 14 de febrero de 2023</h5>
                             <p class="talk-time">9:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
