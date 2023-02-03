@@ -558,6 +558,12 @@ class MentoriaSessionesController extends Controller
     public function assigvoucherMentoring(Request $request) {
         list($codigo_mentoria) = TuProyecto::decryptSrcParams($request->mentoria);
 
+        if ($request->assigvoucher) {
+            $data = json_encode($request->assigvoucher);
+        } else {
+            $data = '';
+        }
+
         if(!$codigo_mentoria || !is_numeric($codigo_mentoria)) {
             $errormsg = "El codigo de mentoria es inválido" . $codigo_mentoria;
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@assigvoucherMentoring', $errormsg));
@@ -575,7 +581,7 @@ class MentoriaSessionesController extends Controller
             DB::beginTransaction();
 
             Mentoria::where('codigo_mentoria', $codigo_mentoria)
-                ->update([ 'asignacion_voucher' => $request->assigvoucher]);
+                ->update([ 'asignacion_voucher' => $data]);
 
             DB::commit();
             return Response::json([

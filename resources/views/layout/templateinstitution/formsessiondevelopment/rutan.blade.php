@@ -302,18 +302,106 @@
         </div>
     </div>
 
+    <br>
+    <strong>Asignación de VOUCHER</strong><br><br>
     <div class="row">
-        <div class="large-10 columns">
-            <strong>Asignación de VOUCHER</strong>
-            <div class="input-field">
-                <input
-                    id="add-mentoring-assigvoucher-session"
-                    type="checkbox"
-                    <%- assigvoucher ? 'checked' : '' %>
-                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept']  ? 'disabled' : null %>
-                    />
-                <label for="add-mentoring-assigvoucher-session">¿Sugerir Voucher?</label>
+        <form method="post" id="add-mentoring-assigvoucher-session">
+            <div class="large-10 columns">
+                <?php //listado de opciones para sugerir voucher, solo disponible para rutan
+                    $text =  [
+                                '01-IN-001 Consultoría en Transformación digital.',
+                                '02-IN-001 Ajuste y validación del modelo de negocio.',
+                                '02-IN-002 Asesoría en Identidad de marca.',
+                                '03-IN-001 Estructura de costos, presupuesto y fijación de precios.',
+                                '03-IN-002 Formalización empresarial y laboral.',
+                                '04-IN-001 Mapeo de capacidades, competencias y brechas del equipo emprendedor.',
+                                '04-IN-002 Desarrollo de habilidades propias del perfil del emprendedor.',
+                                'IN - Landing (1 puesto).',
+                                'IN - Landing (2 puestos).',
+                                '01-AC-001 Análisis de entorno competitivo para detectar oportunidades de mejora o desarrollo de nuevos productos.',
+                                '01-AC-002 Sofisticación de productos y servicios.',
+                                '02-AC-001 Afinación del modelo de negocio y preparación del pitch comercial.',
+                                '02-AC-002 Diseño y ejecución de estructura y estrategias comerciales.',
+                                '02-AC-003 Desarrollo de estrategias de mercadeo y marketing.',
+                                '02-AC-004 Análisis y validación para acceso a mercados internacionales.',
+                                '03-AC-001 Alistamiento financiero y tributario (Estado de resultados integral, Flujo de caja).',
+                                '03-AC-002 Consultoría jurídica y legal para temas de operación (contratos, políticas de TD, confidencialidad, regulaciones específicas)..',
+                                '03-AC-003 Alistamiento para la estructuración de rondas de inversión.',
+                                '03-AC-004 Proyecciones financieras (Definición de mega y KPIs).',
+                                '04-AC-001 Desarrollo de habilidades gerenciales/liderazgo para afrontar el crecimiento exponencial.',
+                                '04-AC-002 Consultoría para la definición de gobierno corporativo.',
+                                '02-CN-001 Gestión comercial para acceso a nuevos mercados (softlanding e internacionalización).',
+                                '03-CN-001 Proyecciones financieras (Definición de mega y KPIs).',
+                                '04-CN-001 Direccionamiento estratégico y operativo de las empresas.',
+                                '04-CN-002 Consultoría en definición y desarrollo de modelos de acuerdos societarios y juntas directivas.',
+                                'Potencializador AP.',
+                                'POT - Landing (1 puesto).',
+                                'POT - Landing (2 puestos).',
+                                'Softlanding.',
+                                'UDEMY - 200 LicenciasCursos.',
+                                'ADDECO - 10% servicios de transformación, auditorias y estrategias.',
+                                'ADDECO - 20% servicios outsourcing.',
+                                'HUBSPOT - Precio especial en plataforma.',
+                                'HUBSPOT - Bono de USD 500 en google adds.',
+                                'ELEMPLEO - 3 publicaciones gratuitas.',
+                                'ELEMPLEO - 60 descargas de CV.',
+                                'ELEMPLEO - 16% en planes limintados e ilimitados.',
+                                'DEEL - 10% contrataciones de talento.',
+                                "WHALE y JAGUAR - 1 mes gratis de membresía.",
+                                'PEAKU - Paga 2 y lleva 4 en mensualidades.',
+                                'PEAKU - 50% en plan completo.',
+                                'PEAKU - 1 mes gratis en plan payroll remoto.',
+                                'PMI - curso de kickoff en conceptos básicos.',
+                                'PMI - curso de disciplined agile básico.',
+                                'ALEGRA - 35% por 1 año en planes completos y solo facturación.',
+                                'EXPERIS - 2% busqueda de talento TI.',
+                                'EXPERIS - acompañamiento en viabilidades salariales.',
+                                'EXPERIS - acompañamiento en conocimiento en mercadeo TI.',
+                                'ZEMSANIA - 5% subcontratación recursos humano de tecnología.',
+                                'ZEMSANIA - 10% hunting en recursos humano de tecnología.',
+                                'INFOTREE - 15% procesos permanent y placement.',
+                                'MATH - 20% calculos actuariales.',
+                                'PACIFICA - 15% contrataciones y garantía extendida hasta 6 meses.',
+                                'NILO - Nómina electronica 1 año gratis (10 empleados).',
+                                'NILO - 20% planes de nómina.',
+                                'NILO - 20% planes de facturación electrónica y tiendas virtuales.',
+                                'ORACLE - USD 2500 créditos para uso de la nube (referidos RutaN).',
+                                'ORACLE - 70% por 2 años en programa de Startups.',
+                                'ORACLE - sesiones de entrenamiento.',
+                                "MR.CLARK - 20% servicios básicos para PCs y portatiles.",
+                                'MR.CLARK - 20% servicios de infraestructura.',
+                                'SURA - asesoría y diagnóstico empresarial gratuito e ilimitado.',
+                                'Amazon Web Services.',
+                            ];
+                ?>
+                <fieldset
+                    style="border: none;"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                    <legend>¿Sugerir Voucher?</legend>
+                    @foreach ($text as $item)
+                        <div>
+                            <input
+                                id="checkbox{{ $loop->index }}"
+                                name="checkbox{{ $loop->index }}"
+                                type="checkbox"
+                                value="{{ $item }}"
+                                <%- assigvoucher.checkbox{{ $loop->index }} === '{{ $item }}' ? 'checked' : '' %>
+                                >
+                            <label style="font-size: 13px;" for="checkbox{{ $loop->index }}">
+                                {{ $item }}
+                            </label>
+                        </div>
+                    @endforeach
+                </fieldset>
             </div>
-        </div>
+            <div class="large-2 columns">
+                <button
+                    class="btn radius"
+                    type="submit"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                    <i class="mdi mdi-plus text-center" ></i>
+                </button>
+            </div>
+        </form>
     </div>
 </div>

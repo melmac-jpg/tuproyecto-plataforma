@@ -47,7 +47,7 @@ app || (app = {});
             'click .add-mentoring-phase-session': 'onAddPhase',
             'click .add-mentoring-recommends-session': 'onAddRecommends',
             'click .add-mentoring-tracing-session': 'onAddTracing',
-            'change #add-mentoring-assigvoucher-session': 'onAddAssigVoucher',
+            'submit #add-mentoring-assigvoucher-session': 'onAddAssigVoucher',
             'click .add-mentoring-diagnosis-session': 'onAddDiagnosis',
             'change #mentoring-phase' : 'onAddDiagnosisChange',
 
@@ -919,14 +919,16 @@ app || (app = {});
         e.preventDefault();
         e.stopImmediatePropagation();
 
+        var datacheckbox = window.Misc.formToJson( e.target );
+
         var data = {
-            'assigvoucher': e.target.checked,
+            'assigvoucher': datacheckbox,
             'mentoria': this.mentoringSessionModel.get('codigo_mentoria')
         }
 
         var route = 'mentoria.sesiones.assigvoucher';
 
-        this.onRequest(data, route, {assigvoucher: e.target.checked});
+        this.onRequest(data, route, {assigvoucher: datacheckbox});
 
     },
 
