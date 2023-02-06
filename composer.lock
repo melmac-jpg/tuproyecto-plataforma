@@ -248,10 +248,18 @@
                 "crt",
                 "sdk"
             ],
+<<<<<<< HEAD
+=======
+            "support": {
+                "issues": "https://github.com/awslabs/aws-crt-php/issues",
+                "source": "https://github.com/awslabs/aws-crt-php/tree/v1.0.4"
+            },
+>>>>>>> 2d3b9f46d (Pull Origin)
             "time": "2023-01-31T23:08:25+00:00"
         },
         {
             "name": "aws/aws-sdk-php",
+<<<<<<< HEAD
             "version": "3.258.5",
             "source": {
                 "type": "git",
@@ -262,6 +270,18 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/c29a1db83373f8a5c4735acfdd3470e1bc594fee",
                 "reference": "c29a1db83373f8a5c4735acfdd3470e1bc594fee",
+=======
+            "version": "3.258.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/aws/aws-sdk-php.git",
+                "reference": "57cbc06827148d0d4d3f5dbe4b948daa20f82d70"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/57cbc06827148d0d4d3f5dbe4b948daa20f82d70",
+                "reference": "57cbc06827148d0d4d3f5dbe4b948daa20f82d70",
+>>>>>>> 2d3b9f46d (Pull Origin)
                 "shasum": ""
             },
             "require": {
@@ -337,7 +357,16 @@
                 "s3",
                 "sdk"
             ],
+<<<<<<< HEAD
             "time": "2023-02-07T19:22:14+00:00"
+=======
+            "support": {
+                "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
+                "issues": "https://github.com/aws/aws-sdk-php/issues",
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.258.3"
+            },
+            "time": "2023-02-03T19:25:20+00:00"
+>>>>>>> 2d3b9f46d (Pull Origin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -1031,6 +1060,13 @@
             "keywords": [
                 "google"
             ],
+<<<<<<< HEAD
+=======
+            "support": {
+                "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.286.0"
+            },
+>>>>>>> 2d3b9f46d (Pull Origin)
             "time": "2023-02-05T01:20:11+00:00"
         },
         {
@@ -2308,24 +2344,24 @@
         },
         {
             "name": "mongodb/mongodb",
-            "version": "1.9.0",
+            "version": "1.13.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mongodb/mongo-php-library.git",
-                "reference": "4afe9254e87252879bfbb625858e78fbe072daa0"
+                "reference": "0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/4afe9254e87252879bfbb625858e78fbe072daa0",
-                "reference": "4afe9254e87252879bfbb625858e78fbe072daa0",
+                "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0",
+                "reference": "0b8555705d2f9c12ab2e5cebee6b594cdfe6b4e0",
                 "shasum": ""
             },
             "require": {
                 "ext-hash": "*",
                 "ext-json": "*",
-                "ext-mongodb": "^1.10.0",
+                "ext-mongodb": "^1.14.0",
                 "jean85/pretty-package-versions": "^1.2 || ^2.0.1",
-                "php": "^7.1 || ^8.0",
+                "php": "^7.2 || ^8.0",
                 "symfony/polyfill-php80": "^1.19"
             },
             "require-dev": {
@@ -2336,7 +2372,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.9.x-dev"
+                    "dev-master": "1.13.x-dev"
                 }
             },
             "autoload": {
@@ -2369,7 +2405,15 @@
                 "mongodb",
                 "persistence"
             ],
+<<<<<<< HEAD
             "time": "2021-07-13T20:03:24+00:00"
+=======
+            "support": {
+                "issues": "https://github.com/mongodb/mongo-php-library/issues",
+                "source": "https://github.com/mongodb/mongo-php-library/tree/1.13.1"
+            },
+            "time": "2022-09-08T03:32:09+00:00"
+>>>>>>> 2d3b9f46d (Pull Origin)
         },
         {
             "name": "monolog/monolog",
@@ -7259,5 +7303,10 @@
     "platform": {
         "php": ">=7.0.0"
     },
+<<<<<<< HEAD
     "platform-dev": []
+=======
+    "platform-dev": [],
+    "plugin-api-version": "2.3.0"
+>>>>>>> 2d3b9f46d (Pull Origin)
 }
