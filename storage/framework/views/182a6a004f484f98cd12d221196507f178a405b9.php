@@ -307,7 +307,7 @@
     <div class="row">
         <form method="post" id="add-mentoring-assigvoucher-session">
             <div class="large-10 columns">
-                <?php //listado de opciones para sugerir voucher
+                <?php //listado de opciones para sugerir voucher, solo disponible para rutan
                     $text =  [
                                 '01-IN-001 Consultoría en Transformación digital.',
                                 '02-IN-001 Ajuste y validación del modelo de negocio.',
@@ -374,29 +374,26 @@
                                 'Amazon Web Services.',
                             ];
                 ?>
-                
-                    
-                    <fieldset
-                        style="border: none;"
-                        <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
-                        <legend>¿Sugerir Voucher?</legend>
-                        <?php $__currentLoopData = $text; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <div>
-                                <input
-                                    id="checkbox<?php echo e($loop->index); ?>"
-                                    name="checkbox<?php echo e($loop->index); ?>"
-                                    type="checkbox"
-                                    value="<?php echo e($item); ?>"
-                                    <%- assigvoucher.checkbox<?php echo e($loop->index); ?> === '<?php echo e($item); ?>' ? 'checked' : '' %>
-                                    >
-                                <label style="font-size: 13px;" for="checkbox<?php echo e($loop->index); ?>">
-                                    <?php echo e($item); ?>
+                <fieldset
+                    style="border: none;"
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                    <legend>¿Sugerir Voucher?</legend>
+                    <?php $__currentLoopData = $text; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <div>
+                            <input
+                                id="checkbox<?php echo e($loop->index); ?>"
+                                name="checkbox<?php echo e($loop->index); ?>"
+                                type="checkbox"
+                                value="<?php echo e($item); ?>"
+                                <%- assigvoucher.checkbox<?php echo e($loop->index); ?> === '<?php echo e($item); ?>' ? 'checked' : '' %>
+                                >
+                            <label style="font-size: 13px;" for="checkbox<?php echo e($loop->index); ?>">
+                                <?php echo e($item); ?>
 
-                                </label>
-                            </div>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    </fieldset>
-                
+                            </label>
+                        </div>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </fieldset>
             </div>
             <div class="large-2 columns">
                 <button
