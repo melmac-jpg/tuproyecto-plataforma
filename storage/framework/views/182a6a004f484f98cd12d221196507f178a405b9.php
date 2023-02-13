@@ -306,7 +306,11 @@
     <strong>Asignación de VOUCHER</strong><br><br>
     <div class="row">
         <form method="post" id="add-mentoring-assigvoucher-session">
-            <div class="large-10 columns">
+            <div class="large-10 columns"
+                style="
+                height: 200px;
+                overflow-y: scroll;"    
+            >
                 <?php //listado de opciones para sugerir voucher, solo disponible para rutan
                     $text =  [
                                 '01-IN-001 Consultoría en Transformación digital.',
