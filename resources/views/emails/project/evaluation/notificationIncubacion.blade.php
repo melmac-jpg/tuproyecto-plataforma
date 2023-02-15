@@ -2,24 +2,27 @@
 
 @section('content')
         <div style="text-align:justify">
-                <p style="text-align: center">
-                    <b>Estamos felices porque ya haces parte de este gran sueño.</b>
+                <p>
+                    Gracias por tu interés en la <strong>Ruta del Emprendimiento<strong>, una convocatoria abierta, permanente y gratuita
+                    que está orientada a incrementar las posibilidades de éxito de los emprendimientos y empresas innovadoras
+                    en todos los territorios de la ciudad de Medellín.
                 </p>
                 <p>
-                    En la etapa de incubación recibirás un acompañamiento personalizado,
-                     a partir de un diagnóstico que permita la identificación de las principales
-                     brechas para el crecimiento de tu negocio, un plan de trabajo especializado y
-                     un sistema de redención de váucher. Adicionalmente, podrás acceder a capital
-                     semilla e incentivos de economías creativas y culturales (según términos y condiciones).
+                    Tu inscripción ha sido recibida con éxito y fuiste perfilado en la etapa de <strong>Incubación</strong>, sin embargo, debido a la fecha
+                    de postulación y teniendo en cuenta que la convocatoria contaba con cupos y recursos limitados, queremos contarte que
+                    serás atendido en dicha fase una vez se active nuevamente el programa.
                 </p>
                 <p>
-                    Recuerda que con tu testimonio ayudas a que más emprendedores y empresarios se unan
-                     también a esta gran convocatoria de los Centros del Valle del Software.
+                    Mientras tanto te invitamos a disfrutar de nuestra oferta permanente de charlas, talleres y actividades en las que podrás
+                    obtener herramientas para potenciar tu emprendimiento, toda disponible en los Centros del Valle del Software activos.
                 </p>
                 <p style="text-align: center">
-                    <b> Entre todos aportamos a la construcción de ciudad y de país.</b>
-                    <b> ¡Contamos contigo!</b>
+                    <a
+                        href="https://cvs.rutan.co"
+                        target="_blank"
+                    >
+                        AGENDA CVS
+                    </a>
                 </p>
         </div>
-	
 @stop
