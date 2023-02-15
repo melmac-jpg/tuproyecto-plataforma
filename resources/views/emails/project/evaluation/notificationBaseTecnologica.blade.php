@@ -2,21 +2,20 @@
 
 @section('content')
         <div style="text-align:justify">
-                <p style="text-align: center">
-                    <b>Te damos la bienvenida a la Ruta del Emprendimiento de Medellín, Valle del Software.</b>
-                </p>
                 <p>
                     Te informamos que tu inscripción a la Ruta del Emprendimiento ha sido exitosa.
                 </p>
                 <p>
-                    Debido a la fecha de postulación y buscando realizar un proceso adecuado donde puedas fortalecer
-                    y desarrollar tu iniciativa empresarial, tu acompañamiento comenzará el próximo año de manera priorizada.
-                    Iniciando el 2023 te estará contactando el gestor de la comuna en dónde vives para concretar una cita y empezar el proceso.
+                    Tu proceso de fortalecimiento para el desarrollo de tu iniciativa de negocio será atendido por gestores empresariales
+                    de la Alcaldía de Medellín, durante las próximas semanas te estará contactando el gestor de la comuna en dónde vives
+                    para concretar una cita y empezar el proceso.
                 </p>
                 <p>
-                    Mientras tanto, te invitamos a disfrutar de nuestra oferta permanente de charlas, talleres y actividades
-                    en las que podrás obtener herramientas para potenciar tu emprendimiento a través de la oferta disponible en
-                    los Centros del Valle del Software activos.
+                    Ante cualquier inquietud de tu proceso te invitamos a comunicarte directamente a emprendimiento.cvs@medellindigital.gov.co
+                </p>
+                <p>
+                    Mientras tanto, te invitamos a disfrutar de nuestra oferta permanente de charlas, talleres y actividades en las que podrás
+                    obtener herramientas para potenciar tu emprendimiento a través de la oferta disponible en los Centros del Valle del Software activos.
                 </p>
                 <p style="text-align: center">
                     <a
