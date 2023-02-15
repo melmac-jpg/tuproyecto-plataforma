@@ -3,7 +3,7 @@
 @section('content')
         <div style="text-align:justify">
                 <p>
-                    Gracias por tu interés en la <strong>Ruta del Emprendimiento<strong>, una convocatoria abierta, permanente y gratuita
+                    Gracias por tu interés en la <strong>Ruta del Emprendimiento</strong>, una convocatoria abierta, permanente y gratuita
                     que está orientada a incrementar las posibilidades de éxito de los emprendimientos y empresas innovadoras
                     en todos los territorios de la ciudad de Medellín.
                 </p>
