@@ -32,18 +32,7 @@ class BlogController extends Controller {
 			return Response::json(Contenido::getArticles());
 		}
 
-		$institution = RegistroSesion::getInstitution();
-		switch ($institution) {
-			case 75:
-				$user_type = ' cuidadores';
-				break;
-
-			default:
-				$user_type = ' emprendedores';
-				break;
-		}
-
-		return View::make('public/blog/main', compact('user_type'));
+		return View::make('public/blog/main');
     }
 
 	/**

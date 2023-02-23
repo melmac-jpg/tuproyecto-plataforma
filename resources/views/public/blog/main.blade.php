@@ -137,7 +137,7 @@
 							<li>
 								<ul class="post-social-shared extend inline-list-grid">
 									<li class="vtop">
-										<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> <?= transtp('likes') ?></a> les gusta esto.</span>
+										<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> {{ transtp('likes') }} </a> les gusta esto.</span>
 									</li>
 									<li class="vbottom text-right"><em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('L') %></em></li>
 								</ul>
@@ -169,7 +169,7 @@
 				</ul>
 				<ul class="post-social-shared extend clearfix">
 					<li class="left">
-						<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span><% $user_type %></a> les gusta esto.</span>
+						<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> {{ transtp('likes') }} </a> les gusta esto.</span>
 					</li>
 					<li class="right"><em class="light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('L') %></em></li>
 				</ul> 
