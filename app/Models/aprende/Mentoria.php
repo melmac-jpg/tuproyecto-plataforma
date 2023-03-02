@@ -382,6 +382,7 @@ class Mentoria extends Model {
 			'mentoria.recomendacion',
 			'mentoria.seguimiento',
 			'mentoria.asignacion_voucher',
+			'mentoria.diagnostico',
 			DB::raw('mentoria.codigo_estado as codigo_estado'),
 			// Mentor data
 			DB::raw('mentor.codigo_usuario as mentor'),
