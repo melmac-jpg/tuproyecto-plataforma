@@ -26,7 +26,7 @@ class EvaluacionAsesoria extends Model
         $rules = array(
             'codigo_asesoria' => 'required',
             'comentario_evaluacion_asesoria' => 'required|string',
-            'tipo_comentario_evaluacion' => 'integer|min:1|max:3'
+            'tipo_comentario_evaluacion' => 'integer|min:1|max:10'
         );
 
       	$validator = Validator::make($data, $rules);
