@@ -70,8 +70,19 @@ return [
 	'perfil' => [
 		'city' => 'Ciudad de nacimiento'
 	],
-	//mentoria
+
+	// Mentorias
+
 	'mentoria' => [
-		'texto' => 'Proceso De Acompañamiento'
-	]
+		'texto' => 'Proceso De Acompañamiento',
+	],
+
+	'mentoring' => [
+		'evaluation' => [
+			'comentaryEntrepreneur' => 'Queremos conocer todas sus opiniones para continuar mejorando ¡Te leemos!',
+			'comentaryMentor' => 'Comentario',
+		]
+	],
+
+
 ];

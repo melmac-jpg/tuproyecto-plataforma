@@ -233,7 +233,9 @@ return [
 		'evaluation' => [
 			'noteEntrepreneur' => 'Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento continuo, le agradecemos realizar la evaluación del mentor.',
 			'noteMentor' => 'Escribe tus recomendaciones finales.',
-			'suggestionEntrepreneur' => 'Descripción.'
+			'suggestionEntrepreneur' => 'Descripción.',
+			'comentaryEntrepreneur' => 'Comentario',
+			'comentaryMentor' => 'Comentario',
 		]
 	],
 
