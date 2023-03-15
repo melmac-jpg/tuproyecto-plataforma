@@ -88,7 +88,7 @@ class Rutan
 						$info['template'] = 'Ideacion';
 						$name_imail = 'Ideación';
 						self::updateToPhase($user_project, 'ideacion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						break;
 					case 609: //preincubacion
 						Log::info("preincubacion");
@@ -99,7 +99,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.preincubacion.subject');
 						$info['template'] = 'Preincubacion';
 						self::updateToPhase($user_project, 'preincubacion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Preincubación';
 						break;
 					case 611: //incubacion
@@ -110,7 +110,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.incubacion.subject');
 						$info['template'] = 'Incubacion';
 						self::updateToPhase($user_project, 'incubacion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Incubación';
 						break;
 					case 612: //aceleracion
@@ -121,7 +121,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.aceleracion.subject');
 						$info['template'] = 'Aceleracion';
 						self::updateToPhase($user_project, 'aceleracion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Aceleración';
 						break;
 					case 613: //consolidacion
@@ -132,7 +132,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.consolidacion.subject');
 						$info['template'] = 'Consolidacion';
 						self::updateToPhase($user_project, 'consolidacion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Consolidación';
 						break;
 					case 619: //no aplica por edad
@@ -143,7 +143,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.edad.subject');
 						$info['template'] = 'Edad';
 						self::updateToPhase($user_project, 'na_edad_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'No aplica por edad';
 						break;
 					case 620: //no aplica ciudad residencia
@@ -154,7 +154,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.ciudad.subject');
 						$info['template'] = 'Ciudad';
 						self::updateToPhase($user_project, 'na_ciudad_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'No aplica por ciudad de residencia';
 						break;
 					case 621: //sin base tecnológica
@@ -165,7 +165,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.sin_base_tecnologica.subject');
 						$info['template'] = 'BaseTecnologica';
 						self::updateToPhase($user_project, 'sin_base_tecnologica_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Sin base tecnológica';
 						break;
 					case 623: //no edad no ciudad => No aplica por camara de comercion en Medellin
@@ -176,7 +176,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.SinCamaraComercio.subject');
 						$info['template'] = 'SinCamaraComercio';
 						self::updateToPhase($user_project, 'na_camara_comercio', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Sin cámara de comercio en Medellín';
 					break;
 					case 614: //laboratorio innovación
@@ -187,7 +187,7 @@ class Rutan
 						$info['subject'] = Lang::get('rutan.evaluation.notification.lab_innovacion.subject');
 						$info['template'] = 'LabInnovacion';
 						self::updateToPhase($user_project, 'laboratorio_innovacion_ruta_emprendimiento', $codigo_registro_convocatoria);
-						self::sendNotification($info);
+						//self::sendNotification($info);
 						$name_imail = 'Laboratorio Innovacion';
 					return;
 					break;
@@ -204,7 +204,7 @@ class Rutan
 			throw new \Exception("Error recuperando reporte registros convocatoria ".\Auth::user()->codigo_usuario);
 		}
 
-		activity()
+/* 		activity()
 			->performedOn($user)
 			->withProperties([
 				'attributes' => [
@@ -212,12 +212,12 @@ class Rutan
 					'project' => $user_project->nombre_usuario
 
 				] ])
-			->log('activitylog.assign.notification');
+			->log('activitylog.assign.notification'); */
 		//return;
 	}
 
 
-	public static function sendNotification($info)
+	/*public static function sendNotification($info)
 	{
 		// User Mail Notification
 		$data = [];
@@ -228,7 +228,7 @@ class Rutan
 		SendEmail::notification($data);
 
 		return;
-	}
+	}*/
 
 	private static function getUser(int $codigo_usuario)
 	{
