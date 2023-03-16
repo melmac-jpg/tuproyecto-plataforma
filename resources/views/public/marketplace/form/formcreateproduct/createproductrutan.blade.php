@@ -28,13 +28,7 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-                    @if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) )  
-                        <option value="{{App\ClaseProducto::getClassProduct('service')}}">Servicio</option>
-                    @else
-                        @foreach( App\ClaseProducto::getClassProductList() as $key => $value )
-                            <option value="{{ $key }}">{{ $value }}</option>
-                        @endforeach
-                    @endif
+					<option value="{{App\ClaseProducto::getClassProduct('product')}}">Producto</option>
 				</select>
 				<label>Clasificación:</label>
 			</div>

@@ -10,9 +10,9 @@
                     <?php else: ?>
                         <option value="<?php echo e(App\Usuario::typeUser('person')); ?>">Usuario</option>
                         <option value="<?php echo e(App\Usuario::typeUser('entity')); ?>"><?php echo e(transtp('marketplace.create.typeownerentity')); ?> </option>
-                    <?php endif; ?>    
+                    <?php endif; ?>
 				</select>
-				<label>Propietario: rutan</label>
+				<label>Propietario:</label>
 			</div>
 			<div class="tablet-3 columns input-field">
 				<select id="seg_codigo_usuario" name="seg_codigo_usuario" class="choice-entities-product" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
@@ -29,13 +29,7 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-                    <?php if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) ): ?>  
-                        <option value="<?php echo e(App\ClaseProducto::getClassProduct('service')); ?>">Servicio</option>
-                    <?php else: ?>
-                        <?php $__currentLoopData = App\ClaseProducto::getClassProductList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    <?php endif; ?>
+					<option value="<?php echo e(App\ClaseProducto::getClassProduct('product')); ?>">Producto</option>
 				</select>
 				<label>Clasificación:</label>
 			</div>
