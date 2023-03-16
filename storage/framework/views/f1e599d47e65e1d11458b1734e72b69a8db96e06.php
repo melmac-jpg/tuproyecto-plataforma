@@ -1457,7 +1457,14 @@
 			<div id="new-product-content" class="panel-info with-title radius">
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
-					<?php echo $__env->make('public.marketplace.form.createproduct', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					
+					<?php switch(App\RegistroSesion::getInstitutionSlug()):
+						case ('rutan'): ?>
+							<?php echo $__env->make('public.marketplace.form.formcreateproduct.createproductrutan', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+							<?php break; ?>
+						<?php default: ?>
+							<?php echo $__env->make('public.marketplace.form.formcreateproduct.createproduct', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					<?php endswitch; ?>
 				</div>
 			</div>
 		</script>

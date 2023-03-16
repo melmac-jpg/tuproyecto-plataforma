@@ -1455,7 +1455,13 @@
 			<div id="new-product-content" class="panel-info with-title radius">
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
-					@include('public.marketplace.form.createproduct')
+					@switch(App\RegistroSesion::getInstitutionSlug())
+						@case('rutan')
+							@include('public.marketplace.form.formcreateproduct.createproductrutan')
+							@break
+						@default
+							@include('public.marketplace.form.formcreateproduct.createproduct')
+					@endswitch
 				</div>
 			</div>
 		</script>
