@@ -274,6 +274,7 @@
         {
             "name": "aws/aws-sdk-php",
 <<<<<<< HEAD
+<<<<<<< HEAD
             "version": "3.261.15",
 =======
 <<<<<<< HEAD
@@ -305,6 +306,18 @@
                 "reference": "9c38c82b7d3fb2b15957e71cae3957450e131ed8",
 >>>>>>> 5d900abd5 (pull origin)
 >>>>>>> 666b19e33 (pull origin)
+=======
+            "version": "3.261.12",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/aws/aws-sdk-php.git",
+                "reference": "9816402afa9ad9fe8ff7ff8131ea1dca2c6b7700"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/9816402afa9ad9fe8ff7ff8131ea1dca2c6b7700",
+                "reference": "9816402afa9ad9fe8ff7ff8131ea1dca2c6b7700",
+>>>>>>> 37c1f6299 (pull origin)
                 "shasum": ""
             },
             "require": {
@@ -384,6 +397,7 @@
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.261.15"
             },
             "time": "2023-03-20T18:19:46+00:00"
@@ -398,6 +412,11 @@
             "time": "2023-03-09T19:23:27+00:00"
 >>>>>>> 5d900abd5 (pull origin)
 >>>>>>> 666b19e33 (pull origin)
+=======
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.261.12"
+            },
+            "time": "2023-03-15T18:20:10+00:00"
+>>>>>>> 37c1f6299 (pull origin)
         },
         {
             "name": "aws/aws-sdk-php-laravel",
