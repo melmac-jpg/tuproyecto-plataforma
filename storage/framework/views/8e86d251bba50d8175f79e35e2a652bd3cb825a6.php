@@ -58,7 +58,16 @@
 				<label>Modalidad:</label>
 			</div>
 			<div class="tablet-2 columns input-field"> 
-				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop" required>
+				<input
+					class="currency-mask-cop"
+					disabled
+					id="precio_producto"
+					name="precio_producto"
+					placeholder="Precio del producto"
+					required
+					type="text"
+					value="1"
+					>
 				<label for="precio_producto">Precio:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
