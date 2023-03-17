@@ -43,7 +43,17 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<select name="codigo_categoria_prod_insti" id="codigo_categoria_prod_insti" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"  data-param="category" data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"   data-placeholder="Seleccione Categoría" placeholder="Seleccione Categoría }}" required>
+				<select
+					name="codigo_categoria_prod_insti"
+					id="codigo_categoria_prod_insti"
+					class="browser-default choice-select-autocomplete change-choice"
+					data-ajax--url="<%= window.Misc.urlFull( Route.route('marketplace.categoriaproducto.index') ) %>"
+					data-param="category"
+					data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"
+					data-placeholder="Seleccione Categoría"
+					placeholder="Seleccione Categoría"
+					required
+					>
 				</select>
 				<label for="categoria_producto">Categoría:</label>
 			</div>
