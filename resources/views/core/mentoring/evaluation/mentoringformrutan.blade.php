@@ -64,35 +64,25 @@
 				</div>
 
 				<div class="row col-equal-height align-bottom">
-					<div class="small-12 columns">
+					<div class="small-6 columns">
+						<h5 class="thin-header sky-blue-text">{{ transtp('mentoring.evaluation.totalScoreEntrepreneur') }}</h5>
+					</div>
 
+					<div class="small-6 columns">
 						<% if(emprendedor) { %>
 							<h5 class="thin-header sky-blue-text">{{ transtp('mentoring.evaluation.comentaryEntrepreneur') }}</h5>
 						<% } else { %>
 							<h5 class="thin-header sky-blue-text">{{ transtp('mentoring.evaluation.comentaryMentor') }}</h5>
 						<% } %>
-
 					</div>
 				</div>
 				<br>
 				<div class="row col-equal-height align-bottom">
-					<div class="small-8 columns">
-						<div class="row">
-							<div class="small-12 columns input-field">
-								<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
-								<% if(typeof mentor !=='undefined' && mentor ) {  %>
-										<label for="comentario_evaluacion_asesoria">{{ transtp('mentoring.evaluation.noteMentor') }}</label>
-								<% } else {%>
-										<label for="comentario_evaluacion_asesoria">{{ transtp('mentoring.evaluation.suggestionEntrepreneur') }}</label>
-								<%}%>
-							</div>
-						</div>
-					</div>
-					<div class="small-4 columns input-field">
+					<div class="small-6 columns input-field">
 
 						<% if(emprendedor) { %>
 							<select name="tipo_comentario_evaluacion" id="tipo_comentario_evaluacion" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_asesoria">
-								<option value="" disabled selected>Califiación total</option>
+								<option value="" disabled selected>Calificación total</option>
 								<option value="6">1</option>
 								<option value="7">2</option>
 								<option value="8">3</option>
@@ -107,11 +97,19 @@
 								@endforeach
 							</select>
 						<%}%>
+					</div>
 
-
-
-					
-
+					<div class="small-6 columns">
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="300"></textarea>
+								<% if(typeof mentor !=='undefined' && mentor ) {  %>
+										<label for="comentario_evaluacion_asesoria">{{ transtp('mentoring.evaluation.noteMentor') }}</label>
+								<% } else {%>
+										<label for="comentario_evaluacion_asesoria">{{ transtp('mentoring.evaluation.suggestionEntrepreneur') }}</label>
+								<%}%>
+							</div>
+						</div>
 					</div>
 				</div>
 

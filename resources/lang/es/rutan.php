@@ -79,8 +79,9 @@ return [
 
 	'mentoring' => [
 		'evaluation' => [
-			'comentaryEntrepreneur' => 'Queremos conocer todas sus opiniones para continuar mejorando ¡Te leemos!',
+			'comentaryEntrepreneur' => '7. Queremos conocer todas sus opiniones para continuar mejorando ¡Te leemos!',
 			'comentaryMentor' => 'Comentario',
+			'totalScoreEntrepreneur' => '6. Si tuviera que dar una calificación total al acompañamiento, ¿qué calificación asignaría?'
 		]
 	],
 
