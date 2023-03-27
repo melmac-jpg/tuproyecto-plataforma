@@ -20,7 +20,9 @@
 				<div class="row">
 					<div class="small-12 columns paragraph-hpadding-both">
 						<h5 class="thin-header sky-blue-text">Apreciado Emprendedor:</h5><br>
-						<p><?php echo e(transtp('mentoring.evaluation.noteEntrepreneur')); ?></p>
+						<h6>Buscando la excelencia en la calidad de nuestros servicios y trabajando para un mejoramiento continuo, le agradecemos realizar la evaluación del mentor.</h6>
+						<br>
+						<h6>Nota: Las preguntas de la 1 a la 6 tendrán una calificación que va de 1 siendo esta la menor calificación hasta 5 siendo esta la mayor calificación.</h6>
 					</div>
 				</div>
 				<% } %>
