@@ -662,6 +662,9 @@ class MentoriaSessionesController extends Controller
                 $data['_duration_mentoring'] = $duracionMentoria;
                 $data['_dateAndHour'] = "$evento->fecha_evento $evento->hora_inicio_evento";
                 SendEmail::notification($data);
+
+                $this->afterAcceptMentoring($codigo_mentoria);
+
             } else {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
                     ->update([ 'codigo_estado' => Estado::getState('pending_accept_session')]);
@@ -764,5 +767,20 @@ class MentoriaSessionesController extends Controller
             Log::error(sprintf('%s:%s', 'MentoriaSessionesController@durationMentoring', $e->getMessage()));
             return Response::json(array('success' => false, 'errors' =>  $e->getMessage()));
         }
+    }
+
+    /**
+     * lógica después de aceptar la mentoria
+     * por parte de emprendedor
+     */
+    private function afterAcceptMentoring(int $codigo_mentoria): void
+    {
+        switch (RegistroSesion::getInstitution()) {
+            case 61:
+                \App\Custom\Rutan::sendEmailAfterAcceptMentoring($codigo_mentoria);
+                break;
+        }
+
+        return;
     }
 }

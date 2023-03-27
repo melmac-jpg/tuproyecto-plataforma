@@ -390,7 +390,8 @@
                                 type="checkbox"
                                 value="<?php echo e($item); ?>"
                                 <%- assigvoucher.checkbox<?php echo e($loop->index); ?> === '<?php echo e($item); ?>' ? 'checked' : '' %>
-                                >
+                                <%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'%>
+                            >
                             <label style="font-size: 13px;" for="checkbox<?php echo e($loop->index); ?>">
                                 <?php echo e($item); ?>
 
@@ -403,7 +404,10 @@
                 <button
                     class="btn radius"
                     type="submit"
-                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>
+                    <%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'
+                    %>
+                >
                     <i class="mdi mdi-plus text-center" ></i>
                 </button>
             </div>

@@ -16,7 +16,10 @@ use App\Usuario,
 	App\Estado,
 	App\Fase,
 	App\Entidad,
-	App\PreguntaEncuesta;
+	App\PreguntaEncuesta,
+	App\Mentoria,
+	App\Asesoria,
+	App\RegistroSesion;
 
 class Rutan
 {
@@ -353,4 +356,32 @@ class Rutan
 		return false;
     }
 
+	/**
+     * envia correo al gestor marketplace
+     * en caso de que haya asignado voucher.
+     */
+	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria): void
+	{
+		$sesion_de_mentoria = Mentoria::find($codigo_mentoria);
+        $advice = Asesoria::getMentoring($sesion_de_mentoria->codigo_asesoria);
+		if ($sesion_de_mentoria instanceof Mentoria) {
+			if (!empty($sesion_de_mentoria->asignacion_voucher)) {
+				// Send notification
+				$data = [];
+				$data['_template']	= 'emails.mentoring.emailtogestor';
+				$data['_inst']		= RegistroSesion::getInstitution();
+				$data['_subject']	= transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
+				$data['_to']		= 'juan.tabares@rutanmedellin.org';
+				$data['to_copy']	= 'administracion@tuproyecto.com';
+				$data['_to_name'] 	= 'Gestor';
+				$data['_categorias_sugeridas'] 	= $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
+				$data['_fecha_aceptacion'] 		= $sesion_de_mentoria->fecha_finalizo_mentoria;
+				$data['_codigo_asesoria'] 		= $sesion_de_mentoria->codigo_asesoria;
+				$data['_codigo_mentoria']		= $sesion_de_mentoria->codigo_mentoria;
+				SendEmail::notification($data);
+			}
+		}
+
+		return;
+	}
 }

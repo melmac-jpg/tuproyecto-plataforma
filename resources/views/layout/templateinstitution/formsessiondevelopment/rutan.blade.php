@@ -390,7 +390,8 @@
                                 type="checkbox"
                                 value="{{ $item }}"
                                 <%- assigvoucher.checkbox{{ $loop->index }} === '{{ $item }}' ? 'checked' : '' %>
-                                >
+                                <%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'%>
+                            >
                             <label style="font-size: 13px;" for="checkbox{{ $loop->index }}">
                                 {{ $item }}
                             </label>
@@ -402,7 +403,10 @@
                 <button
                     class="btn radius"
                     type="submit"
-                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>>
+                    <%- finished || estado === window._tp.getState['closed'] || estado === window._tp.getState['pending_accept'] ? 'disabled' : null %>
+                    <%- (typeof mentor !== 'undefined' && mentor && !owner ) ?  null : 'disabled'
+                    %>
+                >
                     <i class="mdi mdi-plus text-center" ></i>
                 </button>
             </div>
