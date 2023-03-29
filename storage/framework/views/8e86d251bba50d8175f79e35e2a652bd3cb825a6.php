@@ -28,8 +28,7 @@
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
-					<option value="" disabled selected>Seleccione clasificación</option>
-					<option value="<?php echo e(App\ClaseProducto::getClassProduct('product')); ?>">Producto</option>
+					<option value="<?php echo e(App\ClaseProducto::getClassProduct('product')); ?>" selected>Producto</option>
 				</select>
 				<label>Clasificación:</label>
 			</div>
@@ -43,7 +42,7 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-4 columns input-field">
+			<div class="tablet-10 columns input-field">
 				<select
 					name="codigo_categoria_prod_insti"
 					id="codigo_categoria_prod_insti"
@@ -52,25 +51,17 @@
 					data-param="category"
 					data-initial-value="<%- typeof(categoria) !== 'undefined' ? categoria : '' %>"
 					data-placeholder="Seleccione Categoría"
-					placeholder="Seleccione Categoría }}"
+					placeholder="Seleccione Categoría"
 					required
 					>
 				</select>
 				<label for="categoria_producto">Categoría:</label>
 			</div>
-			<div class="tablet-4 columns input-field">
-				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="choice-modality-product" data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
-					<option value="" disabled selected>Elige una modalidad</option>
-					<option value="1"><?php echo e(transtp('marketplace.create.modality.virtual')); ?></option>
-					<option value="2"><?php echo e(transtp('marketplace.create.modality.semipresencial')); ?></option>
-					<option value="3"><?php echo e(transtp('marketplace.create.modality.presencial')); ?></option>
-				</select>
-				<label>Modalidad:</label>
-			</div>
+			
 			<div class="tablet-2 columns input-field">
 				<input
 					class="currency-mask-cop"
-					disabled
+					readonly
 					id="precio_producto"
 					name="precio_producto"
 					placeholder="Precio del producto"
@@ -80,10 +71,7 @@
 					>
 				<label for="precio_producto">Precio:</label>
 			</div>
-			<div class="tablet-2 columns input-field">
-				<input type="text" name="cantidad_producto" id="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
-				<label for="cantidad_producto">Unidades:</label>
-			</div>
+			
 		</div>
 		<br>
 		<div class="row">
