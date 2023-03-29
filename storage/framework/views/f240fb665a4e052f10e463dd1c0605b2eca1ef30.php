@@ -156,7 +156,7 @@
                                 <option value="<?php echo e($level->codigo_nivel_educacion); ?>" <%- codigo_nivel_educacion == '<?php echo e($level->codigo_nivel_educacion); ?>' ? 'selected': ''%>><?php echo e($level->nombre_nivel_educacion); ?></option>
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                         </select>
-                        <label for="codigo_nivel_educacion">Nivel educación bb</label>
+                        <label for="codigo_nivel_educacion">Nivel educación</label>
                     </div>
                 </div>
 

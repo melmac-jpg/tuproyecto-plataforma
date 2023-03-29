@@ -9,13 +9,9 @@
 	</ul>
 	<p>Categorías sugeridas:</p>
 	<ul>
-		<?php if($_categorias_sugeridas): ?>
-			<?php $__currentLoopData = $_categorias_sugeridas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $categoria): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-				<li><?php echo e($categoria); ?></li>
-			<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-		<?php else: ?>
-			<li>No se sugirieron categorías</li>
-		<?php endif; ?>
+		<?php $__currentLoopData = $_categorias_sugeridas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $categoria): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+			<li><?php echo e($categoria); ?></li>
+		<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 	</ul>
 
 <?php $__env->stopSection(); ?>
