@@ -269,7 +269,7 @@ class Rutan
 
 			if(!$registerPhase instanceof RegistroFaseUsuario) {
 				DB::rollback();
-				return response()->json(['success' => false, 'errors' => "El código de registro fase ($codigo_registro_fase_usuario) no se encuentra en el sistema."]);
+				return response()->json(['success' => false, 'errors' => "No se encontró codigo registro fase usuario."]);
 			}
 
 			//actualizamos phase actual
