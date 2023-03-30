@@ -85,5 +85,11 @@ return [
 		]
 	],
 
+	'marketplace' => [
+		'create_product' => [
+			'new_producto' => 'Nuevo Servicio',
+		],
+	],
+
 
 ];

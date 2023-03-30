@@ -1455,7 +1455,7 @@
 		
 		<script type="text/template" id="marketplace-create-product-tpl">
 			<div id="new-product-content" class="panel-info with-title radius">
-				<h5 class="title-panel text-left">Nuevo producto</h5>
+				<h5 class="title-panel text-left"><?php echo e(transtp('marketplace.create_product.new_producto')); ?></h5>
 				<div class="container-fields-product">
 					<?php switch(App\RegistroSesion::getInstitutionSlug()):
 						case ('rutan'): ?>

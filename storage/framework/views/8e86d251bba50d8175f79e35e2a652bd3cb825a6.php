@@ -28,7 +28,7 @@
 			</div>
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
-					<option value="<?php echo e(App\ClaseProducto::getClassProduct('product')); ?>" selected>Producto</option>
+					<option value="<?php echo e(App\ClaseProducto::getClassProduct('service')); ?>" selected>Servicio</option>
 				</select>
 				<label>Clasificación:</label>
 			</div>
@@ -72,22 +72,6 @@
 				<label for="precio_producto">Precio:</label>
 			</div>
 			
-		</div>
-		<br>
-		<div class="row">
-			<div class="tablet-6 columns">
-				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
-				<label for="domicilio_producto" class="thin-text">Envío Domicilio</label>
-			</div>
-			<div class="tablet-6 columns">
-				<input name="producto_oferta" id="producto_oferta" type="checkbox" value="true" class="filled-in">
-				<label for="producto_oferta" class="thin-text">Recibir Oferta</label>
-			</div>
-			
-            <div class="tablet-3 columns">
-				<input name="producto_sin_precio" id="producto_sin_precio" type="checkbox" value="true" class="filled-in">
-				<label for="producto_sin_precio" class="thin-text">Producto sin precio</label>
-			</div>
 		</div>
 		<br>
 		<div class="row">
