@@ -21,10 +21,19 @@ use App\Usuario,
 	App\Asesoria,
 	App\RegistroSesion;
 
+use \App\AsignacionGestorVoucher;
+
 class Rutan
 {
+	/**
+	 * Se definen atributos.
+	 * @Annotation atributo $id_institution equivale al codigo_institucion de Ruta N.
+	 * @access public
+	 */
 	public static $program_ruta_del_emprendimiento = 249;
 	public static $codigo_evaluacion_emprendimiento_rutan = 28;
+	public static $id_institution = 61;
+
 
     public static function validFirstRutaEmprendimiento(UsuarioEncuesta $userSurvey, $request)
 	{
@@ -357,31 +366,54 @@ class Rutan
     }
 
 	/**
-     * envia correo al gestor marketplace
-     * en caso de que haya asignado voucher.
+     * Envia correo al gestor de voucher
+     * @Annotation esto ocurre en caso de que se haya asignado voucher al emprendedor.
+	 * @access public
      */
-	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria): void
-	{
+	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria) {
 		$sesion_de_mentoria = Mentoria::find($codigo_mentoria);
         $advice = Asesoria::getMentoring($sesion_de_mentoria->codigo_asesoria);
 		if ($sesion_de_mentoria instanceof Mentoria) {
 			if (!empty($sesion_de_mentoria->asignacion_voucher)) {
-				// Send notification
-				$data = [];
-				$data['_template']	= 'emails.mentoring.emailtogestor';
-				$data['_inst']		= RegistroSesion::getInstitution();
-				$data['_subject']	= transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
-				$data['_to']		= 'juan.tabares@rutanmedellin.org';
-				$data['to_copy']	= 'administracion@tuproyecto.com';
-				$data['_to_name'] 	= 'Gestor';
-				$data['_categorias_sugeridas'] 	= $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
-				$data['_fecha_aceptacion'] 		= $sesion_de_mentoria->fecha_finalizo_mentoria;
-				$data['_codigo_asesoria'] 		= $sesion_de_mentoria->codigo_asesoria;
-				$data['_codigo_mentoria']		= $sesion_de_mentoria->codigo_mentoria;
-				SendEmail::notification($data);
+
+				$voucher_manager = self::getVoucherManager();
+
+				if (!is_null($voucher_manager)) {
+
+					//Envía notificación al gestor de voucher.
+					$data = [];
+					$data['_template']				= 'emails.mentoring.emailtogestor';
+					$data['_inst']					= self::$id_institution;
+					$data['_subject']				= transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
+					$data['_to']					= $voucher_manager->correo_electronico;
+					$data['_to_name'] 				= $voucher_manager->nombre_usuario;
+					$data['_categorias_sugeridas'] 	= $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
+					$data['_fecha_aceptacion'] 		= $sesion_de_mentoria->fecha_finalizo_mentoria;
+					$data['_codigo_asesoria'] 		= $sesion_de_mentoria->codigo_asesoria;
+					$data['_codigo_mentoria']		= $sesion_de_mentoria->codigo_mentoria;
+					SendEmail::notification($data);
+				}
 			}
 		}
+	}
+	/**
+	 * Obtiene un gestor de voucher según la última actualización del registro.
+	 * @access private
+	 * @return Usuario|null
+	 */
+	private static function getVoucherManager()
+	{
+		$query = AsignacionGestorVoucher::where('codigo_institucion', self::$id_institution)
+		->oldest('updated_at')
+		->first();
 
-		return;
+		if (isset($query)) {
+			//Actualiza el campo updated_at y asignaciones.
+			$query->asignaciones = $query->asignaciones + 1;
+			$query->save();
+
+			return $query->user;
+		}
+		return null;
 	}
 }
