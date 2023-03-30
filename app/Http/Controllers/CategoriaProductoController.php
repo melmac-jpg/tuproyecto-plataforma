@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Log, Lang, Input;
 
-use App\CategoriaProducto, App\ClaseEmprendimientoInstitucion;
+use App\CategoriaProducto, App\ClaseEmprendimientoInstitucion, App\RegistroSesion;
 
 class CategoriaProductoController extends Controller
 {
@@ -23,6 +23,10 @@ class CategoriaProductoController extends Controller
     {
 		if(\Request::ajax()) {
 			if (Input::has('data') || Input::has('dataId')) {
+
+        if (RegistroSesion::getInstitution() == 61 ) {
+				  return response()->json(CategoriaProducto::getFilterCategories());
+        }
 				return response()->json(CategoriaProducto::getFilterCategories(true));
 			}
 		}
