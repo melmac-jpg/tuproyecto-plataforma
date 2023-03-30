@@ -1351,8 +1351,17 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		->log('activitylog.mentor.sync');
 	}
 
+
 	public function asignacionEvaluadores()
     {
         return $this->hasMany('App\AsignacionEvaluadores', 'codigo_usuario');
+    }
+	/**
+	 * Define relación hasMany con modelo AsignacionGestorVoucher  y id codigo_usuario.
+	 * @access public
+	 */
+	public function asignacionGestor()
+    {
+        return $this->hasMany('App\AsignacionGestorVoucher', 'codigo_usuario');
     }
 }
