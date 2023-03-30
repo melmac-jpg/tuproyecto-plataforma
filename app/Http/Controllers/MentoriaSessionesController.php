@@ -770,17 +770,16 @@ class MentoriaSessionesController extends Controller
     }
 
     /**
-     * lógica después de aceptar la mentoria
-     * por parte de emprendedor
+     * Lógica después de aceptar la mentoria por parte del emprendedor.
+     * @access private
+     * @param int $codigo_mentoria
      */
-    private function afterAcceptMentoring(int $codigo_mentoria): void
+    private function afterAcceptMentoring(int $codigo_mentoria)
     {
         switch (RegistroSesion::getInstitution()) {
             case 61:
                 \App\Custom\Rutan::sendEmailAfterAcceptMentoring($codigo_mentoria);
                 break;
         }
-
-        return;
     }
 }
