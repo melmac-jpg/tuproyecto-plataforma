@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Permite personalizar procesos para la institución Ruta N.
+ * @author Ayriel Noriega <ayrieltuproyecto@gmail.com>
+ * @author Harold Rodríguez <hartuproyecto@gmail.com>
+ */
 namespace App\Custom;
 
 use Auth, DB,
