@@ -2,26 +2,15 @@
 
 namespace App\Custom;
 
-use Illuminate\Support\Collection,
-	Illuminate\Http\Request;
+use Auth, DB,
+	Lang, Log,
+	SendEmail;
 
-use TuProyecto;
-
-use Auth, Log, DB, URL, SendEmail, Lang, DateTime;
-
-use App\Usuario,
-    App\Encuesta,
-    App\UsuarioEncuesta,
-	App\RegistroFaseUsuario,
-	App\Estado,
-	App\Fase,
-	App\Entidad,
-	App\PreguntaEncuesta,
-	App\Mentoria,
-	App\Asesoria,
-	App\RegistroSesion;
-
-use \App\AsignacionGestorVoucher;
+use \App\{AsignacionGestorVoucher, Asesoria,
+    Entidad, Estado,
+	Fase, Mentoria,
+	PreguntaEncuesta, RegistroFaseUsuario,
+	Usuario, UsuarioEncuesta};
 
 class Rutan
 {
