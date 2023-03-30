@@ -360,9 +360,11 @@ class Rutan
     }
 
 	/**
-     * Envia correo al gestor de voucher
+     * Envia correo al gestor de voucher.
      * @Annotation esto ocurre en caso de que se haya asignado voucher al emprendedor.
 	 * @access public
+	 * @static function
+	 * @static var $id_institution
      */
 	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria) {
 		$sesion_de_mentoria = Mentoria::find($codigo_mentoria);
@@ -393,6 +395,8 @@ class Rutan
 	/**
 	 * Obtiene un gestor de voucher según la última actualización del registro.
 	 * @access private
+	 * @static function getVoucherManager
+	 * @static var $id_institution
 	 * @return Usuario|null
 	 */
 	private static function getVoucherManager()
