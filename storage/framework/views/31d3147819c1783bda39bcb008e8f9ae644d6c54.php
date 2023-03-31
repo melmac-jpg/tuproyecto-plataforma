@@ -1531,6 +1531,11 @@
 						</ul>
 					</li>
 				<% } %>
+				<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+					
+					<li><a class="deriverables-sale">Cargar entregables</a></li>
+				<?php endif; ?>
+				
 			<% }else if(state_purchase == 'offered'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-offer-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Ofertado</a>
@@ -1557,10 +1562,9 @@
 					<% } %>
 
 						<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
-							<%- state_purchase%> <%- acuerdo_producto %>
 							
 							<% if(state_purchase != 'finalized' && acuerdo_producto) { %>
-								<li><a class="deriverables-sale">Cargar entregables RUTAN</a></li>
+								<li><a class="deriverables-sale">Cargar entregables</a></li>
 						<?php endif; ?>
 							<% } else if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
 								<li><a class="deriverables-sale">Cargar entregables</a></li>
