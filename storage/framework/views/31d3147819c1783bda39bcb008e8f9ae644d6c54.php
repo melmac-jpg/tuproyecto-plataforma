@@ -1555,9 +1555,18 @@
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
-							<li><a class="deriverables-sale">Cargar entregables</a></li>
-						<% } %>
+
+						<?php if(App\RegistroSesion::getInstitutionSlug() == 'rutan'): ?>
+							<%- state_purchase%> <%- acuerdo_producto %>
+							
+							<% if(state_purchase != 'finalized' && acuerdo_producto) { %>
+								<li><a class="deriverables-sale">Cargar entregables RUTAN</a></li>
+						<?php endif; ?>
+							<% } else if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
+								<li><a class="deriverables-sale">Cargar entregables</a></li>
+							<% } %>
+							
+
 						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
 							<li>
 								<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
@@ -1680,13 +1689,13 @@
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					<?php $__currentLoopData = App\TipoIdentificacion::getIdentificationType(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					 	<?php if($key==3): ?>
-							<option 
-								value="<?php echo e($key); ?>" 
-									<%- 
+							<option
+								value="<?php echo e($key); ?>"
+									<%-
 										typeof(codigo_tipo_identificacion) !== 'undefined'
 										? codigo_tipo_identificacion == '<?php echo e($key); ?>'
 										? 'selected' : '' : ''
-									%> 
+									%>
 							>
 								<?php echo e($value); ?>
 

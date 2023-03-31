@@ -1299,7 +1299,7 @@
 								<li>
 							<% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
-									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
+									@if (App\RegistroSesion::getInstitutionSlug() != 'rutan')
 									<ul class="inline-list-grid no-bullet align-center">
 										<% if(acuerdo_compra) { %>
 											<% if(state_agreement === window._tp.getState['progress']) { %>
@@ -1354,6 +1354,7 @@
 											</li>
 										<% } %>
 									</ul>
+									@endif
 								</li>
 							<% } %>
 						</ul>

@@ -1557,9 +1557,18 @@
 						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
 						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 					<% } %>
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
-							<li><a class="deriverables-sale">Cargar entregables</a></li>
-						<% } %>
+
+						@if (App\RegistroSesion::getInstitutionSlug() == 'rutan')
+							<%- state_purchase%> <%- acuerdo_producto %>
+							{{-- mostrar boton rutan-innpulsa --}}
+							<% if(state_purchase != 'finalized' && acuerdo_producto) { %>
+								<li><a class="deriverables-sale">Cargar entregables RUTAN</a></li>
+						@endif
+							<% } else if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
+								<li><a class="deriverables-sale">Cargar entregables</a></li>
+							<% } %>
+							{{-- end mostrar boton --}}
+
 						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
 							<li>
 								<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
@@ -1682,13 +1691,13 @@
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					@foreach( App\TipoIdentificacion::getIdentificationType() as $key => $value )
 					 	@if ($key==3)
-							<option 
-								value="{{ $key }}" 
-									<%- 
+							<option
+								value="{{ $key }}"
+									<%-
 										typeof(codigo_tipo_identificacion) !== 'undefined'
 										? codigo_tipo_identificacion == '{{ $key }}'
 										? 'selected' : '' : ''
-									%> 
+									%>
 							>
 								{{ $value }}
 							</option>
