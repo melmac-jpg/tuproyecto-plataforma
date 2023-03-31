@@ -75,6 +75,13 @@
 		</div>
 		<br>
 		<div class="row">
+			<div class="tablet-3 columns" hidden>
+				<input name="acuerdo_producto" id="acuerdo_producto" type="checkbox" value="true" class="filled-in" checked="true">
+				<label for="acuerdo_producto" class="thin-text">Acuerdo de servicio</label>
+			</div>
+		</div>
+		<br>
+		<div class="row">
 			<div class="tablet-6 columns">
 				<label>Imagen principal:</label>
 				<small class="description-field-form">Elige una imagen principal para publicar tu producto.</small>
