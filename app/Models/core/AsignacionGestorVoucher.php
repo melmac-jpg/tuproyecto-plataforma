@@ -1,4 +1,8 @@
 <?php
+/**
+ * Modelo AsignacionGestorVoucher, relaciona usuarios (gestores voucher).
+ * @author Harold Rodríguez <hartuproyecto@gmail.com>
+ */
 
 namespace App;
 

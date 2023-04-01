@@ -17,6 +17,8 @@ use App\Mentoria,
     App\Asesoria,
     App\Institucion;
 
+use App\Custom\Rutan;
+
 use App\Events\Notification;
 
 class MentoriaSessionesController extends Controller
@@ -663,7 +665,7 @@ class MentoriaSessionesController extends Controller
                 $data['_dateAndHour'] = "$evento->fecha_evento $evento->hora_inicio_evento";
                 SendEmail::notification($data);
 
-                $this->afterAcceptMentoring($codigo_mentoria);
+                $this->afterAcceptMentoring($codigo_mentoria, $advice);
 
             } else {
                 Mentoria::where('codigo_mentoria', $codigo_mentoria)
@@ -774,11 +776,11 @@ class MentoriaSessionesController extends Controller
      * @access private
      * @param int $codigo_mentoria
      */
-    private function afterAcceptMentoring(int $codigo_mentoria)
+    private function afterAcceptMentoring(int $codigo_mentoria, $advice)
     {
         switch (RegistroSesion::getInstitution()) {
             case 61:
-                \App\Custom\Rutan::sendEmailAfterAcceptMentoring($codigo_mentoria);
+                Rutan::sendEmailAfterAcceptMentoring($codigo_mentoria, $advice);
                 break;
         }
     }

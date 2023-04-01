@@ -11,11 +11,12 @@ use Auth, DB,
 	Lang, Log,
 	SendEmail;
 
-use \App\{AsignacionGestorVoucher, Asesoria,
-    Entidad, Estado,
-	Fase, Mentoria,
-	PreguntaEncuesta, RegistroFaseUsuario,
-	Usuario, UsuarioEncuesta};
+use App\{AsignacionGestorVoucher, Asesoria,
+    ConvocatoriaMentoria, Entidad,
+	Estado, Fase,
+	Mentoria, PreguntaEncuesta,
+	RegistroFaseUsuario, Usuario,
+	UsuarioEncuesta};
 
 class Rutan
 {
@@ -27,7 +28,6 @@ class Rutan
 	public static $program_ruta_del_emprendimiento = 249;
 	public static $codigo_evaluacion_emprendimiento_rutan = 28;
 	public static $id_institution = 61;
-
 
     public static function validFirstRutaEmprendimiento(UsuarioEncuesta $userSurvey, $request)
 	{
@@ -366,27 +366,33 @@ class Rutan
 	 * @static function
 	 * @static var $id_institution
      */
-	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria) {
+	public static function sendEmailAfterAcceptMentoring(int $codigo_mentoria, $data_advice) {
 		$sesion_de_mentoria = Mentoria::find($codigo_mentoria);
         $advice = Asesoria::getMentoring($sesion_de_mentoria->codigo_asesoria);
 		if ($sesion_de_mentoria instanceof Mentoria) {
 			if (!empty($sesion_de_mentoria->asignacion_voucher)) {
 
 				$voucher_manager = self::getVoucherManager();
+				$phase = self::getPhase($sesion_de_mentoria->codigo_asesoria);
 
 				if (!is_null($voucher_manager)) {
 
 					//Envía notificación al gestor de voucher.
 					$data = [];
-					$data['_template']				= 'emails.mentoring.emailtogestor';
-					$data['_inst']					= self::$id_institution;
-					$data['_subject']				= transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur' => ucwords(strtolower($advice->short_name_emprendedor))]);
-					$data['_to']					= $voucher_manager->correo_electronico;
-					$data['_to_name'] 				= $voucher_manager->nombre_usuario;
-					$data['_categorias_sugeridas'] 	= $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
-					$data['_fecha_aceptacion'] 		= $sesion_de_mentoria->fecha_finalizo_mentoria;
-					$data['_codigo_asesoria'] 		= $sesion_de_mentoria->codigo_asesoria;
-					$data['_codigo_mentoria']		= $sesion_de_mentoria->codigo_mentoria;
+					$data['_template']					 = 'emails.mentoring.emailtogestor';
+					$data['_inst']						 = self::$id_institution;
+					$data['_subject']					 = transtp('mentoring.subjectAcceptMentoringEntrepreneur', ['nameEntrepreneur'  => ucwords(strtolower($advice->short_name_emprendedor))]);
+					$data['_to']						 = $voucher_manager->correo_electronico;
+					$data['_to_name'] 					 = $voucher_manager->nombre_usuario;
+					$data['_categorias_sugeridas'] 		 = $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
+					$data['_fecha_aceptacion'] 			 = $sesion_de_mentoria->fecha_finalizo_mentoria;
+					$data['_codigo_asesoria'] 			 = $sesion_de_mentoria->codigo_asesoria;
+					$data['_codigo_mentoria']			 = $sesion_de_mentoria->codigo_mentoria;
+					$data['_fase']						 = $phase;
+					$data['_nombre_usuario_mentor'] 	 = $data_advice->nombre_usuario_mentor;
+					$data['_nombre_usuario_emprendedor'] = $data_advice->nombre_usuario_emprendedor;
+					$data['_nombre_emprendimiento']      = $data_advice->nombre_emprendimiento;
+					dd($data);
 					SendEmail::notification($data);
 				}
 			}
@@ -414,4 +420,21 @@ class Rutan
 		}
 		return null;
 	}
+	/**
+	 * Obtiene la etapa en la que se encuentra el emprendedor.
+	 * @access private
+	 * @static function getPhase
+	 * @return string
+	 */
+	private static function getPhase($id_advice) : string
+	{
+		$query = ConvocatoriaMentoria::query();
+		$query->select('f.nombre_fase', 'f.codigo_fase');
+		$query->join('core.fase as f', 'convocatoria_mentoria.codigo_fase', '=', 'f.codigo_fase' );
+		$query->where('convocatoria_mentoria.codigo_asesoria', $id_advice);
+		$phase = $query->first();
+
+		return $phase->nombre_fase;
+	}
+
 }
