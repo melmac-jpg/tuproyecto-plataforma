@@ -8,7 +8,7 @@ use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
 use  App\Institucion, App\ConsumoVoucher;
 
-use Custom\Innpulsa;
+use \App\Custom\{Innpulsa, Rutan};
 
 class Compra extends Model
 {
@@ -402,11 +402,13 @@ class Compra extends Model
 
     /**
      *  Prepare and send the notification email after a succesful purchase
+	 * @Annotation El parametro $product hace referencia al modelo Producto
      * @param  App\TipoPago|false  $payment
      * @param  App\TipoEnvio|false  $shipping
+	 * @param  object $product
 	 * @return true|Response
      */
-    public function sendEmailPurchase( $payment, $shipping)
+    public function sendEmailPurchase( $payment, $shipping, $product)
     {
         $product = Producto::find($this->codigo_producto);
         if(!$product instanceof Producto) {
@@ -438,12 +440,6 @@ class Compra extends Model
             }
         }
 
-       	// Mail notification seller
-		$data = [];
-		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
-        $data['_template'] = 'emails.purchase.notificationsale';
-
-
 		// Data Template
 		switch (RegistroSesion::getInstitution()) {
 			case Institucion::getInstitution('innpulsa'):
@@ -452,12 +448,30 @@ class Compra extends Model
                     abort(404);
                 }
                 $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
+				$data['_template'] = 'emails.purchase.notificationsale';
+				$data['_template'] = 'emails.purchase.notificationPurchaser';
+			break;
+			case Institucion::getInstitution('rutan'):
+				$data['_name_entity_user_action'] = '';
+				$data['_template'] = 'emails.purchase.notificationsalerutan';
+				$data['_template'] = 'emails.purchase.notificationPurchaserrutan';
+				//$product_category = Rutan::getProductCategory($product->codigo_categoria_prod_insti);
+				//$data['_product_category'] = $product_category ? $product_category : NULL;
+
 			break;
 			default:
 				$data['_name_entity_user_action'] = '';
+				$data['_template'] = 'emails.purchase.notificationsale';
+				$data['_template'] = 'emails.purchase.notificationPurchaser';
 			break;
         }
+		
+		Log::info('flujo normal');
+		die;
 
+		// Mail notification seller
+		$data = [];
+		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
         $data['_name_user_action'] = $purchaser->nombre_usuario;
         $data['_url_user_action'] = $purchaser->getProfileUrl();
         $data['_to'] = $seller->correo_electronico;
@@ -479,7 +493,6 @@ class Compra extends Model
 	// Mail notification Purchaser
 
 		$data['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
-		$data['_template'] = 'emails.purchase.notificationPurchaser';
         $data['_name_user_action'] = $seller->nombre_usuario;
         $data['_url_user_action'] = $purchaser->getProfileUrl();
         $data['_to'] = $purchaser->correo_electronico;

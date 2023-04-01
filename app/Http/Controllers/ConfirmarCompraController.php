@@ -208,7 +208,7 @@ class ConfirmarCompraController extends Controller
 
                
                 // Send notification email 
-				$purchase->sendEmailPurchase($payment, $shipping);
+				$purchase->sendEmailPurchase($payment, $shipping, $product);
                 
                 
 				DB::commit();
