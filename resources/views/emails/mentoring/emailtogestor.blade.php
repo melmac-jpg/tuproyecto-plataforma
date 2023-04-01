@@ -6,7 +6,6 @@
 	<ul>
 		<li># Mentoría: <b>{{ $_codigo_asesoria }}</b></li>
 		<li># Sesión: <b>{{ $_codigo_mentoria }}</b></li>
-		<li># Postulación: <b>{{ $_codigo_mentoria }}</b></li>
 		<li>Etapa: <b>{{ $_fase }}</b></li>
 		<li>Nombre mentor: <b>{{ $_nombre_usuario_mentor }}</b></li>
 		<li>Nombre emprendedor: <b>{{ $_nombre_usuario_emprendedor }}</b></li>
