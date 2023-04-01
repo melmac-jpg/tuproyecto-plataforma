@@ -392,7 +392,6 @@ class Rutan
 					$data['_nombre_usuario_mentor'] 	 = $data_advice->nombre_usuario_mentor;
 					$data['_nombre_usuario_emprendedor'] = $data_advice->nombre_usuario_emprendedor;
 					$data['_nombre_emprendimiento']      = $data_advice->nombre_emprendimiento;
-					dd($data);
 					SendEmail::notification($data);
 				}
 			}
