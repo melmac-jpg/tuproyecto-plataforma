@@ -440,78 +440,89 @@ class Compra extends Model
             }
         }
 
-		// Data Template
+		$data_seller = [];
+		$data_purchaser = [];
+
+		//Parametrización por institución
 		switch (RegistroSesion::getInstitution()) {
 			case Institucion::getInstitution('innpulsa'):
                 $proyectEntity = Innpulsa::getProyectEntity($this);
                 if(!$purchaser instanceof Usuario){
                     abort(404);
                 }
-                $data['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
-				$data['_template'] = 'emails.purchase.notificationsale';
+				$data_seller['_template'] = 'emails.purchase.notificationsale';
+                $data_purchaser['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
+				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
+			break;
+			case Institucion::getInstitution('rutan'):
+				$data_seller['_template'] = 'emails.purchase.notificationsalerutan';
+                $data_purchaser['_name_entity_user_action'] = '';
+				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
+				//$product_category = Rutan::getProductCategory($product->codigo_categoria_prod_insti);
+				//$data['_product_category'] = $product_category ? $product_category : NULL;
+			break;
+			default:
+			$data_seller['_template'] = 'emails.purchase.notificationsale';
+				$data_purchaser['_name_entity_user_action'] = '';
+				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
+			break;
+        }
+
+		//Notificación por correo al vendedor
+		$data_seller['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
+        $data_seller['_name_user_action'] = $purchaser->nombre_usuario;
+        $data_seller['_url_user_action'] = $purchaser->getProfileUrl();
+        $data_seller['_to'] = $seller->correo_electronico;
+        $data_seller['_to_name'] = $seller->nombre_usuario;
+        $data_seller['_url_product'] = URL::route('marketplace.show',['marketplace' =>$this->url_producto], false);
+        $data_seller['_name_product'] = $product->nombre_producto;
+        $data_seller['_image_product'] = $product->imagen_producto;
+        $data_seller['_total_value_purchase'] = $this->valor_total_compra;
+        $data_seller['_total_value_points'] = $this->valor_total_puntos;
+        $data_seller['_product_unit'] = $this->unidad_producto;
+        $data_seller['_payment'] = $payment->nombre_tipo_pago;
+        $data_seller['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
+        $data_seller['_email_purchaser'] = $purchaser->correo_electronico;
+        $data_seller['_phones_purchaser'] = sprintf('%s %s %s', $purchaser->telefono_usuario, '-' , $purchaser->movil_usuario);
+        SendEmail::notification($data_seller);
+
+		// Data Template
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('innpulsa'):
 				$data['_template'] = 'emails.purchase.notificationPurchaser';
 			break;
 			case Institucion::getInstitution('rutan'):
-				$data['_name_entity_user_action'] = '';
-				$data['_template'] = 'emails.purchase.notificationsalerutan';
-				$data['_template'] = 'emails.purchase.notificationPurchaserrutan';
+				$data['_template'] = 'emails.purchase.notificationPurchaser';
 				//$product_category = Rutan::getProductCategory($product->codigo_categoria_prod_insti);
 				//$data['_product_category'] = $product_category ? $product_category : NULL;
 
 			break;
 			default:
-				$data['_name_entity_user_action'] = '';
 				$data['_template'] = 'emails.purchase.notificationsale';
 				$data['_template'] = 'emails.purchase.notificationPurchaser';
 			break;
         }
-		
-		Log::info('flujo normal');
+
+		//Notificación por correo al comprador
+		$data_purchaser['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
+        $data_purchaser['_name_user_action'] = $seller->nombre_usuario;
+        $data_purchaser['_url_user_action'] = $purchaser->getProfileUrl();
+        $data_purchaser['_to'] = $purchaser->correo_electronico;
+        $data_purchaser['_to_name'] = $purchaser->nombre_usuario;
+        $data_purchaser['_url_product'] = route('marketplace.show',['marketplace' =>$product->url_producto]);
+        $data_purchaser['_name_product'] = $product->nombre_producto;
+        $data_purchaser['_image_product'] = $product->imagen_producto;
+        $data_purchaser['_total_value_purchase'] = $this->valor_total_compra;
+        $data_purchaser['_total_value_points'] = $this->valor_total_puntos;
+        $data_purchaser['_product_unit'] = $this->unidad_producto;
+        $data_purchaser['_payment'] = $payment->nombre_tipo_pago;
+        $data_purchaser['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
+        $data_purchaser['_email_seller'] = $seller->correo_electronico;
+        $data_purchaser['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
+        SendEmail::notification($data_purchaser);
+
+
 		die;
-
-		// Mail notification seller
-		$data = [];
-		$data['_subject'] = transtp('marketplace.purchase.mail.subject', ['product' => $product->nombre_producto]);
-        $data['_name_user_action'] = $purchaser->nombre_usuario;
-        $data['_url_user_action'] = $purchaser->getProfileUrl();
-        $data['_to'] = $seller->correo_electronico;
-        $data['_to_name'] = $seller->nombre_usuario;
-        $data['_url_product'] = URL::route('marketplace.show',['marketplace' =>$this->url_producto], false);
-        $data['_name_product'] = $product->nombre_producto;
-        $data['_image_product'] = $product->imagen_producto;
-        $data['_total_value_purchase'] = $this->valor_total_compra;
-        $data['_total_value_points'] = $this->valor_total_puntos;
-        $data['_product_unit'] = $this->unidad_producto;
-        $data['_payment'] = $payment->nombre_tipo_pago;
-        $data['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
-        $data['_email_purchaser'] = $purchaser->correo_electronico;
-        $data['_phones_purchaser'] = sprintf('%s %s %s', $purchaser->telefono_usuario, '-' , $purchaser->movil_usuario);
-
-        SendEmail::notification($data);
-
-
-	// Mail notification Purchaser
-
-		$data['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
-        $data['_name_user_action'] = $seller->nombre_usuario;
-        $data['_url_user_action'] = $purchaser->getProfileUrl();
-        $data['_to'] = $purchaser->correo_electronico;
-        $data['_to_name'] = $purchaser->nombre_usuario;
-        $data['_url_product'] = route('marketplace.show',['marketplace' =>$product->url_producto]);
-        $data['_name_product'] = $product->nombre_producto;
-        $data['_image_product'] = $product->imagen_producto;
-        $data['_total_value_purchase'] = $this->valor_total_compra;
-        $data['_total_value_points'] = $this->valor_total_puntos;
-        $data['_product_unit'] = $this->unidad_producto;
-        $data['_payment'] = $payment->nombre_tipo_pago;
-        $data['_shipping'] = $shipping ?  $shipping->nombre_tipo_envio : NULL;
-        $data['_email_seller'] = $seller->correo_electronico;
-        $data['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
-
-        SendEmail::notification($data);
-
-
-
 
         return true;
     }

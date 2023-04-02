@@ -1,36 +1,28 @@
 @extends('emails.layout')
 
 @section('content')
-	<p>
-		<h1 style="text-center">{!! transtp('marketplace.purchase.mail.titleMailConfirm') !!}<h1>
-		<br>
-		<div class="row">
-			<p><strong>Apreciado Proveedor,</strong></p>
-			<p style="text-justify">Para la Corporación Ruta N es un gusto informarle sobre su selección, por parte de uno de nuestros beneficiarios,
-				para la prestación del servicio Xcod del servicio-nombre del servicioX.</p>
-			<br>
-			<h4 class="clean-header sky-blue-text">{{{ $_name_product }}}</h4>
-			<img src="{{{ $_image_product }}}" alt="" style=" width: 70px; height: 70px;"/>
-		</div>
-		<br>
-		<br>
-		<div>
-			<h3 class="clean-header sky-blue-text">Pago: <span class="dark-text text-lg">$ {{{ $_total_value_purchase }}}</span></h3>
-		</div>
-		<br>
-		<h3 class="clean-header sky-blue-text">Comprador:</h3>
-		<div>
-			<p>
-				Los datos asociados al emprendedor/empresario son:
-			</p>
-			<span class="dark-text text-lg">Nombre del proyecto: </span>
-			<br>
-			<span class="dark-text text-lg">Identificación del proyecto: </span>
-			<br>
-			<span class="dark-text text-lg">Correo electrónico: {{{ $_email_purchaser }}}</span>
-			<br>
-			<span class="dark-text text-lg">Número de contacto: {{{ $_phones_purchaser }}}</span>
-		</div>
-
+	<h1>{!! transtp('marketplace.purchase.mail.titleMailConfirm') !!}<h1>
+	<h3 class="clean-header sky-blue-text">Apreciado Proveedor,</h3>
+	<p style="text-align: justify">
+		Para la Corporación Ruta N es un gusto informarle sobre su selección, por parte de uno de nuestros beneficiarios,
+		para la prestación del servicio:
 	</p>
+	<br><br>
+	<img src="{{{ $_image_product }}}" alt="" style=" width: 70px; height: 70px;"/>
+	<h4 class="clean-header sky-blue-text">{{{ $_name_product }}}</h4>
+	<div>
+		<h3 class="clean-header sky-blue-text">Resumen Del Comprador:</h3>
+		<p style="text-align: justify">
+			Los datos asociados al emprendedor/empresario son:
+		</p>
+		<ul>
+			<li><span class="dark-text text-lg"><b>Nombre del proyecto: </b></span> Ejemplo</li>
+			<br>
+			<li><span class="dark-text text-lg"><b>Identificación del proyecto: </span></b> Ejemplo</li>
+			<br>
+			<li><span class="dark-text text-lg"><b>Correo electrónico: </b></span> {{{ $_email_purchaser }}}</li>
+			<br>
+			<li><span class="dark-text text-lg"><b>Número de contacto: </b></span> {{{ $_phones_purchaser }}}</li>
+		</ul>
+	</div>
 @stop
