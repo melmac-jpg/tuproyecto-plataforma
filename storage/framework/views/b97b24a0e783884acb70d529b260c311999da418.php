@@ -1,5 +1,5 @@
 
-<script type="text/template" id="survey-upload-question-tpl">
+<script type="text/template" id="survey-upload-question-tpl">carga d
 	<% if(!opcional_pregunta_encuesta && !review ) { %>
 		<em class="required-msg lighter-text gray-light-text text-xmd"><span class="alert-text">*</span> <%- window.formatMessage('survey/require_question_text')%></em>
 	<% } %>

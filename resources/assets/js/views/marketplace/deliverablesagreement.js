@@ -15,6 +15,7 @@ app || (app = {});
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
 			'submit #form-create-deliverables-purchase': 'onStore',
+			'submit #form-create-deliverables-purchase-rutan': 'onUploadFiles',
             'click #btn-back': 'onBack',
             'click #refuseDeliverables': 'onRefuse'
 		},
@@ -64,6 +65,8 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
 
+            this.$uploaderFile2 = this.$('#attach-file-survey');
+
             // reference to views
             this.discussionListView = new app.DiscussionListView({
                 el: this.$wrapperDiscussion,
@@ -93,6 +96,9 @@ app || (app = {});
 			this.renderUploaderFile();
 			this.renderUploaderFinalReport();
             this.renderUploaderCertificate();
+
+            this.renderUploaderFile2();
+
 
 			return this;
 		},
@@ -181,6 +187,213 @@ app || (app = {});
                }
             }
 		},
+
+		/**
+		* guarda adjuntos, solo para rutan
+		*/
+		onStoreRutan: function (e) {
+            e.preventDefault();
+
+			var _this = this,
+                data  = {
+    				'codigo_compra': this.model.get('codigo_compra'),
+    				'state_purchase': this.model.get('state_purchase'),
+    				'_token': $('meta[name="csrf-token"]').attr('content')
+		        };
+
+                var data2 = window.Misc.formToJson( e.target);
+                _.extend(data, data2);
+
+                console.log(window.Misc.formToJson( e.target));
+            // if(this.parameters.tab ==='compras'){ 
+            //     console.log('tap compras');
+            //     var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
+
+            //     if(hasAttachments){
+            //         this.model.save( data, {patch: true, wait:true,
+            //             success: function (model, resp, opts) {
+            //                 if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+            //                     _this.onEvaluation(e);
+            //                 }else{
+            //                     Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+            //                 }
+            //             }
+            //         } );
+            //     }else{
+            //         alertify.alert('Faltan los adjuntos del entregable');
+            //     }
+            // } else {
+
+                var _this = this;
+
+                $.ajax({
+                    url: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
+                    type: 'POST',
+                    data: data,
+                    // beforeSend: function() {
+                    //     _this.$inputName.val('');
+                    //     window.Misc.setSpinner( _this.$wraperConten );
+                    // }
+                })
+                .success (function (data, textStatus, jqXHR ) {
+
+                    const text = data.success ? data.message : data.errors;
+                    const type = data.success ? 'success' : 'alert';
+
+                    // _.each(data, function(ciudad) {
+
+                    //     $('#codigo_ciudad').append(function(){
+                    //         return '<option value="'+ ciudad.id +'">'+ ciudad.text +'</option>'
+                    //     });
+                    // }, this);
+
+                })
+                .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
+                    const text = 'Contacte con el administrador';
+                    const type = 'alert';
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+
+                    // _.extend( _this.configAlert, config );
+
+                    // window.Misc.showAlertBox( _this.configAlert );
+                });
+
+                // this.model.save( data, {patch: true, wait:true,
+                //     success: function (model, resp, opts) {
+                //         if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                //             _this.onEvaluation(e);
+                //         }else{
+                //             Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                //         }
+                //     }
+                // } );
+
+
+                // } else if (!this.model.get('codigo_adjunto') && _.isNull(this.model.get('codigo_adjunto') )) {
+                //     alertify.alert('Falta el adjunto de informe final');
+                // } else {
+                //         data.rejection_of_deliverables = true;
+                //         this.model.save(data, {patch: true, wait: true,  success: function(model){
+                //                 Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                //             }
+                //         });
+                // }
+            // }
+		},
+
+        /**
+		* upload files
+		*/
+		onUploadFiles: function (e) {
+			e.preventDefault();
+			this.$uploaderFile2.fineUploader('uploadStoredFiles');
+		},
+
+        renderUploaderFile2: function () {
+            console.log('renderUploaderFile2'); 
+            var _this = this
+                data = {
+                    // 'codigo_encuesta': this.parameters['codigo_encuesta'],
+                    // 'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')
+                };
+
+            // send extra parameters
+            _.extend(data, this.parameters.params);
+
+            this.$uploaderFile2.fineUploader({
+                debug: false,
+                template: 'qq-attachments-survey-template',
+                session: {
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    params: data,
+                    refreshOnRequest: false
+                },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                    }
+                },
+                deleteFile: {
+                    enabled: false,
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content'),
+                        'codigo_encuesta': this.parameters['codigo_encuesta'],
+                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
+                    },
+                    forceConfirm: true
+                },
+                // form: {
+                //     element: 'form-survey-base',
+                //     interceptSubmit: false
+                // },
+                thumbnails: {
+                    placeholders: {
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
+                    }
+                },
+                autoUpload: true,
+                multiple: false,
+                validation: {
+                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'xlsm', 'pps', 'ppt', 'pptx', 'png', 'jpg', 'jpeg', 'zip'],
+                    itemLimit: 0,
+                    stopOnFirstInvalidFile: false,
+                    sizeLimit: (90 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                },
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFile,
+                    onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                text: window._tp.text,
+                messages: window._tp.messages,
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        },
 
         onEvaluation: function (e) {
             Backbone.history.navigate(this.model.get('part') == 'seller' ? Route.route('marketplace.evaluacion.purchase', {

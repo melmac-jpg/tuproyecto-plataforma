@@ -110,6 +110,79 @@ class AdjuntoEntregableAcuerdoController extends Controller
 	}
 
 	/**
+	 * guardar adjuntos de compra, Rutan
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function storeAdjuntoRutan(Request $request)
+	{
+		if($request->ajax()) {
+			$data =$request->all();
+
+			// $deliverableAgreement = EntregableAcuerdo::find($request->codigo_entregable_acuerdo);
+			// if(!$deliverableAgreement instanceof EntregableAcuerdo) {
+			// 	abort(404);
+			// }
+
+			DB::beginTransaction();
+			try {
+				if ($request->hasFile('file'))
+				{
+					$file = $request->file('file');
+					dd('archivo', $file->getClientOriginalName());
+					$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+
+					if(is_object($result) && $result->success === true) {
+
+						// Adjunto
+						$attached = new Adjunto();
+						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
+						$attached->direccion_adjunto = $result->file_path;
+						$attached->nombre_adjunto = $file->getClientOriginalName();
+                        $attached->fecha_adjunto = date('Y-m-d H:i:s');
+						$attached->save();
+
+						// Adjunto Entregable
+						// $deliverableAgreement->codigo_adjunto = $attached->codigo_adjunto;
+						// $deliverableAgreement->save();
+
+						// new Acuerdo Compra
+						//permite llevar fecha creacion entregable, aceptación/aprobacion entregables
+						$acuerdo_compra = new AcuerdoCompra;
+						$acuerdo_compra->codigo_estado = 32;
+						$acuerdo_compra->codigo_compra = $request->codigo_compra;
+						// $acuerdo_compra->codigo_adjunto = 
+						$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d');
+						//guardamos la observacion en comentario_liquidacion_acuerdo
+						// $acuerdo_compra->comentario_liquidacion_acuerdo = ;
+						$acuerdo_compra->save();
+
+						// Prepare response
+						$response = new \stdClass();
+						$response->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+						$response->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
+						$response->direccion_adjunto = $attached->direccion_adjunto;
+						$response->name = $attached->nombre_adjunto;
+						$response->success = true;
+
+						// Commit Transaction
+						DB::commit();
+						return response()->json($response);
+					}
+				}
+				DB::rollback();
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		abort(404);
+	}
+
+	/**
 	 * Display the specified resource.
 	 *
 	 * @param  int  $id

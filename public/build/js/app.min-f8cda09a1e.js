@@ -45353,6 +45353,7 @@ app || (app = {});
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
 			'submit #form-create-deliverables-purchase': 'onStore',
+			'submit #form-create-deliverables-purchase-rutan': 'onStoreRutan',
             'click #btn-back': 'onBack',
             'click #refuseDeliverables': 'onRefuse'
 		},
@@ -45517,6 +45518,59 @@ app || (app = {});
                         }
                     });
                }
+            }
+		},
+
+		/**
+		* guarda adjuntos, solo para rutan
+		*/
+		onStoreRutan: function (e) {
+            e.preventDefault();
+
+			var _this = this,
+                data  = {
+    				'codigo_compra': this.model.get('codigo_compra'),
+    				'state_purchase': this.model.get('state_purchase'),
+    				'_token': $('meta[name="csrf-token"]').attr('content')
+		        };
+
+            if(this.parameters.tab ==='compras'){
+                console.log('tap compras');
+                var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
+
+                if(hasAttachments){
+                    this.model.save( data, {patch: true, wait:true,
+                        success: function (model, resp, opts) {
+                            if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                                _this.onEvaluation(e);
+                            }else{
+                                Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                            }
+                        }
+                    } );
+                }else{
+                    alertify.alert('Faltan los adjuntos del entregable');
+                }
+            } else {
+  
+                    this.model.save( data, {patch: true, wait:true,
+                        success: function (model, resp, opts) {
+                            if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                                _this.onEvaluation(e);
+                            }else{
+                                Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                            }
+                        }
+                    } );
+                // } else if (!this.model.get('codigo_adjunto') && _.isNull(this.model.get('codigo_adjunto') )) {
+                //     alertify.alert('Falta el adjunto de informe final');
+                // } else {
+                //         data.rejection_of_deliverables = true;
+                //         this.model.save(data, {patch: true, wait: true,  success: function(model){
+                //                 Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                //             }
+                //         });
+                // }
             }
 		},
 
