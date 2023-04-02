@@ -1628,6 +1628,29 @@
 			<?php endswitch; ?>
 		</script>
 
+
+<script type="text/template" id="edit-upload-documents-form-tpl">
+	<?php echo Form::open(array('data-abide' => '', 'id' => 'form-edit-upload-documents')); ?>
+
+		
+		<div class="row">
+			<div class="col-xs-12 col-sm-4 col-md-12 columns">
+				<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+			</div>
+		</div>
+		<div class="row"
+			style="justify-content: center;margin-top: 5px;"
+			>
+			<div class="">
+			<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
+
+			</div>
+		</div>
+	
+	<?php echo Form::close(); ?>
+
+</script>
+
 		<script type="text/template" id="deliverable-final-tpl">
 			<div class="row">
 				<div class="small-12 columns">

@@ -45366,7 +45366,6 @@ app || (app = {});
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
 			'submit #form-create-deliverables-purchase': 'onStore',
-			'submit #form-create-deliverables-purchase-rutan': 'onStoreRutan',
             'click #btn-back': 'onBack',
             'click #refuseDeliverables': 'onRefuse'
 		},
@@ -45448,7 +45447,6 @@ app || (app = {});
 			this.renderUploaderFinalReport();
             this.renderUploaderCertificate();
 
-            this.renderUploaderFile2();
 
 
 			return this;
@@ -45467,6 +45465,16 @@ app || (app = {});
 
 			if( typeof window.initComponent.initConfigForm === 'function' )
 				window.initComponent.initConfigForm();
+
+                console.log('ente', this.$('#wrap-documents')); 
+             // Instance of Documents para carga de usuarios
+			// this.cargaEntregables = new app.CargaEntregables({
+			// 	el: this.$('#wrap-documents'),
+			// 	//model: this.modelo,
+			// 	parameters: {
+			// 		//
+			// 	}
+			// });
 		},
 
 		/**
@@ -45635,108 +45643,6 @@ app || (app = {});
                 // }
             // }
 		},
-
-        renderUploaderFile2: function () {
-            console.log('renderUploaderFile2'); 
-            var _this = this
-                data = {
-                    // 'codigo_encuesta': this.parameters['codigo_encuesta'],
-                    // 'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')
-                };
-
-            // send extra parameters
-            _.extend(data, this.parameters.params);
-
-            this.$uploaderFile2.fineUploader({
-                debug: false,
-                template: 'qq-attachments-survey-templates',
-                session: {
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
-                    params: data,
-                    refreshOnRequest: false
-                },
-                request: {
-                    inputName: 'file',
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
-                    customHeaders: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-                    },
-                    params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content')
-                    }
-                },
-                deleteFile: {
-                    enabled: false,
-                    endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
-                    customHeaders: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-                    },
-                    params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_encuesta': this.parameters['codigo_encuesta'],
-                        'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
-                    },
-                    forceConfirm: true
-                },
-                // form: {
-                //     element: 'form-survey-base',
-                //     interceptSubmit: false
-                // },
-                thumbnails: {
-                    placeholders: {
-                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
-                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
-                    }
-                },
-                autoUpload: true,
-                multiple: false,
-                validation: {
-                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'xlsm', 'pps', 'ppt', 'pptx', 'png', 'jpg', 'jpeg', 'zip'],
-                    itemLimit: 0,
-                    stopOnFirstInvalidFile: false,
-                    sizeLimit: (90 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
-                },
-                // Events handlers
-                callbacks: {
-                    onSubmitted: _this.onReadyFile,
-                    onComplete: _this.onCompleteLoadFile,
-                    onSessionRequestComplete: _this.onCompleteFetchFiles
-                },
-                dragAndDrop: {
-                    extraDropzones: []
-                },
-                text: window._tp.text,
-                messages: window._tp.messages,
-                showMessage: function (message) {
-                    return alertify.alert(message);
-                },
-                showConfirm: function (message) {
-                    var promise = new qq.Promise();
-                    alertify.confirm(message, function(result) {
-                        if (result) {
-                            return promise.success(result);
-                        } else {
-                            return promise.failure();
-                        }
-                    });
-                    return promise;
-                },
-                showPrompt: function (message, defaultValue) {
-                    var promise = new qq.Promise();
-
-                    alertify.prompt(message, function(result, inStr) {
-                        if (result) {
-                            return promise.success(inStr);
-                        } else {
-                            return promise.failure(inStr);
-                        }
-                    }, defaultValue);
-                    return promise;
-                }
-            });
-        },
 
         onEvaluation: function (e) {
             Backbone.history.navigate(this.model.get('part') == 'seller' ? Route.route('marketplace.evaluacion.purchase', {

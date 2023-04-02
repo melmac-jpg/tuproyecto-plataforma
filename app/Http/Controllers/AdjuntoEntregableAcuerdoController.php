@@ -110,6 +110,16 @@ class AdjuntoEntregableAcuerdoController extends Controller
 	}
 
 	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function indexEntregables()
+	{dd('indexAdjuntos');
+		//
+	}
+
+	/**
 	 * guardar adjuntos de compra, Rutan
 	 *
 	 * @param  \Illuminate\Http\Request  $request

@@ -601,6 +601,7 @@ var PATHS = {
 			'views/marketplace/productgallery.js',
 			'views/marketplace/marketplacepurchaseactions.js',
 			'views/marketplace/marketplacepayment.js',
+			'views/marketplace/cargaentregables.js',
 			'views/calendar/eventitem.js',
 			'views/calendar/eventlist.js',
 			'views/calendar/event.js',

@@ -1623,6 +1623,26 @@
 			@endswitch
 		</script>
 
+{{-- template upload documnts rutan --}}
+<script type="text/template" id="edit-upload-documents-form-tpl">
+	{!! Form::open(array('data-abide' => '', 'id' => 'form-edit-upload-documents')) !!}
+		{{-- <input type="hidden" id="name_project" name="name_project" value="{{ $entityBuild->nombre_usuario }}"> --}}
+		<div class="row">
+			<div class="col-xs-12 col-sm-4 col-md-12 columns">
+				<div id="fnuploader-attach-file" class="uploader-attachments"></div>
+			</div>
+		</div>
+		<div class="row"
+			style="justify-content: center;margin-top: 5px;"
+			>
+			<div class="">
+			{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	
+	{!! Form::close() !!}
+</script>
+
 		<script type="text/template" id="deliverable-final-tpl">
 			<div class="row">
 				<div class="small-12 columns">

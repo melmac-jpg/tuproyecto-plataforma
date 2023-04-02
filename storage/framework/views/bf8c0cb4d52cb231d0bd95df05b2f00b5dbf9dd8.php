@@ -56,79 +56,31 @@
 				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 					<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-deliverables-purchase-rutan') ); ?>
 
-						<div class="row">
-							<div class="small-12 tablet-12 columns">
-								<div class="reg-content-box">
-									<div class="row">
-										<div class="tablet-6 columns input-field">
-											<input
-												type="text"
-												name="nombre_entregable"
-												pattern="[a-zA-Z]+"
-												class="validate"
-												required>
-											<label for="nombre_entregable">Nombre entregable (*)</label>
-											<small class="error">¡El nombre es obligatorio!</small>
-										</div>
-										<div class="tablet-6 columns input-field">
-											<div class="mobile-4 tablet-4 columns">
-												<select name="year" id="year" data-placeholder="<?php echo e(Lang::choice('app.year', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.year', 1)); ?>" required>
-													<option value="" disabled selected><?php echo e(Lang::choice('app.year', 1)); ?></option>
-													<?php $__currentLoopData = TuProyecto::getPastYears(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-														<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
-													<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-												</select>
-											</div>
-											<div class="mobile-4 tablet-4 columns">
-												<select name="month" id="month" data-placeholder="<?php echo e(Lang::choice('app.month', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.month', 1)); ?>" required>
-													<option value="" disabled selected><?php echo e(Lang::choice('app.month', 1)); ?></option>
-													<?php $__currentLoopData = TuProyecto::getMonths(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-														<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
-													<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-												</select>
-											</div>
-											<div class="mobile-4 tablet-4 end columns">
-												<select name="day" id="day" data-placeholder="<?php echo e(Lang::choice('app.day', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.day', 1)); ?>" required>
-													<option value="" disabled selected><?php echo e(Lang::choice('app.day', 1)); ?></option>
-													<?php for($i = 1; $i <= 31; $i++): ?>
-														<option value="<?php echo e($i); ?>"><?php echo e($i); ?></option>
-													<?php endfor; ?>
-												</select>
-											</div>
-											<label class="active">Fecha ejecución del entregable (*)</label>
-										</div>
-									</div>
-									<div class="row">
-										<div class="tablet-12 columns input-field">
-											<input
-												type="text"
-												name="observacion"
-												>
-											<label for="observacion">Observación</label>
-										</div>
-									</div>
-									<div class="row">
-										
-
-										<div class="tablet-10 medium-9 tablet-centered columns">
-											<div id="attach-file-survey" class="uploader-attachments"></div>
-											
-										</div>
-
-
-									</div>
-									<small class="alert-text">(*) campos obligatorios</small>
-									<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
-										<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
-									</div>
-									<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-										<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Guardar</button>
-									</div>
-								</div>
-							</div>
-						</div>
+						
 					<?php echo Form::close(); ?>
 
+				</div>
+
+				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
+					<div id="upload-documents-container" class="editable-item">
+						
+						<section id="wrap-documents" class="">
+							
+						</section>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 tablet-12 columns">
+					<div class="reg-content-box">
+						<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
+							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
+						</div>
+						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
+							<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+						</div>
+					</div>
 				</div>
 			</div>
 

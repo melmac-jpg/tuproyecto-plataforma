@@ -55,93 +55,30 @@
 			<div class="row">
 				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-deliverables-purchase-rutan') ) !!}
-						<div class="row">
-							<div class="small-12 tablet-12 columns">
-								<div class="reg-content-box">
-									<div class="row">
-										<div class="tablet-6 columns input-field">
-											<input
-												type="text"
-												name="nombre_entregable"
-												pattern="[a-zA-Z]+"
-												class="validate"
-												required>
-											<label for="nombre_entregable">Nombre entregable (*)</label>
-											<small class="error">¡El nombre es obligatorio!</small>
-										</div>
-										<div class="tablet-6 columns input-field">
-											<div class="mobile-4 tablet-4 columns">
-												<select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
-													<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-													@foreach( TuProyecto::getPastYears() as $key => $value)
-														<option value="{{ $key }}">{{ $value }}</option>
-													@endforeach
-												</select>
-											</div>
-											<div class="mobile-4 tablet-4 columns">
-												<select name="month" id="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
-													<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-													@foreach( TuProyecto::getMonths() as $key => $value)
-														<option value="{{ $key }}">{{ $value }}</option>
-													@endforeach
-												</select>
-											</div>
-											<div class="mobile-4 tablet-4 end columns">
-												<select name="day" id="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
-													<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-													@for($i = 1; $i <= 31; $i++)
-														<option value="{{ $i  }}">{{ $i }}</option>
-													@endfor
-												</select>
-											</div>
-											<label class="active">Fecha ejecución del entregable (*)</label>
-										</div>
-									</div>
-									<div class="row">
-										<div class="tablet-12 columns input-field">
-											<input
-												type="text"
-												name="observacion"
-												>
-											<label for="observacion">Observación</label>
-										</div>
-									</div>
-									<div class="row">
-										{{-- <div class="tablet-12 columns input-field">
-											<div class="panel-info with-title">
-												<div id="project-documents-container" class="editable-item">
-													<h5 class="title-panel text-left">
-														<i class="mdi mdi-paperclip"></i> <span class="field-text">Documentos  (*)</span>
-													</h5>
-													<section id="wrap-documents" class="">
-														<input type="file" id="myFile" name="filename" required>
-													</section>
-												</div>
-											</div>
-										</div> --}}
-
-										<div class="tablet-10 medium-9 tablet-centered columns">
-											<div id="attach-file-survey" class="uploader-attachments"></div>
-											{{-- <input
-												type="hidden"
-												name="pregunta"
-												value=""
-												 > --}}
-										</div>
-
-
-									</div>
-									<small class="alert-text">(*) campos obligatorios</small>
-									<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
-										<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
-									</div>
-									<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-										<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Guardar</button>
-									</div>
-								</div>
-							</div>
-						</div>
+						
 					{!! Form::close() !!}
+				</div>
+
+				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
+					<div id="upload-documents-container" class="editable-item">
+						{{-- <input type="hidden" id="codigo_usuario" value="{{ \Auth::user()->codigo_usuario }}"> --}}
+						<section id="wrap-documents" class="">
+							{{-- Render  Documents --}}
+						</section>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 tablet-12 columns">
+					<div class="reg-content-box">
+						<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
+							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
+						</div>
+						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
+							<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+						</div>
+					</div>
 				</div>
 			</div>
 
