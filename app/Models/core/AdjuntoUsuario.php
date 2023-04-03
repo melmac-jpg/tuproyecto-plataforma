@@ -136,7 +136,7 @@ class AdjuntoUsuario extends Model {
 			$query->where('codigo_tipo_adjunto', '!=', TipoAdjunto::getTypeAttached('gallery'));
 		}
 
-		$query->orderBy('adjunto_usuario.codigo_usuario','desc');
+		$query->orderBy('adjunto_usuario.codigo_adjunto','desc');
 		// Get posts
 		$data = $query->get();
 

@@ -1552,7 +1552,7 @@
 						<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 					</div>
 					<div class="row">
-						<div class="small-12  columns">
+						<div class="small-12 medium-6  columns">
 							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
 							<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
 							<a class="preview-link" target="_blank">
@@ -1567,9 +1567,9 @@
 							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 						</div>
-						<div class="small-12 columns">
+						<div class="small-12 medium-6 columns">
 							<div class="row">
-								<div class="tablet-6 columns input-field">
+								{{-- <div class="tablet-6 columns input-field">
 									<input
 										type="text"
 										name="nombre_entregable"
@@ -1579,9 +1579,8 @@
 										placeholder="Nombre del entregable"
 										required>
 									<small for="nombre_entregable">Nombre entregable (*)</small>
-									{{-- <small class="error">¡El nombre entregable es obligatorio!</small> --}}
-								</div>
-								<div class="tablet-6 columns input-field">
+								</div> --}}
+								<div class="columns input-field">
 									<div class="mobile-4 tablet-4 columns">
 										<select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
 											<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
@@ -1609,21 +1608,19 @@
 									<small class="active">Fecha ejecución del entregable (*)</small>
 								</div>
 							</div>
-							<div class="row">
-								<div class="tablet-12 columns input-field">
-									<input
-										type="text"
-										name="observacion"
-										placeholder="Observación"
-										id="observacion"
-										>
-									<small for="observacion">Observación</small>
-								</div>
-							</div>
-							<div class="row" style="margin-bottom: 30px;">
-								<div class="small-12 columns">
-									<small class="alert-text">(*) campos obligatorios</small>
-								</div>
+						</div>
+						<div class="small-12 medium-12 columns">
+							<input
+								type="text"
+								name="observacion"
+								placeholder="Observación"
+								id="observacion"
+								>
+							<small for="observacion">Observación</small>
+						</div>
+						<div class="small-12 medium-12 columns" style="margin-bottom: 30px;">
+							<div class="small-12 columns">
+								<small class="alert-text">(*) campos obligatorios</small>
 							</div>
 						</div>
 					</div>

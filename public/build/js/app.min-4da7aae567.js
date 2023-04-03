@@ -52577,7 +52577,7 @@ app || (app = {});
         renderUploaderFile: function () {
             var _this = this;
             this.$uploaderFile.fineUploader({
-                debug: false,
+                debug: true,
                 template: 'qq-attachments-upload-entregable-template',
                 session: {
                     endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
@@ -52626,7 +52626,7 @@ app || (app = {});
                 autoUpload: false,
                 multiple: false,
                 validation: {
-                    allowedExtensions: ['xls', 'xlsx'],
+                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
                     itemLimit: 0,
                     sizeLimit: (100 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
                 },
@@ -52727,7 +52727,7 @@ app || (app = {});
 
 			var params = {
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				'nombre_entregable': $itemFile.find('input[name="nombre_entregable"]').val(),
+				// 'nombre_entregable': $itemFile.find('input[name="nombre_entregable"]').val(),
 				'observacion': $itemFile.find('input[name="observacion"]').val(),
                 'year': $itemFile.find('select[name="year"]').val(),
                 'month': $itemFile.find('select[name="month"]').val(),
@@ -52835,13 +52835,13 @@ app || (app = {});
             // $itemFile.find('select').addClass('qq-hide')
 			// 		.next('.select2-container').addClass('qq-hide');
 
-            if( fileObj['nombre_entregable'] !== undefined ){//fileObj.nombre_entregable
-                $itemFile.find('#nombre_entregable')
-                            .val(fileObj.nombre_entregable);
+            // if( fileObj['nombre_entregable'] !== undefined ){//fileObj.nombre_entregable
+            //     $itemFile.find('#nombre_entregable')
+            //                 .val(fileObj.nombre_entregable);
 
-                $itemFile.find('#nombre_entregable').attr('disabled', true);
+            //     $itemFile.find('#nombre_entregable').attr('disabled', true);
 
-            }
+            // }
 
             if( fileObj['observacion'] !== undefined ){
                 $itemFile.find('#observacion')

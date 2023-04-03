@@ -151,7 +151,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 				if ($request->hasFile('file')) {
 					$file = $request->file('file');
 
-					$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+					$result = Adjunto::upload($file->getRealPath(), \Input::get('qqfilename'), 'document');
 
 					if(is_object($result) && $result->success === true) {
 						//fecha de ejecución de entregable
@@ -161,7 +161,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$attached = new Adjunto();
 						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
 						$attached->direccion_adjunto = $result->file_path;
-						$attached->nombre_adjunto = $file->getClientOriginalName();
+						$attached->nombre_adjunto = \Input::get('qqfilename');
                         $attached->fecha_adjunto = date_format($objeto_DateTime, "Y-m-d"); // date('Y-m-d H:i:s')
 						$attached->save();
 
@@ -197,6 +197,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$acuerdo_entregable->codigo_estado = 8;
 						$acuerdo_entregable->codigo_acuerdo_compra = $acuerdo_compra->codigo_acuerdo_compra;
 						$acuerdo_entregable->descripcion_entregable = $data['observacion'];
+						$acuerdo_entregable->codigo_adjunto = $attached->codigo_adjunto;
 						$acuerdo_entregable->save();
 
 
@@ -221,8 +222,8 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						// $response->success = true;
 
 						// Prepare response
-						$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
-						$response->success = true;
+						$response = AdjuntoUsuario::buildEntregable(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
+						$response->message = 'Archivo cargado';
 
 						// Commit Transaction
 						DB::commit();

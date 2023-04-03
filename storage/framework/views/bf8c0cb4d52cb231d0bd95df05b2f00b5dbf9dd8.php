@@ -115,7 +115,7 @@
 
 											<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 												<tr>
-
+													
 													<td class="text-md dark-text">
 														<% if(tab === 'compras') { %>
 															<% if(deliverable.direccion_adjunto) { %>
@@ -159,6 +159,7 @@
 											<% }) %>
 										</tbody>
 									</table>
+									
 									<% if((purchaser) || (seller && state_agreement == window._tp.getState['finalized'])) { %>
 										<div id="deliverable_final">
 											<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
@@ -237,6 +238,7 @@
 											</div>
 										<% } %>
 									<% } %>
+
 									<% if (purchaser && acuerdo_producto) { %>
 										<div class="row">
 											<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
@@ -245,12 +247,14 @@
 											</div>
 										</div>
 									<% } %>
+
 								</div>
 							</div>
 						<% } %>
 
 						<div class="row">
 							<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
+
 								<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
 									<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 								</div>
@@ -264,6 +268,7 @@
 										<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar</button>
 									</div>
 								<% } %>
+
 							<% } else { %>
 								<div class="small-12 columns save-section">
 									<% if(purchaser){ %>
