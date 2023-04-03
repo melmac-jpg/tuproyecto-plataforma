@@ -23,7 +23,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            console.log('inicia CargaEntregables');
             _.bindAll(
                         this,
                         'beforeRender',
@@ -192,28 +191,28 @@ app || (app = {});
                 debug: false,
                 template: 'qq-attachments-upload-entregable-template',
                 session: {
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
                     params: {
-                        'codigo_usuario': $('#codigo_usuario').val(),
-                        'codigo_tipo_adjunto': 10
+                        // 'codigo_usuario': $('#codigo_usuario').val(),
+                        'codigo_tipo_adjunto': 1 //documento
                     },
                     refreshOnRequest: false
                 },
                 request: {
                     inputName: 'file',
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.storeAdjuntoRutan')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_usuario': $('#codigo_usuario').val()
+                        // 'codigo_usuario': $('#codigo_usuario').val()
                     }
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.deleteEntregables')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
@@ -236,7 +235,7 @@ app || (app = {});
                     }
                 },
                 autoUpload: false,
-                multiple: true,
+                multiple: false,
                 validation: {
                     allowedExtensions: ['xls', 'xlsx'],
                     itemLimit: 0,
@@ -339,15 +338,19 @@ app || (app = {});
 
 			var params = {
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				'codigo_usuario': $('#codigo_usuario').val(),
-				'codigo_documento': $itemFile.find('select[name="codigo_documento"]').val(),
-				'codigo_privacidad_contenido': $itemFile.find('select[name="codigo_privacidad_contenido"]').val()
+				'nombre_entregable': $itemFile.find('input[name="nombre_entregable"]').val(),
+				'observacion': $itemFile.find('input[name="observacion"]').val(),
+                'year': $itemFile.find('select[name="year"]').val(),
+                'month': $itemFile.find('select[name="month"]').val(),
+                'day': $itemFile.find('select[name="day"]').val(),
+                'codigo_compra': this.parameters.codigo_compra
+
 			};
 
             window.Misc.showAlertBox({
                 text: 'Espera mientras se cargan los datos...',
                 type: 'info',
-                closeTime: 3000
+                closeTime: 2000
             });
 
 			this.$uploaderFile.fineUploader('setParams', params, id);
@@ -363,7 +366,6 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
-
 			// Evaluate message success documents
             if( !_.isUndefined(resp.msg) && !_.isNull(resp.msg) ) {
 
@@ -409,9 +411,9 @@ app || (app = {});
         onCompleteFetchFiles: function (resp, success) {
             var _this = this,
                 count = 0;
-
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
             if( success ) {
                 _.each(resp, function(file) {
@@ -430,36 +432,58 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-            /*if(!this.model.get('owner') ){
-                $itemFile.find(".qq-upload-delete").css('display', 'none');
-            }*/
-
-            if(fileObj.documento_unico){
+            if(!fileObj.owner){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
+
+            // if(fileObj.documento_unico){
+            //     $itemFile.find(".qq-upload-delete").css('display', 'none');
+            // }
 
 			// reload plugins function
 	        this.ready();
 
-            $itemFile.find('select').addClass('qq-hide')
-					 .next('.select2-container').addClass('qq-hide');
+            // $itemFile.find('select').addClass('qq-hide')
+			// 		.next('.select2-container').addClass('qq-hide');
 
-            if( fileObj['codigo_documento'] !== undefined ){
-                $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
-                         .attr('selected', true);
+            if( fileObj['nombre_entregable'] !== undefined ){//fileObj.nombre_entregable
+                $itemFile.find('#nombre_entregable')
+                            .val(fileObj.nombre_entregable);
 
-                $itemFile.find('#codigo_documento').removeClass('form-control');
+                $itemFile.find('#nombre_entregable').attr('disabled', true);
 
-                $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
 
-            if ( fileObj['codigo_privacidad_contenido'] !== undefined ){
-                $itemFile.find('#codigo_privacidad_contenido option[value='+ fileObj['codigo_privacidad_contenido'] +']')
+            if( fileObj['observacion'] !== undefined ){
+                $itemFile.find('#observacion')
+                        .val(fileObj.observacion);
+
+                $itemFile.find('#observacion').attr('disabled', true);
+
+            }
+            if( fileObj['year'] !== undefined ){
+                $itemFile.find('#year option[value='+ fileObj.year +']')
                          .attr('selected', true);
 
-                $itemFile.find('#codigo_privacidad_contenido').removeClass('form-control');
+                $itemFile.find('#year').attr('disabled', true);
 
-                $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
+            }
+            if( fileObj['month'] !== undefined ){
+                $itemFile.find('#month option[value='+ fileObj.month +']')
+                         .attr('selected', true);
+
+                $itemFile.find('#month').attr('disabled', true);
+
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
+            }
+            if( fileObj['day'] !== undefined ){
+                $itemFile.find('#day option[value='+ fileObj.day +']')
+                         .attr('selected', true);
+
+                $itemFile.find('#day').attr('disabled', true);
+
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
         }
     });

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
 use Input, Validator;
+use \Carbon\Carbon;
 
 use TuProyecto, Auth, App, DB;
 
@@ -91,6 +92,90 @@ class AdjuntoUsuario extends Model {
 		}
    		return $attachedUser;
    	}
+
+	public static function getEntregableUser($tipo_adjunto = null)
+   	{
+
+		$user = Usuario::find(Auth::user()->codigo_usuario);
+
+   		$attachedUser = [];
+		$query = AdjuntoUsuario::query();
+		$query->select(
+			'adjunto_usuario.codigo_adjunto',
+			'codigo_tipo_adjunto',
+			'direccion_adjunto',
+			'nombre_adjunto',
+			'adjunto_usuario.codigo_usuario',
+			'privacidad_contenido.codigo_privacidad_contenido',
+			'privacidad_contenido.nombre_privacidad_contenido',
+			'documento.codigo_documento',
+			'documento.nombre_documento',
+			'usuario.codigo_usuario',
+			'entregable_acuerdo.descripcion_entregable as observacion',
+			'entregable_acuerdo.codigo_adjunto',
+			'adjunto.fecha_adjunto'
+			// DB::raw('(CASE WHEN entidad.codigo_usuario IS NOT NULL THEN true ELSE false END) AS entity')
+		);
+		$query->join('core.adjunto', 'adjunto_usuario.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
+		$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
+		$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+		$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		// $query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->join('core.acuerdo_compra', function($join){
+			$join->on('acuerdo_compra.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->where('acuerdo_compra.codigo_adjunto','=', DB::raw('adjunto.codigo_adjunto::INTEGER'));
+		});
+		$query->join('core.entregable_acuerdo', 'entregable_acuerdo.codigo_acuerdo_compra', '=', 'acuerdo_compra.codigo_acuerdo_compra');
+		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
+		$query->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario);
+		$query->where('adjunto_usuario.codigo_institucion', '=', RegistroSesion::getInstitution());
+
+		if(!is_null($tipo_adjunto)) {
+			$query->where('codigo_tipo_adjunto', '=', $tipo_adjunto);
+		} else {
+			$query->where('codigo_tipo_adjunto', '!=', TipoAdjunto::getTypeAttached('gallery'));
+		}
+
+		$query->orderBy('adjunto_usuario.codigo_usuario','desc');
+		// Get posts
+		$data = $query->get();
+
+		if(count($data) > 0) {
+			foreach ($data as $attached) {
+				$attachedUser[] = AdjuntoUsuario::buildEntregable($attached);
+			}
+		}
+		return $attachedUser;
+   	}
+
+	/**
+	 * Build Attached User.
+	 */
+	public static function buildEntregable($attached)
+	{
+		$object = new \stdClass();
+		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->codigo_adjunto = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
+		$object->codigo_privacidad_contenido = $attached->codigo_privacidad_contenido;
+		$object->label_privacidad_contenido = $attached->nombre_privacidad_contenido;
+		$object->codigo_documento = $attached->codigo_documento;
+		$object->label_documento = $attached->nombre_documento;
+		$object->documento_unico = $attached->documento_unico;
+		$object->direccion_adjunto = $attached->direccion_adjunto;
+		$object->nombre_entregable = $attached->nombre_adjunto;
+		$object->observacion = $attached->observacion;
+
+		$date = date_create($attached->fecha_adjunto);
+		$fecha = explode('-', date_format($date,"Y-n-j"));
+		$object->year = $fecha[0];
+		$object->month = $fecha[1];
+		$object->day = $fecha[2];
+		$object->name = $attached->nombre_adjunto;
+
+		$object->owner = Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario ? true : false;
+		return $object;
+	}
 
    	/**
 	 * Build Attached User.

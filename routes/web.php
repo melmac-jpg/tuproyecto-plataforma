@@ -383,8 +383,8 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 
 	// Marketplace deliberables agreement purchase
 	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
-	Route::get('entregables/compra/indexEntregables',  'AdjuntoEntregableAcuerdoController@indexEntregables');
-	Route::post('entregables/compra',  'AdjuntoEntregableAcuerdoController@storeAdjuntoRutan');
+	Route::get('entregables/compra',  'AdjuntoEntregableAcuerdoController@getEntregables');
+	Route::post('entregables/compra/storeAdjuntoRutan',  'AdjuntoEntregableAcuerdoController@storeEntregables');
 
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas', 'as' => 'ventas.'], function()

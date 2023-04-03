@@ -144,15 +144,21 @@
             },
             {
                 "host":null,
-                "methods":["POST"],
+                "methods":["GET","HEAD"],
                 "uri":"marketplace\/entregables\/compra",
-                "name":"marketplace.entregables.compra","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@storeAdjuntoRutan"
+                "name":"marketplace.entregables.compra","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@getEntregables"
             },
             {
                 "host":null,
                 "methods":["POST"],
-                "uri":"marketplace\/entregables\/compra\/indexEntregables",
-                "name":"marketplace.entregables.compra.indexEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@indexEntregables"
+                "uri":"marketplace\/entregables\/compra\/storeAdjuntoRutan",
+                "name":"marketplace.entregables.compra.storeAdjuntoRutan","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@storeAdjuntoRutan"
+            },
+            {
+                "host":null,
+                "methods":["DELETE"],
+                "uri":"marketplace\/entregables\/compra\/deleteEntregables",
+                "name":"marketplace.entregables.compra.deleteEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deleteEntregables"
             },
             {"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.index","action":"App\Http\Controllers\PromocionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/create","name":"marketplace.ventas.promocion.create","action":"App\Http\Controllers\PromocionController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.store","action":"App\Http\Controllers\PromocionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.show","action":"App\Http\Controllers\PromocionController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}\/edit","name":"marketplace.ventas.promocion.edit","action":"App\Http\Controllers\PromocionController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.update","action":"App\Http\Controllers\PromocionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.index","action":"App\Http\Controllers\AdjuntoAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.store","action":"App\Http\Controllers\AdjuntoAcuerdoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.update","action":"App\Http\Controllers\AdjuntoAcuerdoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.destroy","action":"App\Http\Controllers\AdjuntoAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{purchase}\/create","name":"marketplace.compras.offer.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/categoria\/{entity}","name":"evaluacion.categoria","action":"App\Http\Controllers\EvaluacionEmprendimientoController@entity"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/terminos\/{assignment}","name":"evaluacion.terminos","action":"App\Http\Controllers\EvaluacionEmprendimientoController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.index","action":"App\Http\Controllers\AdjuntoEvaluacionController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.store","action":"App\Http\Controllers\AdjuntoEvaluacionController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/evaluacion\/{evaluacion}","name":"adjunto.evaluacion.update","action":"App\Http\Controllers\AdjuntoEvaluacionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/aplicar\/{encuesta}\/{usuario?}","name":"encuesta.aplicar","action":"App\Http\Controllers\EncuestaController@aplicar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/responder\/{encuesta}","name":"encuesta.responder","action":"App\Http\Controllers\EncuestaController@responder"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"messaging","name":"messaging.index","action":"App\Http\Controllers\MessagingController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"precios","name":"precios","action":"App\Http\Controllers\PaymentsController@pricing"},{"host":null,"methods":["GET","HEAD"],"uri":"reserva","name":"reserva","action":"App\Http\Controllers\PaymentsController@reserve"},{"host":null,"methods":["GET","HEAD"],"uri":"comprar","name":"comprar.index","action":"App\Http\Controllers\PaymentsController@index"},{"host":null,"methods":["POST"],"uri":"comprar","name":"comprar.store","action":"App\Http\Controllers\PaymentsController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/verify\/{vote}","name":"voto.verify","action":"App\Http\Controllers\VotoController@verify"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas","name":"caracteristicas.index","action":"App\Http\Controllers\CaracteristicasController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas\/{caracteristicas}","name":"caracteristicas.show","action":"App\Http\Controllers\CaracteristicasController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politicaventas","name":"politicaventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"entidad","name":"entidad.index","action":"App\Http\Controllers\EntidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/perfil","name":"step.perfil","action":"App\Http\Controllers\UsuarioController@confirmprofile"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/canales","name":"step.canales","action":"App\Http\Controllers\UsuarioController@channelschoice"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/entidad","name":"step.entidad","action":"App\Http\Controllers\UsuarioController@createentity"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/politicaventas","name":"step.politicaventas.index","action":"App\Http\Controllers\PoliticaVentasController@index"},{"host":null,"methods":["POST"],"uri":"step\/politicaventas","name":"step.politicaventas.store","action":"App\Http\Controllers\PoliticaVentasController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"ayuda","name":"ayuda.index","action":"App\Http\Controllers\AyudaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"{category}\/{slug}","name":"landingpage","action":"App\Http\Controllers\HomeController@landing"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\HomeController@show"},{"host":null,"methods":["POST"],"uri":"api\/login","name":"api.","action":"App\Http\Controllers\Api\Security\AuthController@authenticate"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/convocatoria\/informe\/{informe}","name":"api.convocatoria.informe.show","action":"App\Http\Controllers\Api\Convocatoria\InformeController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/comunidad","name":"api.comunidad.index","action":"App\Http\Controllers\Api\ComunidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/curso","name":"api.curso.index","action":"App\Http\Controllers\Api\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/blog","name":"api.blog.index","action":"App\Http\Controllers\Api\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/evento","name":"api.evento.index","action":"App\Http\Controllers\Api\EventoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro","name":"api.foro.index","action":"App\Http\Controllers\Api\ForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro\/{foro}","name":"api.foro.show","action":"App\Http\Controllers\Api\ForoController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto\/resend","name":"api.voto.resend","action":"App\Http\Controllers\Api\Voto\VotoController@resend"},{"host":null,"methods":["POST"],"uri":"api\/voto\/verifycode","name":"api.voto.verifycode","action":"App\Http\Controllers\Api\Voto\VotoController@verifycode"},{"host":null,"methods":["POST"],"uri":"api\/user","name":"api.user.store","action":"App\Http\Controllers\Api\User\UserController@store"},{"host":null,"methods":["POST"],"uri":"api\/voto","name":"api.voto.store","action":"App\Http\Controllers\Api\Voto\VotoController@store"}],
             prefix: '',
@@ -45472,13 +45478,12 @@ app || (app = {});
 			if( typeof window.initComponent.initConfigForm === 'function' )
 				window.initComponent.initConfigForm();
 
-            console.log('antes de CargaEntregables');
              // Instance of Documents para carga de usuarios
 			this.cargaEntregables = new app.CargaEntregables({
 				el: this.$('#wrap-documents'),
 				//model: this.modelo,
 				parameters: {
-					//
+					'codigo_compra': this.model.get('codigo_compra'),
 				}
 			});
 		},
@@ -52440,7 +52445,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            console.log('inicia CargaEntregables');
             _.bindAll(
                         this,
                         'beforeRender',
@@ -52609,28 +52613,28 @@ app || (app = {});
                 debug: false,
                 template: 'qq-attachments-upload-entregable-template',
                 session: {
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
                     params: {
-                        'codigo_usuario': $('#codigo_usuario').val(),
-                        'codigo_tipo_adjunto': 10
+                        // 'codigo_usuario': $('#codigo_usuario').val(),
+                        'codigo_tipo_adjunto': 1 //documento
                     },
                     refreshOnRequest: false
                 },
                 request: {
                     inputName: 'file',
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.storeAdjuntoRutan')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
                     },
                     params: {
                         '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_usuario': $('#codigo_usuario').val()
+                        // 'codigo_usuario': $('#codigo_usuario').val()
                     }
                 },
                 deleteFile: {
                     enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.indexEntregables')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.deleteEntregables')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
@@ -52653,7 +52657,7 @@ app || (app = {});
                     }
                 },
                 autoUpload: false,
-                multiple: true,
+                multiple: false,
                 validation: {
                     allowedExtensions: ['xls', 'xlsx'],
                     itemLimit: 0,
@@ -52756,15 +52760,19 @@ app || (app = {});
 
 			var params = {
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				'codigo_usuario': $('#codigo_usuario').val(),
-				'codigo_documento': $itemFile.find('select[name="codigo_documento"]').val(),
-				'codigo_privacidad_contenido': $itemFile.find('select[name="codigo_privacidad_contenido"]').val()
+				'nombre_entregable': $itemFile.find('input[name="nombre_entregable"]').val(),
+				'observacion': $itemFile.find('input[name="observacion"]').val(),
+                'year': $itemFile.find('select[name="year"]').val(),
+                'month': $itemFile.find('select[name="month"]').val(),
+                'day': $itemFile.find('select[name="day"]').val(),
+                'codigo_compra': this.parameters.codigo_compra
+
 			};
 
             window.Misc.showAlertBox({
                 text: 'Espera mientras se cargan los datos...',
                 type: 'info',
-                closeTime: 3000
+                closeTime: 2000
             });
 
 			this.$uploaderFile.fineUploader('setParams', params, id);
@@ -52780,7 +52788,6 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
-
 			// Evaluate message success documents
             if( !_.isUndefined(resp.msg) && !_.isNull(resp.msg) ) {
 
@@ -52826,9 +52833,9 @@ app || (app = {});
         onCompleteFetchFiles: function (resp, success) {
             var _this = this,
                 count = 0;
-
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
+            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){
                 window.initComponent.chosenTrigger();
+            }
 
             if( success ) {
                 _.each(resp, function(file) {
@@ -52847,36 +52854,58 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-            /*if(!this.model.get('owner') ){
-                $itemFile.find(".qq-upload-delete").css('display', 'none');
-            }*/
-
-            if(fileObj.documento_unico){
+            if(!fileObj.owner){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
+
+            // if(fileObj.documento_unico){
+            //     $itemFile.find(".qq-upload-delete").css('display', 'none');
+            // }
 
 			// reload plugins function
 	        this.ready();
 
-            $itemFile.find('select').addClass('qq-hide')
-					 .next('.select2-container').addClass('qq-hide');
+            // $itemFile.find('select').addClass('qq-hide')
+			// 		.next('.select2-container').addClass('qq-hide');
 
-            if( fileObj['codigo_documento'] !== undefined ){
-                $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
-                         .attr('selected', true);
+            if( fileObj['nombre_entregable'] !== undefined ){//fileObj.nombre_entregable
+                $itemFile.find('#nombre_entregable')
+                            .val(fileObj.nombre_entregable);
 
-                $itemFile.find('#codigo_documento').removeClass('form-control');
+                $itemFile.find('#nombre_entregable').attr('disabled', true);
 
-                $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
 
-            if ( fileObj['codigo_privacidad_contenido'] !== undefined ){
-                $itemFile.find('#codigo_privacidad_contenido option[value='+ fileObj['codigo_privacidad_contenido'] +']')
+            if( fileObj['observacion'] !== undefined ){
+                $itemFile.find('#observacion')
+                        .val(fileObj.observacion);
+
+                $itemFile.find('#observacion').attr('disabled', true);
+
+            }
+            if( fileObj['year'] !== undefined ){
+                $itemFile.find('#year option[value='+ fileObj.year +']')
                          .attr('selected', true);
 
-                $itemFile.find('#codigo_privacidad_contenido').removeClass('form-control');
+                $itemFile.find('#year').attr('disabled', true);
 
-                $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
+            }
+            if( fileObj['month'] !== undefined ){
+                $itemFile.find('#month option[value='+ fileObj.month +']')
+                         .attr('selected', true);
+
+                $itemFile.find('#month').attr('disabled', true);
+
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
+            }
+            if( fileObj['day'] !== undefined ){
+                $itemFile.find('#day option[value='+ fileObj.day +']')
+                         .attr('selected', true);
+
+                $itemFile.find('#day').attr('disabled', true);
+
+                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
         }
     });

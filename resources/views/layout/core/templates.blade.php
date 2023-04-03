@@ -1573,6 +1573,7 @@
 									<input
 										type="text"
 										name="nombre_entregable"
+										id="nombre_entregable"
 										pattern="[a-zA-Z]+"
 										class="validate"
 										placeholder="Nombre del entregable"
@@ -1614,11 +1615,12 @@
 										type="text"
 										name="observacion"
 										placeholder="Observación"
+										id="observacion"
 										>
 									<small for="observacion">Observación</small>
 								</div>
 							</div>
-							<div class="row">
+							<div class="row" style="margin-bottom: 30px;">
 								<div class="small-12 columns">
 									<small class="alert-text">(*) campos obligatorios</small>
 								</div>

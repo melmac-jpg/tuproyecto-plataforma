@@ -53,13 +53,7 @@
 			</div>
 
 			<div class="row">
-				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
-					{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-deliverables-purchase-rutan') ) !!}
-						
-					{!! Form::close() !!}
-				</div>
-
-				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
+				<div class="mobile-11 small-10 tablet-10 mobile-centered columns">
 					<div id="upload-documents-container" class="editable-item">
 						{{-- <input type="hidden" id="codigo_usuario" value="{{ \Auth::user()->codigo_usuario }}"> --}}
 						<section id="wrap-documents" class="">
@@ -70,13 +64,13 @@
 			</div>
 
 			<div class="row">
-				<div class="small-12 tablet-12 columns">
+				<div class="small-12 tablet-10 mobile-centered columns">
 					<div class="reg-content-box">
 						<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
 							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 						</div>
 						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-							<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+							<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit">Enviar</button>
 						</div>
 					</div>
 				</div>

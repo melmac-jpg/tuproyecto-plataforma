@@ -115,13 +115,12 @@ app || (app = {});
 			if( typeof window.initComponent.initConfigForm === 'function' )
 				window.initComponent.initConfigForm();
 
-            console.log('antes de CargaEntregables');
              // Instance of Documents para carga de usuarios
 			this.cargaEntregables = new app.CargaEntregables({
 				el: this.$('#wrap-documents'),
 				//model: this.modelo,
 				parameters: {
-					//
+					'codigo_compra': this.model.get('codigo_compra'),
 				}
 			});
 		},
