@@ -188,12 +188,12 @@ app || (app = {});
         renderUploaderFile: function () {
             var _this = this;
             this.$uploaderFile.fineUploader({
-                debug: true,
+                debug: false,
                 template: 'qq-attachments-upload-entregable-template',
                 session: {
                     endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
                     params: {
-                        // 'codigo_usuario': $('#codigo_usuario').val(),
+                        'codigo_compra': this.parameters.codigo_compra,
                         'codigo_tipo_adjunto': 1 //documento
                     },
                     refreshOnRequest: false
@@ -461,6 +461,7 @@ app || (app = {});
                 $itemFile.find('#observacion').attr('disabled', true);
 
             }
+
             if( fileObj['year'] !== undefined ){
                 $itemFile.find('#year option[value='+ fileObj.year +']')
                          .attr('selected', true);
@@ -469,6 +470,7 @@ app || (app = {});
 
                 // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
             }
+
             if( fileObj['month'] !== undefined ){
                 $itemFile.find('#month option[value='+ fileObj.month +']')
                          .attr('selected', true);

@@ -89,6 +89,22 @@ return [
 		'create_product' => [
 			'new_producto' => 'Nuevo Servicio',
 		],
+		'agreement' => [
+			'waiting' => 'Esperando acuerdo del vendedor.',
+			'confirmation' => 'Al aceptar entregables, éste se enviará a :institution para revisión ¿quieres aceptar?',
+			// 'waitconfirmation' => 'Esperando aprobación de :institution.',
+			// 'create' => 'El acuerdo de compra de servicio se ha creado, una vez este terminado debes enviarlo para que sea aprobado por el comprador.',
+			// 'confirmationsend' => 'El acuerdo de negociación será enviado al vendedor para su revisión y aprobación, ¿estás seguro?',
+			// 'waitconfirmationpurchaser' => 'Esperando confirmación del comprador.',
+			// 'send' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
+			'confirmed' => 'Has aceptado los entregables registrados por el proveedor, deberás esperar a que se aprueben. Recibirás una notificación en tu correo cuando esto acurra.',
+			// 'confirm' => 'Esperando aprobación de :institution.',
+			// 'deliverables' => [
+			// 	'seller' => 'Debes cargar los entregables para seguir el proceso de calificación de la venta.',
+			// 	'purchaser' => 'Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.',
+			// 	'review' => 'Esperando confirmacion de entregables.'
+			// ]
+		],
 	],
 
 

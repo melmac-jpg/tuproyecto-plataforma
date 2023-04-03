@@ -123,7 +123,8 @@ class AdjuntoEntregableAcuerdoController extends Controller
 	public function getEntregables(Request $request)
 	{
 		if ($request->ajax()) {
-			return Response::json(AdjuntoUsuario::getEntregableUser($request->codigo_tipo_adjunto));
+			list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
+			return Response::json(AdjuntoUsuario::getEntregableUser($request->codigo_tipo_adjunto, $codigo_compra));
 		}
 		abort(404);
 	}

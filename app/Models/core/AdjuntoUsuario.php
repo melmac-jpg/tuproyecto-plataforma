@@ -93,7 +93,7 @@ class AdjuntoUsuario extends Model {
    		return $attachedUser;
    	}
 
-	public static function getEntregableUser($tipo_adjunto = null)
+	public static function getEntregableUser($tipo_adjunto = null, int $codigo_compra)
    	{
 
 		$user = Usuario::find(Auth::user()->codigo_usuario);
@@ -121,9 +121,10 @@ class AdjuntoUsuario extends Model {
 		$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
 		$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		// $query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$query->join('core.acuerdo_compra', function($join){
+		$query->join('core.acuerdo_compra', function($join) use($codigo_compra){
 			$join->on('acuerdo_compra.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('acuerdo_compra.codigo_adjunto','=', DB::raw('adjunto.codigo_adjunto::INTEGER'));
+				->where('acuerdo_compra.codigo_adjunto','=', DB::raw('adjunto.codigo_adjunto::INTEGER'))
+				->where('acuerdo_compra.codigo_compra','=', $codigo_compra);
 		});
 		$query->join('core.entregable_acuerdo', 'entregable_acuerdo.codigo_acuerdo_compra', '=', 'acuerdo_compra.codigo_acuerdo_compra');
 		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
