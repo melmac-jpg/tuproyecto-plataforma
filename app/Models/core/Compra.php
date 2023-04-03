@@ -474,7 +474,7 @@ class Compra extends Model
                 $data_seller['_name_entity_user_action'] = $proyec_entity->name_entity;
 				$data_seller['_type_entity'] = $proyec_entity->type_entity;
 				//Datos adjuntos en correo del comprador.
-				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
+				$data_purchaser['_template'] = 'emails.purchase.notificationpurchaserrutan';
 				$data_purchaser['_name_entity_user_action'] = '';
 			break;
 			default:
@@ -522,8 +522,8 @@ class Compra extends Model
         $data_purchaser['_email_seller'] = $seller->correo_electronico;
         $data_purchaser['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
         SendEmail::notification($data_purchaser);
-		dd($data_seller);
-        return true;
+
+		return true;
     }
 
 }
