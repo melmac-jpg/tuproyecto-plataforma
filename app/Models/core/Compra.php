@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
-use  App\Institucion, App\ConsumoVoucher;
+use  App\{CategoriaProductoInstitucion, ConsumoVoucher,
+	Institucion};
 
 use \App\Custom\Rutan;
 
@@ -473,6 +474,8 @@ class Compra extends Model
 				$data_seller['_template'] = 'emails.purchase.notificationsalerutan';
                 $data_seller['_name_entity_user_action'] = $proyec_entity->name_entity;
 				$data_seller['_type_entity'] = $proyec_entity->type_entity;
+				$category_product = CategoriaProductoInstitucion::getCategoryProduct($product->codigo_categoria_prod_insti);
+				$data_seller['_category_producto'] = $category_product->nombre_categoria_producto;
 				//Datos adjuntos en correo del comprador.
 				$data_purchaser['_template'] = 'emails.purchase.notificationpurchaserrutan';
 				$data_purchaser['_name_entity_user_action'] = '';
@@ -522,7 +525,6 @@ class Compra extends Model
         $data_purchaser['_email_seller'] = $seller->correo_electronico;
         $data_purchaser['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
         SendEmail::notification($data_purchaser);
-
 		return true;
     }
 
