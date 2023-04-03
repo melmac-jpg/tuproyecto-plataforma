@@ -8,7 +8,10 @@ use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
 use  App\Institucion, App\ConsumoVoucher;
 
-use \App\Custom\{Innpulsa, Rutan};
+use \App\Custom\Rutan;
+
+use Custom\Innpulsa;
+
 
 class Compra extends Model
 {
@@ -450,19 +453,35 @@ class Compra extends Model
                 if(!$purchaser instanceof Usuario){
                     abort(404);
                 }
+				//Datos adjuntos en correo del vendedor.
 				$data_seller['_template'] = 'emails.purchase.notificationsale';
-                $data_purchaser['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
+                $data_seller['_name_entity_user_action'] = $proyectEntity->nombre_usuario ?? '';
+				//Datos adjuntos en correo del comprador.
+                $data_purchaser['_name_entity_user_action'] = '';
 				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
 			break;
 			case Institucion::getInstitution('rutan'):
+				$proyec_entity = Rutan::getProyectEntity($this);
+                if(!$purchaser instanceof Usuario){
+                    abort(404);
+                }
+				//Valdiación si la entidad es tipo empresa.
+				if ( $proyec_entity->type_entity == 61 ) {
+					$data_seller['_identify_entity'] = $proyec_entity->identify_entity;
+				}
+				//Datos adjuntos en correo del vendedor.
 				$data_seller['_template'] = 'emails.purchase.notificationsalerutan';
-                $data_purchaser['_name_entity_user_action'] = '';
+                $data_seller['_name_entity_user_action'] = $proyec_entity->name_entity;
+				$data_seller['_type_entity'] = $proyec_entity->type_entity;
+				//Datos adjuntos en correo del comprador.
 				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
-				//$product_category = Rutan::getProductCategory($product->codigo_categoria_prod_insti);
-				//$data['_product_category'] = $product_category ? $product_category : NULL;
+				$data_purchaser['_name_entity_user_action'] = '';
 			break;
 			default:
-			$data_seller['_template'] = 'emails.purchase.notificationsale';
+				//Datos adjuntos en correo del vendedor.
+				$data_seller['_template'] = 'emails.purchase.notificationsale';
+                $data_seller['_name_entity_user_action'] = '';
+				//Datos adjuntos en correo del comprador.
 				$data_purchaser['_name_entity_user_action'] = '';
 				$data_purchaser['_template'] = 'emails.purchase.notificationPurchaser';
 			break;
@@ -486,23 +505,6 @@ class Compra extends Model
         $data_seller['_phones_purchaser'] = sprintf('%s %s %s', $purchaser->telefono_usuario, '-' , $purchaser->movil_usuario);
         SendEmail::notification($data_seller);
 
-		// Data Template
-		switch (RegistroSesion::getInstitution()) {
-			case Institucion::getInstitution('innpulsa'):
-				$data['_template'] = 'emails.purchase.notificationPurchaser';
-			break;
-			case Institucion::getInstitution('rutan'):
-				$data['_template'] = 'emails.purchase.notificationPurchaser';
-				//$product_category = Rutan::getProductCategory($product->codigo_categoria_prod_insti);
-				//$data['_product_category'] = $product_category ? $product_category : NULL;
-
-			break;
-			default:
-				$data['_template'] = 'emails.purchase.notificationsale';
-				$data['_template'] = 'emails.purchase.notificationPurchaser';
-			break;
-        }
-
 		//Notificación por correo al comprador
 		$data_purchaser['_subject'] = transtp('marketplace.purchase.mail.subjectPurchase', ['product' => $product->nombre_producto]);
         $data_purchaser['_name_user_action'] = $seller->nombre_usuario;
@@ -520,10 +522,7 @@ class Compra extends Model
         $data_purchaser['_email_seller'] = $seller->correo_electronico;
         $data_purchaser['_phones_seller'] = sprintf('%s %s %s', $seller->telefono_usuario, '-' , $seller->movil_usuario);
         SendEmail::notification($data_purchaser);
-
-
-		die;
-
+		dd($data_seller);
         return true;
     }
 

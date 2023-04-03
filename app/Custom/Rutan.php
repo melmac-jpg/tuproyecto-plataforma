@@ -12,7 +12,8 @@ use Auth, DB,
 	SendEmail;
 
 use App\{AsignacionGestorVoucher, Asesoria,
-    ConvocatoriaMentoria, Entidad,
+    ConvocatoriaMentoria, Compra,
+	DetalleVoucher, Entidad,
 	Estado, Fase,
 	Mentoria, PreguntaEncuesta,
 	RegistroFaseUsuario, Usuario,
@@ -435,5 +436,34 @@ class Rutan
 
 		return $phase->nombre_fase;
 	}
+
+	/**
+	 * Obtiene datos del usuario (entidad).
+	 * @access public
+	 * @return object Usuario|Entidad
+	 */
+	public static function getProyectEntity(Compra $purchase)
+	{
+		$query = DetalleVoucher::query();
+		$query->select('rf.*');
+		$query->join('core.voucher as v','v.codigo_voucher', '=', 'detalle_voucher.codigo_voucher');
+		$query->join('core.registro_fase_usuario as rf', 'rf.codigo_registro_fase_usuario', '=', 'detalle_voucher.codigo_registro_fase_usuario');
+		$query->where('v.codigo_institucion', self::$id_institution);
+		$query->where('detalle_voucher.codigo_usuario', $purchase->codigo_usuario);
+		$query->where('detalle_voucher.codigo_estado', Estado::getState('active'));
+		$data = $query->first();
+
+		$query_entity = Usuario::query();
+		$query_entity->select(
+		'entidad.codigo_clase_empre_insti as type_entity',
+		'usuario.nombre_usuario as name_entity',
+		'usuario.identificacion_usuario as identify_entity'
+		);
+		$query_entity->join('core.entidad', 'usuario.codigo_usuario' , '=', 'entidad.codigo_usuario');
+		$query_entity->where('usuario.codigo_usuario', $data->codigo_usuario);
+		$data_entity = $query_entity->first();
+
+		return $data_entity;
+    }
 
 }

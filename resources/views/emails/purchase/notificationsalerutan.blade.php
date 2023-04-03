@@ -16,10 +16,14 @@
 			Los datos asociados al emprendedor/empresario son:
 		</p>
 		<ul>
-			<li><span class="dark-text text-lg"><b>Nombre del proyecto: </b></span> Ejemplo</li>
+			<li><span class="dark-text text-lg"><b>Nombre del proyecto: </b></span> {{ $_name_entity_user_action }}</li>
 			<br>
-			<li><span class="dark-text text-lg"><b>Identificación del proyecto: </span></b> Ejemplo</li>
-			<br>
+			{{--  Valdiación si la entidad es tipo empresa.  --}}
+			@if ($_type_entity == 61)
+				<li><span class="dark-text text-lg"><b>Identificación del proyecto: </span></b> {{ $_identify_entity }}</li>
+				<br>
+			@endif
+
 			<li><span class="dark-text text-lg"><b>Correo electrónico: </b></span> {{{ $_email_purchaser }}}</li>
 			<br>
 			<li><span class="dark-text text-lg"><b>Número de contacto: </b></span> {{{ $_phones_purchaser }}}</li>
