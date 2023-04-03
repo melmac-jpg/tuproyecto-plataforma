@@ -5,7 +5,7 @@
 	<h3 class="clean-header sky-blue-text">Apreciado Proveedor,</h3>
 	<p style="text-align: justify">
 		Para la Corporación Ruta N es un gusto informarle sobre su selección, por parte de uno de nuestros beneficiarios,
-		para la prestación del servicio:
+		para la prestación del servicio: <b>{{ $_category_producto }}</b>
 	</p>
 	<br><br>
 	<img src="{{{ $_image_product }}}" alt="" style=" width: 70px; height: 70px;"/>
