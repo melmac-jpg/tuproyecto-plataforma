@@ -385,6 +385,7 @@ Route::group(['prefix' => 'marketplace', 'as' => 'marketplace.'], function()
 	Route::get('{tab}/entregables/{purchase}', ['as' => 'entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
 	Route::get('entregables/compra',  'AdjuntoEntregableAcuerdoController@getEntregables');
 	Route::post('entregables/compra/storeAdjuntoRutan',  'AdjuntoEntregableAcuerdoController@storeEntregables');
+	Route::post('entregables/compra/sendDeliverables',  'AdjuntoEntregableAcuerdoController@sendDeliverables');
 
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas', 'as' => 'ventas.'], function()

@@ -172,7 +172,7 @@ class AdjuntoUsuario extends Model {
 		$object->month = $fecha[1];
 		$object->day = $fecha[2];
 		$object->name = $attached->nombre_adjunto;
-
+		$object->success = true;
 		$object->owner = Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario ? true : false;
 		return $object;
 	}

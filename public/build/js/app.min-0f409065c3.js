@@ -156,6 +156,12 @@
             },
             {
                 "host":null,
+                "methods":["POST"],
+                "uri":"marketplace\/entregables\/compra\/sendDeliverables",
+                "name":"marketplace.entregables.compra.sendDeliverables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@sendDeliverables"
+            },
+            {
+                "host":null,
                 "methods":["DELETE"],
                 "uri":"marketplace\/entregables\/compra\/deleteEntregables",
                 "name":"marketplace.entregables.compra.deleteEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deleteEntregables"
@@ -45379,7 +45385,8 @@ app || (app = {});
 		events: {
 			'submit #form-create-deliverables-purchase': 'onStore',
             'click #btn-back': 'onBack',
-            'click #refuseDeliverables': 'onRefuse'
+            'click #refuseDeliverables': 'onRefuse',
+            'click #send-deliverables': 'onSendDeliverables'
 		},
 		parameters: {
 		   tab: ''
@@ -45559,45 +45566,24 @@ app || (app = {});
 		},
 
 		/**
-		* guarda adjuntos, solo para rutan
+		* Envia estado para entregables, rutan
 		*/
-		onStoreRutan: function (e) {
+		onSendDeliverables: function (e) {
             e.preventDefault();
 
 			var _this = this,
                 data  = {
-    				'codigo_compra': this.model.get('codigo_compra'),
-    				'state_purchase': this.model.get('state_purchase'),
-    				'_token': $('meta[name="csrf-token"]').attr('content')
+                    'codigo_compra': this.model.get('codigo_compra'),
+                    'state_purchase': this.model.get('state_purchase'),
+                    '_token': $('meta[name="csrf-token"]').attr('content')
 		        };
 
-                var data2 = window.Misc.formToJson( e.target);
-                _.extend(data, data2);
-
                 console.log(window.Misc.formToJson( e.target));
-            // if(this.parameters.tab ==='compras'){ 
-            //     console.log('tap compras');
-            //     var hasAttachments =  _.every(this.model.get('acuerdos_adjuntos'), function(agreement) { return agreement.direccion_adjunto });
-
-            //     if(hasAttachments){
-            //         this.model.save( data, {patch: true, wait:true,
-            //             success: function (model, resp, opts) {
-            //                 if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
-            //                     _this.onEvaluation(e);
-            //                 }else{
-            //                     Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-            //                 }
-            //             }
-            //         } );
-            //     }else{
-            //         alertify.alert('Faltan los adjuntos del entregable');
-            //     }
-            // } else {
-
+                console.log(data);
                 var _this = this;
 
                 $.ajax({
-                    url: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
+                    url: window.Misc.urlFull(Route.route('marketplace.entregables.compra.sendDeliverables')),
                     type: 'POST',
                     data: data,
                     // beforeSend: function() {
@@ -45610,12 +45596,15 @@ app || (app = {});
                     const text = data.success ? data.message : data.errors;
                     const type = data.success ? 'success' : 'alert';
 
-                    // _.each(data, function(ciudad) {
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
 
-                    //     $('#codigo_ciudad').append(function(){
-                    //         return '<option value="'+ ciudad.id +'">'+ ciudad.text +'</option>'
-                    //     });
-                    // }, this);
+                    _.extend( _this.configAlert, config );
+
+                    window.Misc.showAlertBox( _this.configAlert );
+
 
                 })
                 .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
@@ -45627,32 +45616,10 @@ app || (app = {});
                         'type': type
                     };
 
-                    // _.extend( _this.configAlert, config );
+                    _.extend( _this.configAlert, config );
 
-                    // window.Misc.showAlertBox( _this.configAlert );
+                    window.Misc.showAlertBox( _this.configAlert );
                 });
-
-                // this.model.save( data, {patch: true, wait:true,
-                //     success: function (model, resp, opts) {
-                //         if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
-                //             _this.onEvaluation(e);
-                //         }else{
-                //             Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-                //         }
-                //     }
-                // } );
-
-
-                // } else if (!this.model.get('codigo_adjunto') && _.isNull(this.model.get('codigo_adjunto') )) {
-                //     alertify.alert('Falta el adjunto de informe final');
-                // } else {
-                //         data.rejection_of_deliverables = true;
-                //         this.model.save(data, {patch: true, wait: true,  success: function(model){
-                //                 Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-                //             }
-                //         });
-                // }
-            // }
 		},
 
         onEvaluation: function (e) {

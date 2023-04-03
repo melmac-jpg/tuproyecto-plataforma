@@ -143178,6 +143178,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 "name": "marketplace.entregables.compra.storeAdjuntoRutan", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@storeAdjuntoRutan"
             }, {
                 "host": null,
+                "methods": ["POST"],
+                "uri": "marketplace\/entregables\/compra\/sendDeliverables",
+                "name": "marketplace.entregables.compra.sendDeliverables", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@sendDeliverables"
+            }, {
+                "host": null,
                 "methods": ["DELETE"],
                 "uri": "marketplace\/entregables\/compra\/deleteEntregables",
                 "name": "marketplace.entregables.compra.deleteEntregables", "action": "App\Http\Controllers\AdjuntoEntregableAcuerdoController@deleteEntregables"

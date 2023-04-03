@@ -240,6 +240,54 @@ class AdjuntoEntregableAcuerdoController extends Controller
 		abort(404);
 	}
 
+
+	/**
+	 * Enviar entregables de compraa, Rutan
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function sendDeliverables(Request $request)
+	{
+		if($request->ajax()) {
+
+			list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
+
+			DB::beginTransaction();
+			try {
+					//permite llevar fecha creacion entregable, aceptación/aprobacion entregables
+					//actualizamos estado a forward para indicar que envió entregables
+					$acuerdo_compra = AcuerdoCompra::where('codigo_compra', $codigo_compra)
+													->where('codigo_usuario', Auth::user()->codigo_usuario)
+													->first();
+					if ($acuerdo_compra instanceof AcuerdoCompra) {
+						$acuerdo_compra->codigo_estado	= 21; //forward=21
+						$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s'); //fecha envio entregables
+						$acuerdo_compra->save();
+
+					} else {
+						DB::rollback();
+						return response()->json(['success' => false, 'errors' => 'No se pudo enviar']);
+					}
+
+					$response = new \stdClass();
+					$response->message = 'Se enviaron los entregables';
+					$response->success = true;
+
+					// Prepare response
+					// $response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
+					// Commit Transaction
+					DB::commit();
+					return response()->json($response);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		abort(404);
+	}
+
 	/**
 	 * Display the specified resource.
 	 *

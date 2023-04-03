@@ -70,11 +70,14 @@
 							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 						</div>
 						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-							<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit">Enviar</button>
+							<button id="send-deliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Enviar</button>
 						</div>
 					</div>
 				</div>
 			</div>
+
+
+
 
 			<div class="row">
 				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
