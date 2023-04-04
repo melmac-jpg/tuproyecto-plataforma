@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use App, DB, Log, Lang, Auth, Response;
+use App, DB, Log, Lang, Auth, Response, SendEmail;
 
 use App\Adjunto,
 	App\EntregableAcuerdo,
@@ -18,7 +18,8 @@ use App\Adjunto,
 	App\Compra,
 	App\PrivacidadContenido,
 	App\AdjuntoUsuario,
-	App\RegistroSesion;
+	App\RegistroSesion,
+	App\Usuario;
 
 class AdjuntoEntregableAcuerdoController extends Controller
 {
@@ -329,6 +330,19 @@ class AdjuntoEntregableAcuerdoController extends Controller
 					// $response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
 					// Commit Transaction
 					DB::commit();
+
+					$data_sale = $this->getNamesSale($acuerdo_compra->codigo_compra);
+
+					$data = [];
+					$data['_template'] = 'emails.purchase.notificacionentregablesrutan';
+					$data['_inst'] = 61;
+					$data['_subject'] = 'ENTREGABLES';
+					$data['_to'] = $data_sale->correo_electronico;
+					$data['_to_name'] = $data_sale->nombre_usuario;
+					$data['_name_seller'] = Auth::user()->nombre_usuario;
+					$data['_id_sale'] = $acuerdo_compra->codigo_compra;
+					SendEmail::notification($data);
+
 					return response()->json($response);
 			}catch(\Exception $e){
 				DB::rollback();
@@ -417,5 +431,21 @@ class AdjuntoEntregableAcuerdoController extends Controller
             }
         }
         return view('public/marketplace/main');
+	}
+	/**
+	 * Se obtiene el nombre del comprador.
+	 * @access private
+	 */
+	private function getNamesSale($id_sale)
+	{
+		$query = Compra::query();
+		$query->where('codigo_compra', $id_sale);
+		$data = $query->first();
+
+		$query = Usuario::query();
+		$query->where('codigo_usuario', $data->codigo_usuario);
+		$data_purchaser = $query->first();
+
+		return $data_purchaser;
 	}
 }
