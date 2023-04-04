@@ -121,6 +121,12 @@
             },
             {
                 "host":null,
+                "methods":["POST"],
+                "uri":"marketplace\/entregables\/compra\/storeAdjuntoEntregables",
+                "name":"marketplace.entregables.compra.storeAdjuntoEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@storeAdjuntoEntregables"
+            },
+            {
+                "host":null,
                 "methods":["DELETE"],
                 "uri":"marketplace\/entregables\/compra\/deleteEntregables",
                 "name":"marketplace.entregables.compra.deleteEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deleteEntregables"

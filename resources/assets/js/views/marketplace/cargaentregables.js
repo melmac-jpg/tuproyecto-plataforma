@@ -1,8 +1,9 @@
 /**
-* Class UploadUsersDocuments extends of Backbone View
+* Class CargaEntregables extends of Backbone View
 * @author TuProyecto || Desarrollador : @ayn
 * @link http://TuProyecto.com
 */
+
 
 
 //Global App Backbone
@@ -13,7 +14,7 @@ app || (app = {});
     app.CargaEntregables = Backbone.View.extend({
         template: _.template( ($('#edit-upload-documents-form-tpl').html() || '') ),
         events: {
-            'submit #form-edit-upload-documents': 'onUploadFiles'
+            'submit #form-edit-upload-documents': 'onUploadFiles',
         },
         parameters: {
             //
@@ -67,6 +68,9 @@ app || (app = {});
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
+            this.codigo_adjunto = null;
+
+
             this.render();
         },
 
@@ -74,8 +78,6 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            //var attributes = this.model.toJSON();
-            //this.$el.html( this.template(attributes) );
             this.$el.html( this.template() );
             // Initialize references
             this.$formEdit = this.$('#form-edit-upload-documents');
@@ -97,10 +99,6 @@ app || (app = {});
         afterRender: function () {
             //trigger functions
             this.renderUploaderFile();
-            //if(!this.model.get('owner')){
-              // this.$el.find("#button-upload").css('display', 'none');
-              // this.$el.find("#bar-progress").css('display', 'none');
-           // }
 
             this.ready();
         },
@@ -190,17 +188,17 @@ app || (app = {});
             this.$uploaderFile.fineUploader({
                 debug: false,
                 template: 'qq-attachments-upload-entregable-template',
-                session: {
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
-                    params: {
-                        'codigo_compra': this.parameters.codigo_compra,
-                        'codigo_tipo_adjunto': 1 //documento
-                    },
-                    refreshOnRequest: false
-                },
+                // session: {
+                //     endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra')),
+                //     params: {
+                //         'codigo_compra': this.parameters.codigo_compra,
+                //         'codigo_tipo_adjunto': 1 //documento
+                //     },
+                //     refreshOnRequest: false
+                // },
                 request: {
                     inputName: 'file',
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.storeAdjuntoRutan')),
+                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.storeAdjuntoEntregables')),
                     customHeaders: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
@@ -210,20 +208,20 @@ app || (app = {});
                         // 'codigo_usuario': $('#codigo_usuario').val()
                     }
                 },
-                deleteFile: {
-                    enabled: true,
-                    endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.deleteEntregables')),
-                    customHeaders: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-                    },
-                    params: {
-                        '_token': $('meta[name="csrf-token"]').attr('content'),
-                        'codigo_usuario': $('#codigo_usuario').val(),
-                    },
-                    forceConfirm: true,
-                    confirmMessage: window._tp.confirmMessage
-                },
+                // deleteFile: {
+                //     enabled: true,
+                //     endpoint: window.Misc.urlFull(Route.route('marketplace.entregables.compra.deleteEntregables')),
+                //     customHeaders: {
+                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                //         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                //     },
+                //     params: {
+                //         '_token': $('meta[name="csrf-token"]').attr('content'),
+                //         'codigo_usuario': $('#codigo_usuario').val(),
+                //     },
+                //     forceConfirm: true,
+                //     confirmMessage: window._tp.confirmMessage
+                // },
                 // form: {
                 //     element: 'form-edit-upload-documents',
                 //     interceptSubmit: false
@@ -234,7 +232,7 @@ app || (app = {});
                         notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
-                autoUpload: false,
+                autoUpload: true,
                 multiple: false,
                 validation: {
                     allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
@@ -318,7 +316,54 @@ app || (app = {});
 		*/
 		onUploadFiles: function (e) {
 			e.preventDefault();
-			this.$uploaderFile.fineUploader('uploadStoredFiles');
+
+            var data = window.Misc.formToJson(e.target);
+                data.codigo_adjunto = this.codigo_adjunto;
+                data.codigo_compra  = this.parameters.codigo_compra;
+                console.log(data);
+                _this = this;
+
+                this.loadSpinner();
+
+                $.post(document.url + Route.route('marketplace.entregables.compra.storeAdjuntoRutan') , data, function (resp) {
+
+                }).success (function (response, textStatus, jqXHR ) {
+                    const text = response.success ? response.message : response.errors;
+                    const type = response.success ? 'success' : 'alert';
+
+                    e.target.reset();
+
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': true
+                    });
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+
+                    _.extend( _this.configAlert, config );
+
+                    window.Misc.showAlertBox( _this.configAlert );
+
+                }).error (function ( XMLHttpRequest, textStatus, errorThrown ) {
+
+                    const text = 'Contacte con el administrador';
+                    const type = 'alert';
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+
+                    _.extend( _this.configAlert, config );
+
+                    window.Misc.showAlertBox( _this.configAlert );
+                });
+
+
+			// this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
 
         /**
@@ -335,20 +380,15 @@ app || (app = {});
 		*/
 		onPrepareUpload: function (id, name) {
 			var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
-
+            console.log('onPrepareUpload', $itemFile);
 			var params = {
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				// 'nombre_entregable': $itemFile.find('input[name="nombre_entregable"]').val(),
-				'observacion': $itemFile.find('input[name="observacion"]').val(),
-                'year': $itemFile.find('select[name="year"]').val(),
-                'month': $itemFile.find('select[name="month"]').val(),
-                'day': $itemFile.find('select[name="day"]').val(),
                 'codigo_compra': this.parameters.codigo_compra
 
 			};
 
             window.Misc.showAlertBox({
-                text: 'Espera mientras se cargan los datos...',
+                text: 'Espera mientras se carga el archivo...',
                 type: 'info',
                 closeTime: 2000
             });
@@ -364,6 +404,10 @@ app || (app = {});
         */
         onCompleteLoadFile: function (id, name, resp) {
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
+            console.log('onCompleteLoadFile', resp);
+
+            this.codigo_adjunto = resp.codigo_adjunto;
+
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
 			// Evaluate message success documents
@@ -454,39 +498,22 @@ app || (app = {});
 
             // }
 
-            if( fileObj['observacion'] !== undefined ){
-                $itemFile.find('#observacion')
-                        .val(fileObj.observacion);
+            // if( fileObj['observacion'] !== undefined ){
+            //     $itemFile.find('#observacion')
+            //             .val(fileObj.observacion);
 
-                $itemFile.find('#observacion').attr('disabled', true);
+            //     $itemFile.find('#observacion').attr('disabled', true);
 
-            }
+            // }
 
-            if( fileObj['year'] !== undefined ){
-                $itemFile.find('#year option[value='+ fileObj.year +']')
-                         .attr('selected', true);
+            // if( fileObj['year'] !== undefined ){
+            //     $itemFile.find('#year option[value='+ fileObj.year +']')
+            //              .attr('selected', true);
 
-                $itemFile.find('#year').attr('disabled', true);
-
-                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
-            }
-
-            if( fileObj['month'] !== undefined ){
-                $itemFile.find('#month option[value='+ fileObj.month +']')
-                         .attr('selected', true);
-
-                $itemFile.find('#month').attr('disabled', true);
+            //     $itemFile.find('#year').attr('disabled', true);
 
                 // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
-            }
-            if( fileObj['day'] !== undefined ){
-                $itemFile.find('#day option[value='+ fileObj.day +']')
-                         .attr('selected', true);
-
-                $itemFile.find('#day').attr('disabled', true);
-
-                // $itemFile.find('.label-codigo-documento').text(fileObj.label_documento).removeClass('qq-hide');
-            }
+            // }
         }
     });
 

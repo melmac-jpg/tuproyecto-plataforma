@@ -140,67 +140,63 @@ class AdjuntoEntregableAcuerdoController extends Controller
 		if($request->ajax()) {
 			$data =$request->all();
 
-			// $deliverableAgreement = EntregableAcuerdo::find($request->codigo_entregable_acuerdo);
-			// if(!$deliverableAgreement instanceof EntregableAcuerdo) {
-			// 	abort(404);
-			// }
-
 			list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
 
 			DB::beginTransaction();
 			try {
-				if ($request->hasFile('file')) {
-					$file = $request->file('file');
+					\Log::info($codigo_compra);
+					\Log::info($data['codigo_adjunto']);
+					//fecha de ejecución de entregable
+					$objeto_DateTime = date_create_from_format('Y-m-d', $data['year'].'-'.$data['month'].'-'.$data['day']);
 
-					$result = Adjunto::upload($file->getRealPath(), \Input::get('qqfilename'), 'document');
+					$attached = null;
+					// Adjunto
+					if (!empty($data['codigo_adjunto'])) {
+						$attached = Adjunto::find($data['codigo_adjunto']);
 
-					if(is_object($result) && $result->success === true) {
-						//fecha de ejecución de entregable
-						$objeto_DateTime = date_create_from_format('Y-m-d', $data['year'].'-'.$data['month'].'-'.$data['day']);
-
-						// Adjunto
-						$attached = new Adjunto();
-						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
-						$attached->direccion_adjunto = $result->file_path;
-						$attached->nombre_adjunto = \Input::get('qqfilename');
-                        $attached->fecha_adjunto = date_format($objeto_DateTime, "Y-m-d"); // date('Y-m-d H:i:s')
-						$attached->save();
-
-						// Adjunto Entregable
-						// $deliverableAgreement->codigo_adjunto = $attached->codigo_adjunto;
-						// $deliverableAgreement->save();
-
-						// new Acuerdo Compra
-						//permite llevar fecha creacion entregable, aceptación/aprobacion entregables
-						$acuerdo_compra = AcuerdoCompra::where('codigo_compra', $codigo_compra)
-														->first();
-						if ($acuerdo_compra instanceof AcuerdoCompra) {
-							$acuerdo_compra->codigo_estado	= 14; //pendiente
-							$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
-							$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
-
-						} else {
-							$acuerdo_compra = new AcuerdoCompra;
-							$acuerdo_compra->codigo_estado	= 14; //pendiente
-							$acuerdo_compra->codigo_compra	= $codigo_compra;
-							$acuerdo_compra->codigo_usuario = Auth::user()->codigo_usuario;
-							$acuerdo_compra->codigo_adjunto = $attached->codigo_adjunto;
-							$acuerdo_compra->alcance_acuerdo_compra = 'Carga de entregables';
-							$acuerdo_compra->resultados_acuerdo_compra = 'Carga de entregables';
-							$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
-							$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
-							//guardamos la observacion en comentario_finalizacion_actividades
-							$acuerdo_compra->save();
+						if ($attached instanceof Adjunto) {
+							$attached->nombre_adjunto = $data['nombre_entregable'];
+							$attached->fecha_adjunto = date_format($objeto_DateTime, "Y-m-d"); // date('Y-m-d H:i:s')
+							$attached->save();
 						}
+					}
 
-						//para guardatos del entregable
+					// new Acuerdo Compra
+					//permite llevar fecha creacion entregable, aceptación/aprobacion entregables
+					$acuerdo_compra = AcuerdoCompra::where('codigo_compra', $codigo_compra)
+													->first();
+					if ($acuerdo_compra instanceof AcuerdoCompra) {
+						$acuerdo_compra->codigo_estado	= 14; //pendiente
+						$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
+						$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
+						$acuerdo_compra->comentario_finalizacion_actividades = $data['observacion'];
+						$acuerdo_compra->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
+					} else {
+						$acuerdo_compra = new AcuerdoCompra;
+						$acuerdo_compra->codigo_estado	= 14; //pendiente
+						$acuerdo_compra->codigo_compra	= $codigo_compra;
+						$acuerdo_compra->codigo_usuario = Auth::user()->codigo_usuario;
+						$acuerdo_compra->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
+						$acuerdo_compra->alcance_acuerdo_compra = 'Carga de entregables';
+						$acuerdo_compra->resultados_acuerdo_compra = 'Carga de entregables';
+						$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
+						$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
+						//guardamos la observacion en comentario_finalizacion_actividades
+						$acuerdo_compra->comentario_finalizacion_actividades = $data['observacion'];
+
+					}
+
+					$acuerdo_compra->save();
+
+						//para guardar datos del entregable
 						$acuerdo_entregable = new EntregableAcuerdo;
 						$acuerdo_entregable->codigo_estado = 8;
 						$acuerdo_entregable->codigo_acuerdo_compra = $acuerdo_compra->codigo_acuerdo_compra;
 						$acuerdo_entregable->descripcion_entregable = $data['observacion'];
-						$acuerdo_entregable->codigo_adjunto = $attached->codigo_adjunto;
+						$acuerdo_entregable->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
 						$acuerdo_entregable->save();
 
+					if (isset($attached) && $attached instanceof Adjunto) {
 
 						$attachedUser = new AdjuntoUsuario;
 						$attachedUser->codigo_documento	= 15; //documento
@@ -213,17 +209,70 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$attachedUser->hora_adjunto_usuario = date('H:i:s');
 						$attachedUser->save();
 
+						$response = AdjuntoUsuario::buildEntregable(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
+						$response->message = 'Entregable cargado correctamente';
+
+						DB::commit();
+						return response()->json($response);
+					}
+
+					// Prepare response
+					$response = new \stdClass();
+					// $response->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+					// $response->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
+					// $response->direccion_adjunto = $attached->direccion_adjunto;
+					// $response->name = $attached->nombre_adjunto;
+					$response->success = true;
+					$response->message = 'Entregable cargado';
+
+					// Commit Transaction
+					DB::commit();
+					return response()->json($response);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		abort(404);
+	}
+
+
+	public function storeAdjuntoEntregables(Request $request)
+	{
+		if($request->ajax()) {
+			$data =$request->all();
+
+			list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
+
+			DB::beginTransaction();
+			try {
+				if ($request->hasFile('file')) {
+					$file = $request->file('file');
+
+					$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+
+					if(is_object($result) && $result->success === true) {
+						//fecha de ejecución de entregable
+						// $objeto_DateTime = date_create_from_format('Y-m-d', $data['year'].'-'.$data['month'].'-'.$data['day']);
+
+						// Adjunto
+						$attached = new Adjunto();
+						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('document');
+						$attached->direccion_adjunto = $result->file_path;
+						$attached->nombre_adjunto = $file->getClientOriginalName();
+                        $attached->fecha_adjunto = date('Y-m-d H:i:s');
+						$attached->save();
+
 
 						// Prepare response
 						$response = new \stdClass();
-						// $response->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
-						// $response->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
-						// $response->direccion_adjunto = $attached->direccion_adjunto;
-						// $response->name = $attached->nombre_adjunto;
-						// $response->success = true;
-
-						// Prepare response
-						$response = AdjuntoUsuario::buildEntregable(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
+						$response->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+						$response->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
+						$response->direccion_adjunto = $attached->direccion_adjunto;
+						$response->codigo_adjunto = $attached->codigo_adjunto;
+						$response->name = $attached->nombre_adjunto;
+						$response->success = true;
 						$response->message = 'Archivo cargado';
 
 						// Commit Transaction

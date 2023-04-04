@@ -65,8 +65,6 @@ app || (app = {});
             this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
             this.$wrapperParticipants = this.$('#participant-discussion-deliverables');
 
-            this.$uploaderFile2 = this.$('#attach-file-survey');
-
             // reference to views
             this.discussionListView = new app.DiscussionListView({
                 el: this.$wrapperDiscussion,

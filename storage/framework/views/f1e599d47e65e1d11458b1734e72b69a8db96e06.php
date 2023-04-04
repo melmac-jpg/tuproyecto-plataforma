@@ -1456,15 +1456,70 @@
 <script type="text/template" id="edit-upload-documents-form-tpl">
 	<?php echo Form::open(array('data-abide' => '', 'id' => 'form-edit-upload-documents')); ?>
 
-		
+
 		<div class="row">
-			<div class="col-xs-12 col-sm-4 col-md-12 columns">
+			<div class="small-12 tablet-12 columns">
+				<div class="reg-content-box">
+					<div class="row">
+						<div class="tablet-6 columns input-field">
+							<input
+								type="text"
+								name="nombre_entregable"
+								pattern="[a-zA-Z]+"
+								class="validate"
+								required>
+							<label for="nombre_entregable">Nombre entregable (*)</label>
+							<small class="error">¡El nombre es obligatorio!</small>
+						</div>
+						<div class="tablet-6 columns input-field">
+							<div class="mobile-4 tablet-4 columns">
+								<select name="year" id="year" data-placeholder="<?php echo e(Lang::choice('app.year', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.year', 1)); ?>" required>
+									<option value="" disabled selected><?php echo e(Lang::choice('app.year', 1)); ?></option>
+									<?php $__currentLoopData = TuProyecto::getPastYears(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+										<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
+									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+								</select>
+							</div>
+							<div class="mobile-4 tablet-4 columns">
+								<select name="month" id="month" data-placeholder="<?php echo e(Lang::choice('app.month', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.month', 1)); ?>" required>
+									<option value="" disabled selected><?php echo e(Lang::choice('app.month', 1)); ?></option>
+									<?php $__currentLoopData = TuProyecto::getMonths(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+										<option value="<?php echo e($key); ?>"><?php echo e($value); ?></option>
+									<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+								</select>
+							</div>
+							<div class="mobile-4 tablet-4 end columns">
+								<select name="day" id="day" data-placeholder="<?php echo e(Lang::choice('app.day', 1)); ?>" placeholder="<?php echo e(Lang::choice('app.day', 1)); ?>" required>
+									<option value="" disabled selected><?php echo e(Lang::choice('app.day', 1)); ?></option>
+									<?php for($i = 1; $i <= 31; $i++): ?>
+										<option value="<?php echo e($i); ?>"><?php echo e($i); ?></option>
+									<?php endfor; ?>
+								</select>
+							</div>
+							<label class="active">Fecha ejecución del entregable (*)</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="tablet-12 columns input-field">
+							<input
+								type="text"
+								name="observacion"
+								>
+							<label for="observacion">Observación</label>
+						</div>
+					</div>
+
+					<small class="alert-text">(*) campos obligatorios</small>
+				</div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="small-12 tablet-12 columns">
 				<div id="fnuploader-attach-file" class="uploader-attachments"></div>
 			</div>
 		</div>
-		<div class="row"
-			style="justify-content: center;margin-top: 5px;"
-			>
+		<div class="row" style="justify-content: center;margin-top: 5px;">
 			<div class="">
 			<?php echo Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')); ?>
 

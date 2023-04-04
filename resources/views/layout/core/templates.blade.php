@@ -436,15 +436,16 @@
         		<li class="text-right">
         			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
 			            <li>
-			                <div class="qq-progress-bar-container-selector">
+			                {{-- <div class="qq-progress-bar-container-selector">
 			                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
-			                </div>
+			                </div> --}}
 			                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
 			                <a class="preview-link dark-text" target="_blank">
 			                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
 			                </a>
-			                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
-			                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+			                {{-- <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+			                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text"> --}}
+							
 			                <span class="qq-upload-size-selector qq-upload-size"></span>
 			                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
 			                	<i class="mdi mdi-close sky-blue mdi-24"></i>
@@ -1566,62 +1567,6 @@
 							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
 							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
-						</div>
-						<div class="small-12 medium-6 columns">
-							<div class="row">
-								{{-- <div class="tablet-6 columns input-field">
-									<input
-										type="text"
-										name="nombre_entregable"
-										id="nombre_entregable"
-										pattern="[a-zA-Z]+"
-										class="validate"
-										placeholder="Nombre del entregable"
-										required>
-									<small for="nombre_entregable">Nombre entregable (*)</small>
-								</div> --}}
-								<div class="columns input-field">
-									<div class="mobile-4 tablet-4 columns">
-										<select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
-											<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-											@foreach( TuProyecto::getPastYears() as $key => $value)
-												<option value="{{ $key }}">{{ $value }}</option>
-											@endforeach
-										</select>
-									</div>
-									<div class="mobile-4 tablet-4 columns">
-										<select name="month" id="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
-											<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-											@foreach( TuProyecto::getMonths() as $key => $value)
-												<option value="{{ $key }}">{{ $value }}</option>
-											@endforeach
-										</select>
-									</div>
-									<div class="mobile-4 tablet-4 end columns">
-										<select name="day" id="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
-											<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-											@for($i = 1; $i <= 31; $i++)
-												<option value="{{ $i  }}">{{ $i }}</option>
-											@endfor
-										</select>
-									</div>
-									<small class="active">Fecha ejecución del entregable (*)</small>
-								</div>
-							</div>
-						</div>
-						<div class="small-12 medium-12 columns">
-							<input
-								type="text"
-								name="observacion"
-								placeholder="Observación"
-								id="observacion"
-								>
-							<small for="observacion">Observación</small>
-						</div>
-						<div class="small-12 medium-12 columns" style="margin-bottom: 30px;">
-							<div class="small-12 columns">
-								<small class="alert-text">(*) campos obligatorios</small>
-							</div>
 						</div>
 					</div>
 				</li>

@@ -77,45 +77,26 @@
 			</div>
 
 
-
-
 			<div class="row">
 				<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 					<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-deliverables-purchase') ); ?>
 
-
-						<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
-							<div class="row">
-								<div class="small-12 columns input-field">
-									<select name="codigo_motivo_cancel_compra" class="" required data-placeholder="Motivo de cancelación" placeholder="Motivo de cancelación">
-										<option value="" selected disabled>Motivo de cancelación</option>
-										<?php $__currentLoopData = App\MotivoCancelacionCompra::getCancellReasonList(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $reason): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-											<% if( <?php echo e($reason->clase_motivo_cancelacion_compra); ?> == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
-											<option value="<?php echo e($reason->codigo_motivo_cancel_compra); ?>"><?php echo e($reason->nombre_motivo_cancel_compra); ?></option>
-											<% } %>
-										<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-									</select>
-								</div>
-							</div>
-						<% } %>
 
 						<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
 							</br>
 							<div class="row">
 								<div class="small-12 columns">
 									<% if(tab ==='compras') { %>
-										<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+										
 									<% } else { %>
-										<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
+										
 									<% } %>
 									</br>
 
 									<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 										<tbody>
-
 											<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 												<tr>
-													
 													<td class="text-md dark-text">
 														<% if(tab === 'compras') { %>
 															<% if(deliverable.direccion_adjunto) { %>
@@ -207,7 +188,11 @@
 																<% if(tab === 'compras') { %>
 																	<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
 																<% } %>
-																<label for="check_deliverable-<%- codigo_adjunto_certificate %>" class="dark-text">  Archivo unificado de entregables (haga un solo pdf con todos los entregables) </label>
+																<label
+																	for="check_deliverable-<%- codigo_adjunto_certificate %>"
+																	class="dark-text">
+																	  Archivo unificado de entregables (haga un solo pdf con todos los entregables) 
+																</label>
 															</td>
 															<td>
 																<ul class="no-bullet inline-list-grid align-center">
@@ -215,7 +200,11 @@
 																		<ul>
 																			<li>
 																				<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-																				<a class="preview-link dark-text" target="_blank" id="<%- codigo_adjunto_certificate %>" href="<%- direccion_adjunto_certificate %>">
+																				<a
+																					class="preview-link dark-text"
+																					target="_blank"
+																					id="<%- codigo_adjunto_certificate %>"
+																					href="<%- direccion_adjunto_certificate %>">
 																					<span class="qq-upload-file-selector qq-upload-file text-md">
 																						<%- nombre_adjunto_certificate %>
 																					</span>
@@ -225,7 +214,13 @@
 																	</li>
 																	<li class="text-right has-image no-wrap">
 																		<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-																			<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- direccion_adjunto_certificate %>">
+																			<a
+																				type="button"
+																				role="button"
+																				class="qq-download-button action-hover-circle"
+																				title="Descargar adjunto"
+																				target="_blank"
+																				href="<%- direccion_adjunto_certificate %>">
 																				<i class="mdi mdi-download"></i>
 																			</a>
 																		</div>
@@ -240,12 +235,7 @@
 									<% } %>
 
 									<% if (purchaser && acuerdo_producto) { %>
-										<div class="row">
-											<div class="small-12 medium-12 medium-centered tablet-7 columns input-field">
-												<textarea name="cometario_evaluacion_compra" id="comentario_rechazo_entregables" cols="500" rows="3" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<label for="comentario_rechazo_entregables" data-error="El campo esta vació o tiene muy pocos caracteres">Si los entrégales no cumplen con lo pactado en el acuerdo de negociación, diligencia este campo y oprime el botón de rechazar. </label>
-											</div>
-										</div>
+										
 									<% } %>
 
 								</div>
@@ -255,18 +245,12 @@
 						<div class="row">
 							<% if( (acuerdo_producto === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' || !acuerdo_producto ) { %>
 
-								<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
-									<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
-								</div>
+								
 								<% if(state_agreement != window._tp.getState['finalized']) { %>
-									<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
-										<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit"><%- state_agreement == window._tp.getState['rejection_of_deliverables'] ? 'Enviar' : 'Siguiente'  %></button>
-									</div>
+									
 								<% } %>
 								<% if (purchaser && acuerdo_producto) { %>
-									<div class="mobile-4 small-4 mobile-center tablet-4 medium-3 columns">
-										<button id="refuseDeliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Rechazar</button>
-									</div>
+									
 								<% } %>
 
 							<% } else { %>
