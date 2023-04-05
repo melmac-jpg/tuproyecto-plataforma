@@ -8,7 +8,7 @@
                 <% } %>
                 {{-- mostrar boton rutan-innpulsa --}}
                 <% if(state_purchase != 'finalized' && acuerdo_producto) { %>
-                    <li><a class="deriverables-sale">Cargar entregables 54</a></li>
+                    <li><a class="deriverables-sale">Cargar entregables</a></li>
                 <% } %>
                 {{-- end mostrar boton --}}
 
