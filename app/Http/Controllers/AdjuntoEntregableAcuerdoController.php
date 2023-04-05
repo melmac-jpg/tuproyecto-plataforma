@@ -331,12 +331,13 @@ class AdjuntoEntregableAcuerdoController extends Controller
 					// Commit Transaction
 					DB::commit();
 
-					$data_sale = $this->getNamesSale($acuerdo_compra->codigo_compra);
+					$data_sale = $this->getDataPurchaser($acuerdo_compra->codigo_compra);
 
+					//Se envía corrreo alcomprador
 					$data = [];
 					$data['_template'] = 'emails.purchase.notificacionentregablesrutan';
 					$data['_inst'] = 61;
-					$data['_subject'] = 'ENTREGABLES';
+					$data['_subject'] = "ENTREGABLES-COMPRA CODIGO $acuerdo_compra->codigo_compra";
 					$data['_to'] = $data_sale->correo_electronico;
 					$data['_to_name'] = $data_sale->nombre_usuario;
 					$data['_name_seller'] = Auth::user()->nombre_usuario;
@@ -433,10 +434,12 @@ class AdjuntoEntregableAcuerdoController extends Controller
         return view('public/marketplace/main');
 	}
 	/**
-	 * Se obtiene el nombre del comprador.
+	 * Se obtiene datos del comprador.
 	 * @access private
+	 * @param int $id_sale
+	 * @return object Usuario
 	 */
-	private function getNamesSale($id_sale)
+	private function getDataPurchaser($id_sale)
 	{
 		$query = Compra::query();
 		$query->where('codigo_compra', $id_sale);
