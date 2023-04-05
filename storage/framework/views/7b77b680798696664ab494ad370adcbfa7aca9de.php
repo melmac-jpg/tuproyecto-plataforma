@@ -33,8 +33,8 @@
                                         <i class="mdi mdi-check-circle-outline success mdi-24 vcenter"></i>
                                     </li>
                                     <li>
-                                        <span class="text-xmd vcenter-text linear-span">Acuerdo aprobado.</span>
-                                        <a href="<%- url_acuerdo_compra %>" target="_blank" class="text-skyblue upper-text text-lg normal-text">VER EN PDF</a> </li>
+                                        <span class="text-xmd vcenter-text linear-span">Entregables aprobados.</span>
+                                        
                                 </ul>
                             <% } %>
                         </div>

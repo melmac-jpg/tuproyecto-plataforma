@@ -57,7 +57,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 	 * @param  \Illuminate\Http\Request  $request
 	 * @return \Illuminate\Http\Response
 	 */
-	public function store(Request $request)
+	public function storse(Request $request)
 	{
 		if($request->ajax()) {
 			$data =$request->all();
@@ -156,8 +156,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$attached = Adjunto::find($data['codigo_adjunto']);
 
 						if ($attached instanceof Adjunto) {
-							$attached->nombre_adjunto = $data['nombre_entregable'];
-							$attached->fecha_adjunto = date_format($objeto_DateTime, "Y-m-d"); // date('Y-m-d H:i:s')
+							$attached->fecha_adjunto = date('Y-m-d H:i:s'); // date('Y-m-d H:i:s')
 							$attached->save();
 						}
 					}
@@ -167,20 +166,20 @@ class AdjuntoEntregableAcuerdoController extends Controller
 					$acuerdo_compra = AcuerdoCompra::where('codigo_compra', $codigo_compra)
 													->first();
 					if ($acuerdo_compra instanceof AcuerdoCompra) {
-						$acuerdo_compra->codigo_estado	= 14; //pendiente
+						$acuerdo_compra->codigo_estado	= 1; //progreso
 						$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
 						$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
 						$acuerdo_compra->comentario_finalizacion_actividades = $data['observacion'];
 						$acuerdo_compra->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
 					} else {
 						$acuerdo_compra = new AcuerdoCompra;
-						$acuerdo_compra->codigo_estado	= 14; //pendiente
+						$acuerdo_compra->codigo_estado	= 1; //progreso
 						$acuerdo_compra->codigo_compra	= $codigo_compra;
 						$acuerdo_compra->codigo_usuario = Auth::user()->codigo_usuario;
 						$acuerdo_compra->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
 						$acuerdo_compra->alcance_acuerdo_compra = 'Carga de entregables';
 						$acuerdo_compra->resultados_acuerdo_compra = 'Carga de entregables';
-						$acuerdo_compra->fecha_acuerdo_compra = date('Y-m-d H:i:s');
+						$acuerdo_compra->fecha_acuerdo_compra = date_format($objeto_DateTime, "Y-m-d");
 						$acuerdo_compra->fecha_cargue_entregables = date('Y-m-d'); //fecha/dia que fue cargado el adjunto/entregable
 						//guardamos la observacion en comentario_finalizacion_actividades
 						$acuerdo_compra->comentario_finalizacion_actividades = $data['observacion'];
@@ -193,7 +192,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$acuerdo_entregable = new EntregableAcuerdo;
 						$acuerdo_entregable->codigo_estado = 8;
 						$acuerdo_entregable->codigo_acuerdo_compra = $acuerdo_compra->codigo_acuerdo_compra;
-						$acuerdo_entregable->descripcion_entregable = $data['observacion'];
+						$acuerdo_entregable->descripcion_entregable = $data['nombre_entregable'];
 						$acuerdo_entregable->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
 						$acuerdo_entregable->save();
 
