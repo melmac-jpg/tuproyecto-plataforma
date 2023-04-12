@@ -57,7 +57,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 	 * @param  \Illuminate\Http\Request  $request
 	 * @return \Illuminate\Http\Response
 	 */
-	public function storse(Request $request)
+	public function store(Request $request)
 	{
 		if($request->ajax()) {
 			$data =$request->all();
