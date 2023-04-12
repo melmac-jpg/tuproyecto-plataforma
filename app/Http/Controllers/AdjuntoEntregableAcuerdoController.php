@@ -194,6 +194,7 @@ class AdjuntoEntregableAcuerdoController extends Controller
 						$acuerdo_entregable->codigo_acuerdo_compra = $acuerdo_compra->codigo_acuerdo_compra;
 						$acuerdo_entregable->descripcion_entregable = $data['nombre_entregable'];
 						$acuerdo_entregable->codigo_adjunto = isset($attached->codigo_adjunto) ? $attached->codigo_adjunto : null;
+						$acuerdo_entregable->url_adjunto = isset($attached->direccion_adjunto) ? $attached->direccion_adjunto : null;
 						$acuerdo_entregable->save();
 
 					if (isset($attached) && $attached instanceof Adjunto) {

@@ -1625,12 +1625,13 @@
 			<% } %>
 		</script>
 		<script type="text/template" id="item-agreement-sale-deliverable-tpl">
-			<td style="width:90%"><%- descripcion_entregable %></td>
-			<% if( (tab.toLowerCase() == 'ventas') && (typeof(entregable_acuerdo_fijo) !== 'undefined') && !entregable_acuerdo_fijo ) { %>
-				<td class="text-right" style="width:10%">
-					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
-				</td>
-			<% } %>
+			<?php switch(App\RegistroSesion::getInstitutionSlug()):
+				case ('rutan'): ?>
+					<?php echo $__env->make('public.marketplace.rutan.item-agreement-sale-deliverable', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+					<?php break; ?>
+				<?php default: ?>
+					<?php echo $__env->make('public.marketplace.item-agreement-sale-deliverable', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+			<?php endswitch; ?>
 		</script>
 		<script type="text/template" id="item-agreement-sale-workteam-tpl">
 			<td><%- nombre_usuario_empresario %></td>
