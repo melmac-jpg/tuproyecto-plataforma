@@ -4,13 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use TuProyecto, Auth, Log, DB, Queue, Lang, SendEmail;
+use TuProyecto, Auth, Log, DB, Lang, SendEmail;
 
-use App\UsuarioEvento, App\Estado, App\UsuarioInstitucion, App\RegistroSesion, App\Evento, App\Usuario;
+use App\{Estado, Evento,
+	RegistroSesion, RolUsuario,
+	Usuario, UsuarioEvento,
+	UsuarioInstitucion,};
 
 class UsuarioEventoController extends Controller
 {
-
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -54,74 +56,34 @@ class UsuarioEventoController extends Controller
 				abort(404);
 			}
 
-			$userEvent = new UsuarioEvento;
+			$slug_institution = RegistroSesion::getInstitutionSlug();
+			$id_institution = RegistroSesion::getInstitution();
 
-			DB::beginTransaction();
-			try {
-				$userEvent->codigo_evento = $codigo_evento;
-				$userEvent->codigo_estado = Estado::getState('active');
-				$userEvent->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-				$userEvent->fecha_usuario_evento =  date('Y-m-d H:m:s');
-				$userEvent->save();
+			switch ($slug_institution) {
+				case 'compensar':
+					$has_rol_associated = RolUsuario::getRoleAssociated($user->codigo_usuario, $id_institution);
 
-				activity()
-					->performedOn($userEvent)
-					->withProperties([
-						'attributes' => [
-							'title' => $event->nombre_evento,
-							'user' => Auth::user()->nombre_usuario,
-							'user_id' => Auth::user()->codigo_usuario
-						] ])
-					->log('activitylog.event.inscription');
+					if ($has_rol_associated) {
+						Log::info('if');
 
-				$response = $userEvent;
-				$response->codigo_evento = $request->codigo_evento;
-				$response->nickname_usuario = $user->nickname_usuario;
-				$response->imagen_usuario = $user->imagen_usuario;
-				$response->nombre_usuario = $user->nombre_usuario;
-				$response->nombre_nivel_educacion = $user->nombre_nivel_educacion;
-				$response->success = true;
-				$response->message = '¡Te has registrado correctamente!';
-				$response->register = true;
+						$response = $this->participateEvent($event, $codigo_evento, $request, $user, $userInstitution);
 
-				// Queue::push('App\UsuarioEvento@notification', [
-				// 	'codigo_evento' => $event->codigo_evento ,
-				// 	'codigo_usuario' => $user->codigo_usuario ]);
+						return response()->json($response);
 
-				$horaInicio = date_create($event->hora_inicio_evento);
-				$horaInicio = date_format($horaInicio, "H:i A");
-				$horaFin = date_create($event->hora_fin_evento);
-				$horaFin = date_format($horaFin, "H:i A");
+					} else {
+						Log::info('else');
+						$response = new \stdClass();
+						$response->success = false;
+						$response->message = "¡No cuenta con el rol vinculado, por favor solicite el rol con el administrador!";
 
-				if (isset($event->url_meet_evento)) {
-					$url_meet = $event->url_meet_evento;
-				} elseif (isset($event->others_urls_meeting)) {
-					$url_meet = $event->others_urls_meeting;
-				} else {
-					$url_meet = null;
-				}
-				
+						return response()->json($response);
+					}
 
-				$data = array();
-				$data['_inst'] = RegistroSesion::getInstitution();
-				$data['_subject'] = Lang::get('event.mail.participate.subject');
-				$data['_template'] = 'emails.event.notification';
-				$data['_to'] = $user->correo_electronico;
-				$data['_to_name'] = $user->nombre_usuario;
-				$data['_event_name'] = $event->nombre_evento;
-				$data['_event_date'] = $event->fecha_evento;
-				$data['_event_place'] = $event->lugar_evento;
-				$data['_event_hour'] = "$horaInicio - $horaFin";
-				$data['_url_meet'] = $url_meet;
-				$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
-				SendEmail::notification($data);
+					break;
 
-				DB::commit();
-				return response()->json($response);
-			}catch(\Exception $e){
-				DB::rollback();
-				Log::error(sprintf('%s:%s', 'UsuarioEventoController store', $e->getMessage()));
-				return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				default:
+					$this->participateEvent($event, $codigo_evento, $request, $user, $userInstitution);
+					break;
 			}
 		}
 		abort(404);
@@ -176,5 +138,85 @@ class UsuarioEventoController extends Controller
 			->log('activitylog.event.unsuscribe');
 
 		return response()->json(['success' => true]);
+	}
+	/**
+	 * Guarda el registro del usuario (persona) que desea participar en un evento, posterior envia email del registro.
+	 *
+	 * @access public
+	 * @param mixed $event, $codigo_evento, $request, $user, $userInstitution
+	 */
+	public function participateEvent($event, int $codigo_evento, $request, $user, $userInstitution)
+	{
+		$userEvent = new UsuarioEvento;
+
+		DB::beginTransaction();
+
+		try {
+			$userEvent->codigo_evento = $codigo_evento;
+			$userEvent->codigo_estado = Estado::getState('active');
+			$userEvent->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+			$userEvent->fecha_usuario_evento =  date('Y-m-d H:m:s');
+			$userEvent->save();
+
+			activity()
+				->performedOn($userEvent)
+				->withProperties([
+					'attributes' => [
+						'title' => $event->nombre_evento,
+						'user' => Auth::user()->nombre_usuario,
+						'user_id' => Auth::user()->codigo_usuario
+					] ])
+				->log('activitylog.event.inscription');
+
+			$response = $userEvent;
+			$response->codigo_evento = $request->codigo_evento;
+			$response->nickname_usuario = $user->nickname_usuario;
+			$response->imagen_usuario = $user->imagen_usuario;
+			$response->nombre_usuario = $user->nombre_usuario;
+			$response->nombre_nivel_educacion = $user->nombre_nivel_educacion;
+			$response->success = true;
+			$response->message = '¡Te has registrado correctamente!';
+			$response->register = true;
+
+			// Queue::push('App\UsuarioEvento@notification', [
+			// 	'codigo_evento' => $event->codigo_evento ,
+			// 	'codigo_usuario' => $user->codigo_usuario ]);
+
+			$horaInicio = date_create($event->hora_inicio_evento);
+			$horaInicio = date_format($horaInicio, "H:i A");
+			$horaFin = date_create($event->hora_fin_evento);
+			$horaFin = date_format($horaFin, "H:i A");
+
+			if (isset($event->url_meet_evento)) {
+				$url_meet = $event->url_meet_evento;
+			} elseif (isset($event->others_urls_meeting)) {
+				$url_meet = $event->others_urls_meeting;
+			} else {
+				$url_meet = null;
+			}
+
+			$data = array();
+			$data['_inst'] = RegistroSesion::getInstitution();
+			$data['_subject'] = Lang::get('event.mail.participate.subject');
+			$data['_template'] = 'emails.event.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_event_name'] = $event->nombre_evento;
+			$data['_event_date'] = $event->fecha_evento;
+			$data['_event_place'] = $event->lugar_evento;
+			$data['_event_hour'] = "$horaInicio - $horaFin";
+			$data['_url_meet'] = $url_meet;
+			$data['_url_action'] = route('calendario.evento.show', ['evento' => $event->url_evento]);
+			SendEmail::notification($data);
+
+			DB::commit();
+
+			return $response;
+
+		}catch(\Exception $e){
+			DB::rollback();
+			Log::error(sprintf('%s:%s', 'UsuarioEventoController store', $e->getMessage()));
+			return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+		}
 	}
 }
