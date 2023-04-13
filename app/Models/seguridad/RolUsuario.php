@@ -18,7 +18,7 @@ class RolUsuario extends Model
 	public $timestamps = false;
 
 	/**
-	 * Verifica si el usuario (persona) cuenta con rol asociado (vinculado).
+	 * Verifica si el usuario (persona) cuenta con rol asociado (vinculado => 39).
 	 *
 	 * @Annotation los parametros corresponden al codigo_usuario, codigo_institucion, codigo_estado y id (rol).
 	 * @access public
