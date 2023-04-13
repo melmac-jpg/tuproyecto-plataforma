@@ -81,32 +81,53 @@ app || (app = {});
 
                         _this.model.save(data, {patch: true, wait: true,
                             success: function (model, resp) {
-                                // response success or error
-                                var text = resp.success ? resp.message : resp.errors,
+
+                                /*Valida (resp.check) que cumpla con los criterios enviados desde el controlador UsuarioEventoController
+                                en el método participateEvent*/
+
+                                if (resp.check) {
+
+                                    // Response recibe success o error.
+                                    var text = resp.success ? resp.message : resp.errors,
                                     type = resp.success ? 'success' : 'alert';
 
-                                if( _.isObject(resp.errors) ){
+                                    if( _.isObject(resp.errors) ){
 
-                                    var listError = '<ul>';
+                                        var listError = '<ul>';
 
-                                    $.each(resp.errors, function(field, item) {
-                                        listError += '<li>'+ item[0] +'</li>';
-                                    });
-                                    listError += '</ul>';
+                                        $.each(resp.errors, function(field, item) {
+                                            listError += '<li>'+ item[0] +'</li>';
+                                        });
+                                        listError += '</ul>';
 
-                                    text = listError;
-                                }
+                                        text = listError;
+                                    }
 
-                                var config = {
-                                    'text': text,
-                                    'type': type
-                                };
-                                _.extend( _this.configAlert, config );
+                                    var config = {
+                                        'text': text,
+                                        'type': type
+                                    };
+                                    _.extend( _this.configAlert, config );
 
-                                if( resp.success ){
+                                    if( resp.success ){
+                                        window.Misc.showAlertBox( _this.configAlert );
+                                        _this.$el.html( _this.templateRemove() );
+                                        _this.onInstanceViewParticipants(model);
+                                    }
+                                } else {
+
+                                    //Envía alert en caso de que no cumpla con la validación.
+                                    var text = resp.message,
+                                    type = 'alert';
+
+                                    var config = {
+                                        'text': text,
+                                        'type': type
+                                    };
+
+                                    _.extend( _this.configAlert, config );
+
                                     window.Misc.showAlertBox( _this.configAlert );
-                                    _this.$el.html( _this.templateRemove() );
-                                    _this.onInstanceViewParticipants(model);
                                 }
                             }
                         });
