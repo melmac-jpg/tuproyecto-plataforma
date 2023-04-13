@@ -56,34 +56,37 @@ class UsuarioEventoController extends Controller
 				abort(404);
 			}
 
+			//Consulta slug de la institución actual almacenado en cookies.
 			$slug_institution = RegistroSesion::getInstitutionSlug();
+
+			//Consulta codigo_institucion de la institución actual almacenado en cookies.
 			$id_institution = RegistroSesion::getInstitution();
 
 			switch ($slug_institution) {
 				case 'compensar':
+
+					//Valida si el usuario cuenta con el rol vinculado (39).
 					$has_rol_associated = RolUsuario::getRoleAssociated($user->codigo_usuario, $id_institution);
 
 					if ($has_rol_associated) {
-						Log::info('if');
-
+						//Registra al usuario (persona) en el evento.
 						$response = $this->participateEvent($event, $codigo_evento, $request, $user, $userInstitution);
-
 						return response()->json($response);
-
 					} else {
-						Log::info('else');
+						//Notifica al usuario que no cuenta con rol vinculado.
 						$response = new \stdClass();
-						$response->success = false;
 						$response->message = "¡No cuenta con el rol vinculado, por favor solicite el rol con el administrador!";
-
+						$response->check = false;
 						return response()->json($response);
 					}
 
-					break;
+				break;
 
 				default:
-					$this->participateEvent($event, $codigo_evento, $request, $user, $userInstitution);
-					break;
+					//Registra al usuario (persona) en el evento.
+					$response = $this->participateEvent($event, $codigo_evento, $request, $user, $userInstitution);
+					return response()->json($response);
+				break;
 			}
 		}
 		abort(404);
@@ -144,6 +147,7 @@ class UsuarioEventoController extends Controller
 	 *
 	 * @access public
 	 * @param mixed $event, $codigo_evento, $request, $user, $userInstitution
+	 * @return object $response
 	 */
 	public function participateEvent($event, int $codigo_evento, $request, $user, $userInstitution)
 	{
@@ -177,6 +181,7 @@ class UsuarioEventoController extends Controller
 			$response->success = true;
 			$response->message = '¡Te has registrado correctamente!';
 			$response->register = true;
+			$response->check = true;
 
 			// Queue::push('App\UsuarioEvento@notification', [
 			// 	'codigo_evento' => $event->codigo_evento ,
@@ -210,7 +215,6 @@ class UsuarioEventoController extends Controller
 			SendEmail::notification($data);
 
 			DB::commit();
-
 			return $response;
 
 		}catch(\Exception $e){
