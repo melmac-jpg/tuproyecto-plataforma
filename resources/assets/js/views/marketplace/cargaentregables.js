@@ -332,23 +332,24 @@ app || (app = {});
                     const type = response.success ? 'success' : 'alert';
 
                     //clean view
-                    _this.codigo_adjunto = null;
-                    _this.render();
+                    // _this.codigo_adjunto = null;
+                    // _this.render();
 
                     window.Misc.removeSpinner({
                         'wrap': _this.$el,
                         'direct': true
                     });
-
+                    
                     var config = {
                         'text': text,
                         'type': type
                     };
-
+                    
                     _.extend( _this.configAlert, config );
-
+                    
                     window.Misc.showAlertBox( _this.configAlert );
 
+                    window.location.reload();
                 }).error (function ( XMLHttpRequest, textStatus, errorThrown ) {
 
                     const text = 'Contacte con el administrador';
