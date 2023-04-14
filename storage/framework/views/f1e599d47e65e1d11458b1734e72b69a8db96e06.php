@@ -1456,7 +1456,7 @@
 <script type="text/template" id="edit-upload-documents-form-tpl">
 	<?php echo Form::open(array('data-abide' => '', 'id' => 'form-edit-upload-documents')); ?>
 
-	
+	<% if(state_agreement != 21 && state_agreement != 6 && state_agreement != 7) { %>
 		<div class="row">
 			<div class="small-12 tablet-12 columns">
 				<div class="reg-content-box">
@@ -1525,7 +1525,7 @@
 
 			</div>
 		</div>
-	
+	<% }%>
 	
 	
 	<?php echo Form::close(); ?>
@@ -1545,7 +1545,7 @@
 			</div>
 		</script>
 
-		<script type="text/template" id="marketplace-purchase-evaluation-tpl">marketplace-purchase-evaluation.php
+		<script type="text/template" id="marketplace-purchase-evaluation-tpl">
 			<?php switch(App\RegistroSesion::getInstitutionSlug()):
 				case ('rutan'): ?>
 					<?php echo $__env->make('public.marketplace.marketplace-purchase-evaluation-rutan', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
