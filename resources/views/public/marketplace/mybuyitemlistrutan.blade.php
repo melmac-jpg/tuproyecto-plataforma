@@ -80,7 +80,7 @@
                                         <i class="mdi mdi-check-all mdi-24 success vcenter"></i>
                                     </li>
                                     <li>
-                                        <span class="gray-dark-text text-sm linear-span vcenter-text">Entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+                                        <span class="gray-dark-text text-sm linear-span vcenter-text">Entregables (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver entregables</a>)</span>
                                     </li>
                                 <% } else if (state_agreement === window._tp.getState['to_finalize']) { %>
                                     <li class="has-image">

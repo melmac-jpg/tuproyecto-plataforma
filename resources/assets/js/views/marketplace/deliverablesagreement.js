@@ -117,7 +117,7 @@ app || (app = {});
              // Instance of Documents para carga de usuarios
 			this.cargaEntregables = new app.CargaEntregables({
 				el: this.$('#wrap-documents'),
-				//model: this.modelo,
+				model: this.model,
 				parameters: {
 					'codigo_compra': this.model.get('codigo_compra'),
 				}
@@ -211,44 +211,60 @@ app || (app = {});
                 console.log(data);
                 var _this = this;
 
-                $.ajax({
-                    url: window.Misc.urlFull(Route.route('marketplace.entregables.compra.sendDeliverables')),
-                    type: 'POST',
-                    data: data,
-                    // beforeSend: function() {
-                    //     _this.$inputName.val('');
-                    //     window.Misc.setSpinner( _this.$wraperConten );
-                    // }
-                })
-                .success (function (data, textStatus, jqXHR ) {
+                this.acceptSendConfirm = new app.ConfirmWindow({
+                    // model: _this.model,
+                    parameters: {
+                        template: '<p>¿Estas seguro de enviar los entregables? </p>',
+                        titleConfirm: "¡Confirmación!",
+                        onConfirm: function () {
 
-                    const text = data.success ? data.message : data.errors;
-                    const type = data.success ? 'success' : 'alert';
+                            $.ajax({
+                                url: window.Misc.urlFull(Route.route('marketplace.entregables.compra.sendDeliverables')),
+                                type: 'POST',
+                                data: data,
+                                // beforeSend: function() {
+                                //     _this.$inputName.val('');
+                                //     window.Misc.setSpinner( _this.$wraperConten );
+                                // }
+                            })
+                            .success (function (data, textStatus, jqXHR ) {
+            
+                                const text = data.success ? data.message : data.errors;
+                                const type = data.success ? 'success' : 'alert';
+            
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+            
+                                _.extend( _this.configAlert, config );
+            
+                                window.Misc.showAlertBox( _this.configAlert );
+                                window.location.reload();
+            
+                            })
+                            .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
+                                const text = 'Contacte con el administrador';
+                                const type = 'alert';
+            
+                                var config = {
+                                    'text': text,
+                                    'type': type
+                                };
+            
+                                _.extend( _this.configAlert, config );
+            
+                                window.Misc.showAlertBox( _this.configAlert );
+                            });
 
-                    var config = {
-                        'text': text,
-                        'type': type
-                    };
-
-                    _.extend( _this.configAlert, config );
-
-                    window.Misc.showAlertBox( _this.configAlert );
-
-
-                })
-                .error (function ( XMLHttpRequest, textStatus, errorThrown ) {
-                    const text = 'Contacte con el administrador';
-                    const type = 'alert';
-
-                    var config = {
-                        'text': text,
-                        'type': type
-                    };
-
-                    _.extend( _this.configAlert, config );
-
-                    window.Misc.showAlertBox( _this.configAlert );
+                        }
+                    }
                 });
+
+                this.acceptSendConfirm.render();
+
+
+
 		},
 
         onEvaluation: function (e) {

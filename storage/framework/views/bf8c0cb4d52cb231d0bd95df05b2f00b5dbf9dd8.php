@@ -69,9 +69,11 @@
 						<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
 							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 						</div>
+						<% if(state_agreement != 21) { %>
 						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
 							<button id="send-deliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Enviar</button>
 						</div>
+						<% } %>
 					</div>
 				</div>
 			</div>

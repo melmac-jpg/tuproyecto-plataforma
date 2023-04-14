@@ -70,6 +70,7 @@ app || (app = {});
 
             this.codigo_adjunto = null;
 
+            console.log(this.model);
 
             this.render();
         },
@@ -78,7 +79,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            this.$el.html( this.template() );
+            this.$el.html( this.template(this.model.toJSON()) );
             // Initialize references
             this.$formEdit = this.$('#form-edit-upload-documents');
             this.$uploaderFile = this.$('#fnuploader-attach-file');

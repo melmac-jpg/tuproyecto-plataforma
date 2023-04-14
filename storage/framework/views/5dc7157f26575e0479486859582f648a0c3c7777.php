@@ -21,7 +21,7 @@
                     
                     <% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == 21) { %>
                         <li>
-                            <span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
+                            <span class="gray-dark-text text-sm linear-span vcenter-text">&nbsp;<?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?>&nbsp;</span>
                         </li>
                     <% } %>
 
