@@ -322,7 +322,7 @@ app || (app = {});
                 data.codigo_compra  = this.parameters.codigo_compra;
                 console.log(data);
                 _this = this;
-
+            console.log(this.codigo_adjunto);
                 this.loadSpinner();
 
                 $.post(document.url + Route.route('marketplace.entregables.compra.storeAdjuntoRutan') , data, function (resp) {
@@ -331,7 +331,9 @@ app || (app = {});
                     const text = response.success ? response.message : response.errors;
                     const type = response.success ? 'success' : 'alert';
 
-                    e.target.reset();
+                    //clean view
+                    _this.codigo_adjunto = null;
+                    _this.render();
 
                     window.Misc.removeSpinner({
                         'wrap': _this.$el,
@@ -361,7 +363,6 @@ app || (app = {});
 
                     window.Misc.showAlertBox( _this.configAlert );
                 });
-
 
 			// this.$uploaderFile.fineUploader('uploadStoredFiles');
 		},
@@ -453,6 +454,7 @@ app || (app = {});
         * @param Boolean succcess
         */
         onCompleteFetchFiles: function (resp, success) {
+            console.log(resp, success); 
             var _this = this,
                 count = 0;
             if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' ){

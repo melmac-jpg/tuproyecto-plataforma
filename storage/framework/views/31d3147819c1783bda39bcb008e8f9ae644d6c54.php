@@ -1457,7 +1457,7 @@
 		>
 		<div class="small-12 tablet-4 tablet-centered columns">
 			<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file  button tiny expand sky-blue btn-shadow radius">
-				<div>Selecciona tu archivo bb</div>
+				<div>Selecciona tu archivo</div>
 			</div>
 		</div>
 		</div>
