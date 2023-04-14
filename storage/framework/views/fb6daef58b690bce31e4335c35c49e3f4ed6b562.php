@@ -15,16 +15,19 @@
                         <span class="gray-base-text text-sm normal-text"><%- state_purchase == 'offered' ? 'Oferta actual' : 'Precio'%>: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
                     </li>
                 <% } %>
+
                 <% if( precio_producto && state_purchase == 'offered' ) { %>
                     <li>
                         <span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- producto_sin_precio ? window.copCurrencyF.to(parseFloat(0)) : window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
                     </li>
                 <% } %>
+
                 <% if(unidad_producto > 0) { %>
                     <li>
                         <span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
                     </li>
                 <% } %>
+
                 <% if(state_purchase == 'cancelled') { %>
                     <li>
                         <label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
@@ -38,17 +41,7 @@
                         </ul>
                     <li>
                 <% }else if(state_purchase == 'offered') { %>
-                    <li>
-                        <label class="label single lighter-text dark-text text-xmd">Compra ofertada</label>
-                        <ul class="inline-list-grid no-bullet align-center">
-                            <li class="has-image">
-                                <i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
-                            </li>
-                            <li>
-                                <span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación</span>
-                            </li>
-                        </ul>
-                    <li>
+                    
                 <% }else if(acuerdo_producto && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
                     <li>
                         <label class="label single lighter-text dark-text text-xmd">Entregables</label>
