@@ -8,10 +8,9 @@
         <br>
 		El día {{ date('d') }} de {{ date('m') }} del {{ date('Y') }} el vendedor {{ $_name_seller }} envío los entregables para su revisión.
 	</p>
-	<p>
-		Cordialmente
 
-		Corporación Ruta N.
-	</p>
+	<p>Puedes ingresar al marketplace haciendo click en el siguiente botón: </p>
+	@include('emails.calltoaction', ['label' => 'Ir al marketplace', 'action' => "$_inst_url$_go_marketplace", 'color' => $_inst_color])
+
 @stop
 

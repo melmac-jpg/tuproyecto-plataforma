@@ -342,6 +342,8 @@ class AdjuntoEntregableAcuerdoController extends Controller
 					$data['_to_name'] = $data_sale->nombre_usuario;
 					$data['_name_seller'] = Auth::user()->nombre_usuario;
 					$data['_id_sale'] = $acuerdo_compra->codigo_compra;
+					$data['_go_marketplace']  = "/marketplace";
+
 					SendEmail::notification($data);
 
 					return response()->json($response);
