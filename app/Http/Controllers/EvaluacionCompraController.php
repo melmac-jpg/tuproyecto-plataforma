@@ -148,7 +148,11 @@ class EvaluacionCompraController extends Controller
 								}
 							} else {
 								if ($agreement != null) {
-									$agreement->codigo_estado = Estado::getState('review_deliverables');
+                                    if (\App\RegistroSesion::getInstitutionSlug() == 'rutan') {
+									    $agreement->codigo_estado = Estado::getState('finalized');
+                                    } else {
+                                        $agreement->codigo_estado = Estado::getState('review_deliverables');
+                                    }
 									$agreement->save();
 								}
 							}

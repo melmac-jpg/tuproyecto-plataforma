@@ -69,7 +69,7 @@
 						<div class="mobile-4 mobile-left small-4 tablet-4 medium-3 column">
 							<button id="btn-back" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Volver a mis <%- tab && tab == 'ventas' ? 'ventas' : 'compras' %> </button>
 						</div>
-						<% if(state_agreement != 21 && state_agreement != 6) { %>
+						<% if(_.isNull(evaluation_purchase) && state_agreement == 1	) { %>
 						<div class="mobile-4 small-4 tablet-4 medium-3 columns end">
 							<button id="send-deliverables" class="button expand xmedium sky-blue radius btn-shadow btn-submit">Enviar</button>
 						</div>
@@ -110,31 +110,34 @@
 														<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
 													</td>
 													<td>
-														<% if (state_agreement != window._tp.getState['finalized']) { %>
+														
+														<% if (state_agreement != 21 && state_agreement != 6 && _.isNull(evaluation_purchase) && state_purchase != 'finalized') { %>
 															<div class="uploader-attachments-deliverables">
 																
 															</div>
 														<% } else { %>
 															<ul class="no-bullet inline-list-grid align-center">
-																<li class="text-right">
-																	<ul>
-																		<li>
-																			<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-																			<a class="preview-link dark-text" target="_blank" href="<%- deliverable.direccion_adjunto %>">
-																				<span class="qq-upload-file-selector qq-upload-file text-md">
-																					<%- deliverable.nombre_adjunto %>
-																				</span>
+																<% if (!_.isNull(deliverable.direccion_adjunto)) { %>
+																	<li class="text-right">
+																		<ul>
+																			<li>
+																				<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+																				<a class="preview-link dark-text" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																					<span class="qq-upload-file-selector qq-upload-file text-md">
+																						<%- deliverable.nombre_adjunto %>
+																					</span>
+																				</a>
+																			</li>
+																		</ul>
+																	</li>
+																	<li class="text-right has-image no-wrap">
+																		<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+																			<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- deliverable.direccion_adjunto %>">
+																				<i class="mdi mdi-download"></i>
 																			</a>
-																		</li>
-																	</ul>
-																</li>
-																<li class="text-right has-image no-wrap">
-																	<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-																		<a type="button" role="button" class="qq-download-button action-hover-circle" title="Descargar adjunto" target="_blank" href="<%- deliverable.direccion_adjunto %>">
-																			<i class="mdi mdi-download"></i>
-																		</a>
-																	</div>
-																</li>
+																		</div>
+																	</li>
+																<% } %>
 															</ul>
 														<% } %>
 													</td>
@@ -181,59 +184,7 @@
 												</tbody>
 											</table>
 										</div>
-										<% if(tab === 'ventas') { %>
-											<div id="deliverable_final">
-												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-													<tbody>
-														<tr>
-															<td class="text-md dark-text">
-																<% if(tab === 'compras') { %>
-																	<input type="checkbox" name="entregable_adjunto_>" id="check_deliverable-<%- codigo_adjunto_certificate %>" class="filled-in" required>
-																<% } %>
-																<label
-																	for="check_deliverable-<%- codigo_adjunto_certificate %>"
-																	class="dark-text">
-																	  Archivo unificado de entregables (haga un solo pdf con todos los entregables) 
-																</label>
-															</td>
-															<td>
-																<ul class="no-bullet inline-list-grid align-center">
-																	<li class="text-right">
-																		<ul>
-																			<li>
-																				<span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-																				<a
-																					class="preview-link dark-text"
-																					target="_blank"
-																					id="<%- codigo_adjunto_certificate %>"
-																					href="<%- direccion_adjunto_certificate %>">
-																					<span class="qq-upload-file-selector qq-upload-file text-md">
-																						<%- nombre_adjunto_certificate %>
-																					</span>
-																				</a>
-																			</li>
-																		</ul>
-																	</li>
-																	<li class="text-right has-image no-wrap">
-																		<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-																			<a
-																				type="button"
-																				role="button"
-																				class="qq-download-button action-hover-circle"
-																				title="Descargar adjunto"
-																				target="_blank"
-																				href="<%- direccion_adjunto_certificate %>">
-																				<i class="mdi mdi-download"></i>
-																			</a>
-																		</div>
-																	</li>
-																</ul>
-															</td>
-														</tr>
-													</tbody>
-												</table>
-											</div>
-										<% } %>
+										
 									<% } %>
 
 									<% if (purchaser && acuerdo_producto) { %>

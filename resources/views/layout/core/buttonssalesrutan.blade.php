@@ -8,11 +8,21 @@
                 <% } %>
                     {{-- mostrar boton rutan-innpulsa --}}
                     {{-- <%-state_purchase %> <%-acuerdo_producto %> <%-state_agreement %> --}}
-                    <% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != 30 && state_agreement != 32) { %>
+                    <% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != 30 && state_agreement != 32 && state_agreement != 29) { %>
                         <li><a class="deriverables-sale">Cargar entregables</a></li>
 
                     <% }%>
-                    
+
+                    <% if (state_agreement === window._tp.getState['finalized']) { %>
+                        <li class="has-image">
+                            <i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+                        </li>
+                        <li>
+                            {{-- <span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }} (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span> --}}
+                            <span class="gray-dark-text text-sm linear-span vcenter-text">Finalizado</span>
+
+                        </li>
+                    <% }%>
                     <% if(state_purchase == 'confirmed' && state_agreement == 30 ){%>
                         <li><a class="evaluation-sales">Calificar</a></li>
                     <% }%>

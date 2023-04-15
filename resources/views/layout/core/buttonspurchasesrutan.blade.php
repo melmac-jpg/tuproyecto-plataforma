@@ -59,7 +59,7 @@
 
                 <% if( state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
                     <li>
-                        <a class="deriverables-purchase">Revisar entregables</a>
+                        {{-- <a class="deriverables-purchase">Revisar entregables ss</a> --}}
                     </li>
                 <% } %>
 
