@@ -1456,7 +1456,7 @@
 <script type="text/template" id="edit-upload-documents-form-tpl">
 	<?php echo Form::open(array('data-abide' => '', 'id' => 'form-edit-upload-documents')); ?>
 
-	<% if(state_agreement != 21 && state_agreement != 6 && state_agreement != 7) { %>
+	<% if(state_agreement != 21 && state_agreement != 6 && state_agreement != 7 && state_agreement != 29 && state_agreement != 30) { %>
 		<div class="row">
 			<div class="small-12 tablet-12 columns">
 				<div class="reg-content-box">

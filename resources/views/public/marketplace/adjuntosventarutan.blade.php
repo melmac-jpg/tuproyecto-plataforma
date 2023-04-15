@@ -110,7 +110,7 @@
 													</td>
 													<td>
 														{{-- <% if (state_agreement != window._tp.getState['finalized']) { %> --}}
-														<% if (state_agreement != 21 && state_agreement != 6 && _.isNull(evaluation_purchase) && state_purchase != 'finalized') { %>
+														<% if (state_agreement == 1 && _.isNull(evaluation_purchase) && state_purchase != 'finalized') { %>
 															<div class="uploader-attachments-deliverables">
 																{{-- Render attachements deliverables --}}
 															</div>
