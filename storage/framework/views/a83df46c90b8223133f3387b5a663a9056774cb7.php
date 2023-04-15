@@ -26,8 +26,7 @@
 
 		<br>
 		<p style="text-align:center">
-			<?php echo e($_contactEmail); ?>
-
+			rutan@rutan.com
 		</p>
 	</p>
 	
