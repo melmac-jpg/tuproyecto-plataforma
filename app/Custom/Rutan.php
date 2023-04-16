@@ -388,7 +388,7 @@ class Rutan
 					$data['_categorias_sugeridas'] 		 = $sesion_de_mentoria->asignacion_voucher ? json_decode($sesion_de_mentoria->asignacion_voucher) : false;
 					$data['_fecha_aceptacion'] 			 = $sesion_de_mentoria->fecha_finalizo_mentoria;
 					$data['_codigo_asesoria'] 			 = $sesion_de_mentoria->codigo_asesoria;
-					$data['_codigo_mentoria']			 = $sesion_de_mentoria->codigo_mentoria;
+					$data['_codigo_mentoria']			 = $codigo_mentoria;
 					$data['_fase']						 = $phase;
 					$data['_nombre_usuario_mentor'] 	 = $data_advice->nombre_usuario_mentor;
 					$data['_nombre_usuario_emprendedor'] = $data_advice->nombre_usuario_emprendedor;

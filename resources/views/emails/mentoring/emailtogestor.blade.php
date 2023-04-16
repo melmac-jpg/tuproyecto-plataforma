@@ -19,5 +19,14 @@
 			<li>{{ $categoria }}</li>
 		@endforeach
 	</ul>
-
+	<p style="text-align: center">
+		<a
+			href="https://admincvs.rutan.co/convocatoria/634"
+			target="_blank"
+			type="button"
+			class="button small sky-blue btn-shadow radius expand btn-clean-margin"
+		>
+			ASIGNAR VOUCHER
+		</a>
+	</p>
 @stop

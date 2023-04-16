@@ -5,13 +5,13 @@
 		<a href="<?php echo e($_inst_url.$_url_user_action); ?>"><?php echo e($_name_user_action); ?></a>
 		<br>
 		<br>
-		 	<?php echo e(Lang::get('mentoring.mail.body.time.start')); ?>
+			<?php echo e(Lang::get('mentoring.mail.body.time.start')); ?>
 
 			<?php echo e($date_start); ?>
 
 		<br>
 		<br>
-		 	<?php echo e(Lang::get('mentoring.mail.body.time.end')); ?>
+			<?php echo e(Lang::get('mentoring.mail.body.time.end')); ?>
 
 			<?php echo e($date_end); ?>
 
@@ -29,7 +29,6 @@
 			rutan@rutan.com
 		</p>
 	</p>
-	
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('emails.layout', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
