@@ -75,7 +75,8 @@ class UsuarioEventoController extends Controller
 					} else {
 						//Notifica al usuario que no cuenta con rol vinculado.
 						$response = new \stdClass();
-						$response->message = "¡No cuenta con el rol vinculado, por favor solicite el rol con el administrador!";
+						$response->message = "¡Para acceder a este servicio, debes estar activo en nuestro programa de emprendimiento.
+							Para mayor información escríbenos a fomentoempresarial@compensar.com!";
 						$response->check = false;
 						return response()->json($response);
 					}
