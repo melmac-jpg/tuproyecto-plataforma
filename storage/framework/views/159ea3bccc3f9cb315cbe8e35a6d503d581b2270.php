@@ -293,6 +293,14 @@
 										<a href="#response-application-13" title="Respuestas" aria-controls="response-application-13">Respuestas</a>
 									</li>
 								<% } %>
+								<% if(
+									
+									true
+									) { %>
+									<li class="tab-title">
+										<a href="#edicion-evaluacion" title="Ediciones" aria-controls="edicion-evaluacion">Ediciones</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -550,6 +558,62 @@
 									</div>
 								</div>
 							<% } %>
+
+							
+							<% if (
+									
+								true
+							) { %>
+								<div id="edicion-evaluacion" class="content">
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Ediciones -</h4>
+										</div>
+										<div id="info-calification-evaluation">
+											<div class="inner-section-evaluation">
+												<table class="table-content">
+													<thead>
+														<tr>
+															
+															<th class="dark-text" style="width:30%">Fecha edición</th>
+															<th class="dark-text" style="width:30%">PDF</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															
+															<td> 30% </td>
+															
+															<td>44</td>
+														</tr>
+														<tr>
+															
+															<td> 15% </td>
+															
+															<td>23</td>
+														</tr>
+														<tr>
+															
+															<td> 10% </td>
+															
+															<td>11</td>
+														</tr>
+														<tr>
+															
+															<td> 45% </td>
+															
+															<td>22</td>
+														</tr>
+													</tbody>
+												</table>
+												
+												
+											</div>
+										</div>
+									</div>
+								</div>
+							<% } %>
+
 						</div>
 					</div>
 				</div>

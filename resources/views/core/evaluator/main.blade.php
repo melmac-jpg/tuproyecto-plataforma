@@ -293,6 +293,17 @@
 										<a href="#response-application-13" title="Respuestas" aria-controls="response-application-13">Respuestas</a>
 									</li>
 								<% } %>
+								<% if(
+									{{-- codigo_fase == 350
+									|| codigo_fase == 351
+									|| codigo_fase == 353
+									|| codigo_fase == 354 --}}
+									true
+									) { %>
+									<li class="tab-title">
+										<a href="#edicion-evaluacion" title="Ediciones" aria-controls="edicion-evaluacion">Ediciones</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -547,6 +558,65 @@
 									</div>
 								</div>
 							<% } %>
+
+							{{-- tab solo para rutan --}}
+							<% if (
+								{{-- codigo_fase == 350
+									|| codigo_fase == 351
+									|| codigo_fase == 353
+									|| codigo_fase == 354 --}}	
+								true
+							) { %>
+								<div id="edicion-evaluacion" class="content">
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Ediciones -</h4>
+										</div>
+										<div id="info-calification-evaluation">
+											<div class="inner-section-evaluation">
+												<table class="table-content">
+													<thead>
+														<tr>
+															{{-- <th class="dark-text" style="width:30%">Nombre</th> --}}
+															<th class="dark-text" style="width:30%">Fecha edición</th>
+															<th class="dark-text" style="width:30%">PDF</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															{{-- <td> Innovacion </td> --}}
+															<td> 30% </td>
+															{{-- <td><%- respuestas.total_innovacion %></td> --}}
+															<td>44</td>
+														</tr>
+														<tr>
+															{{-- <td> Potencial de escalabilidad </td> --}}
+															<td> 15% </td>
+															{{-- <td><%- respuestas.total_escalabilidad %></td> --}}
+															<td>23</td>
+														</tr>
+														<tr>
+															{{-- <td> Tracción de mercado </td> --}}
+															<td> 10% </td>
+															{{-- <td><%- respuestas.total_traccion %></td> --}}
+															<td>11</td>
+														</tr>
+														<tr>
+															{{-- <td> Equipo emprendedor </td> --}}
+															<td> 45% </td>
+															{{-- <td><%- respuestas.total_equipo %></td> --}}
+															<td>22</td>
+														</tr>
+													</tbody>
+												</table>
+												{{-- <p> Total: <b> <%- respuestas.total %> - Minimo para pasar a momento 4 60 / 100 </b> </p> --}}
+												{{-- <p> Total: <b> 20 - Minimo para pasar a momento 4 60 / 100 </b> </p> --}}
+											</div>
+										</div>
+									</div>
+								</div>
+							<% } %>
+
 						</div>
 					</div>
 				</div>
