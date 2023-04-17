@@ -65,7 +65,7 @@ class TipoPago extends Model
 				->where('tipo_pago_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('tipo_pago_institucion.codigo_estado', '=', Estado::getState('active'));
 		});
-
+		$query->limit(1);
 		return $query = $query->get();
 	}
 

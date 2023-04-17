@@ -312,7 +312,7 @@ class Compra extends Model
 	 */
 	public function consumeVoucherRutan(): void
 	{
-		$mentoria = $this->getMentoriaConvocatory($this->attributes['codigo_compra']);
+		$mentoria = $this->getMentoriaConvocatory($this->attributes['codigo_compra'],$this->attributes['codigo_producto']);
 
 		$query = DetalleVoucher::query();
 		$query->select();
@@ -321,7 +321,7 @@ class Compra extends Model
 		$query->where('codigo_estado',  Estado::getState('active'));
 		$query->where('codigo_registro_fase_usuario',  $mentoria->codigo_registro_fase_usuario);
         $balanceuser = $query->first();
-		//dd($balanceuser, $this->attributes);
+		//dd($mentoria, $this->attributes);
 		if($balanceuser instanceof DetalleVoucher) {
 
 			$valor_consumo_voucher = $balanceuser->saldo_detalle_voucher - $this->attributes['valor_total_compra'] ;
@@ -333,6 +333,7 @@ class Compra extends Model
 			//eliminar token gastado
 			RecomProductoEval::where('codigo_mentoria', '=', $mentoria->codigo_mentoria)
 							->where('codigo_registro_fase_usuario', '=', $balanceuser->codigo_registro_fase_usuario)
+							->where('codigo_categoria_producto', '=', $mentoria->codigo_categoria_producto)
 							->where('codigo_estado', '=', Estado::getState('active'))
 							->delete();
 
@@ -350,10 +351,10 @@ class Compra extends Model
 		}
     }
 
-	private function getMentoriaConvocatory(int $codigo_compra)
+	private function getMentoriaConvocatory(int $codigo_compra, int $codigo_producto)
     {
         $query = RegistroFaseUsuario::query();
-        $query->select('mentoria.*', 'registro_fase_usuario.*');
+        $query->select('mentoria.*', 'registro_fase_usuario.*', 'rpe.*');
         $query->join('core.fase', 'fase.codigo_fase', 'registro_fase_usuario.codigo_fase');
         $query->join('core.entidad', 'entidad.codigo_usuario', '=', 'registro_fase_usuario.codigo_usuario');
         $query->join('core.recom_producto_eval as rpe', function($join) {
@@ -372,8 +373,9 @@ class Compra extends Model
                 ->where('mentoria.codigo_asesoria', '=', DB::raw('cm.codigo_asesoria::INTEGER'));
         });
         $query->join('core.compra', 'compra.codigo_usuario', '=', 'entidad.seg_codigo_usuario');
-
+		$query->join('core.producto', 'producto.codigo_categoria_prod_insti', '=', 'cpi.codigo_categoria_prod_insti');
         $query->where('compra.codigo_compra', '=', $codigo_compra);
+        $query->where('producto.codigo_producto', '=', $codigo_producto);
 
         return $query = $query->first();
     }
