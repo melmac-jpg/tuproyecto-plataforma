@@ -7,7 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Validator, TuProyecto, DB, Lang, Input, Auth, Config, SendEmail, URL, Log;
 
 use  App\{CategoriaProductoInstitucion, ConsumoVoucher,
-	Institucion};
+	Institucion,
+	DetalleVoucher,
+	RecomProductoEval,
+	RegistroFaseUsuario};
 
 use \App\Custom\Rutan;
 
@@ -302,6 +305,77 @@ class Compra extends Model
 	        }
         }
         return $balanceInitial;
+    }
+
+	/**
+	 * consumo de tokens del voucher asignado, Rutan
+	 */
+	public function consumeVoucherRutan(): void
+	{
+		$mentoria = $this->getMentoriaConvocatory($this->attributes['codigo_compra']);
+
+		$query = DetalleVoucher::query();
+		$query->select();
+		$query->where('detalle_voucher.codigo_usuario', '=', Auth::user()->codigo_usuario);
+		$query->where('detalle_voucher.saldo_detalle_voucher', '>', 0);
+		$query->where('codigo_estado',  Estado::getState('active'));
+		$query->where('codigo_registro_fase_usuario',  $mentoria->codigo_registro_fase_usuario);
+        $balanceuser = $query->first();
+		//dd($balanceuser, $this->attributes);
+		if($balanceuser instanceof DetalleVoucher) {
+
+			$valor_consumo_voucher = $balanceuser->saldo_detalle_voucher - $this->attributes['valor_total_compra'] ;
+
+			// Set balance
+			DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
+							->update(['saldo_detalle_voucher' => $valor_consumo_voucher]);
+
+			//eliminar token gastado
+			RecomProductoEval::where('codigo_mentoria', '=', $mentoria->codigo_mentoria)
+							->where('codigo_registro_fase_usuario', '=', $balanceuser->codigo_registro_fase_usuario)
+							->where('codigo_estado', '=', Estado::getState('active'))
+							->delete();
+
+
+			$consumeVoucher = new ConsumoVoucher();
+			$consumeVoucher->codigo_compra = $this->attributes['codigo_compra'];
+			$consumeVoucher->codigo_estado = Estado::getState('active');
+			$consumeVoucher->codigo_detalle_voucher = $balanceuser->codigo_detalle_voucher;
+			$consumeVoucher->valor_consumo_voucher = $valor_consumo_voucher;
+			$consumeVoucher->fecha_consumo_voucher = date('Y-m-d H:m:s');
+			$consumeVoucher->save();
+
+        } else {
+			throw new \Exception("No tiene voucher asignado");
+		}
+    }
+
+	private function getMentoriaConvocatory(int $codigo_compra)
+    {
+        $query = RegistroFaseUsuario::query();
+        $query->select('mentoria.*', 'registro_fase_usuario.*');
+        $query->join('core.fase', 'fase.codigo_fase', 'registro_fase_usuario.codigo_fase');
+        $query->join('core.entidad', 'entidad.codigo_usuario', '=', 'registro_fase_usuario.codigo_usuario');
+        $query->join('core.recom_producto_eval as rpe', function($join) {
+            $join->on('rpe.codigo_registro_fase_usuario', '=', 'registro_fase_usuario.codigo_registro_fase_usuario')
+                ->where('rpe.codigo_estado', '=', 8);
+        });
+        $query->join('core.categoria_producto_insti as cpi', function ($join) {
+            $join->on('cpi.codigo_categoria_producto', '=', 'rpe.codigo_categoria_producto')
+                ->where('cpi.codigo_institucion', '=', 61)
+                ->where('cpi.codigo_estado', '=', 8);
+        });
+        $query->join('core.convocatoria_mentoria as cm', 'cm.codigo_fase', '=', 'fase.codigo_fase');
+
+        $query->join('aprende.mentoria', function ($join) {
+            $join->on('mentoria.codigo_mentoria', '=', 'rpe.codigo_mentoria')
+                ->where('mentoria.codigo_asesoria', '=', DB::raw('cm.codigo_asesoria::INTEGER'));
+        });
+        $query->join('core.compra', 'compra.codigo_usuario', '=', 'entidad.seg_codigo_usuario');
+
+        $query->where('compra.codigo_compra', '=', $codigo_compra);
+
+        return $query = $query->first();
     }
 
    	/**

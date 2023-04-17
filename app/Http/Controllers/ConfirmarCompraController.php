@@ -202,6 +202,16 @@ class ConfirmarCompraController extends Controller
 					$purchase->consumeVoucher();
 				}else{
 
+					if (RegistroSesion::getInstitution() == 61) {
+						// Valid balance user vouchers
+						$totalVoucher = DetalleVoucher::getBalanceVoucher();
+						if($totalVoucher < $purchase->valor_total_compra){
+							return redirect()->route('marketplace.compras.confirm.edit', ['confirm' => $id])->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
+						}
+
+						$purchase->consumeVoucherRutan();
+					}
+
 					$purchase->codigo_estado = Estado::getState('confirm');
 					$purchase->save();
 				}
