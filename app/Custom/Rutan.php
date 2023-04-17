@@ -17,7 +17,8 @@ use App\{AsignacionGestorVoucher, Asesoria,
 	Estado, Fase,
 	Mentoria, PreguntaEncuesta,
 	RegistroFaseUsuario, Usuario,
-	UsuarioEncuesta};
+	UsuarioEncuesta,
+	EdicionEvaluacion};
 
 class Rutan
 {
@@ -464,6 +465,42 @@ class Rutan
 		$data_entity = $query_entity->first();
 
 		return $data_entity;
+    }
+
+	/**
+     * guarda ediciones de las evaluaciones
+     */
+    public static function storeEvaluations(RegistroFaseUsuario $register, $data)
+    {
+
+		//quitamos algunos datos que no nos interesa
+		unset($data['seg_codigo_usuario']);
+		unset($data['evaluation']);
+		unset($data['url_fase']);
+		unset($data['_token']);
+
+		if (
+			($register->codigo_fase == 350
+			|| $register->codigo_fase == 351
+			|| $register->codigo_fase == 353
+			|| $register->codigo_fase == 354)
+			&&
+			($data['codigo_evaluacion_emprendimiento'] == 31
+			|| $data['codigo_evaluacion_emprendimiento'] == 32
+			|| $data['codigo_evaluacion_emprendimiento'] == 33
+			|| $data['codigo_evaluacion_emprendimiento'] == 34)
+		) {
+			$new_edicion = new EdicionEvaluacion;
+			$new_edicion->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
+			$new_edicion->codigo_fase = $register->codigo_fase;
+			$new_edicion->codigo_usuario =  $register->codigo_usuario;//codigo usuario de la entidad/proyecto
+			$new_edicion->seg_codigo_usuario = \Auth::user()->codigo_usuario; //evaluador
+			$new_edicion->respuestas_evaluacion = json_encode($data);
+			// $new_edicion->pdf_evaluacion = 
+			$new_edicion->codigo_registro_convocatoria = $register->codigo_registro_convocatoria;
+			$new_edicion->save();
+		}
+
     }
 
 }

@@ -12,7 +12,22 @@ use Custom\Innpulsa;
 
 use TuProyecto, SendEmail, Auth, DB, Log, Lang, App;
 
-use App\EvaluacionEmprendimiento, App\ResultadoEvaluacionEmprendimiento, App\RegistroSesion, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
+use App\EvaluacionEmprendimiento,
+	App\ResultadoEvaluacionEmprendimiento,
+	App\RegistroSesion,
+	App\EvaluacionItemEmprendimiento,
+	App\Estado,
+	App\ItemEvaluacionEmprendimiento,
+	App\AsignacionJurado,
+	App\Usuario,
+	App\Convocatoria,
+	App\RegistroFaseUsuario,
+	App\OpcionEvaluacionPregunta,
+	App\DatoEntidad,
+	App\Entidad,
+	App\UsuarioInstitucion,
+	App\CategoriaProyecto,
+	App\Custom\Rutan;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -222,6 +237,11 @@ class EvaluacionEmprendimientoController extends Controller
                     $response->success = true;
                     $response->message = transtp('evaluations.success');
 					
+
+					//guarda ediciones de evaluacion, Rutan
+					if (RegistroSesion::getInstitution() == 61) {
+						Rutan::storeEvaluations($register, $data);
+					}
 					
 					activity()
 						->performedOn($assignment)
