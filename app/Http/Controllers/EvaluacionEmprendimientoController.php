@@ -240,7 +240,7 @@ class EvaluacionEmprendimientoController extends Controller
 
 					//guarda ediciones de evaluacion, Rutan
 					if (RegistroSesion::getInstitution() == 61) {
-						Rutan::storeEvaluations($register, $data);
+						Rutan::storeEvaluations($register, $data, $user_project);
 					}
 					
 					activity()

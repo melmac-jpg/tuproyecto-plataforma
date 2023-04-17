@@ -470,7 +470,7 @@ class Rutan
 	/**
      * guarda ediciones de las evaluaciones
      */
-    public static function storeEvaluations(RegistroFaseUsuario $register, $data)
+    public static function storeEvaluations(RegistroFaseUsuario $register, $data, $user_project)
     {
 
 		//quitamos algunos datos que no nos interesa
@@ -502,5 +502,15 @@ class Rutan
 		}
 
     }
+	/**
+	 * Calcula el scoring por evaluación.
+	 *
+	 * @param mixed $register, $data, $user_project
+	 * @return 
+	 */
+	public function getScoring($register, $data, $user_project)
+	{
+		
+	}
 
 }
