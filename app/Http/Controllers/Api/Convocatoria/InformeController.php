@@ -54,7 +54,8 @@ class InformeController extends Controller
     public function show($id)
     {
 		// Decrypt src-params
-        list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($id);
+        // list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($id);
+        $codigo_usuario_encuesta = $id;
         if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
             abort(403);
 		}
