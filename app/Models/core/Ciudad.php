@@ -79,7 +79,7 @@ class Ciudad extends Model {
     public static function getCity(int $id_city)
     {
 		$query = Ciudad::query();
-		$query->select('nombre_ciudad', 'codigo_pais', 'distrito_ciudad ');
+		$query->select('nombre_ciudad', 'codigo_pais', 'distrito_ciudad');
         $query->where('codigo_ciudad', $id_city);
         $data = $query->first();
 
