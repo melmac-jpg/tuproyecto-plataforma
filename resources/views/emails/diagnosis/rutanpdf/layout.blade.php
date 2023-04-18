@@ -34,7 +34,7 @@
 				line-height: 35px;
 			}
 			table, th, td {
-				border: 1px solid rgb(184, 178, 178);
+				border: 0.5px solid rgb(163, 157, 157);
 				border-collapse: collapse;
 				font-family: Arial, Helvetica, sans-serif;
 				font-size: 12px;
@@ -44,18 +44,37 @@
 				text-align: left;
 				padding: 2.5px;
 			}
+			td ~ .bg-1 {
+				background = "#C14242"
+				text-align: center;
+				padding: 2.5px;
+				font-size: 10px;
+			}
+			td ~ .bg-2 {
+				background = "#BFBF3F"
+				text-align: center;
+				padding: 2.5px;
+				font-size: 10px;
+			}
+			td ~ .bg-3 {
+				background = "#3FBF7F"
+				text-align: center;
+				padding: 2.5px;
+				font-size: 10px;
+			}
 			td {
 				background-color: #d9d9d9;
 				color: black;
 				padding: 2.5px;
 				font-size: 10px;
 			}
+
 			h5 {
 				font-family: Arial, Helvetica, sans-serif;
 				font-size: 12px;
 			}
-			h5 .title {
-				margin-top: 25px;
+			.title {
+				/*margin-top: 27px;*/
 				text-align: center;
 			}
 			h6 {
@@ -89,20 +108,25 @@
 				padding: 0 5px 0 27px;
 				/*position: relative;*/
 			}
-			.bg-blue {
-				background: rgb(39, 167, 221);
+			.bg-heads {
+				background: #412b8a;
 				color: white;
 			}
+			.bg-blue {
+				background: rgb(20, 51, 95);
+				color: white;
+			}
+			
 			.bg-red {
-				background: rgb(209, 48, 47);
+				background: rgb(100, 30, 30);
 				color: white;
 			}
 			.bg-green {
-				background: rgb(146, 184, 69);
+				background: rgb(29, 83, 76);
 				color: white;
 			}
 			.bg-yellow {
-				background: rgb(255, 205, 63);
+				background: rgb(99, 95, 35);
 				color: white;
 			}
 			.sub-title {
@@ -151,6 +175,9 @@
 			.scoring-table {
 				text-align: center;
 			}
+			.description-answer {
+				text-align: justify;
+			}
 			.container-product {
 				display: flex;
 				justify-content: center;
@@ -184,31 +211,74 @@
 			.margin-top-service {
 				margin-top: 500px
 			}
+			.margin-botton-section {
+				margin-bottom: 30px;
+				background: white
+			}
 		</style>
 	</head>
 
 	<body>
 		<header>
-			<img src="@php echo $_logo @endphp"
+			<div class="margin-botton-section">
+				<img src="@php echo $_logo @endphp"
 				alt="Encabezado"  width="176px" height="83px">
+			</div>
 		</header>
 		<footer>
-			Copyright © @php echo date("d-m-Y") @endphp
+			Copyright © @php echo date("Y-m-d") . " Ruta N" @endphp
 		</footer>
 		<main>
+			<br>
 			<h5 class="title">
 				@php echo $_title_diagnosis @endphp
 			</h5>
 			<table>
 				<tr>
-					<th>Fecha: @php echo date("d-m-Y") @endphp</th>
-					{{--  <td> {{ $name_entity }} </td>  --}}
+					<th>Fecha de emisión </th>
+					<td> @php echo date("d-m-Y") @endphp </td>
 				</tr>
 			</table>
+			<h5>I. DATOS BÁSICOS DEL PROYECTO</h5>
 			<div>
 				@include('emails.diagnosis.rutanpdf.datosbasicos')
 			</div>
+			<h5>II. DATOS DEL EVALUADOR</h5>
+			<div>
+				@include('emails.diagnosis.rutanpdf.datosevaluador')
+			</div>
+			<h5>III. DETALLADO VARIABLES DEL DIAGNÓSTICO</h5>
+			<div>
+				@include('emails.diagnosis.rutanpdf.answers_1' , ['answers_eval' => $_answers_eval])
+			</div>
 			<br>
+			<div>
+				@include('emails.diagnosis.rutanpdf.answers_2' , ['answers_eval' => $_answers_eval])
+			</div>
+			<br>
+			<div>
+				@include('emails.diagnosis.rutanpdf.answers_3' , ['answers_eval' => $_answers_eval])
+			</div>
+			<br>
+			<div>
+				@include('emails.diagnosis.rutanpdf.answers_4' , ['answers_eval' => $_answers_eval])
+			</div>
+			<br>
+			<div>
+				@include('emails.diagnosis.rutanpdf.radar', ['calculate' => $_calculate])
+			</div>
+			<br>
+			<div>
+				@include('emails.diagnosis.rutanpdf.resumen', ['calculate' => $_calculate])
+			</div>
+			<div>
+				<h5>IV. OBSERVACIONES</h5>
+				<p style="text-align: justy">
+					@php
+						echo $_answers_eval[0]['observacion']
+					@endphp
+				</p>
+			</div>
 		</main>
 	</body>
 </html>
