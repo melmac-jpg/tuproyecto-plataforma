@@ -236,13 +236,7 @@ class EvaluacionEmprendimientoController extends Controller
                     $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
                     $response->success = true;
                     $response->message = transtp('evaluations.success');
-					
 
-					//guarda ediciones de evaluacion, Rutan
-					if (RegistroSesion::getInstitution() == 61) {
-						Rutan::storeEvaluations($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
-					}
-					
 					activity()
 						->performedOn($assignment)
 						->withProperties([
@@ -256,6 +250,11 @@ class EvaluacionEmprendimientoController extends Controller
 
 					// Commit Transaction
 					DB::commit();
+
+					//guarda ediciones de evaluacion, Rutan
+					if (RegistroSesion::getInstitution() == 61) {
+						Rutan::storeEvaluations($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
+					}
 					return response()->json($response);
 
                 }catch(\Exception $e){
