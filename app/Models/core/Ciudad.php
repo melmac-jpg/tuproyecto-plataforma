@@ -68,6 +68,23 @@ class Ciudad extends Model {
             return $query->pluck('nombre_ciudad','codigo_ciudad')->toArray();
         });
     }
+    /**
+     * Obtiene la ciudad por codigo_ciudad.
+     *
+     * @access public
+     * @static function
+     * @param int $id_city
+     * @return object $data
+     */
+    public static function getCity(int $id_city)
+    {
+		$query = Ciudad::query();
+		$query->select('nombre_ciudad', 'codigo_pais', 'distrito_ciudad ');
+        $query->where('codigo_ciudad', $id_city);
+        $data = $query->first();
+
+        return $data;
+    }
 
     /**
     * Defining Relations
