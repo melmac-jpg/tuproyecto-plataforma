@@ -69,9 +69,9 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			throw new \Exception(sprintf("Institution not found Id:%s", $institutionID));
 			}
 
-			$client = Google::getClient();
-			$client->setSubject('comunicaciones@tuproyecto.com');
-			$service =  Google::make('Calendar');
+			// $client = Google::getClient();
+			// $client->setSubject('comunicaciones@tuproyecto.com');
+			// $service =  Google::make('Calendar');
 
 
 
@@ -91,8 +91,8 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$start = Carbon::createFromFormat('Y-m-d H:i:s', sprintf('%s %s',$session->fecha_evento,$session->hora_inicio_evento));
 			$start = $start->greaterThan($now) ? $start : $now;
 			$start = $start->subMinutes(13)->subSecond()->toIso8601String();
-			$eventDateTimeStart =  Google::make('Calendar_EventDateTime');
-			$eventDateTimeStart->setDateTime($start);
+			// $eventDateTimeStart =  Google::make('Calendar_EventDateTime');
+			// $eventDateTimeStart->setDateTime($start);
 
 			// end event datetime
 			// $end  format = '2020-05-05T17:01:00-07:00';
@@ -100,61 +100,61 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$end = Carbon::createFromFormat('Y-m-d H:i:s', sprintf('%s %s',$session->fecha_evento,$session->hora_inicio_evento));
 			$end = $end->greaterThan($now) ? $end : $now;
 			$end = $end->addMinutes(13)->addSecond()->toIso8601String();
-			$eventDateTimeEnd =  Google::make('Calendar_EventDateTime');
-			$eventDateTimeEnd->setDateTime($end);
+			// $eventDateTimeEnd =  Google::make('Calendar_EventDateTime');
+			// $eventDateTimeEnd->setDateTime($end);
 
 
 			$eventAtendeesList = [];
 			// event attendee
-			$eventAtendee =  Google::make('Calendar_EventAttendee');
-			$eventAtendee->setEmail($mentoring->mentor->correo_electronico);
-			$eventAtendeesList[] = $eventAtendee;
+			// $eventAtendee =  Google::make('Calendar_EventAttendee');
+			// $eventAtendee->setEmail($mentoring->mentor->correo_electronico);
+			// $eventAtendeesList[] = $eventAtendee;
 
-			$eventAtendee =  Google::make('Calendar_EventAttendee');
-			$eventAtendee->setEmail($mentoring->usuario->correo_electronico);
-			$eventAtendeesList[] = $eventAtendee;
+			// $eventAtendee =  Google::make('Calendar_EventAttendee');
+			// $eventAtendee->setEmail($mentoring->usuario->correo_electronico);
+			// $eventAtendeesList[] = $eventAtendee;
 
 			$events = [];
 
-			$results = $service->events->listEvents($calendarId, $optParams);
+			// $results = $service->events->listEvents($calendarId, $optParams);
 
-			$events = $results->getItems();
+			// $events = $results->getItems();
 
 			$count =  !empty($events) ? count($events) : 0 ;
 
 
 			// $event
-			$event =  Google::make('Calendar_Event');
-			$event->setSummary('Evento virtual del ' . $start);
-			$event->setLocation('VideoConference');
-			$event->setDescription("VideoConference");
-			$event->setStart($eventDateTimeStart);
-			$event->setEnd($eventDateTimeEnd);
-			$event->setAttendees($eventAtendeesList);
+			// $event =  Google::make('Calendar_Event');
+			// $event->setSummary('Evento virtual del ' . $start);
+			// $event->setLocation('VideoConference');
+			// $event->setDescription("VideoConference");
+			// $event->setStart($eventDateTimeStart);
+			// $event->setEnd($eventDateTimeEnd);
+			// $event->setAttendees($eventAtendeesList);
 
-			$this->info(sprintf("Summary: %s\n", $event->getSummary()));
-			$this->info(sprintf("Location: %s\n", $event->getLocation()));
-			$this->info(sprintf("Description: %s\n", $event->getDescription()));
-			$this->info(sprintf("start: %s\n", $event->start->getDateTime()));
-			$this->info(sprintf("end: %s\n", $event->end->getDateTime()));
+			// $this->info(sprintf("Summary: %s\n", $event->getSummary()));
+			// $this->info(sprintf("Location: %s\n", $event->getLocation()));
+			// $this->info(sprintf("Description: %s\n", $event->getDescription()));
+			// $this->info(sprintf("start: %s\n", $event->start->getDateTime()));
+			// $this->info(sprintf("end: %s\n", $event->end->getDateTime()));
 
 			$response = '';
 
-			$event = $service->events->insert($calendarId, $event);
+			// $event = $service->events->insert($calendarId, $event);
 			$this->info('Event Created!');
 
-			$conference = Google::make('Calendar_ConferenceData');
-			$conferenceRequest = Google::make('Calendar_CreateConferenceRequest');
-			$conferenceRequest->setRequestId('randomString12345');
-			$conference->setCreateRequest($conferenceRequest);
-			$event->setConferenceData($conference);
-			$event->setAnyoneCanAddSelf(true);
-			$event = $service->events->patch($calendarId, $event->id, $event, ['conferenceDataVersion' => 1]);
+			// $conference = Google::make('Calendar_ConferenceData');
+			// $conferenceRequest = Google::make('Calendar_CreateConferenceRequest');
+			// $conferenceRequest->setRequestId('randomString12345');
+			// $conference->setCreateRequest($conferenceRequest);
+			// $event->setConferenceData($conference);
+			// $event->setAnyoneCanAddSelf(true);
+			// $event = $service->events->patch($calendarId, $event->id, $event, ['conferenceDataVersion' => 1]);
 
 			// get URL conference
-			$url_conference = $event->hangoutLink;
-			$this->info(sprintf('Conference created: %s', $url_conference ));
-			Log::info(sprintf('Conference created: %s',$url_conference));
+			// $url_conference = $event->hangoutLink;
+			// $this->info(sprintf('Conference created: %s', $url_conference ));
+			// Log::info(sprintf('Conference created: %s',$url_conference));
 
 			//contact email
 			switch ( RegistroSesion::getInstitution() ) {
@@ -208,7 +208,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_contactEmail'] = $contactEmail;
 			$data['_name_user_action'] = $session->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $session ->usuario->nickname_usuario], false);
-			$data['_url'] = $url_conference ;
+			// $data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
 			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($session->hora_inicio_evento));
@@ -235,7 +235,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 			$data['_subject'] = Lang::get('mentoring.mail.mentorconfirm.subject',['user' => $mentoring->usuario->nombre_usuario]);
 			$data['_name_user_action'] = $mentoring->usuario->nombre_usuario;
 			$data['_url_user_action'] = URL::route('usuario.nickname',['nickname' => $mentoring->usuario->nickname_usuario], false);
-			$data['_url'] = $url_conference ;
+			// $data['_url'] = $url_conference ;
 			$data['_inst'] = $institutionID;
 			$data['_lugar_evento'] = $session->lugar_evento;
 			$data['date_start'] = sprintf("%s %s", TuProyecto::dateFormat($session->fecha_evento, $type="complete"), TuProyecto::timeFormat($session->hora_inicio_evento));
