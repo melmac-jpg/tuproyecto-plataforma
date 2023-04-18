@@ -7,18 +7,30 @@
  */
 namespace App\Custom;
 
-use Auth, DB,
-	Lang, Log,
+use App,
+	Auth,
+	AWS,
+	DB,
+	Lang,
+	Log,
 	SendEmail;
 
-use App\{AsignacionGestorVoucher, Asesoria,
-    ConvocatoriaMentoria, Compra,
-	DetalleVoucher, Entidad,
-	Estado, Fase,
-	Mentoria, PreguntaEncuesta,
-	RegistroFaseUsuario, Usuario,
-	UsuarioEncuesta,
-	EdicionEvaluacion};
+use App\AsignacionGestorVoucher,
+	App\Asesoria,
+	App\Ciudad,
+	App\ConvocatoriaMentoria,
+	App\Compra,
+	App\DetalleVoucher,
+	App\Entidad,
+	App\Estado,
+	App\Fase,
+	App\Mentoria,
+	App\PreguntaEncuesta,
+	App\RegistroFaseUsuario,
+	App\RegistroSesion,
+	App\Usuario,
+	App\UsuarioEncuesta,
+	App\EdicionEvaluacion;
 
 class Rutan
 {
@@ -240,9 +252,9 @@ class Rutan
 
 	private static function getUser(int $codigo_usuario)
 	{
-		$query = Usuario::select('usuario1.*')
+		$query = Usuario::select('usuario1.*', 'persona.*')
 			->join('core.entidad', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('core.persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
+			->join('core.persona as persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
 			->join('seguridad.usuario as usuario1', 'usuario1.codigo_usuario', '=', 'persona.codigo_usuario')
 			->where('usuario.codigo_usuario', $codigo_usuario);
 		return $data = $query->first();
@@ -470,7 +482,7 @@ class Rutan
 	/**
      * guarda ediciones de las evaluaciones
      */
-    public static function storeEvaluations(RegistroFaseUsuario $register, $data, $user_project)
+    public static function storeEvaluations(RegistroFaseUsuario $register, $data, $user_project, $id_eval_result)
     {
 
 		//quitamos algunos datos que no nos interesa
@@ -490,6 +502,10 @@ class Rutan
 			|| $data['codigo_evaluacion_emprendimiento'] == 33
 			|| $data['codigo_evaluacion_emprendimiento'] == 34)
 		) {
+
+			self::getScoring($register, $data, $user_project, $id_eval_result);
+
+			die;
 			$new_edicion = new EdicionEvaluacion;
 			$new_edicion->codigo_registro_fase_usuario = $register->codigo_registro_fase_usuario;
 			$new_edicion->codigo_fase = $register->codigo_fase;
@@ -505,12 +521,99 @@ class Rutan
 	/**
 	 * Calcula el scoring por evaluación.
 	 *
+	 * @access private
+	 * @static function
 	 * @param mixed $register, $data, $user_project
-	 * @return 
+	 * @return
 	 */
-	public function getScoring($register, $data, $user_project)
+	private static function getScoring($register, $data, $user_project, $id_eval_result)
 	{
-		
-	}
+		$data_user = self::getUser($user_project->codigo_usuario);
+		$full_name = $data_user->nombre_usuario . $data_user->primer_apellido_persona . $data_user->segundo_apellido_persona;
+		$name_project = mb_convert_case($user_project->nombre_usuario, MB_CASE_TITLE, "UTF-8");
+		$nit = $user_project->identificacion_usuario;
+		$name_evaluation = self::getNameEvaluation((int) $data['codigo_evaluacion_emprendimiento']);
+		$city = Ciudad::getCity($user_project->codigo_ciudad);
+		$str_city = $city->nombre_ciudad . "-" . $city->distrito_ciudad . "-" . $city->codigo_pais;
+		$full_city = mb_convert_case($str_city, MB_CASE_TITLE, "UTF-8");
+		$web = $user_project->pagina_web_usuario;
+		$project_description = $user_project->biografia_usuario;
+		$date_init_project = $user_project->fecha_nacimiento_usuario;
+		$emails_contacts = $data_user->correo_electronico . ", " .$user_project->correo_electronico;
 
+		//Preparando los datos que contendrá el pdf.
+		$data_pdf = [];
+		$data_pdf['_logo']            	  = RegistroSesion::getInstitutionImg();
+		$data_pdf['_title_diagnosis'] 	  = $name_evaluation;
+		$data_pdf['_id_eval_result']  	  = $id_eval_result;
+		$data_pdf['_name_project']    	  = $name_project;
+		$data_pdf['_nit']    		  	  = $nit;
+		$data_pdf['_city']    		  	  = $full_city;
+		$data_pdf['_web']    		  	  = $web;
+		$data_pdf['_project_description'] = $project_description;
+		$data_pdf['_date_init_project']   = $date_init_project;
+		$data_pdf['_emails_contacts']     = $emails_contacts;
+
+
+		//Prepara pdf.
+		$pdf = App::make('dompdf.wrapper');
+		$pdf->loadHTML(view('emails.diagnosis.rutanpdf.layout', $data_pdf));
+
+		$s3 = AWS::createClient('s3');
+		$bucket = 'static.tuproyecto.com';
+		if(!$s3->doesBucketExist($bucket)) {
+			$s3->createBucket(['Bucket' => $bucket]);
+		}
+
+		$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', $user_project->codigo_usuario.'_', self::$id_institution);
+		$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'siinova', $file_name);
+
+		$result = $s3->putObject([
+			'Bucket' => $bucket,
+			'Key'    => $key,
+			'Body'   => $pdf->output(),
+			'ACL'    => 'public-read'
+		]);
+
+		$url_pdf = $result['ObjectURL'];
+
+		//Envía correo con diagnóstico adjunto .pdf .
+		$data = [];
+		$data['_inst']     		  = self::$id_institution;
+		$data['_to']       		  = $data_user->correo_electronico;
+		$data['to_copy']   		  = Auth::user()->correo_electronico;
+		$data['_to_name']  		  = mb_convert_case($full_name, MB_CASE_TITLE, "UTF-8");
+		$data['_subject']  		  = 'REPORTE ' . $name_evaluation;
+		$data['_template'] 		  = 'emails.user.diagnosis';
+		$data['_fileurl']  		  = $url_pdf;
+		$data['_id_eval_result']  = $id_eval_result;
+
+		SendEmail::notification($data);
+		dd($data_pdf['_logo']);
+	}
+    /**
+     * Obtiene el nombre de la evaluación.
+     *
+     * @access private
+	 * @static function
+     * @param int $id_evaluation
+     * @return null|string
+     */
+	private static function getNameEvaluation(int $id_evaluation)
+	{
+		$id_evaluation = mb_strtoupper(trim($id_evaluation));
+
+        $name_evaluation = [
+            31 => 'DIAGNÓSTICO PREINCUBACIÓN',
+            32 => 'DIAGNÓSTICO INCUBACIÓN',
+            33 => 'DIAGNÓSTICO ACELERACIÓN',
+            34 => 'DIAGNÓSTICO CONSOLIDACIÓN'
+        ];
+
+        if (array_key_exists($id_evaluation, $name_evaluation)) {
+            return $name_evaluation[$id_evaluation];
+        }
+
+        return null;
+	}
 }
