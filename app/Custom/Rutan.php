@@ -45,6 +45,10 @@ class Rutan
 	public static $codigo_evaluacion_emprendimiento_rutan = 28;
 	public static $id_institution = 61;
     public static $id_group = [64,65,66,67,68];
+	public static $codigo_evaluacion_preincubacion = 31;
+    public static $codigo_evaluacion_incubacion = 32;
+	public static $codigo_evaluacion_aceleracion = 33;
+	public static $codigo_evaluacion_consolidacion = 34;
 
 
     public static function validFirstRutaEmprendimiento(UsuarioEncuesta $userSurvey, $request)
