@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Collection;
 
 use Auth, DB, URL;
 
-use App\Fase, App\RegistroFaseUsuario;
+use App\Fase,
+	App\EdicionEvaluacion,
+	App\RegistroFaseUsuario;
+
+use App\Custom\Rutan;
 
 use TuProyecto, Custom\Innpulsa;
 
@@ -513,9 +517,18 @@ class AsignacionJurado extends Model
 					$object->valor_total_evaluacion += ($group->averageGroup($register) / 100) * 10;
 				}
 			}
+		} elseif ($evaluation->codigo_evaluacion_emprendimiento == Rutan::$codigo_evaluacion_preincubacion ||
+				$evaluation->codigo_evaluacion_emprendimiento == Rutan::$codigo_evaluacion_incubacion ||
+				$evaluation->codigo_evaluacion_emprendimiento == Rutan::$codigo_evaluacion_aceleracion ||
+				$evaluation->codigo_evaluacion_emprendimiento == Rutan::$codigo_evaluacion_consolidacion) {
+
+			$data_logs = EdicionEvaluacion::getRegisters($evaluation);
+
+			$object->data_logs = $data_logs;
 		}
 
 		$object->grupos = $groupsItem;
+
 		return $object;
    	}
 
