@@ -27,7 +27,8 @@ use App\EvaluacionEmprendimiento,
 	App\Entidad,
 	App\UsuarioInstitucion,
 	App\CategoriaProyecto,
-	App\Custom\Rutan;
+	App\Custom\Rutan,
+	App\Custom\SiinovaBolivar;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -264,6 +265,8 @@ class EvaluacionEmprendimientoController extends Controller
 					//guarda ediciones de evaluacion, Rutan
 					if (RegistroSesion::getInstitution() == 61) {
 						Rutan::storeEvaluations($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
+					} elseif (RegistroSesion::getInstitution() == 62) {
+						SiinovaBolivar::sendDiagnosis($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
 					}
 					return response()->json($response);
 
