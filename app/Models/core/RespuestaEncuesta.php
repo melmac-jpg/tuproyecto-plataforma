@@ -91,4 +91,23 @@ class RespuestaEncuesta extends Model
             ->orderby('pe.numero_pregunta_encuesta','ASC')
         ->get();
     }
+	/**
+	 * Obtiene respuestas de evaluaciòn mediante el codigo_usuario_encuesta.
+	 *
+	 * @access public
+	 * @static function
+	 * @param int $id_user_survey
+	 * @return object $answers
+	 */
+	public static function getAnswers($id_user_survey)
+	{
+		$query = RespuestaEncuesta::query();
+        $query->where('codigo_usuario_encuesta', $id_user_survey);
+        $query->where('codigo_estado', Estado::getState('active'));
+        $query->orderBy('codigo_pregunta_encuesta', 'asc');
+        $answers = $query->get();
+
+		return $answers;
+	}
+
 }
