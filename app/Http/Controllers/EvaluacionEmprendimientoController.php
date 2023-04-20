@@ -265,7 +265,9 @@ class EvaluacionEmprendimientoController extends Controller
 					//guarda ediciones de evaluacion, Rutan
 					if (RegistroSesion::getInstitution() == 61) {
 						Rutan::storeEvaluations($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
-					} elseif (RegistroSesion::getInstitution() == 62) {
+					}
+					//Envía pdf diagnóstico Siinova Bolivar.
+					elseif (RegistroSesion::getInstitution() == 62) {
 						SiinovaBolivar::sendDiagnosis($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
 					}
 					return response()->json($response);
