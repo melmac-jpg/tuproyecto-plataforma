@@ -11,57 +11,44 @@ use App,
 	Auth,
 	AWS,
 	DB,
-	Lang,
 	Log,
 	SendEmail;
 
-use App\AsignacionGestorVoucher,
-	App\Asesoria,
-	App\Ciudad,
-	App\ConvocatoriaMentoria,
-	App\Compra,
-	App\DatoEntidad,
-	App\DetalleVoucher,
-	App\Entidad,
-	App\Estado,
-	App\Fase,
-	App\Mentoria,
-	App\PreguntaEncuesta,
+use App\AsignacionJurado,
+	App\OpcionPreguntaEncuesta,
+	App\RegistroConvocatoria,
 	App\RegistroFaseUsuario,
-	App\RegistroSesion,
 	App\ResultadoEvaluacionEmprendimiento,
+	App\RespuestaEncuesta,
 	App\Usuario,
-	App\UsuarioEncuesta,
-	App\EdicionEvaluacion;
+	App\UsuarioEncuesta;
 
 class SiinovaBolivar
 {
 	/**
 	 * Se definen atributos.
-	 * @Annotation atributo $id_institution equivale al codigo_institucion de Ruta N.
+	 * @Annotation atributo $id_institution equivale al codigo_institucion de Siinova Bolivar.
+	 * @Annotation el codigo_encuesta_datos (287) hace referencia a la encuesta de datos básicos.
 	 * @access public
 	 */
-	public static $program_ruta_del_emprendimiento = 249;
-	public static $codigo_evaluacion_emprendimiento_rutan = 28;
-	public static $id_institution = 61;
-    public static $id_group = [64,65,66,67,68];
-	public static $codigo_evaluacion_datos_basicos = 29;
-    public static $codigo_evaluacion_diagnostico = 30;
-	private static function getUser(int $codigo_usuario)
-	{
-		$query = Usuario::select('usuario1.*', 'persona.*')
-			->join('core.entidad', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario')
-			->join('core.persona as persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
-			->join('seguridad.usuario as usuario1', 'usuario1.codigo_usuario', '=', 'persona.codigo_usuario')
-			->where('usuario.codigo_usuario', $codigo_usuario);
-		return $data = $query->first();
-	}
+	public static $id_institution = 62;
+	public static $id_group = [58, 59, 60, 61, 62];
+	public static $codigo_evaluacion_datos_basicos = 29; //Código evaluación datos básicos.
+    public static $codigo_evaluacion_diagnostico = 30; //Código evaluacion diagnóstico.
+    public static $codigo_encuesta_287 = 287; //Encuesta datos básicos 287.
+    public static $codigo_encuesta_292 = 292; //Encuesta diagnóstico 292.
+    public static $codigo_convocatoria_648 = 648; //Convocatoria datos básicos 648 bolivar.
+    public static $codigo_convocatoria_652 = 652; //Convocatoria diagnóstico 652 bolivar.
+
+
+
 
 	/**
      * Envía diagnóstico de evaluación.
-	 * 
-	 * @param mixed $name
-	 * 
+	 *
+	 * @access public
+	 * @static function
+	 * @param mixed $register, $data, $user_project, $id_eval_result
      */
     public static function sendDiagnosis(RegistroFaseUsuario $register, $data, $user_project, $id_eval_result)
     {
@@ -71,23 +58,95 @@ class SiinovaBolivar
 		unset($data['url_fase']);
 		unset($data['_token']);
 
-		if ( ($register->codigo_fase == 366 || $register->codigo_fase == 367) && ($data['codigo_evaluacion_emprendimiento'] == 29 || $data['codigo_evaluacion_emprendimiento'] == 30)
-		) {
-			self::createPdf($register, $data, $user_project, $id_eval_result);
-		}
+		if ( $register->codigo_fase == 367 && $data['codigo_evaluacion_emprendimiento'] == 30)
+		{
+			$data_pdf = self::buildAnswersPdf($register, $data, $user_project, $id_eval_result);
 
+			//Prepara pdf.
+			$pdf = App::make('dompdf.wrapper');
+			$pdf->loadHTML(view('emails.diagnosis.rutanpdf.layout', $data_pdf));
+
+			$s3 = AWS::createClient('s3');
+			$bucket = 'static.tuproyecto.com';
+			if(!$s3->doesBucketExist($bucket)) {
+				$s3->createBucket(['Bucket' => $bucket]);
+			}
+
+			$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', $user_project->codigo_usuario.'_', self::$id_institution);
+			$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'siinova', $file_name);
+
+			$result = $s3->putObject([
+				'Bucket' => $bucket,
+				'Key'    => $key,
+				'Body'   => $pdf->output(),
+				'ACL'    => 'public-read'
+			]);
+
+			$url_pdf = $result['ObjectURL'];
+
+			//Envía correo con diagnóstico adjunto .pdf al emprendedor.
+			/* $data = [];
+			$data['_inst']     		  = self::$id_institution;
+			$data['_to']       		  = $data_user->correo_electronico;
+			$data['_to_name']  		  = mb_convert_case($full_name, MB_CASE_TITLE, "UTF-8");
+			$data['_subject']  		  = 'REPORTE ' . $name_evaluation;
+			$data['_template'] 		  = 'emails.user.diagnosis';
+			$data['_fileurl']  		  = $url_pdf;
+			$data['_id_eval_result']  = $id_eval_result;
+			SendEmail::notification($data); */
+
+			//Envía correo con diagnóstico adjunto .pdf al evaluador.
+		/* 	$data = [];
+			$data['_inst']     		  = self::$id_institution;
+			$data['_to']       		  = Auth::user()->correo_electronico;
+			$data['_to_name']  		  = $full_name_evaluator;
+			$data['_subject']  		  = 'REPORTE ' . $name_evaluation;
+			$data['_template'] 		  = 'emails.user.diagnosis';
+			$data['_fileurl']  		  = $url_pdf;
+			$data['_id_eval_result']  = $id_eval_result;
+			SendEmail::notification($data);
+ */
+		}
     }
 	/**
-	 * Calcula el scoring por evaluación.
+	 * Obtiene las respuestas que se incluiran en el pdf.
 	 *
 	 * @access private
 	 * @static function
 	 * @param mixed $register, $data, $user_project
-	 * @return
+	 * @return array $data_pdf
 	 */
-	private static function createPdf($register, $data, $user_project, $id_eval_result)
+	private static function buildAnswersPdf(RegistroFaseUsuario $register, $data, $user_project, $id_eval_result)
 	{
-		$data_user = self::getUser($user_project->codigo_usuario);
+		//Consulta datos del registro a la convocatoria 648 datos básicos mediante codigos encuesta y usuario.
+		$register_annoucement_648 = RegistroConvocatoria::getRegisterAnnouncement($user_project->codigo_usuario, self::$codigo_encuesta_287);
+		//Consulta respuestas de la encuesta 287 datos básicos, convocatoria 648.
+		$answers_survey_287 = self::getAnswerSurvey_287($register_annoucement_648->codigo_usuario_encuesta);
+		//Espera durante 0.1 segundos con el fin de no saturar las consultas.
+		sleep(0.1);
+		//Consulta respuestas de la evaluación 29 diagnóstico bolivar.
+		$answers_evaluation_29 = AsignacionJurado::getAnswerEvaluation($register_annoucement_648->codigo_registro_fase_usuario, self::$codigo_evaluacion_datos_basicos);
+		sleep(0.1);
+		//Consulta datos del registro a la convocatoria 652 datos básicos mediante codigos encuesta y usuario.
+		$register_annoucement_652 = RegistroConvocatoria::getRegisterAnnouncement($user_project->codigo_usuario, self::$codigo_encuesta_292);
+		//Consulta respuestas de la encuesta 292 datos básicos, convocatoria 648.
+		$answers_survey_292 = self::getAnswerSurvey_292($register_annoucement_652->codigo_usuario_encuesta);
+		dd($answers_evaluation_29);
+
+
+
+		//Consulta los puntajes de la evaluación 30 diagnóstico bolivar.
+		//$answers_evaluation_30 = ResultadoEvaluacionEmprendimiento::getScoring($id_eval_result, self::$id_group);
+
+
+		//Valida que tipo de scoring genera, sirve para adecuar espacio margin-top.
+	/* 	if ($inscription[1][6337] == 13762) {
+			$type_scoring = true; //Aplica cuando es producto.
+		} else {
+			$type_scoring = false; //Aplica cuando es servicio.
+		} */
+		/* $data_user = self::getUser($user_project->codigo_usuario);
+
 		$full_name = $data_user->nombre_usuario . $data_user->primer_apellido_persona . $data_user->segundo_apellido_persona;
 		$name_project = mb_convert_case($user_project->nombre_usuario, MB_CASE_TITLE, "UTF-8");
 		$nit = $user_project->identificacion_usuario;
@@ -105,11 +164,11 @@ class SiinovaBolivar
 		$full_name_evaluator = mb_convert_case($name_evaluator, MB_CASE_TITLE, "UTF-8");
 		$email_evaluator = Auth::user()->correo_electronico;
 		$answers = self::calculateScoring($id_eval_result);
-		$calculate = self::calculateTotal($answers, $data['codigo_evaluacion_emprendimiento']);
+		$calculate = self::calculateTotal($answers, $data['codigo_evaluacion_emprendimiento']); */
 
 		//Preparando los datos que contendrá el pdf.
 		$data_pdf = [];
-		$data_pdf['_logo']            	  = RegistroSesion::getInstitutionImg();
+	/* 	$data_pdf['_logo']            	  = RegistroSesion::getInstitutionImg();
 		$data_pdf['_title_diagnosis'] 	  = $name_evaluation;
 		$data_pdf['_id_eval_result']  	  = $id_eval_result;
 		$data_pdf['_name_project']    	  = $name_project;
@@ -123,114 +182,102 @@ class SiinovaBolivar
 		$data_pdf['_name_evaluator']      = $full_name_evaluator;
 		$data_pdf['_email_evaluator']     = $email_evaluator;
 		$data_pdf['_answers_eval']     	  = $answers;
-		$data_pdf['_calculate']     	  = $calculate;
+		$data_pdf['_calculate']     	  = $calculate; */
 
-
-
-		//Prepara pdf.
-		$pdf = App::make('dompdf.wrapper');
-		$pdf->loadHTML(view('emails.diagnosis.rutanpdf.layout', $data_pdf));
-
-		$s3 = AWS::createClient('s3');
-		$bucket = 'static.tuproyecto.com';
-		if(!$s3->doesBucketExist($bucket)) {
-			$s3->createBucket(['Bucket' => $bucket]);
-		}
-
-		$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', $user_project->codigo_usuario.'_', self::$id_institution);
-		$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'siinova', $file_name);
-
-		$result = $s3->putObject([
-			'Bucket' => $bucket,
-			'Key'    => $key,
-			'Body'   => $pdf->output(),
-			'ACL'    => 'public-read'
-		]);
-
-		$url_pdf = $result['ObjectURL'];
-
-		//Envía correo con diagnóstico adjunto .pdf al emprendedor.
-		$data = [];
-		$data['_inst']     		  = self::$id_institution;
-		$data['_to']       		  = $data_user->correo_electronico;
-		$data['_to_name']  		  = mb_convert_case($full_name, MB_CASE_TITLE, "UTF-8");
-		$data['_subject']  		  = 'REPORTE ' . $name_evaluation;
-		$data['_template'] 		  = 'emails.user.diagnosis';
-		$data['_fileurl']  		  = $url_pdf;
-		$data['_id_eval_result']  = $id_eval_result;
-		SendEmail::notification($data);
-
-		//Envía correo con diagnóstico adjunto .pdf al evaluador.
-		$data = [];
-		$data['_inst']     		  = self::$id_institution;
-		$data['_to']       		  = Auth::user()->correo_electronico;
-		$data['_to_name']  		  = $full_name_evaluator;
-		$data['_subject']  		  = 'REPORTE ' . $name_evaluation;
-		$data['_template'] 		  = 'emails.user.diagnosis';
-		$data['_fileurl']  		  = $url_pdf;
-		$data['_id_eval_result']  = $id_eval_result;
-		SendEmail::notification($data);
-
-		return $url_pdf;
-	}
+		return $data_pdf;
+	} 
     /**
-     * Obtiene el nombre de la evaluación.
-     *
-     * @access private
-	 * @static function
-     * @param int $id_evaluation
-     * @return null|string
-     */
-	private static function getNameEvaluation(int $id_evaluation)
-	{
-		$id_evaluation = mb_strtoupper(trim($id_evaluation));
-
-        $name_evaluation = [
-            31 => 'DIAGNÓSTICO PREINCUBACIÓN',
-            32 => 'DIAGNÓSTICO INCUBACIÓN',
-            33 => 'DIAGNÓSTICO ACELERACIÓN',
-            34 => 'DIAGNÓSTICO CONSOLIDACIÓN'
-        ];
-
-        if (array_key_exists($id_evaluation, $name_evaluation)) {
-            return $name_evaluation[$id_evaluation];
-        }
-
-        return null;
-	}
-	/**
-     * Obtiene puntaje para el diagnóstico.
+     * Obtiene respuestas de la encuesta datos básicos 287.
 	 *
      * @access private
 	 * @static function
-     * @param int $id_answer_evcode_evaluationaluation
-     * @return object|boolean $answers|false
+     * @param int $id_user_survey
+     * @return array $basic_data
      */
-    private static function calculateScoring($id_eval_result)
-    {
-        if ( !is_null($id_eval_result) ) {
+    private static function getAnswerSurvey_287(int $id_user_survey)
+	{
 
-            $query = ResultadoEvaluacionEmprendimiento::query();
-            $query->select('resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion',
-                'opc_eval_pregunta.nombre_opc_eval_pregunta as respuesta', 'grup_opc_eval_pregunta.nombre_grup_opc_eval_pregunta',
-                'opc_eval_pregunta.valor_opc_eval_pregunta as puntaje', 'item_evaluacion_emprendimiento.codigo_item_evaluacion',
-                'item_evaluacion_emprendimiento.codigo_grupo_item_eval',
-                'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion as observacion'
-            );
-            $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
-            $query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
-            $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
-            $query->join('core.grup_opc_eval_pregunta', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta', '=', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta');
-            $query->where('resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', $id_eval_result);
-            $query->whereIn('item_evaluacion_emprendimiento.codigo_grupo_item_eval', self::$id_group);
-            $query->orderBy('item_evaluacion_emprendimiento.codigo_item_evaluacion','ASC');
-            $answers = $query->get();
+		$answers = RespuestaEncuesta::getAnswers($id_user_survey);
 
-            return $answers;
-        } else {
-            return false;
+        $basic_data = [];
+
+        foreach ($answers as $key => $value) {
+            if ($value['codigo_pregunta_encuesta'] == 6319) {
+                $basic_data [6319] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Nombre contacto
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6320) {
+                $basic_data [6320] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Dirección
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6321) {
+                $basic_data [6321] = trim($value['texto_respuesta_encuesta']); //Teléfono
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6324) {
+                $text = self::getText((int) $value['codigo_opcion_encuesta']); //Zodes-Municipio
+                $texts = explode("-", $text);
+                $basic_data [6324]['municipio'] = mb_convert_case(trim($texts[0]), MB_CASE_TITLE, "UTF-8"); //Municipio
+                $basic_data [6324]['departamento'] = mb_convert_case(trim($texts[1]), MB_CASE_TITLE, "UTF-8"); //Departamento
+            }
         }
-	}
+        return $basic_data;
+    }
+	/**
+     * Obtiene respuestas de la encuesta datos básicos 292.
+	 *
+     * @access private
+	 * @static function
+     * @param int $id_user_survey
+     * @return array $data
+     */
+	private static function getAnswerSurvey_292(int $id_user_survey)
+	{
+		$answers = RespuestaEncuesta::getAnswers($id_user_survey);
+
+        $data = [];
+
+        foreach ($answers as $key => $value) {
+
+			
+			Log::info($value->codigo_pregunta_encuesta);
+			
+           /*  if ($value['codigo_pregunta_encuesta'] == 6319) {
+                $basic_data [6319] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Nombre contacto
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6320) {
+                $basic_data [6320] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Dirección
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6321) {
+                $basic_data [6321] = trim($value['texto_respuesta_encuesta']); //Teléfono
+            }
+            if ($value['codigo_pregunta_encuesta'] == 6324) {
+                $text = self::getText((int) $value['codigo_opcion_encuesta']); //Zodes-Municipio
+                $texts = explode("-", $text);
+                $basic_data [6324]['municipio'] = mb_convert_case(trim($texts[0]), MB_CASE_TITLE, "UTF-8"); //Municipio
+                $basic_data [6324]['departamento'] = mb_convert_case(trim($texts[1]), MB_CASE_TITLE, "UTF-8"); //Departamento
+            } */
+        }
+        return $data;
+    }
+    /**
+     * Obtiene textos de respuesta encuesta datos básicos 287.
+	 *
+     * @access private
+	 * @static function
+     * @param int $id_code
+     * @return array $text
+     */
+    private static function getText( int $id_code) {
+
+        $query = OpcionPreguntaEncuesta::query();
+        $query->select('texto_opcion_encuesta');
+        $query->where('codigo_opcion_encuesta', $id_code);
+        $text = $query->first();
+
+        return $text['texto_opcion_encuesta'];
+    }
+
+
+
+
 	/**
      * Obtiene total por evaluación.
 	 *
