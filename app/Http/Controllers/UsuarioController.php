@@ -211,7 +211,7 @@ class UsuarioController extends Controller {
 							isset($attributesLog['modification']) ? $attributesLog['modification'] .= " primer apellido," : $attributesLog['modification'] = 'primer apellido,';
 						}
 
-		        		// User
+						// User
 						$user->fill($data);
                         $user->save();
 
@@ -378,6 +378,9 @@ class UsuarioController extends Controller {
 				break;
 			case Institucion::getInstitution('rutan'):
 				$templateForm = 'formRutan';
+					break;
+			case Institucion::getInstitution('propace'):
+				$templateForm = 'formPropace';
 					break;
 			default:
 				$templateForm = 'formGeneral';
