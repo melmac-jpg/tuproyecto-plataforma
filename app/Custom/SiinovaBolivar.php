@@ -131,7 +131,7 @@ class SiinovaBolivar
 		$register_annoucement_652 = RegistroConvocatoria::getRegisterAnnouncement($user_project->codigo_usuario, self::$codigo_encuesta_292);
 		//Consulta respuestas de la encuesta 292 datos básicos, convocatoria 648.
 		$answers_survey_292 = self::getAnswerSurvey_292($register_annoucement_652->codigo_usuario_encuesta);
-		dd($answers_evaluation_29);
+		dd($answers_survey_292);
 
 
 
@@ -231,7 +231,9 @@ class SiinovaBolivar
 	private static function getAnswerSurvey_292(int $id_user_survey)
 	{
 		$answers = RespuestaEncuesta::getAnswers($id_user_survey);
+		dd($answers->toArray());
 
+	
         $data = [];
 
         foreach ($answers as $key => $value) {
