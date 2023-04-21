@@ -8,15 +8,15 @@
             </div>
         </div>
     </div>
+
     <div class="small-12 tablet-8 columns">
         <div class="reg-content-box">
             <div class="row">
                 <div class="tablet-6 columns input-field">
                     <input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate"  required>
-                    <label for="nombre_usuario">Nombre (*)</label>
+                    <label for="nombre_usuario">Nombre Completo(*)</label>
                     <small class="error">¡El nombre es obligatorio!</small>
                 </div>
-
                 <div class="tablet-6 columns input-field">
                     <input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" class="validate" pattern="[a-zA-Z]+" required>
                     <label for="primer_apellido_persona">Primer apellido (*)</label>
@@ -28,6 +28,71 @@
                     <input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" pattern="[a-zA-Z]+" class="validate">
                     <label for="segundo_apellido_persona">Segundo apellido</label>
                 </div>
+                <div class="tablet-6 columns input-field">
+                    <div>
+                        <input
+                            type="text"
+                            name="movil_usuario"
+                            id="movil_usuario"
+                            value="<%- movil_usuario %>"
+                            class="phone-mask-co validate error"
+                            required
+                        >
+                        <small class="error">¡Debe Ingresar un número de contacto!</small>
+                    </div>
+                    <label class="active" for="movil_usuario">Telefono De Contacto (*)</label>
+                </div>
+            </div>
+            @if($institution->identificacion_registro)
+                <div class="row">
+                    <div class="tablet-6 columns input-field">
+                        <select
+                            name="tipo_identificacion_usuario"
+                            id="tipo_identificacion_usuario"
+                            class="browser-default choice-select-autocomplete change-choice"
+                            data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>"
+                            data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" 
+                            data-placeholder="Seleccione"
+                            placeholder="Seleccione"
+                            required>
+                        </select>
+                        <label for="tipo_identificacion_usuario">Tipo De Identificación (*)</label>
+                        <small class="error">¡Debe seleccionar un tipo de identificación!</small>
+                    </div>
+                    <div class="tablet-6 columns input-field">
+                        <div id="identification-user">
+                            {{-- Render template id=identification-user-tpl --}}
+                        </div>
+                    </div>
+                </div>
+            @endif
+            <div class="row" style="display: none">
+                <div class="tablet-6 columns input-field">
+                    <select name="codigo_ciudad" id="codigo_ciudad">
+                        <option value="5136">Otro Municipio</option>
+                    </select>
+                    <label for="codigo_ciudad">Ciudad</label>
+                </div>
+                <div class="tablet-6 columns input-field">
+                    <div class="mobile-4 tablet-4 columns">
+                        <select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
+                                <option value="{{ date('Y') }}">{{ date('Y') }}</option>
+                        </select>
+                    </div>
+                    <div class="mobile-4 tablet-4 columns">
+                        <select name="month" id="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
+                            <option value="{{ date('m') }}">{{ date('m') }}</option>
+                        </select>
+                    </div>
+                    <div class="mobile-4 tablet-4 end columns">
+                        <select name="day" id="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
+                            <option value="{{ date('d') }}">{{ date('d') }}</option>
+                        </select>
+                    </div>
+                    <label class="active">Fecha De Registro (*)</label>
+                </div>
+            </div>
+            <div class="row">
                 <div class="tablet-6 columns input-field">
                     <input
                         type="text"
@@ -47,61 +112,12 @@
                     <span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
                 </div>
             </div>
-            @if($institution->identificacion_registro)
-                <div class="row">
-                    <div class="tablet-6 columns input-field">
-                        <select
-                            name="tipo_identificacion_usuario"
-                            id="tipo_identificacion_usuario"
-                            class="browser-default choice-select-autocomplete change-choice"
-                            data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>"
-                            data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" 
-                            data-placeholder="Seleccione"
-                            placeholder="Seleccione"
-                            required>
-                        </select>
-                        <label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
-                        <small class="error">¡Debe seleccionar un tipo de identificación!</small>
-                    </div>
-
-                    <div class="tablet-6 columns input-field">
-                        <div id="identification-user">
-                            {{-- Render template id=identification-user-tpl --}}
-                        </div>
-                    </div>
-                </div>  
-            @endif
-            <div class="row">
-                <div class="tablet-6 columns input-field">
-                    <div>
-                        <input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate error" required>
-                    </div>
-                    <label class="active" for="movil_usuario">Telefono de contacto (*)</label>
-                    <small class="error">Debe ingresar un número de contacto</small>
-                </div>
-
-                <div class="tablet-6 columns input-field" style="display: none">
-                    <div class="mobile-4 tablet-4 columns">
-                        <select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-                            <option value="{{ date('Y') }}" selected>{{ date('Y') }}</option>
-                        </select>
-                    </div>
-                    <div class="mobile-4 tablet-4 columns">
-                        <select name="month" id="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" >
-                            <option value="{{ date('m') }}" selected>{{ date('m') }}</option>
-                        </select>
-                    </div>
-                    <div class="mobile-4 tablet-4 end columns">
-                        <select name="day" id="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-                            <option value="{{ date('d') }}" selected>{{ date('d') }}</option>
-                        </select>
-                    </div>
-                    <label class="active">Fecha Registro (*)</label>
-                </div>
-            </div>
-
-            <input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
-            <small class="alert-text"> Campos Obligatorios (*)</small>
+            <input
+                type="submit"
+                class="registration-next-email-button right button small radius btn-resetc"
+                value="SIGUIENTE"
+            >
+            <small class="alert-text">Campos Obligatorios (*)</small>
         </div>
     </div>
 </div>
