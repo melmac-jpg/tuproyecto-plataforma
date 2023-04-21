@@ -47,24 +47,30 @@
                     <span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
                 </div>
             </div>
-            <div class="row">
-                <div class="tablet-6 columns input-field">
-                    <select data-placeholder="Seleccione" placeholder="Seleccione" required>
-                        <option value="" disabled selected>Seleccione</option>
-                        <option value="1">Cédula De Ciudadanía</option>
-                        <option value="12">Documento Nacional De Identificación</option>
-                        <option value="3">NIT</option>
-                        <option value="5">Pasaporte</option>
-                    </select>
-                    <label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
-                    <small class="error">¡Debe seleccionar un tipo de identificación!</small>
-                </div>
-                <div class="tablet-6 columns input-field">
-                    <div id="identification-user">
-                        {{-- Render template id=identification-user-tpl --}}
+            @if($institution->identificacion_registro)
+                <div class="row">
+                    <div class="tablet-6 columns input-field">
+                        <select
+                            name="tipo_identificacion_usuario"
+                            id="tipo_identificacion_usuario"
+                            class="browser-default choice-select-autocomplete change-choice"
+                            data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.identificacion.index') ) %>"
+                            data-initial-value="<%- typeof(tipo_identificacion_usuario) !== 'undefined' ? tipo_identificacion_usuario : '' %>" 
+                            data-placeholder="Seleccione"
+                            placeholder="Seleccione"
+                            required>
+                        </select>
+                        <label for="tipo_identificacion_usuario">Tipo de identificación (*)</label>
+                        <small class="error">¡Debe seleccionar un tipo de identificación!</small>
                     </div>
-                </div>
-            </div>
+
+                    <div class="tablet-6 columns input-field">
+                        <div id="identification-user">
+                            {{-- Render template id=identification-user-tpl --}}
+                        </div>
+                    </div>
+                </div>  
+            @endif
             <div class="row">
                 <div class="tablet-6 columns input-field">
                     <div>
@@ -74,7 +80,7 @@
                     <small class="error">Debe ingresar un número de contacto</small>
                 </div>
 
-                <div class="tablet-6 columns input-field" >
+                <div class="tablet-6 columns input-field" style="display: none">
                     <div class="mobile-4 tablet-4 columns">
                         <select name="year" id="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
                             <option value="{{ date('Y') }}" selected>{{ date('Y') }}</option>
