@@ -57,6 +57,15 @@ class WhoLikeThis extends Component {
 
     render() {
         const { srcparams, counterLikes, authLike, listId, ...props } = this.props;
+        const slugInstitution = process.env.SLUG_INSTITUTION;
+
+        var messageIncludingMe = 'like/likeIncludingMe';
+        var messageExcludingMe  = 'like/likeExcludingMe';
+
+        if (slugInstitution == 'propace') {
+            messageIncludingMe = 'like/likeIncludingMePropace';
+            messageExcludingMe  = 'like/likeExcludingMePropace';
+        }
 
         return(
             <ul
@@ -68,9 +77,9 @@ class WhoLikeThis extends Component {
                 <li>
                     <span onClick={this.handleLikeUsers} className="lighter-text light-text" dangerouslySetInnerHTML={createMarkup(
                         authLike ?
-                        formatMessage('like/likeIncludingMe', counterLikes)
+                        formatMessage(messageIncludingMe, counterLikes)
                         :
-                        formatMessage('like/likeExcludingMe', counterLikes)
+                        formatMessage(messageExcludingMe, counterLikes)
                     )}>
                     </span>
                     { this.state.showUserLikes &&
