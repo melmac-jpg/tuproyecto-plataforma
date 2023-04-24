@@ -134,7 +134,6 @@ class SiinovaBolivar
 		dd($answers_survey_292);
 
 
-
 		//Consulta los puntajes de la evaluación 30 diagnóstico bolivar.
 		//$answers_evaluation_30 = ResultadoEvaluacionEmprendimiento::getScoring($id_eval_result, self::$id_group);
 
@@ -231,33 +230,138 @@ class SiinovaBolivar
 	private static function getAnswerSurvey_292(int $id_user_survey)
 	{
 		$answers = RespuestaEncuesta::getAnswers($id_user_survey);
-		dd($answers->toArray());
+		$answers = $answers->toArray();
 
-	
-        $data = [];
+		$data_survey = [];
 
         foreach ($answers as $key => $value) {
 
-			
-			Log::info($value->codigo_pregunta_encuesta);
-			
-           /*  if ($value['codigo_pregunta_encuesta'] == 6319) {
-                $basic_data [6319] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Nombre contacto
-            }
-            if ($value['codigo_pregunta_encuesta'] == 6320) {
-                $basic_data [6320] = mb_convert_case(trim($value['texto_respuesta_encuesta']), MB_CASE_TITLE, "UTF-8"); //Dirección
-            }
-            if ($value['codigo_pregunta_encuesta'] == 6321) {
-                $basic_data [6321] = trim($value['texto_respuesta_encuesta']); //Teléfono
-            }
-            if ($value['codigo_pregunta_encuesta'] == 6324) {
-                $text = self::getText((int) $value['codigo_opcion_encuesta']); //Zodes-Municipio
-                $texts = explode("-", $text);
-                $basic_data [6324]['municipio'] = mb_convert_case(trim($texts[0]), MB_CASE_TITLE, "UTF-8"); //Municipio
-                $basic_data [6324]['departamento'] = mb_convert_case(trim($texts[1]), MB_CASE_TITLE, "UTF-8"); //Departamento
-            } */
+			if ($value['codigo_pregunta_encuesta'] == 6336) {
+				$data_survey[6336] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6337) {
+				$data_survey[6337] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6337) {
+				$data_survey[6338] = $value['texto_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6339) {
+				$data_survey[6339] = $value['texto_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6340) {
+				$data_survey[6340] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6341) {
+				$data_survey[6341] = $value['texto_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6342) {
+				$data_survey[6342] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6343) {
+				$data_survey[6343] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6344) {
+				$data_survey[6344] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6345) {
+				$data_survey[6345] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6346) {
+				$data_survey[6346] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6347) {
+				$data_survey[6347] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6348) {
+				$data_survey[6348] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6349) {
+				$data_survey[6349] = $value['codigo_respuesta_encuesta'];
+			} elseif ($value['codigo_pregunta_encuesta'] == 6350) {
+				$data_survey[6350] = $value['codigo_respuesta_encuesta'];
+			}
+
+/* 
+			$data_survey[6351] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6352] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6353] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6354] = $value['texto_respuesta_encuesta'];
+			$data_survey[6355] = $value['texto_respuesta_encuesta'];
+		    $data_survey[6356] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6357] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6358] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6359] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6360] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6361] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6365] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6362] = $value['texto_respuesta_encuesta'];
+			$data_survey[6363] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6364] = $value['texto_respuesta_encuesta'];
+		    $data_survey[6366] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6367] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6368] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6369] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6370] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6371] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6372] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6374] = $value['texto_respuesta_encuesta'];
+	 	    $data_survey[6373] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6464] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6465] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6466] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6467] = $value['texto_respuesta_encuesta']; */
+			//[6375]pregunta [13839]columna [13829]fila
+		/* 	$data_survey[6375][13839][13829] = trim($resul['personas_doctorado_2021']);
+			$data_survey[6375][13840][13829] = trim($resul['personas_doctorado_2022']);
+			$data_survey[6375][13839][13830] = trim($resul['personas_maestria_2021']);
+			$data_survey[6375][13840][13830] = trim($resul['personas_maestria_2022']);
+			$data_survey[6375][13839][13831] = trim($resul['personas_especializacion_2021']);
+			$data_survey[6375][13840][13831] = trim($resul['personas_especializacion_2022']);
+			$data_survey[6375][13839][13832] = trim($resul['personas_universitario_2021']);
+			$data_survey[6375][13840][13832] = trim($resul['personas_universitario_2022']);
+			$data_survey[6375][13839][13833] = trim($resul['personas_tecnologo_2021']);
+			$data_survey[6375][13840][13833] = trim($resul['personas_tecnologo_2022']);
+			$data_survey[6375][13839][13834] = trim($resul['personas_tecnico_2021']);
+			$data_survey[6375][13840][13834] = trim($resul['personas_tecnico_2022']);
+			$data_survey[6375][13839][13835] = trim($resul['personas_secundaria_2021']);
+			$data_survey[6375][13840][13835] = trim($resul['personas_secundaria_2022']);
+			$data_survey[6375][13839][13836] = trim($resul['personas_primaria_2021']);
+			$data_survey[6375][13840][13836] = trim($resul['personas_primaria_2022']);
+			$data_survey[6375][13839][13837] = trim($resul['personas_ninguno_2021']);
+			$data_survey[6375][13840][13837] = trim($resul['personas_ninguno_2022']); */
+	
+			//Suma el total de personas 2021.
+			/* $data_survey[6375][13839][13838] =  $data_survey[6375][13839][13829] + $data_survey[6375][13839][13830] +
+			$data_survey[6375][13839][13832] + $data_survey[6375][13839][13833] + $data_survey[6375][13839][13834] +
+			$data_survey[6375][13839][13835] + $data_survey[6375][13839][13836] + $data_survey[6375][13839][13837]; */
+	
+			//Suma el total de personas 2022.
+			/* $data_survey[6375][13840][13838] = $data_survey[6375][13840][13829] + $data_survey[6375][13840][13830] +
+			$data_survey[6375][13840][13832] + $data_survey[6375][13840][13833] + $data_survey[6375][13840][13834] +
+			$data_survey[6375][13840][13835] + $data_survey[6375][13840][13836] + $data_survey[6375][13840][13837]; */
+	
+			/* $data_survey[6376][13850][13841] = trim($resul['inversion_tecnica_consultoria_2021']);
+			$data_survey[6376][13851][13841] = trim($resul['inversion_tecnica_consultoria_2022']);
+			$data_survey[6376][13850][13842] = trim($resul['inversion_formacion_2021']);
+			$data_survey[6376][13851][13842] = trim($resul['inversion_formacion_2022']);
+			$data_survey[6376][13850][13843] = trim($resul['inversion_sistemas_info_teleco_2021']);
+			$data_survey[6376][13851][13843] = trim($resul['inversion_sistemas_info_teleco_2022']);
+			$data_survey[6376][13850][13844] = trim($resul['inversion_estudios_mercado_2021']);
+			$data_survey[6376][13851][13844] = trim($resul['inversion_estudios_mercado_2022']);
+			$data_survey[6376][13850][13845] = trim($resul['inversion_actividades_id_2021']);
+			$data_survey[6376][13851][13845] = trim($resul['inversion_actividades_id_2022']);
+			$data_survey[6376][13850][13846] = trim($resul['inversion_trans_tecnologia_2021']);
+			$data_survey[6376][13851][13846] = trim($resul['inversion_trans_tecnologia_2022']);
+			$data_survey[6376][13850][13847] = trim($resul['inversion_ing_disenio_2021']);
+			$data_survey[6376][13851][13847] = trim($resul['inversion_ing_disenio_2022']);
+			$data_survey[6376][13850][13848] = trim($resul['inversion_desarrollo_prototipos_2021']);
+			$data_survey[6376][13851][13848] = trim($resul['inversion_desarrollo_prototipos_2022']);
+			$data_survey[6376][13850][13849] = trim($resul['inversion_registro_propiedad_2021']);
+			$data_survey[6376][13851][13849] = trim($resul['inversion_registro_propiedad_2022']); */
+	
+		/* 	$data_survey[6377] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6378] = $value['codigo_respuesta_encuesta'];
+			$data_survey[6379] = $value['codigo_respuesta_encuesta'];
+	
+			$data_survey[6380] = $value['codigo_respuesta_encuesta']; */
+			//$data_survey[6381] = trim($resul['otra_cooperacion_2021_2022']);
+	
+		/* 	$data_survey[6382][13889][13886] = trim($resul['inversion_capacitacion_doctorado_2021']);
+			$data_survey[6382][13890][13886] = trim($resul['inversion_capacitacion_doctorado_2022']);
+			$data_survey[6382][13889][13887] = trim($resul['inversion_capacitacion_maestria_2021']);
+			$data_survey[6382][13890][13887] = trim($resul['inversion_capacitacion_maestria_2022']);
+			$data_survey[6382][13889][13888] = trim($resul['inversion_capacitacion_especializada_2021']);
+			$data_survey[6382][13890][13888] = trim($resul['inversion_capacitacion_especializada_2022']); */
+	
         }
-        return $data;
+        return $data_survey;
     }
     /**
      * Obtiene textos de respuesta encuesta datos básicos 287.
