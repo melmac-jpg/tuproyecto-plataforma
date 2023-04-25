@@ -174,8 +174,10 @@ class EvaluacionEmprendimientoController extends Controller
             if ($evalEntrepreneurship->isValid($data))
             {
             	// Get items
-                $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_evaluacion', 'asc')->get();
-
+                $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))
+														->where('codigo_evaluacion_emprendimiento', $code_evaluation)
+														->orderBy('codigo_item_evaluacion', 'asc')->get();
+				
                 $answers = [];
                 $response = new \stdClass();
                 DB::beginTransaction();
@@ -185,16 +187,12 @@ class EvaluacionEmprendimientoController extends Controller
 					if(trim($request->input('comentario_resultado_evaluacion'))!="")
 	                	$evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
 					$evalEntrepreneurship->save();
-
+				
                     foreach ($items as $item)
                     {
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion"))
                         {
-							$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
-                        	if(!$choice instanceof OpcionEvaluacionPregunta) {
-    							throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
-							}
-
+							
                         	$evalItemEntrepreneurship = EvaluacionItemEmprendimiento::where('evaluacion_item_emprendimiento.codigo_resultado_evaluacion', $evalEntrepreneurship->codigo_resultado_evaluacion)->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', $item->codigo_item_evaluacion)->first();
 
 							if(!$evalItemEntrepreneurship instanceof EvaluacionItemEmprendimiento) {
@@ -205,8 +203,20 @@ class EvaluacionEmprendimientoController extends Controller
 	                            $evalItemEntrepreneurship->codigo_item_evaluacion = $item->codigo_item_evaluacion;
 							}
 
-                            $evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
-                            $evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+							if ($item->codigo_tipo_evaluacion_item != 5) {
+								$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+								if(!$choice instanceof OpcionEvaluacionPregunta) {
+									throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+								}
+
+								$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+                            	$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+							} else {
+								$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
+								$evalItemEntrepreneurship->valor_evaluacion_item = 0;
+								$evalItemEntrepreneurship->comentario_adicional = trim($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+							}
+
                             $evalItemEntrepreneurship->save();
                         }
                     }

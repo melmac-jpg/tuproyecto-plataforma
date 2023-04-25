@@ -230,7 +230,13 @@ class AsignacionJurado extends Model
 		if($evaluation->evaluation && $evaluation->codigo_resultado_evaluacion != null) {
 			// Get Califications
 			$query = EvaluacionItemEmprendimiento::query();
-			$query->select('evaluacion_item_emprendimiento.codigo_item_evaluacion', 'valor_evaluacion_item', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'));
+			$query->select(
+				'evaluacion_item_emprendimiento.codigo_item_evaluacion',
+				'valor_evaluacion_item',
+				'item_evaluacion_emprendimiento.codigo_grupo_item_eval',
+				DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'),
+				'comentario_adicional'
+			);
 			$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
 			$query->leftJoin('core.opc_eval_pregunta', function($join) {
 	       		$join->on('evaluacion_item_emprendimiento.valor_evaluacion_item', '=', 'opc_eval_pregunta.codigo_opc_eval_pregunta');
@@ -442,6 +448,7 @@ class AsignacionJurado extends Model
 					// Values calification
 					if($califications instanceof Collection) {
 						$item->calification = $califications->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->pluck('valor_evaluacion_item')->first();
+						$item->comentario_adicional = $califications->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->pluck('comentario_adicional')->first();
 					}
 
 					// Add item

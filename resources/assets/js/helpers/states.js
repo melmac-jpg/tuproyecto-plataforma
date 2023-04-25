@@ -330,7 +330,8 @@
                 'select': 1,
                 'boolean': 2,
                 'stars': 3,
-                'upload': 4
+                'upload': 4,
+                'textarea': 5,
             },
 
             typePrivacy: {
