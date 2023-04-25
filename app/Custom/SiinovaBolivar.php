@@ -93,8 +93,8 @@ class SiinovaBolivar
 
 			$url_pdf = $result['ObjectURL'];
 
-			$data_user = Usuario::geDataUser($user_project->codigo_usuario);
-			$full_name = $data_user->nombre_usuario . $data_user->primer_apellido_persona . $data_user->segundo_apellido_persona;
+			$data_user = Usuario::getDataUserById($user_project->codigo_usuario);
+			$full_name = $data_user->nombre_usuario ." ". $data_user->primer_apellido_persona ." ". $data_user->segundo_apellido_persona;
 
 
 			//Envía correo con diagnóstico adjunto .pdf al emprendedor.
@@ -108,11 +108,16 @@ class SiinovaBolivar
 			$data['_id_eval_result']  = $id_eval_result;
 			SendEmail::notification($data);
 
+			$data_user_evaluator = Usuario::getUserByEmail(Auth::user()->correo_electronico);
+			dd($data_user_evaluator->nombre_usuario);
+			$full_name_evaluator = $data_user_evaluator->nombre_usuario ." ". $data_user_evaluator->primer_apellido_persona ." ". $data_user_evaluator->segundo_apellido_persona;
+
+
 			//Envía correo con diagnóstico adjunto .pdf al evaluador.
 			$data = [];
 			$data['_inst']     		  = self::$id_institution;
 			$data['_to']       		  = Auth::user()->correo_electronico;
-			$data['_to_name']  		  = Auth::user()->nombre_usuario;
+			$data['_to_name']  		  = mb_convert_case($full_name_evaluator, MB_CASE_TITLE, "UTF-8");
 			$data['_subject']  		  = 'REPORTE DIAGNÓSTICO';
 			$data['_template'] 		  = 'emails.user.diagnosis';
 			$data['_fileurl']  		  = $url_pdf;
