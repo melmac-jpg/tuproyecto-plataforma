@@ -139,7 +139,7 @@
 											<div class="small-9 columns">
 												<ul class="post-social-shared comment-shared-list">
 													<li>
-														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> <?php echo e(transtp('likes')); ?> </a> les gusta esto.</span>
 													</li>
 												</ul>
 											</div>
@@ -613,7 +613,7 @@
 					<div class="medium-9 columns">
 						<ul class="post-social-shared comment-shared-list">
 							<li>
-								<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+								<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> <?php echo e(transtp('likes')); ?> </a> les gusta esto.</span>
 							</li>
 						</ul>
 					</div>
