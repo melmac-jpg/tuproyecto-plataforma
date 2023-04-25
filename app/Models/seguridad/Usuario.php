@@ -1382,7 +1382,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			->join('core.entidad', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario')
 			->join('core.persona as persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
 			->join('seguridad.usuario as usuario1', 'usuario1.codigo_usuario', '=', 'persona.codigo_usuario')
-			->where('usuario.correo_electronico', $email);
+			->where('usuario1.correo_electronico', $email);
 		return $data = $query->first();
 
 	}

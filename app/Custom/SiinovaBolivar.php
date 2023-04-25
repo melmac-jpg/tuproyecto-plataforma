@@ -98,7 +98,7 @@ class SiinovaBolivar
 
 
 			//Envía correo con diagnóstico adjunto .pdf al emprendedor.
-			$data = [];
+			$_email = [];
 			$data['_inst']     		  = self::$id_institution;
 			$data['_to']       		  = $data_user->correo_electronico;
 			$data['_to_name']  		  = mb_convert_case($full_name, MB_CASE_TITLE, "UTF-8");
@@ -109,7 +109,6 @@ class SiinovaBolivar
 			SendEmail::notification($data);
 
 			$data_user_evaluator = Usuario::getUserByEmail(Auth::user()->correo_electronico);
-			dd($data_user_evaluator->nombre_usuario);
 			$full_name_evaluator = $data_user_evaluator->nombre_usuario ." ". $data_user_evaluator->primer_apellido_persona ." ". $data_user_evaluator->segundo_apellido_persona;
 
 
