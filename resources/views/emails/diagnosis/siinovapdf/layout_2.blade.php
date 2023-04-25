@@ -193,7 +193,7 @@
 				alt="Encabezado"  width="600px" height="50px">
 		</header>
 		<footer>
-			Copyright © @php echo date("Y") @endphp
+			Copyright © Territorio MyPime @php echo " ". date("Y") @endphp
 		</footer>
 		<main>
 			<h5 class="title">
@@ -417,13 +417,91 @@
 			</div>
 
 			<div>
+				<h5 class="title">III. OBSERVACIONES</h5>
+
+				@foreach ($_answers_eval as $answer => $value)
+
+					@if ($value['codigo_grupo_item_eval'] == 69 && $value['codigo_item_evaluacion'] == 482)
+						<table>
+							<thead>
+								<tr>
+									<th colspan="2"style="text-align: left">• INNOVACIÓN CONCEPTUAL Y FOCALIZADA</th>
+								</tr>
+							</thead>
+						</table>
+						<table>
+							<tbody>
+								<tr>
+									<td>{{ $value['comentario_adicional'] }} </td>
+								</tr>
+							</tbody>
+						</table>
+						<br>
+					@endif
+
+					@if ($value['codigo_grupo_item_eval'] == 69 && $value['codigo_item_evaluacion'] == 483)
+						<table>
+							<thead>
+								<tr>
+									<th colspan="2"style="text-align: left">• FOMENTO A LA INNOVACIÓN</th>
+								</tr>
+							</thead>
+						</table>
+						<table>
+							<tbody>
+								<tr>
+									<td>{{ $value['comentario_adicional'] }} </td>
+								</tr>
+							</tbody>
+						</table>
+						<br>
+					@endif
+
+					@if ($value['codigo_grupo_item_eval'] == 69 && $value['codigo_item_evaluacion'] == 484)
+						<table>
+							<thead>
+								<tr>
+									<th colspan="2"style="text-align: left">• CONDICIÓN DE LA INNOVACIÓN</th>
+								</tr>
+							</thead>
+						</table>
+						<table>
+							<tbody>
+								<tr>
+									<td>{{ $value['comentario_adicional'] }} </td>
+								</tr>
+							</tbody>
+						</table>
+						<br>
+					@endif
+
+					@if ($value['codigo_grupo_item_eval'] == 69 && $value['codigo_item_evaluacion'] == 485)
+						<table>
+							<thead>
+								<tr>
+									<th colspan="2" style="text-align: left">• INNOVACIÓN COLABORATIVA</th>
+								</tr>
+							</thead>
+						</table>
+						<table>
+							<tbody>
+								<tr>
+									<td>{{ $value['comentario_adicional'] }} </td>
+								</tr>
+							</tbody>
+						</table>
+						<br>
+					@endif
+				@endforeach
+			</div>
+			<div>
 				<h5 class="title">
-				OBSERVACIÒN GENERAL
+					COMENTARIO GENERAL
 				</h5>
 				<p style="text-align: justify;
-					color: black;
-					font-family: Arial, Helvetica, sans-serif;
-					font-size: 11px;">
+						color: black;
+						font-family: Arial, Helvetica, sans-serif;
+						font-size: 11px;">
 					{{ $_answers_eval[0]['observacion'] }}
 				</p>
 			</div>
