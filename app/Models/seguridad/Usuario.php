@@ -1350,6 +1350,24 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		])
 		->log('activitylog.mentor.sync');
 	}
+	/**
+	 * Obtiene datos del usuario (persona) mediante codigo_usuario.
+	 *
+	 * @access public
+	 * @static function
+	 * @param int $id_user
+	 * @return object $data
+	 */
+	public static function geDataUser(int $id_user)
+	{
+		$query = Usuario::select('usuario1.*', 'persona.*' , 'entidad.*')
+			->join('core.entidad', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario')
+			->join('core.persona as persona', 'persona.codigo_usuario', '=', 'entidad.seg_codigo_usuario')
+			->join('seguridad.usuario as usuario1', 'usuario1.codigo_usuario', '=', 'persona.codigo_usuario')
+			->where('usuario.codigo_usuario', $id_user);
+		return $data = $query->first();
+
+	}
 
 
 	public function asignacionEvaluadores()
