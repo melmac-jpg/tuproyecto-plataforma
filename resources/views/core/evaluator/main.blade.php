@@ -891,6 +891,15 @@
 											{{-- Render  Documents --}}
 										</section>
 									</div>
+								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('textarea')] ) { %>
+									<div id="evaluation-documents-container" class="editable-item">
+										<textarea
+											class="materialize-textarea"
+											id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
+											name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
+											rows="2"
+											><%- item.comentario_adicional %></textarea>
+									</div>
 								<% } %>
 							</div>
 						</div>
