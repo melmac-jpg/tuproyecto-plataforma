@@ -2,7 +2,7 @@
 	<head>
 		<style>
 			/** Define the margins of your page **/
-			@page {
+			@page  {
 				margin: 100px 50px 100px 50px;
 			}
 			header {
@@ -193,7 +193,7 @@
 				alt="Encabezado"  width="600px" height="50px">
 		</header>
 		<footer>
-			Copyright © @php echo date("Y") @endphp
+			Copyright © <?php echo date("Y") ?>
 		</footer>
 		<main>
 			<h5 class="title">
@@ -204,30 +204,21 @@
 
 			<br>
 
-{{--  			<table>
-				<tr>
-					<th>Nombre del encuestador</th>
-					<td>Luz Angélica Saumeth</td>
-				</tr>
-				<tr>
-					<th>Fecha de diligenciamiento de la encuesta</th>
-					<td> @php echo (date("d-m-Y")) @endphp </td>
-				</tr>
-			</table>  --}}
+
 
 			<div>
-				@include('emails.diagnosis.siinovapdf.datosbasicos')
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.datosbasicos', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<div>
-				@include('emails.diagnosis.siinovapdf.componenteproductivo')
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.componenteproductivo', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 
-			{{--  Grafico de radar => INNOVACIÓN CONCEPTUAL Y FOCALIZADA  --}}
-			<div @if ($_type_scoring == true) class="container-product" @else class="container-service" @endif>
-				@include('emails.diagnosis.siinovapdf.scoring-1', ['answers_eval' => $_answers_eval])
+			
+			<div <?php if($_type_scoring == true): ?> class="container-product" <?php else: ?> class="container-service" <?php endif; ?>>
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.scoring-1', ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<div>
-				@php $i = 1 @endphp
+				<?php $i = 1 ?>
 				<table>
 					<thead>
 						<tr class="bg-blue">
@@ -237,40 +228,40 @@
 						</tr>
 					</thead>
 					<tbody>
-						@php
+						<?php
 							$var = 0;
-						@endphp
-						@foreach ($_answers_eval as $answer => $value)
-							@if ($value['codigo_grupo_item_eval'] == 58)
+						?>
+						<?php $__currentLoopData = $_answers_eval; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $answer => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<?php if($value['codigo_grupo_item_eval'] == 58): ?>
 								<tr>
-									<td class="id-table"> @php echo "C" . $i++ @endphp </td>
-									<td class="description-table"> @php echo $value['nombre_grup_opc_eval_pregunta'] @endphp </td>
-									<td class="scoring-table"> @php echo $value['respuesta'] @endphp </td>
+									<td class="id-table"> <?php echo "C" . $i++ ?> </td>
+									<td class="description-table"> <?php echo $value['nombre_grup_opc_eval_pregunta'] ?> </td>
+									<td class="scoring-table"> <?php echo $value['respuesta'] ?> </td>
 								</tr>
-								@php
+								<?php
 									$var = $var + $value['respuesta'];
-								@endphp
-							@endif
-						@endforeach
-						@php
+								?>
+							<?php endif; ?>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						<?php
 							$average_sco_1 = $var / 6;
-						@endphp
+						?>
 					</tbody>
 					<tfoot>
 						<tr>
 							<th colspan="2" class="average">Promedio</th>
-							<td class="scoring-table"> @php echo round($average_sco_1,1); @endphp </td>
+							<td class="scoring-table"> <?php echo round($average_sco_1,1); ?> </td>
 						</tr>
 					</tfoot>
 				</table>
 			</div>
 
-			{{--  Grafico de radar => FOMENTO A LA INNOVACIÓN  --}}
+			
 			<div>
-				@include('emails.diagnosis.siinovapdf.scoring-2', ['answers_eval' => $_answers_eval])
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.scoring-2', ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<div>
-				@php $i = 1 @endphp
+				<?php $i = 1 ?>
 				<table>
 					<thead>
 						<tr class="bg-red">
@@ -280,40 +271,40 @@
 						</tr>
 					</thead>
 					<tbody>
-						@php
+						<?php
 							$var = 0;
-						@endphp
-						@foreach ($_answers_eval as $answer => $value)
-							@if ($value['codigo_grupo_item_eval'] == 59)
+						?>
+						<?php $__currentLoopData = $_answers_eval; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $answer => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<?php if($value['codigo_grupo_item_eval'] == 59): ?>
 								<tr>
-									<td class = "id-table"> @php echo "C" . $i++ @endphp </td>
-									<td class="description-table"> @php echo $value['nombre_grup_opc_eval_pregunta'] @endphp </td>
-									<td class = "scoring-table"> @php echo $value['respuesta'] @endphp </td>
+									<td class = "id-table"> <?php echo "C" . $i++ ?> </td>
+									<td class="description-table"> <?php echo $value['nombre_grup_opc_eval_pregunta'] ?> </td>
+									<td class = "scoring-table"> <?php echo $value['respuesta'] ?> </td>
 								</tr>
-								@php
+								<?php
 									$var = $var + $value['respuesta'];
-								@endphp
-							@endif
-						@endforeach
-						@php
+								?>
+							<?php endif; ?>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						<?php
 							$average_sco_2 = $var / 10;
-						@endphp
+						?>
 					</tbody>
 					<tfoot>
 						<tr>
 							<th colspan="2" class="average">Promedio</th>
-							<td class="scoring-table"> @php echo round($average_sco_2,1); @endphp </td>
+							<td class="scoring-table"> <?php echo round($average_sco_2,1); ?> </td>
 						</tr>
 					</tfoot>
 				</table>
 			</div>
 
-			{{--  Grafico de radar => CONDICIÓN DE LA INNOVACIÓN  --}}
+			
 			<div>
-				@include('emails.diagnosis.siinovapdf.scoring-3', ['answers_eval' => $_answers_eval])
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.scoring-3', ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<div>
-				@php $i = 1 @endphp
+				<?php $i = 1 ?>
 				<table>
 					<thead>
 						<tr class="bg-green">
@@ -323,40 +314,40 @@
 						</tr>
 					</thead>
 					<tbody>
-						@php
+						<?php
 							$var = 0;
-						@endphp
-						@foreach ($_answers_eval as $answer => $value)
-							@if ($value['codigo_grupo_item_eval'] == 60)
+						?>
+						<?php $__currentLoopData = $_answers_eval; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $answer => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<?php if($value['codigo_grupo_item_eval'] == 60): ?>
 								<tr>
-									<td class = "id-table"> @php echo "C" . $i++ @endphp </td>
-									<td class="description-table"> @php echo $value['nombre_grup_opc_eval_pregunta'] @endphp </td>
-									<td class ="scoring-table"> @php echo $value['respuesta'] @endphp </td>
+									<td class = "id-table"> <?php echo "C" . $i++ ?> </td>
+									<td class="description-table"> <?php echo $value['nombre_grup_opc_eval_pregunta'] ?> </td>
+									<td class ="scoring-table"> <?php echo $value['respuesta'] ?> </td>
 								</tr>
-								@php
+								<?php
 									$var = $var + $value['respuesta'];
-								@endphp
-							@endif
-						@endforeach
-						@php
+								?>
+							<?php endif; ?>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						<?php
 							$average_sco_3 = $var / 10;
-						@endphp
+						?>
 					</tbody>
 					<tfoot>
 						<tr>
 							<th colspan="2" class="average">Promedio</th>
-							<td class="scoring-table"> @php echo round($average_sco_3,1); @endphp </td>
+							<td class="scoring-table"> <?php echo round($average_sco_3,1); ?> </td>
 						</tr>
 					</tfoot>
 				</table>
 			</div>
 
-			{{--  Grafico de radar => INNOVACIÓN COLABORATIVA  --}}
+			
 			<div>
-				@include('emails.diagnosis.siinovapdf.scoring-4', ['answers_eval' => $_answers_eval])
+				<?php echo $__env->make('emails.diagnosis.siinovapdf.scoring-4', ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<div>
-				@php $i = 1 @endphp
+				<?php $i = 1 ?>
 				<table>
 					<thead>
 						<tr class="bg-yellow">
@@ -366,51 +357,52 @@
 						</tr>
 					</thead>
 					<tbody>
-						@php
+						<?php
 							$var = 0;
-						@endphp
-						@foreach ($_answers_eval as $answer => $value)
-							@if ($value['codigo_grupo_item_eval'] == 61)
+						?>
+						<?php $__currentLoopData = $_answers_eval; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $answer => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+							<?php if($value['codigo_grupo_item_eval'] == 61): ?>
 								<tr>
-									<td class = "id-table"> @php echo "C" . $i++ @endphp </td>
-									<td class="description-table"> @php echo $value['nombre_grup_opc_eval_pregunta'] @endphp </td>
-									<td class ="scoring-table"> @php echo $value['respuesta'] @endphp </td>
+									<td class = "id-table"> <?php echo "C" . $i++ ?> </td>
+									<td class="description-table"> <?php echo $value['nombre_grup_opc_eval_pregunta'] ?> </td>
+									<td class ="scoring-table"> <?php echo $value['respuesta'] ?> </td>
 								</tr>
-								@php
+								<?php
 									$var = $var + $value['respuesta'];
-								@endphp
-							@endif
-						@endforeach
-						@php
+								?>
+							<?php endif; ?>
+						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+						<?php
 							$average_sco_4 = $var / 4;
-						@endphp
+						?>
 					</tbody>
 					<tfoot>
 						<tr>
 							<th colspan="2" class="average">Promedio</th>
-							<td class="scoring-table"> @php echo round($average_sco_4,1); @endphp </td>
+							<td class="scoring-table"> <?php echo round($average_sco_4,1); ?> </td>
 						</tr>
 					</tfoot>
 				</table>
 			</div>
 
-			{{-- CATEGORÍA DE INNOVACIÓN DE LA EMPRESA / ORGANIZACIÓN  --}}
+			
 			<div>
 				<h6 class="sub-title">CATEGORÍA DE INNOVACIÓN DE LA EMPRESA / ORGANIZACIÓN</h6>
 				<p style="text-align: justify;
 					color: black;
 					font-family: Arial, Helvetica, sans-serif;
 					font-size: 11px;">
-					{{ $_answers_eval[30]['respuesta'] }}
+					<?php echo e($_answers_eval[30]['respuesta']); ?>
+
 				</p>
 				<table style="border: 1px solid rgb(184, 178, 178)">
-					@php
+					<?php
 						$average_total = ($average_sco_1+$average_sco_2+$average_sco_3+$average_sco_4) / 4;
-					@endphp
+					?>
 					<tbody>
 						<tr>
 							<th colspan="2" class="average-total">Puntaje Promedio Nivel De Innovación</th>
-							<td class="scoring-table"> @php echo round($average_total,1); @endphp </td>
+							<td class="scoring-table"> <?php echo round($average_total,1); ?> </td>
 						</tr>
 					</tbody>
 				</table>
@@ -424,7 +416,8 @@
 					color: black;
 					font-family: Arial, Helvetica, sans-serif;
 					font-size: 11px;">
-					{{ $_answers_eval[0]['observacion'] }}
+					<?php echo e($_answers_eval[0]['observacion']); ?>
+
 				</p>
 			</div>
 		</main>
