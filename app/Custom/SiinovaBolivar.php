@@ -154,6 +154,8 @@ class SiinovaBolivar
 		sleep(0.1);
 		//Consulta los puntajes de la evaluación 30 diagnóstico bolivar.
 		$answers_evaluation_30 = ResultadoEvaluacionEmprendimiento::getScoring($id_eval_result, self::$id_group);
+		sleep(0.1);
+		$data_user = Usuario::getDataUserById($user_project->codigo_usuario);
 
 		//Valida que tipo de scoring genera, sirve para adecuar espacio en pdf (margin-top).
 		if ($type_pdf[6337] == 13762) {
@@ -174,7 +176,7 @@ class SiinovaBolivar
 		$data_pdf['phone'] = $answers_survey_287[6321];
 		$data_pdf['municipality'] = $answers_survey_287[6324]['municipio'];
 		$data_pdf['province'] = $answers_survey_287[6324]['departamento'];
-		$data_pdf['email_contact'] = $user_project->correo_electronico;
+		$data_pdf['email_contact'] = $data_user->correo_electronico;
 		$data_pdf['economic_sector'] = $answers_evaluation_29[266];
 		$data_pdf['web_page'] = $user_project->pagina_web_usuario ? $user_project->pagina_web_usuario : 'No';
 		$data_pdf['title'] = $data_answers_announcement['title'];
