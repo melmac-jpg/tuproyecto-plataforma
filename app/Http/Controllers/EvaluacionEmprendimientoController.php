@@ -179,6 +179,7 @@ class EvaluacionEmprendimientoController extends Controller
 														->where('codigo_evaluacion_emprendimiento', $code_evaluation)
 														->orderBy('codigo_item_evaluacion', 'asc')->get();
 				
+				dd($items);
                 $answers = [];
                 $response = new \stdClass();
                 DB::beginTransaction();
