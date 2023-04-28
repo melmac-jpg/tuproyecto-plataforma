@@ -69,6 +69,7 @@ class SiinovaBolivar
 
 		if ( $register->codigo_fase == 367 && $data['codigo_evaluacion_emprendimiento'] == 30)
 		{
+            Log::info('bandera_2');
 			$data_pdf = self::buildAnswersPdf($register, $data, $user_project, $id_eval_result);
 
 			//Prepara pdf.

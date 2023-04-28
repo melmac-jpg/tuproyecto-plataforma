@@ -191,6 +191,7 @@ class EvaluacionEmprendimientoController extends Controller
 				
                     foreach ($items as $item)
                     {
+						Log::info('bandera_0');
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion"))
                         {
 							
@@ -205,6 +206,9 @@ class EvaluacionEmprendimientoController extends Controller
 							}
 
 							if ($item->codigo_tipo_evaluacion_item != 5) {
+								
+								Log::info('bandera_2');
+								
 								$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
 								if(!$choice instanceof OpcionEvaluacionPregunta) {
 									throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
@@ -268,6 +272,7 @@ class EvaluacionEmprendimientoController extends Controller
 					}
 					//Envía pdf diagnóstico Siinova Bolivar.
 					elseif (RegistroSesion::getInstitution() == 62) {
+						Log::info('bandera_1');
 						SiinovaBolivar::sendDiagnosis($register, $data, $user_project, $evalEntrepreneurship->codigo_resultado_evaluacion);
 					}
 					return response()->json($response);
