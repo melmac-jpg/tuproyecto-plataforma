@@ -106,6 +106,7 @@ class EventoController extends Controller {
 					// dd('datos ',$eventInstitution, $event);
 					$eventInstitution->save();
 
+					//creacon de mentoria
 					if ($request->has('codigo_asesoria') && $request->codigo_asesoria != 0) {
 						Evento::createMentoring($event);
 					}
@@ -155,8 +156,10 @@ class EventoController extends Controller {
 						break;
 					}
 					// confirmacion de mentoría
-					$eventMen = Evento::find($event->codigo_evento);
-					Evento::confirmMentoring($eventMen);
+					if ($request->has('codigo_asesoria') && $request->codigo_asesoria != 0) {
+						$eventMen = Evento::find($event->codigo_evento);
+						Evento::confirmMentoring($eventMen);
+					}
 
 					// Commit Transaction
 					DB::commit();

@@ -35,12 +35,12 @@ class Evento extends Model {
             'descripcion_evento' => 'required|string',
         	'fecha_inicio' => 'required',
 			'fecha_fin' => 'required|after:fecha_inicio',
-			'codigo_asesoria' => 'required',
+			// 'codigo_asesoria' => 'required',
 
         );
 
 		$messages = [
-			'codigo_asesoria.required' => 'Seleccione un emprendimiento',
+			// 'codigo_asesoria.required' => 'Seleccione un emprendimiento',
 			'descripcion_evento.required' => 'Escriba una Descripción',
 			'nombre_evento.required' => 'Escriba el titulo del Evento',
 			'fecha_inicio.required' => 'Seleccione fecha de inicio',
@@ -739,7 +739,7 @@ class Evento extends Model {
 			Queue::push('App\Mentoria@notificationConfirm', ['codigo_mentoria' => $mentoring->codigo_mentoria, 'codigo_evento' => $event->codigo_evento, 'codigo_institucion' => $mentoring->codigo_institucion]);
 			return Lang::get('mentoring.notification.schedule.confirm');
 		}
-		throw new \Exception('Mentoring not found');
+		throw new \Exception('Evento::confirmMentoring -> Mentoring not found');
    	}
 
    	/**
