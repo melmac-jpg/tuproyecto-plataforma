@@ -9,6 +9,18 @@
         <td> <?php echo e($nit); ?> </td>
     </tr>
     <tr>
+        <th>Nombre del representante legal</th>
+        <td> <?php echo e($legal_representative); ?> </td>
+    </tr>
+    <tr>
+        <th>Contacto del representante legal</th>
+        <td> <?php echo e($legal_repre_phone_number); ?> </td>
+    </tr>
+    <tr>
+        <th>Correo del representante legal</th>
+        <td> <?php echo e($legal_repre_email); ?> </td>
+    </tr>
+    <tr>
         <th>Dirección</th>
         <td> <?php echo e($address); ?> </td>
     </tr>

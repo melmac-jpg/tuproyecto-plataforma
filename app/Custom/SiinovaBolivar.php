@@ -164,32 +164,42 @@ class SiinovaBolivar
 			$type_scoring = false; //Aplica cuando es servicio.
 		}
 
+        $key_6480= $data_answers_announcement['userSurvey']['codigo_usuario_encuesta'] . "_6480";
+        $key_6481= $data_answers_announcement['userSurvey']['codigo_usuario_encuesta'] . "_6481";
+        $key_6482= $data_answers_announcement['userSurvey']['codigo_usuario_encuesta'] . "_6482";
+
+        $legal_representative = $data_answers_announcement['answers'][$key_6480]['texto_respuesta_encuesta'];
+        $legal_repre_phone_number = $data_answers_announcement['answers'][$key_6481]['texto_respuesta_encuesta'];
+        $legal_repre_email = $data_answers_announcement['answers'][$key_6482]['texto_respuesta_encuesta'];
+
 		//Preparando los datos que contendrá el pdf.
 		$data_pdf = [];
-		$data_pdf['title'] = "Diagnóstico De Radar";
-		$data_pdf['_type_scoring']    = $type_scoring;
-		$data_pdf['_answers_eval']    = $answers_evaluation_30;
-		$data_pdf['name_entity']      = $user_project->nombre_usuario;
-		$data_pdf['nit']              = $user_project->identificacion_usuario;
-		$data_pdf['name_contact']     = $answers_survey_287[6319];
-		$data_pdf['address']          = $answers_survey_287[6320];
-		$data_pdf['phone']            = $answers_survey_287[6321];
-		$data_pdf['municipality']     = $answers_survey_287[6324]['municipio'];
-		$data_pdf['province']         = $answers_survey_287[6324]['departamento'];
-		$data_pdf['email_contact']    = $data_user->correo_electronico;
-		$data_pdf['economic_sector']  = $answers_evaluation_29[266];
-		$data_pdf['web_page']         = $user_project->pagina_web_usuario ? $user_project->pagina_web_usuario : 'No';
-		$data_pdf['title']            = $data_answers_announcement['title'];
-		$data_pdf['survey']           = $data_answers_announcement['survey'];
-		$data_pdf['levels']           = $data_answers_announcement['levels'];
-		$data_pdf['matriz']           = $data_answers_announcement['matriz'];
-		$data_pdf['cities']           = $data_answers_announcement['cities'];
-		$data_pdf['sectors']          = $data_answers_announcement['sectors'];
-		$data_pdf['userSurvey']       = $data_answers_announcement['userSurvey'];
-		$data_pdf['answers']          = $data_answers_announcement['answers'];
-		$data_pdf['questions']        = $data_answers_announcement['questions'];
-		$data_pdf['subquestions']     = $data_answers_announcement['subquestions'];
-		$data_pdf['groupings']        = $data_answers_announcement['groupings'];
+		$data_pdf['legal_representative']       = mb_convert_case($legal_representative, MB_CASE_TITLE, "UTF-8");
+        $data_pdf['legal_repre_phone_number']   = $legal_repre_phone_number;
+        $data_pdf['legal_repre_email']          = $legal_repre_email;
+		$data_pdf['_type_scoring']              = $type_scoring;
+		$data_pdf['_answers_eval']              = $answers_evaluation_30;
+		$data_pdf['name_entity']                = $user_project->nombre_usuario;
+		$data_pdf['nit']                        = $user_project->identificacion_usuario;
+		$data_pdf['name_contact']               = $answers_survey_287[6319];
+		$data_pdf['address']                    = $answers_survey_287[6320];
+		$data_pdf['phone']                      = $answers_survey_287[6321];
+		$data_pdf['municipality']               = $answers_survey_287[6324]['municipio'];
+		$data_pdf['province']                   = $answers_survey_287[6324]['departamento'];
+		$data_pdf['email_contact']              = $data_user->correo_electronico;
+		$data_pdf['economic_sector']            = $answers_evaluation_29[266];
+		$data_pdf['web_page']                   = $user_project->pagina_web_usuario ? $user_project->pagina_web_usuario : 'No';
+		$data_pdf['title']                      = $data_answers_announcement['title'];
+		$data_pdf['survey']                     = $data_answers_announcement['survey'];
+		$data_pdf['levels']                     = $data_answers_announcement['levels'];
+		$data_pdf['matriz']                     = $data_answers_announcement['matriz'];
+		$data_pdf['cities']                     = $data_answers_announcement['cities'];
+		$data_pdf['sectors']                    = $data_answers_announcement['sectors'];
+		$data_pdf['userSurvey']                 = $data_answers_announcement['userSurvey'];
+		$data_pdf['answers']                    = $data_answers_announcement['answers'];
+		$data_pdf['questions']                  = $data_answers_announcement['questions'];
+		$data_pdf['subquestions']               = $data_answers_announcement['subquestions'];
+		$data_pdf['groupings']                  = $data_answers_announcement['groupings'];
 
 		return $data_pdf;
 	}
