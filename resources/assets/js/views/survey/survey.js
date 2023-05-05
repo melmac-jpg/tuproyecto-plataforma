@@ -30,7 +30,8 @@ app || (app = {});
             'change #wrapper-question-5944 input': 'onValidateQuestionRol',
             'change #wrapper-question-5978 input': 'onValidateQuestionRol',
             'change #wrapper-question-5821 input': 'onValidateQuestionObjectives',
-            'change #wrapper-question-6026 input': 'onValidateFirstQuestionRutaN'
+            'change #wrapper-question-6026 input': 'onValidateFirstQuestionRutaN',
+            'input  #wrapper-question-6375 input': 'onCalculateTotalSiinova'
         },
         parameters: {
             'dataFilter' : {},
@@ -1049,7 +1050,44 @@ app || (app = {});
                     $(".page-next-survey").attr( "disabled", false ); //disabled button
                 }
             }
-        }
+        },
+
+        onCalculateTotalSiinova: function () {
+
+            var total2021 = document.getElementById("pregunta_6375_opcion_13838_campo_13839");
+            total2021.disabled = true;
+
+            var total2022 = document.getElementById("pregunta_6375_opcion_13838_campo_13840");
+            total2022.disabled = true;
+
+            var valueDoctor2021 = document.getElementById("pregunta_6375_opcion_13829_campo_13839").value;
+            var valueMaestria2021 = document.getElementById("pregunta_6375_opcion_13830_campo_13839").value;
+            var valueEspecializacion2021 = document.getElementById("pregunta_6375_opcion_13831_campo_13839").value;
+            var valueUniversitario2021 = document.getElementById("pregunta_6375_opcion_13832_campo_13839").value;
+            var valueTecnologo2021 = document.getElementById("pregunta_6375_opcion_13833_campo_13839").value;
+            var valueTecnico2021 = document.getElementById("pregunta_6375_opcion_13834_campo_13839").value;
+            var valueSecundaria2021 = document.getElementById("pregunta_6375_opcion_13835_campo_13839").value;
+            var valuePrimaria2021 = document.getElementById("pregunta_6375_opcion_13836_campo_13839").value;
+
+            var total2021 = parseFloat(valueDoctor2021)+parseFloat(valueMaestria2021)+parseFloat(valueEspecializacion2021)+parseFloat(valueUniversitario2021)+
+                    parseFloat(valueTecnologo2021)+parseFloat(valueTecnico2021)+parseFloat(valueSecundaria2021)+parseFloat(valuePrimaria2021);
+
+            document.getElementById("pregunta_6375_opcion_13838_campo_13839").value = total2021;
+
+            var valueDoctor2022 = document.getElementById("pregunta_6375_opcion_13829_campo_13840").value;
+            var valueMaestria2022 = document.getElementById("pregunta_6375_opcion_13830_campo_13840").value;
+            var valueEspecializacion2022 = document.getElementById("pregunta_6375_opcion_13831_campo_13840").value;
+            var valueUniversitario2022 = document.getElementById("pregunta_6375_opcion_13832_campo_13840").value;
+            var valueTecnologo2022 = document.getElementById("pregunta_6375_opcion_13833_campo_13840").value;
+            var valueTecnico2022 = document.getElementById("pregunta_6375_opcion_13834_campo_13840").value;
+            var valueSecundaria2022 = document.getElementById("pregunta_6375_opcion_13835_campo_13840").value;
+            var valuePrimaria2022 = document.getElementById("pregunta_6375_opcion_13836_campo_13840").value;
+
+            var total2022 = parseFloat(valueDoctor2022)+parseFloat(valueMaestria2022)+parseFloat(valueEspecializacion2022)+parseFloat(valueUniversitario2022)+
+                    parseFloat(valueTecnologo2022)+parseFloat(valueTecnico2022)+parseFloat(valueSecundaria2022)+parseFloat(valuePrimaria2022);
+
+            document.getElementById("pregunta_6375_opcion_13838_campo_13840").value = total2022;
+        },
 
     });
 
