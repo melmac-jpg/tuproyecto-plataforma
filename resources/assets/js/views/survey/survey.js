@@ -1054,11 +1054,15 @@ app || (app = {});
 
         onCalculateTotalSiinova: function () {
 
-            var total2021 = document.getElementById("pregunta_6375_opcion_13838_campo_13839");
-            total2021.disabled = true;
+            //var total2021 = document.getElementById("pregunta_6375_opcion_13838_campo_13839");
+            //total2021.attr('readonly');
+            //total2021.disabled = true;
+
+            //$("#id").attr => JQuery
+            $('#pregunta_6375_opcion_13838_campo_13839').attr('readonly');
 
             var total2022 = document.getElementById("pregunta_6375_opcion_13838_campo_13840");
-            total2022.disabled = true;
+            //total2022.disabled = true;
 
             var valueDoctor2021 = document.getElementById("pregunta_6375_opcion_13829_campo_13839").value;
             var valueMaestria2021 = document.getElementById("pregunta_6375_opcion_13830_campo_13839").value;
