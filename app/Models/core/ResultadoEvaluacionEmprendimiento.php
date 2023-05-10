@@ -117,7 +117,9 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$register->seg_codigo_usuario = 45352;
 					$register->save();
 
-					$data_user = self::getEntityOwner($register->codigo_usuario);
+					//Se apaga correo de rechazo en reto 1.2 aldea 2.0
+					\Log::info('se apaga correo emails.evaluation.returned-aldea20');
+					/* $data_user = self::getEntityOwner($register->codigo_usuario);
 					$data = [];
 					$data['_template'] = 'emails.evaluation.returned-aldea20';
 					$data['_inst'] = 51;
@@ -126,7 +128,7 @@ class ResultadoEvaluacionEmprendimiento extends Model
 					$data['_emprendimiento'] = $data_user->emprendimiento;
 					$data['_fecha_aplicacion'] = date("Y-m-d",strtotime($data_user->fecha_registro_convocatoria."+ 180 days"));
 					$data['_to_name'] = ucwords(strtolower($data_user->nombre_usuario));
-					SendEmail::notification($data);
+					SendEmail::notification($data); */
 				}
 
 			break;
