@@ -434,7 +434,8 @@ class Encuesta extends Model {
 				Queue::push('Custom\Innpulsa@notificationEmpodera2020', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else if(in_array($this->codigo_encuesta, [Innpulsa::$challenge_innpulsa_20])) {
 				// Queue email Empodera2020
-				Queue::push('Custom\Innpulsa@notificationAldea20', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
+				Log::info('Correo de aldea 2.0 => Apagado');
+				//Queue::push('Custom\Innpulsa@notificationAldea20', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
 			}else if (in_array($this->codigo_encuesta, [Innpulsa::$program_nucleo])) {
 				// Queue email Nucleo
 				Queue::push('Custom\Innpulsa@notificationNucleo', ['codigo_orientacion_convocatoria' => $call->codigo_orientacion_convocatoria, 'codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution(), 'nombre_convocatoria' => $call->nombre_convocatoria]);
