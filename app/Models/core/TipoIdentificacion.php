@@ -57,7 +57,7 @@ class TipoIdentificacion extends Model
 
 		if(isset($filters['dataId']) && !empty($filters['dataId'])){
 			$query->where('tipo_identificacion.codigo_tipo_identificacion' , $filters['dataId']);
-		}elseif (RegistroSesion::getInstitution() == 30 || RegistroSesion::getInstitution() == 61){ //30 = compensar 61 = rutan
+		}elseif (RegistroSesion::getInstitution() == 61){ // 61 = rutan
 			$query->where('tipo_identificacion.codigo_tipo_identificacion', '!=', 3); //3 = nit
 		}
 
