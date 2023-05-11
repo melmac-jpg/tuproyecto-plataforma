@@ -407,7 +407,7 @@ return [
             'stopparticipating' => 'Dejar de participar'
 		],
 		'organizers' => [
-            'title' => 'Organizdores'
+            'title' => 'Organizadores'
 		],
 		'textMeet' => 'Ten en cuenta el día y la hora del evento, podrás ingresar a la reunión dando clic en el siguiente botón.',
 		'closed' => 'Evento Cerrado',
