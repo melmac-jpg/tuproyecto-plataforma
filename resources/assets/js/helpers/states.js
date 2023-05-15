@@ -332,6 +332,7 @@
                 'stars': 3,
                 'upload': 4,
                 'textarea': 5,
+                'checkbox': 6,
             },
 
             typePrivacy: {
