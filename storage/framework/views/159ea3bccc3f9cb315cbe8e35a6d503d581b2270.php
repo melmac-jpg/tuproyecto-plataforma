@@ -900,6 +900,18 @@
 											rows="2"
 											><%- item.comentario_adicional %></textarea>
 									</div>
+								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('checkbox')] ) { %>
+									<% if(!_.isNull(item.codigo_grup_opc_eval_pregunta) && !_.isUndefined(item.codigo_grup_opc_eval_pregunta)) { %>
+										<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
+											<input
+												type="checkbox"
+												name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
+												id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
+												value="<%- option.nombre_opc_eval_pregunta %>"
+											>
+											<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"> <%- option.nombre_opc_eval_pregunta %> </label>
+											<% }) %>
+									<% } %>
 								<% } %>
 							</div>
 						</div>
