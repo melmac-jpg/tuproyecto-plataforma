@@ -203,8 +203,60 @@ class EvaluacionEmprendimientoController extends Controller
 	                            $evalItemEntrepreneurship->codigo_item_evaluacion = $item->codigo_item_evaluacion;
 							}
 
-							if ($item->codigo_tipo_evaluacion_item != 5) {
+							switch ($item->codigo_tipo_evaluacion_item) {
+								case 1:
+									$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+									if(!$choice instanceof OpcionEvaluacionPregunta) {
+										throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+									}
 
+									$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+									$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+									$evalItemEntrepreneurship->save();
+								break;
+								case 5:
+									$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
+									$evalItemEntrepreneurship->valor_evaluacion_item = 0;
+									$evalItemEntrepreneurship->comentario_adicional = trim($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+									$evalItemEntrepreneurship->save();
+								break;
+								case 6:
+									$options_selected = [];
+									$options_selected = $request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion);
+
+									if (is_array($options_selected)) {
+										foreach ($options_selected as $key => $value) {
+
+											$choice = OpcionEvaluacionPregunta::find($value);
+											if(!$choice instanceof OpcionEvaluacionPregunta) {
+												throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+											}
+											Log::info($value);
+
+											$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+											$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+											$evalItemEntrepreneurship->save();
+										}
+									} else {
+										$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+										$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+										$evalItemEntrepreneurship->save();
+									}
+								break;
+								default:
+									$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+									if(!$choice instanceof OpcionEvaluacionPregunta) {
+										throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+									}
+
+									$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+									$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+									$evalItemEntrepreneurship->save();
+								break;
+							}
+
+/* 							if ($item->codigo_tipo_evaluacion_item != 5) {
+								Log::info($item->codigo_tipo_evaluacion_item);
 								$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
 								if(!$choice instanceof OpcionEvaluacionPregunta) {
 									throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
@@ -212,13 +264,13 @@ class EvaluacionEmprendimientoController extends Controller
 
 								$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
                             	$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
-							} else {
+							}  else {
 								$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
 								$evalItemEntrepreneurship->valor_evaluacion_item = 0;
 								$evalItemEntrepreneurship->comentario_adicional = trim($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
-							}
+							} */
 
-                            $evalItemEntrepreneurship->save();
+                            //$evalItemEntrepreneurship->save();
                         }
                     }
 
