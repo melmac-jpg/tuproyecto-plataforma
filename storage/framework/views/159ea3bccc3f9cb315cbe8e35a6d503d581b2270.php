@@ -907,7 +907,7 @@
 												type="checkbox"
 												name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
 												id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
-												value="<%- option.nombre_opc_eval_pregunta %>"
+												value="<%-option.codigo_opc_eval_pregunta%>"
 											>
 											<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"> <%- option.nombre_opc_eval_pregunta %> </label>
 											<% }) %>
