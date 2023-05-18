@@ -204,23 +204,28 @@ class EvaluacionEmprendimientoController extends Controller
 							}
 
 							switch ($item->codigo_tipo_evaluacion_item) {
-								case 1:
+								case 1: //pregunta selector
+
 									$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
 									if(!$choice instanceof OpcionEvaluacionPregunta) {
 										throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
 									}
 
+									$evalItemEntrepreneurship->comentario_adicional = null;
 									$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
 									$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
 									$evalItemEntrepreneurship->save();
+									unset($choice);
 								break;
-								case 5:
+								case 5: //pregunta campo abierto
 									$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
 									$evalItemEntrepreneurship->valor_evaluacion_item = 0;
 									$evalItemEntrepreneurship->comentario_adicional = trim($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
 									$evalItemEntrepreneurship->save();
 								break;
-								case 6:
+								case 6: //pregunta checkbox (multiple)
+
+									$values_options = [];
 									$options_selected = [];
 									$options_selected = $request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion);
 
@@ -231,19 +236,37 @@ class EvaluacionEmprendimientoController extends Controller
 											if(!$choice instanceof OpcionEvaluacionPregunta) {
 												throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
 											}
-											Log::info($value);
 
-											$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
-											$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
-											$evalItemEntrepreneurship->save();
+											array_push($values_options, $choice->valor_opc_eval_pregunta);
 										}
-									} else {
-										$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
-										$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+										
+										$puntajes_resul_eval_empren = json_encode($values_options);
+										$valores_evaluacion_item = json_encode($options_selected);
+
+										$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
+										$evalItemEntrepreneurship->valor_evaluacion_item = 0;
+										$evalItemEntrepreneurship->comentario_adicional = null;
+										$evalItemEntrepreneurship->puntajes_resul_eval_empren = $puntajes_resul_eval_empren;
+										$evalItemEntrepreneurship->valores_evaluacion_item = $valores_evaluacion_item;
 										$evalItemEntrepreneurship->save();
+										unset($choice);
+									} else {
+
+										$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+										if(!$choice instanceof OpcionEvaluacionPregunta) {
+											throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+										}
+										
+										$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
+										$evalItemEntrepreneurship->valor_evaluacion_item = 0;
+										$evalItemEntrepreneurship->comentario_adicional = null;
+										$evalItemEntrepreneurship->puntajes_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+										$evalItemEntrepreneurship->valores_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+										$evalItemEntrepreneurship->save();
+										unset($choice);
 									}
 								break;
-								default:
+								default: //opción única (selector, estrellas, etc)
 									$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
 									if(!$choice instanceof OpcionEvaluacionPregunta) {
 										throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
@@ -252,25 +275,9 @@ class EvaluacionEmprendimientoController extends Controller
 									$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
 									$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
 									$evalItemEntrepreneurship->save();
+									unset($choice);
 								break;
 							}
-
-/* 							if ($item->codigo_tipo_evaluacion_item != 5) {
-								Log::info($item->codigo_tipo_evaluacion_item);
-								$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
-								if(!$choice instanceof OpcionEvaluacionPregunta) {
-									throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
-								}
-
-								$evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
-                            	$evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
-							}  else {
-								$evalItemEntrepreneurship->puntaje_resul_eval_empren = 0;
-								$evalItemEntrepreneurship->valor_evaluacion_item = 0;
-								$evalItemEntrepreneurship->comentario_adicional = trim($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
-							} */
-
-                            //$evalItemEntrepreneurship->save();
                         }
                     }
 
