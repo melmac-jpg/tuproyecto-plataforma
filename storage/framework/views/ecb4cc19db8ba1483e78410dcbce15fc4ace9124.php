@@ -253,11 +253,11 @@
 			</div>
 			<br>
 			<div>
-				<?php echo $__env->make('emails.diagnosis.rutanpdf.answers_2' , ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				<?php echo $__env->make('emails.diagnosis.rutanpdf.answers_2' , ['answers_eval' => $_answers_eval, 'description_257' => $_description_257], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<br>
 			<div>
-				<?php echo $__env->make('emails.diagnosis.rutanpdf.answers_3' , ['answers_eval' => $_answers_eval], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				<?php echo $__env->make('emails.diagnosis.rutanpdf.answers_3' , ['answers_eval' => $_answers_eval, 'description_263' => $_description_263], array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
 			</div>
 			<br>
 			<div>

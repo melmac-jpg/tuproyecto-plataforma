@@ -13,12 +13,16 @@
             <?php if($value['codigo_grupo_item_eval'] == 67): ?>
                 <tr>
                     <td class="description-table"> <?php echo $value['nombre_grup_opc_eval_pregunta'] ?> </td>
-                    <?php if($value['codigo_tipo_evaluacion_item' == 6]): ?>
-                        <td class="description-answer"> <?php echo $value['respuesta'] ?> </td>
+
+
                         
-                    <?php else: ?>
+                        <?php if($value['codigo_item_evaluacion'] == 367 || $value['codigo_item_evaluacion'] == 402 ||
+                        $value['codigo_item_evaluacion'] == 437 || $value['codigo_item_evaluacion']== 472): ?>
+                        <td class="description-answer"> <?php echo $_description_263 ?> </td>
+                        <?php else: ?>
                         <td class="description-answer"> <?php echo $value['respuesta'] ?> </td>
-                    <?php endif; ?>
+                        <?php endif; ?>
+
                 </tr>
             <?php endif; ?>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>

@@ -253,11 +253,11 @@
 			</div>
 			<br>
 			<div>
-				@include('emails.diagnosis.rutanpdf.answers_2' , ['answers_eval' => $_answers_eval])
+				@include('emails.diagnosis.rutanpdf.answers_2' , ['answers_eval' => $_answers_eval, 'description_257' => $_description_257])
 			</div>
 			<br>
 			<div>
-				@include('emails.diagnosis.rutanpdf.answers_3' , ['answers_eval' => $_answers_eval])
+				@include('emails.diagnosis.rutanpdf.answers_3' , ['answers_eval' => $_answers_eval, 'description_263' => $_description_263])
 			</div>
 			<br>
 			<div>
