@@ -10,7 +10,7 @@
     </thead>
     <tbody>
         @foreach ($answers_eval as $answer => $value)
-            @if ($value['codigo_grupo_item_eval'] == 67)
+            @if ($value['codigo_grupo_item_eval'] == 68)
                 <tr>
                     <td class="description-table"> @php echo $value['nombre_grup_opc_eval_pregunta'] @endphp </td>
                     <td class="description-answer"> @php echo $value['respuesta'] @endphp </td>

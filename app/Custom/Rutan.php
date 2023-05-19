@@ -26,6 +26,7 @@ use App\AsignacionGestorVoucher,
 	App\Estado,
 	App\Fase,
 	App\Mentoria,
+	App\OpcionEvaluacionPregunta,
 	App\PreguntaEncuesta,
 	App\RegistroFaseUsuario,
 	App\RegistroSesion,
@@ -553,6 +554,8 @@ class Rutan
 		$email_evaluator = Auth::user()->correo_electronico;
 		$answers = self::calculateScoring($id_eval_result);
 		$calculate = self::calculateTotal($answers, $data['codigo_evaluacion_emprendimiento']);
+		$description_check = self::getNameArray($answers, $data['codigo_evaluacion_emprendimiento']);
+
 
 		//Preparando los datos que contendrá el pdf.
 		$data_pdf = [];
@@ -662,6 +665,7 @@ class Rutan
                 'opc_eval_pregunta.nombre_opc_eval_pregunta as respuesta', 'grup_opc_eval_pregunta.nombre_grup_opc_eval_pregunta',
                 'opc_eval_pregunta.valor_opc_eval_pregunta as puntaje', 'item_evaluacion_emprendimiento.codigo_item_evaluacion',
                 'item_evaluacion_emprendimiento.codigo_grupo_item_eval',
+                'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item',
                 'resultado_evaluacion_emprendimiento.comentario_resultado_evaluacion as observacion',
 				'evaluacion_item_emprendimiento.valores_evaluacion_item',
 				'evaluacion_item_emprendimiento.puntajes_resul_eval_empren'
@@ -725,14 +729,317 @@ class Rutan
 					$score_item_366 = $value['puntaje'] * 0.4; //Peso del 40%.
 				} elseif ($value['codigo_item_evaluacion'] == 367) {
 
-					$score_item_367 = 0;
+					if (is_array(json_decode($value['puntajes_resul_eval_empren']))) {
 
-					foreach (json_decode($value['puntajes_resul_eval_empren']) as $_value) {
-						$score_item_367 += $_value;
+						$score_item_367 = 0;
+
+						foreach (json_decode($value['puntajes_resul_eval_empren']) as $_value) {
+							$score_item_367 += $_value;
+						}
+						$score_item_367 = $score_item_367 * 0.2; //Peso del 20%.
+
+					} else {
+						$score_item_367 = json_decode($value['puntajes_resul_eval_empren']) * 0.2; //Peso del 20%.
 					}
 
-					$score_item_367 = $score_item_367 * 0.2; //Peso del 20%.
+				}
+				//Items de equipo de trabajo.
+				elseif ($value['codigo_item_evaluacion'] == 368) {
+					$score_item_368 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 371) {
+					$score_item_370 = $value['puntaje'] * 0.10; //Peso del 10%.
+				} elseif ($value['codigo_item_evaluacion'] == 372) {
+					$score_item_372 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 373) {
+					$score_item_372 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 374) {
+					$score_item_374 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 375) {
+					$score_item_375 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 376) {
+					$score_item_376 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+			}
+			//Producto o servicio.
+			$data['score_group_65'] = $score_item_342 + $score_item_343 + $score_item_344 + $score_item_345;
+			//Comercial y de mercardo.
+			$data['score_group_66'] = $score_item_351 + $score_item_354 + $score_item_357 + $score_item_358 + $score_item_363 + $score_item_364;
+			//Financiero.
+			$data['score_group_67'] = $score_item_365 + $score_item_366 + $score_item_367;
+			//Equipo de trabajo.
+			$data['score_group_68'] = $score_item_368 + $score_item_370 + $score_item_372 + $score_item_374 + $score_item_375 + $score_item_376;
+		}
+		//Diagnóstico Incubación.
+		elseif ($id_evaluation == 32) {
+			foreach ($answers as $answer => $value) {
 
+				//Items de producto o servicio.
+				if ($value['codigo_item_evaluacion'] == 377) {
+					$score_item_377 = $value['puntaje'] * 0.5; // Peso del 50%.
+				} elseif ($value['codigo_item_evaluacion'] == 378) {
+					$score_item_378 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 379) {
+					$score_item_379 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 380) {
+					$score_item_380 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de comercial y de mercardo.
+				elseif ($value['codigo_item_evaluacion'] == 386) {
+					$score_item_386 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 389) {
+					$score_item_389 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 392) {
+					$score_item_392 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 393) {
+					$score_item_393 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 398) {
+					$score_item_398 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 399) {
+					$score_item_399 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de financiero.
+				elseif ($value['codigo_item_evaluacion'] == 400) {
+					$score_item_400 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 401) {
+					$score_item_401	 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 402) {
+
+					if (is_array(json_decode($value['puntajes_resul_eval_empren']))) {
+
+						$score_item_402 = 0;
+
+						foreach (json_decode($value['puntajes_resul_eval_empren']) as $_value) {
+							$score_item_402 += $_value;
+						}
+						$score_item_402 = $score_item_402 * 0.2; //Peso del 20%.
+
+					} else {
+						$score_item_402 = json_decode($value['puntajes_resul_eval_empren']) * 0.2; //Peso del 20%.
+					}
+
+				}
+				//Items de equipo de trabajo.
+				elseif ($value['codigo_item_evaluacion'] == 403) {
+					$score_item_403 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 406) {
+					$score_item_406 = $value['puntaje'] * 0.10; //Peso del 10%.
+				} elseif ($value['codigo_item_evaluacion'] == 407) {
+					$score_item_407 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 408) {
+					$score_item_408 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 409) {
+					$score_item_409 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 410) {
+					$score_item_410 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 411) {
+					$score_item_411 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+			}
+			//Producto o servicio.
+			$data['score_group_65'] = $score_item_377 + $score_item_378 + $score_item_379 + $score_item_380;
+			//Comercial y de mercardo.
+			$data['score_group_66'] = $score_item_386 + $score_item_389 + $score_item_392 + $score_item_393 + $score_item_398 + $score_item_399;
+			//Financiero.
+			$data['score_group_67'] = $score_item_400 + $score_item_401 + $score_item_402;
+			//Equipo de trabajo.
+			$data['score_group_68'] = $score_item_403 + $score_item_406 + $score_item_407 + $score_item_408 + $score_item_409 + $score_item_410 +
+									$score_item_411;
+		}
+		//Diagnóstico Aceleración.
+		elseif ($id_evaluation == 33) {
+			foreach ($answers as $answer => $value) {
+
+				//Items de producto o servicio.
+				if ($value['codigo_item_evaluacion'] == 412) {
+					$score_item_412 = $value['puntaje'] * 0.5; // Peso del 50%.
+				} elseif ($value['codigo_item_evaluacion'] == 413) {
+					$score_item_413 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 414) {
+					$score_item_414 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 415) {
+					$score_item_415 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de comercial y de mercardo.
+				elseif ($value['codigo_item_evaluacion'] == 421) {
+					$score_item_421 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 424) {
+					$score_item_424 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 427) {
+					$score_item_427 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 428) {
+					$score_item_428 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 433) {
+					$score_item_433 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 434) {
+					$score_item_434 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de financiero.
+				elseif ($value['codigo_item_evaluacion'] == 435) {
+					$score_item_435 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 436) {
+					$score_item_436	 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 437) {
+
+					if (is_array(json_decode($value['puntajes_resul_eval_empren']))) {
+
+						$score_item_437 = 0;
+
+						foreach (json_decode($value['puntajes_resul_eval_empren']) as $_value) {
+							$score_item_437 += $_value;
+						}
+						$score_item_437 = $score_item_437 * 0.2; //Peso del 20%.
+
+					} else {
+						$score_item_437 = json_decode($value['puntajes_resul_eval_empren']) * 0.2; //Peso del 20%.
+					}
+
+				}
+				//Items de equipo de trabajo.
+				elseif ($value['codigo_item_evaluacion'] == 438) {
+					$score_item_438 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 441) {
+					$score_item_441 = $value['puntaje'] * 0.10; //Peso del 10%.
+				} elseif ($value['codigo_item_evaluacion'] == 442) {
+					$score_item_442 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 443) {
+					$score_item_443 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 444) {
+					$score_item_444 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 445) {
+					$score_item_445 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 446) {
+					$score_item_446 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+			}
+			//Producto o servicio.
+			$data['score_group_65'] = $score_item_412 + $score_item_413 + $score_item_414 + $score_item_415;
+			//Comercial y de mercardo.
+			$data['score_group_66'] = $score_item_421 + $score_item_424 + $score_item_427 + $score_item_428 + $score_item_433 + $score_item_434;
+			//Financiero.
+			$data['score_group_67'] = $score_item_435 + $score_item_436 + $score_item_437;
+			//Equipo de trabajo.
+			$data['score_group_68'] = $score_item_438 + $score_item_441 + $score_item_442 + $score_item_443 + $score_item_444 + $score_item_445 +
+									$score_item_446;
+		}
+		//Diagnóstico Consolidación.
+		elseif ($id_evaluation == 34) {
+			foreach ($answers as $answer => $value) {
+
+				//Items de producto o servicio.
+				if ($value['codigo_item_evaluacion'] == 447) {
+					$score_item_447 = $value['puntaje'] * 0.5; // Peso del 50%.
+				} elseif ($value['codigo_item_evaluacion'] == 448) {
+					$score_item_448 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 449) {
+					$score_item_449 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 450) {
+					$score_item_450 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de comercial y de mercardo.
+				elseif ($value['codigo_item_evaluacion'] == 456) {
+					$score_item_456 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 459) {
+					$score_item_459 = $value['puntaje'] * 0.3; //Peso del 30%.
+				} elseif ($value['codigo_item_evaluacion'] == 462) {
+					$score_item_462 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 463) {
+					$score_item_463 = $value['puntaje'] * 0.05; //Peso del 5%.
+				} elseif ($value['codigo_item_evaluacion'] == 468) {
+					$score_item_468 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 469) {
+					$score_item_469 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+				//Items de financiero.
+				elseif ($value['codigo_item_evaluacion'] == 470) {
+					$score_item_470 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 471) {
+					$score_item_471	 = $value['puntaje'] * 0.4; //Peso del 40%.
+				} elseif ($value['codigo_item_evaluacion'] == 472) {
+
+					if (is_array(json_decode($value['puntajes_resul_eval_empren']))) {
+
+						$score_item_472 = 0;
+
+						foreach (json_decode($value['puntajes_resul_eval_empren']) as $_value) {
+							$score_item_472 += $_value;
+						}
+						$score_item_472 = $score_item_472 * 0.2; //Peso del 20%.
+
+					} else {
+						$score_item_472 = json_decode($value['puntajes_resul_eval_empren']) * 0.2; //Peso del 20%.
+					}
+
+				}
+				//Items de equipo de trabajo.
+				elseif ($value['codigo_item_evaluacion'] == 473) {
+					$score_item_473 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 476) {
+					$score_item_476 = $value['puntaje'] * 0.10; //Peso del 10%.
+				} elseif ($value['codigo_item_evaluacion'] == 477) {
+					$score_item_477 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 478) {
+					$score_item_478 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 479) {
+					$score_item_479 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 480) {
+					$score_item_480 = $value['puntaje'] * 0.15; //Peso del 15%.
+				} elseif ($value['codigo_item_evaluacion'] == 481) {
+					$score_item_481 = $value['puntaje'] * 0.15; //Peso del 15%.
+				}
+			}
+			//Producto o servicio.
+			$data['score_group_65'] = $score_item_447 + $score_item_448 + $score_item_449 + $score_item_450;
+			//Comercial y de mercardo.
+			$data['score_group_66'] = $score_item_456 + $score_item_459 + $score_item_462 + $score_item_463 + $score_item_468 + $score_item_469;
+			//Financiero.
+			$data['score_group_67'] = $score_item_470 + $score_item_471 + $score_item_472;
+			//Equipo de trabajo.
+			$data['score_group_68'] = $score_item_473 + $score_item_476 + $score_item_477 + $score_item_478 + $score_item_479 + $score_item_480 +
+									$score_item_481;
+		}
+
+		return $data;
+	}
+/**
+     * Obtiene nombres respuestas tipo checkbox evaluación emprendimiento.
+	 *
+     * @access private
+	 * @static function
+     * @param object $answers
+     * @param int $id_evaluation
+     * @return string $answers
+     */
+    private static function getNameArray($answers, $id_evaluation)
+    {
+		//Diagnóstico Preincubación.
+		if ($id_evaluation == 31) {
+			foreach ($answers as $answer => $value) {
+
+				//Items de financiero.
+				if ($value['codigo_item_evaluacion'] == 367) {
+
+
+					if (is_array(json_decode($value['valores_evaluacion_item']))) {
+
+						$description = [];
+						foreach (json_decode($value['valores_evaluacion_item']) as $_value) {
+							$query = OpcionEvaluacionPregunta::query();
+							$query->select('nombre_opc_eval_pregunta');
+							$query->where('codigo_opc_eval_pregunta',$_value);
+							$description = array_push($description, $query->first());
+						}
+
+						$_description = implode('-',$description);
+						Log::info($_description);
+						die;
+					} else {
+						$query = OpcionEvaluacionPregunta::query();
+						$query->select('nombre_opc_eval_pregunta');
+						$query->where('codigo_opc_eval_pregunta',json_decode($value['valores_evaluacion_item']));
+						$description = $query->first();
+					}
+
+					return $description;
 				}
 				//Items de equipo de trabajo.
 				elseif ($value['codigo_item_evaluacion'] == 368) {
@@ -973,6 +1280,7 @@ class Rutan
 		}
 
 		return $data;
+
 	}
 
 }
