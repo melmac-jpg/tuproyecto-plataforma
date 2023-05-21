@@ -139,7 +139,7 @@
 											<div class="small-9 columns">
 												<ul class="post-social-shared comment-shared-list">
 													<li>
-														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+														<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> <?php echo e(transtp('likes')); ?> </a> les gusta esto.</span>
 													</li>
 												</ul>
 											</div>
@@ -441,15 +441,13 @@
         		<li class="text-right">
         			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
 			            <li>
-			                <div class="qq-progress-bar-container-selector">
-			                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
-			                </div>
+			                
 			                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
 			                <a class="preview-link dark-text" target="_blank">
 			                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
 			                </a>
-			                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
-			                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+			                
+							
 			                <span class="qq-upload-size-selector qq-upload-size"></span>
 			                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
 			                	<i class="mdi mdi-close sky-blue mdi-24"></i>
@@ -615,7 +613,7 @@
 					<div class="medium-9 columns">
 						<ul class="post-social-shared comment-shared-list">
 							<li>
-								<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+								<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> <?php echo e(transtp('likes')); ?> </a> les gusta esto.</span>
 							</li>
 						</ul>
 					</div>
@@ -863,78 +861,14 @@
 
 	
 	<script type="text/template" id="create-request-mentoring-tpl">
-		<?php echo Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-calendar-event') ); ?>
 
-			<div class="row 1">
-				<div class="small-12 columns input-field">
-					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento" readonly>
-						<option value="<?php echo e(App\TipoEvento::getTypeEvent('mentoring')); ?>"  selected> Sesión de mentoría</option>
-					</select>
-					<label>Tipo:</label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<select id="codigo_asesoria" name="codigo_asesoria" class="choice-filter-events type-event-calendar" required class="validate">
-						<option value="" selected> Selecciona </option>
-						<?php $__currentLoopData = App\Asesoria::getAdvisoryMentor(Auth::user()->identificacion_usuario); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-							<option value=<?php echo e($item->codigo_asesoria); ?>> <?php echo e($item->nombre_emprendimiento); ?> </option>
-						<?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-					</select>
-					<label> Emprendimiento </label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-6 columns">
-					<label for="start-event">Fecha Inicio</label>
-					<input type="text" name="fecha_inicio" id="start-event" value="<%- typeof start !== 'undefined' ? start : '' %>" class="datetimepk" required>
-				</div>
-				<div class="small-6 columns">
-					<label for="end-event">Fecha Fin</label>
-					<input type="text" name="fecha_fin" id="end-event" value="<%- typeof end !== 'undefined' ? end : ''%>" class="datetimepk" required>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
-                    </select>
-                    <label for="codigo_ciudad">Ciudad</label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<select name="codigo_tema_principal_evento" id="codigo_tema_principal_evento" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('calendario.evento.tema') ) %>" data-initial-value="<%- typeof(codigo_tema_principal_evento) !== 'undefined' ? codigo_tema_principal_evento : 0 %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
-                    </select>
-                    <label for="codigo_tema_principal_evento">Tema Principal del Evento</label>
-				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<input type="text" name="lugar_evento" id="lugar_evento" value="<%- typeof lugar_evento !== 'undefined' ? lugar_evento : '' %>" required class="validate">
-					<label for="lugar_evento">Lugar</label>
-				</div>
-			</div>
-			<div class="row can-readonly-field">
-				<div class="tablet-12 columns input-field">
-					<input type="text" name="nombre_evento" id="nombre_evento" area-default="<?php echo e(trans('event.mentoring.name.event')); ?>" value="<%- typeof nombre_evento !== 'undefined' ? nombre_evento : '' %>" required class="validate">
-					<label for="nombre_evento">Título del evento</label>
-				</div>
-			</div>
-			<div class="row can-readonly-field">
-				<div class="small-12 columns input-field">
-					<label>Descripción</label>
-					<textarea name="descripcion_evento" area-default="<?php echo e(Lang::get('event.mentoring.description.event')); ?>" rows="2" required  class="materialize-textarea validate"><%- typeof descripcion_evento !== 'undefined' ? descripcion_evento : '' %></textarea>
-				</div>
-			</div>
-			<div class="row save-section">
-				
-				<div class="small-12 medium-3 columns">
-					
-					
-					<input class="button small sky-blue btn-bold radius btn-clean-margin expand" value="Crear" type="submit">
-				</div>
-			</div>
-		<?php echo Form::close(); ?>
+		<?php switch(App\RegistroSesion::getInstitutionSlug()):
+			case ('rutan'): ?>
+				<?php echo $__env->make('layout.templateinstitution.formevent.rutan', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				<?php break; ?>
+			<?php default: ?>
+				<?php echo $__env->make('layout.templateinstitution.formevent.general', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php endswitch; ?>
 
 	</script>
 
@@ -1494,162 +1428,77 @@
 
 	
 	<script type="text/template" id="buttons-purchases-tpl">
-		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
-
-			<% if(state_purchase == 'pending'){ %>
-				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a></li>
-						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
-					</ul>
-				</li>
-			<% }else if( state_purchase == 'confirm' ) { %>
-				<% if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'] && state_purchase == window._tp.getState['review_deliverables'])) { %>
-					<li>
-						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
-						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-							<li class="<%- acuerdo_producto === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-								<a href="#" class="confirm-purchase">Compra realizada</a>
-							</li>
-							<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
-								<li>
-									<a href="#" class="cancel-purchase">Cancelar compra</a>
-								</li>
-							<% } %>
-						</ul>
-					</li>
-				<% } else if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'] && state_purchase !== window._tp.getState['review_deliverables'])) { %>
-					<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando entregables</span>
-				<% } %>
-			<% }else if(state_purchase == 'offered'){ %>
-
-				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
-
-			<% }else if(state_purchase == 'removed'){ %>
-
-				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Compra cancelada</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li>
-							<a class="cancellation-reason">Motivo cancelación</a>
-						</li>
-					</ul>
-				</li>
-
-			<% }else if(!evaluation_purchase || state_purchase != 'finalized'){ %>
-					<li>
-						<% if(!evaluation_purchase && state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['confirmed'] || state_agreement == window._tp.getState['rejection_of_deliverables']) { %>
-								<li>
-									<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.purchaserMessages.purchaseinDevelopment', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
-								</li>
-							<% } %>
-						<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement == window._tp.getState['review_deliverables']) { %>
-							<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
-							<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<% } %>
-							<% if( state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
-								<li>
-									<a class="deriverables-purchase">Revisar entregables</a>
-								</li>
-							<% } %>
-							<% if(!evaluation_purchase && !acuerdo_compra) { %>
-								<li>
-									<a class="evaluation-purchase">Calificar</a>
-								</li>
-							<% } %>
-							<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
-								<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
-							<% } %>
-						<% if(!evaluation_purchase && state_purchase != 'finalized') { %>
-							</ul>
-						<% } %>
-					</li>
-			<% }else if( state_purchase == 'finalized') { %>
-				<li>
-					<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Finalizado</div>
-				</li>
-			<% } %>
-		<% } %>
+		<?php switch(App\RegistroSesion::getInstitutionSlug()):
+			case ('rutan'): ?>
+				<?php echo $__env->make('layout.core.buttonspurchasesrutan', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				<?php break; ?>
+			<?php default: ?>
+				<?php echo $__env->make('layout.core.buttonspurchases', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php endswitch; ?>
 	</script>
 
 	
 	<script type="text/template" id="buttons-sales-tpl">
-		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase !== 'pending' ){ %>
-			<% if(state_purchase == 'confirm'){ %>
-				<% if( acuerdo_producto === false || (acuerdo_producto === true && !_.isNull(state_agreement) && state_agreement !== window._tp.getState['progress'] && state_agreement !== window._tp.getState['active'] && state_agreement !== window._tp.getState['confirm'])) { %>
-					<li>
-						<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
-							 Completar requisitos
-						</a>
-						<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-							<li class="<%- acuerdo_producto === true && state_agreement !== window._tp.getState['finalized'] && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-								<a href="#" class="confirm-sale">Cargar entregables</a>
-							</li>
+		<?php switch(App\RegistroSesion::getInstitutionSlug()):
+			case ('rutan'): ?>
+				<?php echo $__env->make('layout.core.buttonssalesrutan', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+				<?php break; ?>
+			<?php default: ?>
+				<?php echo $__env->make('layout.core.buttonssales', array_except(get_defined_vars(), array('__data', '__path')))->render(); ?>
+		<?php endswitch; ?>
+	</script>
 
-							<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
-								<li>
-									<a href="#" class="cancel-sale">Cancelar venta</a>
-								</li>
-							<% } %>
-						</ul>
-					</li>
-				<% } %>
-			<% }else if(state_purchase == 'offered'){ %>
+
+<script type="text/template" id="qq-attachments-upload-entregable-template">
+	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
+		<div
+		class="row"
+		style="justify-content: center;"
+		>
+		<div class="small-12 tablet-4 tablet-centered columns">
+			<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file  button tiny expand sky-blue btn-shadow radius">
+				<div>Selecciona tu archivo</div>
+			</div>
+		</div>
+		</div>
+		<div id="bar-progress" class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
+		<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
+		</div>
+		<div class="qq-upload-drop-area-selector qq-upload-drop-area" qq-hide-dropzone>
+			<span class="qq-upload-drop-area-text-selector"></span>
+		</div>
+		<span class="qq-drop-processing-selector qq-drop-processing">
+			<span>Processing dropped files...</span>
+			<span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
+		</span>
+		<div class="content-list-attachments scroll-general-v">
+			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-offer-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Ofertado</a>
-					<ul id="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-offer">Aceptar oferta</a></li>
-						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
-					</ul>
-				</li>
-			<% }else if(state_purchase == 'cancelled'){ %>
-				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Venta cancelada</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li>
-							<a class="cancellation-reason">Motivo cancelación</a>
-						</li>
-					</ul>
-				</li>
-			<% }else if(!evaluation_purchase || state_purchase != 'finalized' || !acuerdo_producto) { %>
-			<ul class="inline-list-grid no-bullet align-center">
-				<li>
-					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
-						<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
-						<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-					<% } %>
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement != window._tp.getState['review_deliverables'] && state_agreement != window._tp.getState['to_finalize']) { %>
-							<li><a class="deriverables-sale">Cargar entregables</a></li>
-						<% } %>
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['review_deliverables']) { %>
-							<li>
-								<span class="gray-dark-text text-sm linear-span vcenter-text"><?php echo e(transtp('marketplace.agreement.deliverables.review', ['institution' => App\RegistroSesion::getInstitutionName()])); ?></span>
-							</li>
-						<% } %>
-						<% if(state_purchase != 'finalized' && acuerdo_producto && state_agreement == window._tp.getState['to_finalize']) { %>
-							<span class="gray-dark-text text-sm linear-span vcenter-text">En aprobación</span>
-						<% } %>
-						<% if(!evaluation_purchase && !acuerdo_producto && state_agreement != window._tp.getState['review_deliverables']) { %>
-							<li><a class="evaluation-sales">Calificar</a></li>
-						<% } %>
-					<% if(!evaluation_purchase && state_purchase != 'finalized' && state_agreement != window._tp.getState['to_finalize']) { %>
-						</ul>
-					<% } %>
+					<div class="qq-progress-bar-container-selector">
+						<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+					</div>
+					<div class="row">
+						<div class="small-12 medium-6  columns">
+							<span class="qq-upload-spinner-selector qq-upload-spinner-circle"></span>
+							<img class="qq-thumbnail-selector" qq-max-size="50" qq-server-scale>
+							<a class="preview-link" target="_blank">
+								<span class="qq-upload-file-selector qq-upload-file"></span>
+							</a>
+							<span class="qq-upload-size-selector qq-upload-size"></span>
+
+							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+							<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
+							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
+							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+						</div>
+					</div>
 				</li>
 			</ul>
-			<% }else if( state_purchase == 'finalized') { %>
-				<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Finalizado</a>
-				<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-					<li><a class="deriverables-sale">Revisar entregables</a></li>
-				</ul>
-			<% } %>
-		<% }else if(!_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase == 'pending') { %>
-			<li>
-				<div class="button xsmall sky-blue radius btn-shadow btn-lowerc">Esperando confirmación</div>
-			</li>
-		<% } %>
-	</script>
+		</div>
+	</div>
+</script>
 
 	
 	<script type="text/template" id="buttons-privacy-project-tpl">
@@ -1744,13 +1593,13 @@
 					<option value="" disabled selected>Seleccione tipo de identificación</option>
 					<?php $__currentLoopData = App\TipoIdentificacion::getIdentificationType(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 					 	<?php if($key==3): ?>
-							<option 
-								value="<?php echo e($key); ?>" 
-									<%- 
+							<option
+								value="<?php echo e($key); ?>"
+									<%-
 										typeof(codigo_tipo_identificacion) !== 'undefined'
 										? codigo_tipo_identificacion == '<?php echo e($key); ?>'
 										? 'selected' : '' : ''
-									%> 
+									%>
 							>
 								<?php echo e($value); ?>
 
