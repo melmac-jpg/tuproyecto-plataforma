@@ -908,14 +908,13 @@
 												name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
 												id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
 												value="<%-option.codigo_opc_eval_pregunta%>" 
-												required="required"
 												class="group<%- item.codigo_grup_opc_eval_pregunta %>"
 												<% if(_.isArray(item.valores_evaluacion_item)) { %>
 													<% _.each(item.valores_evaluacion_item, function (item) { %>
-														<%- item == option.codigo_opc_eval_pregunta ? 'checked' : '' %>
+														<%- item == option.codigo_opc_eval_pregunta ? 'checked required' : '' %>
 														<% })%>
 												<% } else { %>
-													<%-item.valores_evaluacion_item == option.codigo_opc_eval_pregunta ? 'checked' : '' %>
+													<%-item.valores_evaluacion_item == option.codigo_opc_eval_pregunta ? 'checked required' : '' %>
 												<% } %>
 											>
 											<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"> <%- option.nombre_opc_eval_pregunta %> </label>
