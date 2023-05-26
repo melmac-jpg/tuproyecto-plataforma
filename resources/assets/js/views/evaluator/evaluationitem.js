@@ -14,7 +14,8 @@ app || (app = {});
 		tagName: 'dd',
 		template: _.template( ($('#evaluation-item-tpl').html() || '') ),
 		events: {
-			//
+            'click .group263': 'onValidateRequired',
+            'click .group257': 'onValidateRequired1',
 		},
 		parameters: {
 			renderTemplate: '',
@@ -151,7 +152,31 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': true
 			});
-		}
+		},
+
+		onValidateRequired: function (e) {
+			var inputs = $('.group263');
+			var isChecked = inputs.is(':checked'); 
+			inputs.each(function () {
+				if (isChecked) {
+				  $(this).removeAttr('required'); // Si hay un checkbox seleccionado, se elimina el atributo required
+				} else {
+				  $(this).prop('required', true); // Si ninguno está seleccionado, se agrega el atributo required
+				}
+			});
+		},
+
+		onValidateRequired1: function (e) {
+			var inputs = $('.group257');
+			var isChecked = inputs.is(':checked'); 
+			inputs.each(function () {
+				if (isChecked) {
+				  $(this).removeAttr('required'); // Si hay un checkbox seleccionado, se elimina el atributo required
+				} else {
+				  $(this).prop('required', true); // Si ninguno está seleccionado, se agrega el atributo required
+				}
+			});
+		},
    });
 
 })(jQuery, this, this.document);

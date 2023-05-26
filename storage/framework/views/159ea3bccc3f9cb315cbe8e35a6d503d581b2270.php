@@ -908,7 +908,8 @@
 												name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
 												id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
 												value="<%-option.codigo_opc_eval_pregunta%>" 
-												
+												required="required"
+												class="group<%- item.codigo_grup_opc_eval_pregunta %>"
 												<% if(_.isArray(item.valores_evaluacion_item)) { %>
 													<% _.each(item.valores_evaluacion_item, function (item) { %>
 														<%- item == option.codigo_opc_eval_pregunta ? 'checked' : '' %>
