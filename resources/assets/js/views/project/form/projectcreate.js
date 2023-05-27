@@ -242,7 +242,7 @@ app || (app = {});
 		*/
 		loadSpinner: function (model, xhr, opts) {
 
-			window.Misc.setSpinner( '#content-create-entity-form' );
+			window.Misc.setSpinner( '#form-create-entity' );
 		},
 
 		/**
@@ -277,7 +277,7 @@ app || (app = {});
 
 			//complete proccess
 			window.Misc.removeSpinner({
-				'wrap': '#content-create-entity-form',
+				'wrap': '#form-create-entity',
 				'direct': false,
 				'callback': (function (conf, re, _this, $formReset) {
 					return function () {
