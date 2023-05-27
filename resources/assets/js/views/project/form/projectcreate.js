@@ -242,7 +242,7 @@ app || (app = {});
 		*/
 		loadSpinner: function (model, xhr, opts) {
 
-			window.Misc.setSpinner( '.save-section' );
+			window.Misc.setSpinner( '#main-wrap' );
 		},
 
 		/**
@@ -277,7 +277,7 @@ app || (app = {});
 
 			//complete proccess
 			window.Misc.removeSpinner({
-				'wrap': '.save-section',
+				'wrap': '#main-wrap',
 				'direct': false,
 				'callback': (function (conf, re, _this, $formReset) {
 					return function () {
