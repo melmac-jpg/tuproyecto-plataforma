@@ -902,25 +902,30 @@
 									</div>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('checkbox')] ) { %>
 									<% if(!_.isNull(item.codigo_grup_opc_eval_pregunta) && !_.isUndefined(item.codigo_grup_opc_eval_pregunta)) { %>
-										<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
-											<input
-												type="checkbox"
-												name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>"
-												id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
-												value="<%-option.codigo_opc_eval_pregunta%>" 
-												required="required"
-												class="group<%- item.codigo_grup_opc_eval_pregunta %>"
-												<% if(_.isArray(item.valores_evaluacion_item)) { %>
-													<% _.each(item.valores_evaluacion_item, function (item) { %>
-														<%- item == option.codigo_opc_eval_pregunta ? 'checked' : '' %>
-														<% })%>
-												<% } else { %>
-													<%-item.valores_evaluacion_item == option.codigo_opc_eval_pregunta ? 'checked' : '' %>
-												<% } %>
-											>
+										<% const atLeastOneChecked = _.some(options, function(option) { 
+											return option.checked || _.some(item.valores_evaluacion_item, function(val) { 
+												return val == option.codigo_opc_eval_pregunta; 
+											});
+										}); %>
+										<% _.chain(options)
+											.filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; })
+											.each(function (option) { %>
+												<input
+													type="checkbox"
+													name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>"
+													id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"
+													value="<%-option.codigo_opc_eval_pregunta%>"
+													class="group<%- item.codigo_grup_opc_eval_pregunta %>"
+													<% if (option.checked || _.some(item.valores_evaluacion_item, function(val) { return val == option.codigo_opc_eval_pregunta; })) { %>
+														checked
+													<% } %>
+													<% if (!atLeastOneChecked) { %>
+														required
+													<% } %>
+											 	>
 											<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion%>_<%-option.codigo_opc_eval_pregunta%>"> <%- option.nombre_opc_eval_pregunta %> </label>
 											<br>
-											<% }) %>
+										<% }) %>
 									<% } %>
 								<% } %>
 							</div>
