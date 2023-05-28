@@ -1022,8 +1022,8 @@ class Rutan
 
 				//Items de financiero.
 				if ($value['codigo_item_evaluacion'] == 367 || $value['codigo_item_evaluacion'] == 402 ||
-					$value['codigo_item_evaluacion'] == 437 || $value['codigo_item_evaluacion']== 472)
-				{
+					$value['codigo_item_evaluacion'] == 437 || $value['codigo_item_evaluacion']== 472
+				) {
 					Log::info($value['codigo_item_evaluacion']);
 
 					if (is_array(json_decode($value['valores_evaluacion_item']))) {
@@ -1044,7 +1044,8 @@ class Rutan
 						$query = OpcionEvaluacionPregunta::query();
 						$query->select('nombre_opc_eval_pregunta');
 						$query->where('codigo_opc_eval_pregunta',json_decode($value['valores_evaluacion_item']));
-						$_description_estructura = $query->first();
+						$query = $query->first();
+						$_description_estructura = $query->nombre_opc_eval_pregunta;
 					}
 				}
 			}
@@ -1096,7 +1097,8 @@ class Rutan
 						$query = OpcionEvaluacionPregunta::query();
 						$query->select('nombre_opc_eval_pregunta');
 						$query->where('codigo_opc_eval_pregunta',json_decode($value['valores_evaluacion_item']));
-						$_description_barreras = $query->first();
+						$query = $query->first();
+						$_description_barreras = $query->nombre_opc_eval_pregunta;
 					}
 				}
 			}
