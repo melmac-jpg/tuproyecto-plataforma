@@ -773,7 +773,7 @@
                         'opacity': '0.9',
                         'top': '0px',
                         'left': '0px',
-                        'width': parentWidth,
+                        'width': '100%',
                         'min-height': '50px',
                         'height': '100%',
                         'z-index': '50'
