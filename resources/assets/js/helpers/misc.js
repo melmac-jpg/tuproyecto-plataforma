@@ -769,7 +769,7 @@
 
                 $(elm).css({
                         'display': 'block',
-                        'position': 'absolute',
+                        'position': 'fixed',
                         'opacity': '0.9',
                         'top': '0px',
                         'left': '0px',
