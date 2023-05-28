@@ -18,7 +18,7 @@
                         {{--  ¿Cómo se encuentra la estructura financiera de la empresa/emprendimiento?.  --}}
                         @if ($value['codigo_item_evaluacion'] == 367 || $value['codigo_item_evaluacion'] == 402 ||
                         $value['codigo_item_evaluacion'] == 437 || $value['codigo_item_evaluacion']== 472)
-                        <td class="description-answer"> @php echo $_description_263 @endphp </td>
+                        <td class="description-answer"> @php echo $_description_263->nombre_opc_eval_pregunta @endphp </td>
                         @else
                         <td class="description-answer"> @php echo $value['respuesta'] @endphp </td>
                         @endif

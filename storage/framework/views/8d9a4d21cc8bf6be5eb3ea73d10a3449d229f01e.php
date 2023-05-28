@@ -18,7 +18,7 @@
                         
                         <?php if($value['codigo_item_evaluacion'] == 367 || $value['codigo_item_evaluacion'] == 402 ||
                         $value['codigo_item_evaluacion'] == 437 || $value['codigo_item_evaluacion']== 472): ?>
-                        <td class="description-answer"> <?php echo $_description_263 ?> </td>
+                        <td class="description-answer"> <?php echo $_description_263->nombre_opc_eval_pregunta ?> </td>
                         <?php else: ?>
                         <td class="description-answer"> <?php echo $value['respuesta'] ?> </td>
                         <?php endif; ?>
