@@ -254,6 +254,10 @@ app || (app = {});
 						if(re.success != undefined) {
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
+
+								setTimeout(() => {
+									window.location.reload();
+								}, 1000);
 							}else{
 								window.Misc.showAlertBox( conf );
 							}
