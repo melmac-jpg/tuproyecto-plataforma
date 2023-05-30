@@ -255,9 +255,7 @@ app || (app = {});
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
 
-								setTimeout(() => {
-									window.location.reload();
-								}, 1000);
+								window.location.reload();
 							}else{
 								window.Misc.showAlertBox( conf );
 							}
@@ -265,6 +263,7 @@ app || (app = {});
 					}
 				})(this.configAlert, resp, this)
 			});
+			
 		},
 
 		/**
