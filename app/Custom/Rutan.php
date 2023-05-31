@@ -587,9 +587,9 @@ class Rutan
 			$s3->createBucket(['Bucket' => $bucket]);
 		}
 
-		$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', $user_project->codigo_usuario.'_', self::$id_institution);
-		$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'siinova', $file_name);
-
+		$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', 'rutan'.'_', date('YmdHms'));
+		$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'rutan', $file_name);
+		dd($key);
 		$result = $s3->putObject([
 			'Bucket' => $bucket,
 			'Key'    => $key,

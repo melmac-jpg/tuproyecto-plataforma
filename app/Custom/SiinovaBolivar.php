@@ -81,7 +81,7 @@ class SiinovaBolivar
 				$s3->createBucket(['Bucket' => $bucket]);
 			}
 
-			$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', $user_project->codigo_usuario.'_', self::$id_institution);
+			$file_name = sprintf('%s_%s_%s.pdf', 'diagnostico', 'siinova'.'_', date('YmdHms'));
 			$key = sprintf('%s/%s/%s/%s', 'documents', 'diagnosticos', 'siinova', $file_name);
 
 			$result = $s3->putObject([
