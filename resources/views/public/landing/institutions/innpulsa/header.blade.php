@@ -6,7 +6,7 @@
 					<div class="small-2 tablet-3 large-2 columns right no-padding">
 						@if(Auth::guest())
 							<div class="radius right">
-								<a href="http://ayuda.aldeainnpulsa.com/support/home">
+								<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}">
 									<i class="mdi mdi-help-circle-outline mdi-18px">
 									</i>
 								</a>&nbsp;
@@ -18,7 +18,7 @@
 							</div>
 						@else
 							<div class="radius right">
-								<a href="http://ayuda.aldeainnpulsa.com/support/home">
+								<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}">
 									<i class="mdi mdi-help-circle-outline mdi-18px">
 									</i>
 								</a>&nbsp;

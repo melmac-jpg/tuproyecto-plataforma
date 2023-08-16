@@ -182,7 +182,7 @@ return [
 	'grecatcha_api_key' => '6LdCY0sUAAAAAHPUA9Yz0uvDTa0Vg9mZKgzmN-uj',
 
     'grecatcha_secret_key' => '6LdCY0sUAAAAAPC3DD4c5lo7izux5mtIXLgRDqHQ',
-    
+
 
    	/*
     |--------------------------------------------------------------------------
@@ -190,10 +190,18 @@ return [
     |--------------------------------------------------------------------------
     |
     | This is  a custom parameter for tuproyecto.com
-    | the parameter is 'true' to allow  sync to algolia 
-	| when running php artisan algolia:sync, if false then just output to log the results of retrieved 
-	| items  
+    | the parameter is 'true' to allow  sync to algolia
+	| when running php artisan algolia:sync, if false then just output to log the results of retrieved
+	| items
     */
 
-    'algolia_sync' => env('ALGOLIA_SYNC', true) 
+    'algolia_sync' => env('ALGOLIA_SYNC', true),
+
+	/*
+	|--------------------------------------------------------------------------
+	| Whatsapp Help Number
+	|--------------------------------------------------------------------------
+	*/
+
+	'whatsapp_number' => 3197798990
 ];

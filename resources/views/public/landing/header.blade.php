@@ -63,7 +63,7 @@
 							</li>
 						@endif
 						<li>
-							<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+							<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 							</a>
 						</li>
@@ -114,7 +114,7 @@
 									</ul>
 								</li>
 								<li>
-									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+									<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 									</a>
 								</li>
@@ -177,7 +177,7 @@
 									</ul>
 						    	</li>
 						    	<li>
-									<a href="{{ $institution->url_helpdesk_institucion }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+									<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 										<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 									</a>
 								</li>
