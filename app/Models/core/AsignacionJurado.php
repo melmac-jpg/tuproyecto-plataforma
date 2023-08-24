@@ -211,7 +211,7 @@ class AsignacionJurado extends Model
 
 		// Categorias producto
 		$object->categorias_producto = $evaluation->sugerencias_marketplace ? CategoriaProducto::getCategories(): null;
-		
+
 		// Get Items Evatualition
 		$query = $evaluation->questions();
 		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
@@ -225,7 +225,7 @@ class AsignacionJurado extends Model
 		$object->evaluation = $evaluation->evaluation;
 		$object->comentario_evaluacion = $evaluation->comentario_resultado_evaluacion;
 		$object->nombre_evaluacion = $evaluation->nombre_evaluacion_emprendimiento;
-		
+
 		$califications = [];
 		if($evaluation->evaluation && $evaluation->codigo_resultado_evaluacion != null) {
 			// Get Califications
@@ -246,7 +246,7 @@ class AsignacionJurado extends Model
 			$query->where('codigo_resultado_evaluacion', $evaluation->codigo_resultado_evaluacion);
 			$califications = $query->get();
 		}
-		
+
 		// Get Answers
 		$query = RespuestaEncuesta::query();
 		$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
@@ -257,25 +257,25 @@ class AsignacionJurado extends Model
 
 
 		$answers = $query->get();
-		
+
 		// Groups Item Evaluation
 		$query = GrupoItemEval::query();
 		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado', 'sigla_grupo_item_eval');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
-		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
-		
+
 		// Get phase register
 		$register = RegistroFaseUsuario::find($evaluation->codigo_registro_fase_usuario);
-		
+
 		// Recomendaciones fase anterior
 		$object->recomendacion_fase = null;
 		if($evaluation->observaciones_fase) {
 			if ($evaluation->codigo_evaluacion_emprendimiento == 10) {
-				
+
 				$query = ResultadoEvaluacionEmprendimiento::query();
 				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
@@ -284,10 +284,10 @@ class AsignacionJurado extends Model
 				$query->orderBy('resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', 'desc');
 				$evaluacion_anterior = $query->first();
 				$object->recomendacion_fase = $evaluacion_anterior->comentario_resultado_evaluacion;
-				
-			}			
+
+			}
 		}
-		
+
 		// Promedio general evaluaciones
 		if($evaluation->promedio_acumulado_evaluacion_emprendimiento)
 		{
@@ -341,7 +341,7 @@ class AsignacionJurado extends Model
 				$object->promedio_total_acumulado = sprintf('%s', round($promedio_total_acumulado));
 			}
 		}
-		
+
 		$groupsItem = [];
 		foreach ($groups as $group) {
 
@@ -354,7 +354,7 @@ class AsignacionJurado extends Model
 			$itemgroup->items = [];
 			$questions = [];
 			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
-			
+
 			if($itemsEval->count() > 0) {
 				foreach ($itemsEval as $itemeval) {
 					$item = new \stdClass();

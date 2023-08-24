@@ -298,7 +298,7 @@
 									|| codigo_fase == 351
 									|| codigo_fase == 353
 									|| codigo_fase == 354 --}}
-									true
+									true && codigo_fase != 367
 									) { %>
 									<li class="tab-title">
 										<a href="#edicion-evaluacion" title="Ediciones" aria-controls="edicion-evaluacion">Ediciones</a>
@@ -862,14 +862,11 @@
 								<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) { %>
 									<% if(!_.isNull(item.codigo_grup_opc_eval_pregunta) && !_.isUndefined(item.codigo_grup_opc_eval_pregunta)) { %>
 										<select name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
-											<option value=""  disabled>Selecciona una opción</option>
-											<option value="0" <%- item.calification === 0 ? 'selected' : '' %>>0</option>
+											<option value="" selected disabled>Selecciona una opción</option>
 											<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
-												<% if( option.nombre_opc_eval_pregunta != 0 ) { %>
-											  <option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>"><%- option.nombre_opc_eval_pregunta %></option>
-											  <% } %>
+												<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
 											<% }) %>
-										  </select>
+										</select>
 									<% } %>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
 									<div class="right stars-rating stars-30">
