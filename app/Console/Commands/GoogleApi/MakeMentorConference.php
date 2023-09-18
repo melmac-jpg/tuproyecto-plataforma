@@ -173,7 +173,7 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 					break;
 			}
 			//
-			function shortrUrl($url){
+			/*function shortrUrl($url){
 				$len = strlen($url);
 				if($len > 45){
 					$len = $len - 30;
@@ -184,8 +184,8 @@ use URL, Log, Lang, Google, SendEmail, TuProyecto;
 				}else{
 					return $url;
 				}
-			}
-			
+			}*/
+
 			//$url_larga = "http://www.google.com.pe/search?hl=en&q=ribosomatic&btnG=Google+Search&meta=";
 
 			// User Mail Notification
