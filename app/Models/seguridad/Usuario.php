@@ -940,9 +940,13 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	{
    		switch ($this->attributes['tipo_usuario']) {
 	    	case $this->typeUser('person'):
-				return URL::route('usuario.nickname', ['nickname' => $this->attributes['nickname_usuario']], false);
+				return URL::route('usuario.nickname', [
+					'nickname' => is_null($this->attributes['nickname_usuario']) ? $this->attributes['nickname_usuario'] : $this->attributes['nickname_usuario']
+				], false);
 			case $this->typeUser('entity'):
-	    		return URL::route('proyecto.proyecto', ['proyecto' => $this->attributes['nickname_usuario']], false);
+	    		return URL::route('proyecto.proyecto', [
+					'proyecto' => is_null($this->attributes['nickname_usuario']) ? $this->attributes['nickname_usuario'] : $this->attributes['nickname_usuario']
+				], false);
 	    }
    	}
 

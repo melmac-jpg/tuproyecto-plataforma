@@ -32,7 +32,7 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
      * @param  array  $credentials
      * @return string
      */
-    public function sendResetLink(array $credentials)
+    public function sendResetLink(array $credentials, Closure $callback = null)
     {
         // First we will check to see if we found a user at the given credentials and
         // if we did not we will redirect back to this current URI with a piece of
@@ -55,8 +55,8 @@ class PasswordBroker extends \Illuminate\Auth\Passwords\PasswordBroker
         // Mail reminder;
         $data['_template'] = 'emails.auth.password';
 
-        // Send Mail 
-        $data['_subject'] = trans('passwords.mail.subject'); 
+        // Send Mail
+        $data['_subject'] = trans('passwords.mail.subject');
         $data['_to'] = strtolower(trim($user->correo_electronico));
         $data['_to_name'] = $user->nombre_usuario;
 

@@ -172,7 +172,7 @@
 												<div class="small-12 columns">
 													<ul class="post-user-card">
 														<li>
-															<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
+															<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario ?? '') }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
 																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 															</a>
 														</li>
@@ -445,7 +445,7 @@
 			                </a>
 			                {{-- <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 			                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text"> --}}
-							
+
 			                <span class="qq-upload-size-selector qq-upload-size"></span>
 			                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
 			                	<i class="mdi mdi-close sky-blue mdi-24"></i>
@@ -666,7 +666,7 @@
 
 						<ul class="post-user-card">
 							<li>
-								<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
+								<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario ?? '') }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
 									<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" />
 								</a>
 							</li>
