@@ -1,7 +1,7 @@
 
 	<div class="rows">
 		<div class="large-3 tablet-4 large-offset-2 mobile-10 mobile-offset-1 tablet-offset-0 columns espaciador">
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Recta%CC%81ngulo+3%402x.png" class="size250 logo-footer" alt="">
+			<img src="https://static-dev.tuproyecto.com/images/institutions/Fundacion-Betsalem/fundacion.jpg" class="size250 logo-footer" alt="">
 			<div style="margin-left: 20px;margin-top: -30px;">
 				<div class="show-for-mobile-only">
 					<h3>CONTACTO</h3><br>
@@ -33,7 +33,7 @@
 				<span class="mdi mdi-email-outline"></span> Mail: marketing.tutorya@ogr.cl <br> 
 				<span class="mdi mdi-map-marker-outline"></span> Colombia <br>
 			</p>
-			<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/tureto/Logo_UAndes_Colombia%402x.png" style="width: 150px;" alt="">
+			<img src="https://static-dev.tuproyecto.com/images/institutions/Fundacion-Betsalem/fundacion.jpg" style="width: 150px;" alt="">
 		</div>
 	</div>
 
