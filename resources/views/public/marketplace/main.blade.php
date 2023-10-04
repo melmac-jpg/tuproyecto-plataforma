@@ -152,7 +152,7 @@
                                             <li>
                                                 <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                             </li>
-                                        </ul>
+                                        </ul> 
                                     </li>
                                 @endif
                             @endif
