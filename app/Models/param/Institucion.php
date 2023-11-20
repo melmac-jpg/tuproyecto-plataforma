@@ -94,6 +94,8 @@ class Institucion extends Model {
 			return 'metamorfosis';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
+		}elseif (strpos(Request::getHost(), 'saroa') !== false) {
+			return 'saroa';
 		}
 		// elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
 		// 	return 'fundacionterpel';
@@ -138,6 +140,7 @@ class Institucion extends Model {
 			case 'jucapp' : return 56;
 			case 'serviu': return 74;
 			case 'sja': return 57;
+			case 'saroa': return 57;
 			case 'propace': return 75;
 			case 'bwee': return 73;
 			case 'colabora': return 79;
