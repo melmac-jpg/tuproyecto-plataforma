@@ -11,22 +11,22 @@
 		</div>
 
 		{{-- Header --}}
-		@include('public.landing.institutions.sja.header')
+		@include('public.landing.institutions.saroa.header')
 
 		{{-- banner video section --}}
-		@include('public.landing.institutions.sja.banner')
+		@include('public.landing.institutions.saroa.banner')
 
 		{{-- banner  --}}
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 
 			{{-- requisitos --}}
-			@include('public.landing.institutions.sja.campus')
-			@include('public.landing.institutions.sja.teachers')
+			@include('public.landing.institutions.saroa.campus')
+			@include('public.landing.institutions.saroa.teachers')
 		</div>
 
 		<footer class="footer" id="footer-land">
 			{{-- Sitemap footer --}}
-			@include('public.landing.institutions.sja.footer')
+			@include('public.landing.institutions.saroa.footer')
 		</footer>
 
 	</div>

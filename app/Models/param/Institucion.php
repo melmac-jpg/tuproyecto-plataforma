@@ -92,10 +92,10 @@ class Institucion extends Model {
 			return 'betsalem';
 		}elseif (strpos(Request::getHost(), 'metamorfosis') !== false) {
 			return 'metamorfosis';
-		}elseif (strpos(Request::getHost(), 'copo') !== false) {
-			return 'copo';
 		}elseif (strpos(Request::getHost(), 'saroa') !== false) {
 			return 'saroa';
+		}elseif (strpos(Request::getHost(), 'copo') !== false) {
+			return 'copo';
 		}
 		// elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
 		// 	return 'fundacionterpel';
