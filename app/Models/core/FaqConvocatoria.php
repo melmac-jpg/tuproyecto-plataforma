@@ -39,6 +39,7 @@ class FaqConvocatoria extends Model
 
 		$query-> where('faq_convocatoria.codigo_convocatoria', $program);
 		$query-> where('convocatoria.codigo_estado', Estado::getState('active'));
+		$query-> where('preguntas_frecuentes.codigo_estado', Estado::getState('active'));
 
    		$query->orderBy('preguntas_frecuentes.codigo_preguntas_frecuentes','asc');
 		// Get total posts
