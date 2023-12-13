@@ -204,7 +204,7 @@ class CursoController extends Controller {
 
 		$s3 = AWS::createClient('s3');
 
-		$bucket = 'static.tuproyecto.com';
+		$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 
 		$filename = sprintf('%s_%s_%s_%s.pdf', 'certificado_', $course->nombre_curso.'_', Auth::user()->codigo_usuario.'_', RegistroSesion::getInstitution());
 		$key = sprintf('%s/%s/%s/%s', 'documents', 'certificados', 'cursos', $filename);
@@ -234,7 +234,7 @@ class CursoController extends Controller {
 
 		$s3 = AWS::createClient('s3');
 
-		$bucket = 'static.tuproyecto.com';
+		$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 
 		$filename = sprintf('%s_%s_%s_%s.pdf', 'certificado_', transtp('learn.type.courses').'_', Auth::user()->codigo_usuario.'_', RegistroSesion::getInstitution());
 		$key = sprintf('%s/%s/%s/%s', 'documents', 'certificados', 'cursos', $filename);

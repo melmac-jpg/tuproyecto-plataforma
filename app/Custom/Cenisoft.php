@@ -223,7 +223,7 @@ class Cenisoft
 
 			$s3 = AWS::createClient('s3');
 
-			$bucket = 'static.tuproyecto.com';
+			$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 
 			$filename = sprintf('%s_%s_%s.pdf', 'diagnostico', 'cenisoft', date('YmdHms'));
 			$key = sprintf('%s/%d/%d/%s', 'documents', date('Y'), date('m'), $filename);
@@ -450,7 +450,7 @@ class Cenisoft
 		if( $user->hasRole('asociado') ){
 			$response->success = true;
 		}
-		
+
 		return $response;
 	}
 }

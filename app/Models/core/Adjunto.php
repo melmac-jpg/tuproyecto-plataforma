@@ -32,9 +32,9 @@ class Adjunto extends Model {
 			try {
 				$type = ($type == 'image') ? 'images' : 'documents';
 				$s3 = AWS::createClient('s3');
-				
+
 				// Dynamic bucket
-				$bucket = 'static.tuproyecto.com';
+				$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 				if(!$s3->doesBucketExist($bucket)) {
 				    $s3->createBucket(['Bucket' => $bucket]);
 				}

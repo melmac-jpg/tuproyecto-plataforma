@@ -214,7 +214,7 @@ class Compensar
 
 			$s3 = AWS::createClient('s3');
 
-			$bucket = 'static.tuproyecto.com';
+			$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 
 			$filename = sprintf('%s_%s.pdf', 'diagnostico', date('YmdHms'));
 			$key = sprintf('%s/%d/%d/%s', 'documents', date('Y'), date('m'), $filename);
@@ -310,9 +310,9 @@ class Compensar
 	public static function subscription($request, Usuario $user) {
 		$response = new \stdClass();
 		$response->success = false;
-		if(in_array($request->segment(2), ['aprende'])) {			
+		if(in_array($request->segment(2), ['aprende'])) {
 			$course = Curso::getCourseUrl($request->segment(4));
-			if($course->curso_gratis) {				
+			if($course->curso_gratis) {
 				$response->success = true;
 				return $response;
 			}
@@ -326,13 +326,13 @@ class Compensar
 						$response->success = true;
 					}
 				}
-			}			
+			}
 		}
 
 		if( $user->hasRole('asociado') ){
 			$response->success = true;
 		}
-		
+
 		return $response;
 	}
 }

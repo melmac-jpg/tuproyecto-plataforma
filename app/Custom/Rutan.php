@@ -73,13 +73,13 @@ class Rutan
 			$response->data = trans('app.exception');
 			return $response;
 		}
-        
+
 		// Validacion inconsistencia empresa, pagina 3
 		if(isset($request['current_page']) && $request['current_page'] == 3) {
 			if($user->codigo_clase_empre_insti == 60) { // es proyecto?
                 if($request['pregunta_6044_opcion'] == 12261){ // ¿Tienes empresa constituida y registrada? si
                     $response->success = false;
-                    $response->data = "Usted está registrando datos de una empresa, sin embargo, 
+                    $response->data = "Usted está registrando datos de una empresa, sin embargo,
                         su registro se realizó con un proyecto. Por favor validar.";
                     return $response;
                 }
@@ -582,7 +582,7 @@ class Rutan
 		$pdf->loadHTML(view('emails.diagnosis.rutanpdf.layout', $data_pdf));
 
 		$s3 = AWS::createClient('s3');
-		$bucket = 'static.tuproyecto.com';
+		$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 		if(!$s3->doesBucketExist($bucket)) {
 			$s3->createBucket(['Bucket' => $bucket]);
 		}

@@ -76,7 +76,7 @@ class SiinovaBolivar
 			$pdf->loadHTML(view('emails.diagnosis.siinovapdf.layout_2', $data_pdf));
 
 			$s3 = AWS::createClient('s3');
-			$bucket = 'static.tuproyecto.com';
+			$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
 			if(!$s3->doesBucketExist($bucket)) {
 				$s3->createBucket(['Bucket' => $bucket]);
 			}
