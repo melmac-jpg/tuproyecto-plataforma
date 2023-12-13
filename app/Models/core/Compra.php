@@ -206,7 +206,7 @@ class Compra extends Model
 				$buys[] = Compra::buildProductUser($buy);
 			}
 		}
-	
+
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $buys;
@@ -572,7 +572,7 @@ class Compra extends Model
         $data_seller['_url_user_action'] = $purchaser->getProfileUrl();
         $data_seller['_to'] = $seller->correo_electronico;
         $data_seller['_to_name'] = $seller->nombre_usuario;
-        $data_seller['_url_product'] = URL::route('marketplace.show',['marketplace' =>$this->url_producto], false);
+        $data_seller['_url_product'] = URL::route('marketplace.show',['marketplace' => $product->url_producto], false);
         $data_seller['_name_product'] = $product->nombre_producto;
         $data_seller['_image_product'] = $product->imagen_producto;
         $data_seller['_total_value_purchase'] = $this->valor_total_compra;

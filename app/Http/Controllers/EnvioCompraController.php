@@ -81,7 +81,7 @@ class EnvioCompraController extends Controller
         if(!$codigo_compra || !is_numeric($codigo_compra)) {
             abort(403);
         }
-            
+
         $purchase = Compra::find($codigo_compra);
         if(!$purchase instanceof Compra) {
             abort(404);
@@ -91,8 +91,8 @@ class EnvioCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
- 
-       //  Check If exists promotion code 
+
+       //  Check If exists promotion code
         if($request->has('promotion_code') && !empty($request->promotion_code)){
             $promotion = Promocion::find($request->promotion_code);
             if(!$promotion instanceof Promocion) {
@@ -100,13 +100,13 @@ class EnvioCompraController extends Controller
             }
             $data['promotion_code'] = $request->promotion_code;
         }
-   
+
        // Find product
         $product = Producto::getProductUrl(Producto::find($purchase->codigo_producto)->url_producto);
         if(!$product instanceof Producto) {
             abort(404);
         }
-        
+
         $institution = Institucion::find(RegistroSesion::getInstitution());
         if(!$institution instanceof Institucion){
             abort(404);
@@ -114,7 +114,7 @@ class EnvioCompraController extends Controller
 
         // If is a request from an Innpulsa offer then complete purchase and redirect
         if(!$institution->pasos_compra) {
-            
+
             $totalVoucher = DetalleVoucher::getBalanceVoucher();
             $purchase->codigo_tipo_pago = TipoPago::getTypePayment('voucher');
             $payment = TipoPago::find($purchase->codigo_tipo_pago);
@@ -122,21 +122,21 @@ class EnvioCompraController extends Controller
             if(!$totalVoucher < $purchase->valor_total_compra){
                 return redirect()->route('marketplace.compras.index')->withErrors(trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]),'purchase');
             }
-            
+
 
             $purchase->codigo_estado = Estado::getState('confirm');
             $purchase->save();
 
             // Recursive function valid vouchers
              $purchase->consumeVoucher();
-            
-            // Send email notification 
+
+            // Send email notification
             $purchase->sendEmailPurchase($payment,false);
 
             return redirect()->route( 'marketplace.compras.success', ['purchase' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])] );
         }
 
-        // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)          
+        // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)
         if($product->codigo_clase_producto == ClaseProducto::getClassProduct('service') ) {
             try {
 
@@ -150,8 +150,8 @@ class EnvioCompraController extends Controller
                 abort(500);
             }
         }
- 
-        $data['action']= 'shipping' ;    
+
+        $data['action']= 'shipping' ;
         $data['purchase'] = $purchase;
         $data['product'] = $product;
 
@@ -198,7 +198,7 @@ class EnvioCompraController extends Controller
                     $data['promotion_code'] = $request->promotion_code;
                 }
 
-                return redirect()->route('marketplace.compras.payment.edit', $data);
+                return redirect()->route('marketplace.compras.payment.edit', $data['codigo_compra']);
             }catch(\Exception $e){
                 Log::error($e->getMessage());
                 abort(500);
