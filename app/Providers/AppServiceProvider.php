@@ -3,7 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Pagination\Paginator;
 use Laravel\Socialite\One\TwitterProvider;
 use Laravel\Socialite\Two\LinkedInProvider;
 use Laravel\Socialite\Two\FacebookProvider;
@@ -22,6 +23,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		Blade::withoutDoubleEncoding();
+		Paginator::useBootstrap();
+		Blade::withoutComponentTags();
 
     	// Carbon Locale
 		Carbon::setLocale(config('app.locale'));

@@ -18,9 +18,9 @@
 			<figure class="content-image-banner" data-stellar-background-ratio="0">
 				<div class="row">
 					<div class="small-12 tablet-10 medium-centered columns text-center">
-						<img class="fondo-emprender-logo" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sacudete/sacudete-logo-banner.png" alt="">
+						<img class="fondo-emprender-logo" src="https://static-dev.tuproyecto.com/images/institutions/Metamorfosis/letras-blancas-o-naranja.png" alt="">
 						<h1 class="banner-title-1 white-text">Salud, cultura, deporte, tecnología y emprendimiento.</h1>
-						<h4 class="banner-text white-text paragraph-hpadding-both title-small">Los SACUDETE son centros para inspirar y potenciar talentos jóvenes para construir construir país de la mano de todos para el desarrollo y la productividad.</h4>
+						<h4 class="banner-text white-text paragraph-hpadding-both title-small">Los METAMORFOSIS son centros para inspirar y potenciar talentos jóvenes para construir construir país de la mano de todos para el desarrollo y la productividad.</h4>
 					</div>
 				</div>
 			</figure>
@@ -36,8 +36,8 @@
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/sacudete/sacudete-about-img.jpg" alt="">
 					</div>
 					<div class="mobile-12 tablet-12 medium-7 columns">
-						<h3 class="title-medium about-title">Crearemos 1.400 centros SACUDETE. Salud, cultura, deporte, tecnología y emprendimiento</h3>
-						<p class="text-paragraph-normal">Crearemos 1.400 centros SACUDETE (salud, cultura, deporte, tecnología y emprendimiento) como puntos de encuentro para jóvenes, en los cuales buscaremos crecer y consolidar las habilidades base, para participar de los beneficios de la Economía Naranja. A la vez que se construye ciudadanía y se previenen situaciones de embarazo adolescente, pandillas y vandalismo, entre otras.</p>
+						<h3 class="title-medium about-title">Crearemos 1.400 centros METAMORFOSIS. Salud, cultura, deporte, tecnología y emprendimiento</h3>
+						<p class="text-paragraph-normal">Crearemos 1.400 centros METAMORFOSIS (salud, cultura, deporte, tecnología y emprendimiento) como puntos de encuentro para jóvenes, en los cuales buscaremos crecer y consolidar las habilidades base, para participar de los beneficios de la Economía Naranja. A la vez que se construye ciudadanía y se previenen situaciones de embarazo adolescente, pandillas y vandalismo, entre otras.</p>
 					</div>
 				</div>
 			</section>

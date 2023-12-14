@@ -36,7 +36,7 @@
 									<td><%- window.moment(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]).format('YYYY-MM-DD') %></td>
 
 								<% } else if(typeField == window._tp.typeQuestionField['number_format']) { %>
-									<td><%- Globalize.formatNumber(parseFloat(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])) %></td>
+									<td><%- respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == 0 ? '0' :  Globalize.formatNumber(parseFloat(respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])) %></td>
 
 								<% } else if( typeField == window._tp.typeQuestionField['currency'] || typeField == window._tp.typeQuestionField['negative_currency']) { %>
 
@@ -55,7 +55,7 @@
 									@endforeach
 
 								<% } else if( typeField == window._tp.typeQuestionField['select'] ) { %>
-								
+
                                     <td>
                                         <ul class="no-bullet">
 											<% if(fieldOption.opciones.length) { %>

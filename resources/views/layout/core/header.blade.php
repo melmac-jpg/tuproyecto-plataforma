@@ -17,18 +17,18 @@
 							{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
 								<div class="field-search text-left">
 									<input
-										type="text" 
+										type="text"
 										name="search"
 										id="search-txt"
 										value="{{ request('search') }}"
-								   		@if( App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza') ) 
+								   		@if( App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza') )
 											placeholder= "Busca programas, eventos y servicios que Cali tiene para ti""
 										@else  placeholder="Buscar en la red."
 										@endif
 										style="display: none"
 									/>
 									<input type="hidden" name="type" value="{{ request('type') }}">
-									<button 
+									<button
 										type="button"
 										class="btn-search text-left"
 										data-focuses="search-txt"
@@ -119,7 +119,7 @@
 					    	</li>
 				    	@endif
 						<li>
-				    		<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
+				    		<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}" target="_blank" title="Ayuda rápida" class="has-icon-notify">
 								<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 							</a>
 				    	</li>
@@ -206,7 +206,7 @@
 					</ul>
 				</li>
 				<li>
-					<a href="{{ App\RegistroSesion::getHelpDesk() }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
+					<a href="{{ url('https://api.whatsapp.com/send?phone=' . config('tuproyecto.whatsapp_number')) }}" target="_blank" title="Ayuda rápida" class="has-icon-help">
 						<span class=""><i class="mdi mdi-help-circle mdi-24"></i></span>
 					</a>
 				</li>
@@ -264,7 +264,7 @@
 								style="display: none"
 							>
 							<input type="hidden" name="type" value="{{ request('type') }}">
-							<button 
+							<button
 								type="button"
 								class="btn-search text-left"
 								data-focuses="small-search-txt"

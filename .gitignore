@@ -1,8 +1,10 @@
 # Framework
-/vendor
 /node_modules
+/public/hot
+/public/storage
 /storage/temp
-bootstrap/cache/
+/storage/*.key
+/vendor
 Homestead.yaml
 Homestead.json
 *.rdb

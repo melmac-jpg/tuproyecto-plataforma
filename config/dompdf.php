@@ -12,8 +12,15 @@ return array(
     |
     */
     'show_warnings' => false,   // Throw an Exception on warnings from dompdf
-    'orientation' => 'portrait',
-    'defines' => array(
+
+    'public_path' => null,  // Override the public path if needed
+
+    /*
+     * Dejavu Sans font is missing glyphs for converted entities, turn it off if you need to show € and £.
+     */
+    'convert_entities' => true,
+
+    'options' => array(
         /**
          * The location of the DOMPDF font directory
          *
@@ -38,7 +45,7 @@ return array(
          * Times-Roman, Times-Bold, Times-BoldItalic, Times-Italic,
          * Symbol, ZapfDingbats.
          */
-        "DOMPDF_FONT_DIR" => storage_path('fonts/'), // advised by dompdf (https://github.com/dompdf/dompdf/pull/782)
+        "font_dir" => storage_path('fonts'), // advised by dompdf (https://github.com/dompdf/dompdf/pull/782)
 
         /**
          * The location of the DOMPDF font cache directory
@@ -48,7 +55,7 @@ return array(
          *
          * Note: This directory must exist and be writable by the webserver process.
          */
-        "DOMPDF_FONT_CACHE" => storage_path('fonts/'),
+        "font_cache" => storage_path('fonts'),
 
         /**
          * The location of a temporary directory.
@@ -57,7 +64,7 @@ return array(
          * The temporary directory is required to download remote images and when
          * using the PFDLib back end.
          */
-        "DOMPDF_TEMP_DIR" => storage_path('temp/'),
+        "temp_dir" => sys_get_temp_dir(),
 
         /**
          * ==== IMPORTANT ====
@@ -69,25 +76,35 @@ return array(
          * should be an absolute path.
          * This is only checked on command line call by dompdf.php, but not by
          * direct class use like:
-         * $dompdf = new DOMPDF();	$dompdf->load_html($htmldata); $dompdf->render(); $pdfdata = $dompdf->output();
+         * $dompdf = new DOMPDF();  $dompdf->load_html($htmldata); $dompdf->render(); $pdfdata = $dompdf->output();
          */
-        "DOMPDF_CHROOT" => realpath(base_path()),
+        "chroot" => realpath(base_path()),
 
         /**
-         * Whether to use Unicode fonts or not.
+         * Protocol whitelist
          *
-         * When set to true the PDF backend must be set to "CPDF" and fonts must be
-         * loaded via load_font.php.
+         * Protocols and PHP wrappers allowed in URIs, and the validation rules
+         * that determine if a resouce may be loaded. Full support is not guaranteed
+         * for the protocols/wrappers specified
+         * by this array.
          *
-         * When enabled, dompdf can support all Unicode glyphs. Any glyphs used in a
-         * document must be present in your fonts, however.
+         * @var array
          */
-        "DOMPDF_UNICODE_ENABLED" => true,
+        'allowed_protocols' => [
+            "file://" => ["rules" => []],
+            "http://" => ["rules" => []],
+            "https://" => ["rules" => []]
+        ],
+
+         /**
+          * @var string
+          */
+        'log_output_file' => null,
 
         /**
          * Whether to enable font subsetting or not.
          */
-        "DOMPDF_ENABLE_FONT_SUBSETTING" => false,
+        "enable_font_subsetting" => false,
 
         /**
          * The PDF rendering backend to use
@@ -117,7 +134,7 @@ return array(
          * @link http://www.ros.co.nz/pdf
          * @link http://www.php.net/image
          */
-        "DOMPDF_PDF_BACKEND" => "CPDF",
+        "pdf_backend" => "CPDF",
 
         /**
          * PDFlib license key
@@ -143,7 +160,7 @@ return array(
          * the desired content might be different (e.g. screen or projection view of html file).
          * Therefore allow specification of content here.
          */
-        "DOMPDF_DEFAULT_MEDIA_TYPE" => "screen",
+        "default_media_type" => "screen",
 
         /**
          * The default paper size.
@@ -152,7 +169,16 @@ return array(
          *
          * @see CPDF_Adapter::PAPER_SIZES for valid sizes ('letter', 'legal', 'A4', etc.)
          */
-        "DOMPDF_DEFAULT_PAPER_SIZE" => "a4",
+        "default_paper_size" => "a4",
+
+         /**
+          * The default paper orientation.
+          *
+          * The orientation of the page (portrait or landscape).
+          *
+          * @var string
+          */
+        'default_paper_orientation' => "portrait",
 
         /**
          * The default font family
@@ -160,7 +186,7 @@ return array(
          * Used if no suitable fonts can be found. This must exist in the font folder.
          * @var string
          */
-        "DOMPDF_DEFAULT_FONT" => "serif",
+        "default_font" => "serif",
 
         /**
          * Image DPI setting
@@ -195,7 +221,7 @@ return array(
          *
          * @var int
          */
-        "DOMPDF_DPI" => 96,
+        "dpi" => 96,
 
         /**
          * Enable inline PHP
@@ -209,7 +235,7 @@ return array(
          *
          * @var bool
          */
-        "DOMPDF_ENABLE_PHP" => false,
+        "enable_php" => false,
 
         /**
          * Enable inline Javascript
@@ -219,7 +245,7 @@ return array(
          *
          * @var bool
          */
-        "DOMPDF_ENABLE_JAVASCRIPT" => true,
+        "enable_javascript" => true,
 
         /**
          * Enable remote file access
@@ -238,40 +264,20 @@ return array(
          *
          * @var bool
          */
-        "DOMPDF_ENABLE_REMOTE" => true,
+        "enable_remote" => true,
 
         /**
          * A ratio applied to the fonts height to be more like browsers' line height
          */
-        "DOMPDF_FONT_HEIGHT_RATIO" => 1.1,
+        "font_height_ratio" => 1.1,
 
         /**
-         * Enable CSS float
+         * Use the HTML5 Lib parser
          *
-         * Allows people to disabled CSS float support
+         * @deprecated This feature is now always on in dompdf 2.x
          * @var bool
          */
-        "DOMPDF_ENABLE_CSS_FLOAT" => false,
-
-
-        /**
-         * Use the more-than-experimental HTML5 Lib parser
-         */
-        "DOMPDF_ENABLE_HTML5PARSER" => true,
-
-        /**
-         * Applies a stream context to retrieval of assets used in the creation of the PDF. 
-         * This is applied directly to the third parameter of PHP's file_get_contents function.
-         * If you are trying to add images to a PDF and they will not display, and if those images are hosted on a server 
-         * with a self-signed security certificate or other certificate problems, creating and setting a stream context will be necessary.
-         */
-        "context" => [
-            'ssl' => [
-                'verify_peer' => FALSE,
-                'verify_peer_name' => FALSE,
-                'allow_self_signed'=> TRUE
-            ]
-        ]
+        "enable_html5_parser" => true,
     ),
 
 

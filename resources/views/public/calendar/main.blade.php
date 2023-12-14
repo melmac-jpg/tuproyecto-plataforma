@@ -220,12 +220,12 @@
 								<span class="date">
 									<%- window.moment(fecha_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
 										<% if( window.moment(fecha_fin_evento).isValid() && window.moment(fecha_fin_evento).isAfter(fecha_evento) ) { %>
-										 	- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %> 
+										 	- <%- window.moment(fecha_fin_evento).format("ddd DD [{{ Lang::get('app.of') }}] MMMM") %>
 											 <span class="vertical-separator show-for-tablet-up">·</span>
 											<i class="mdi mdi-clock-outline vcenter gutter-right"></i>
-											 <span class="time"> 
+											 <span class="time">
 											 	<%- window.moment(fecha_evento+' '+hora_inicio_evento).format("hh:mm A") %> -
-												<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>  
+												<%- window.moment(fecha_fin_evento+' '+hora_fin_evento).format("hh:mm A") %>
 											</span>
 									<% } %>
 								</span>
@@ -261,9 +261,9 @@
 								<button class="edit-field-button edit-field" data-dropdown="event-city-container" aria-controls="event-city-container" data-options="align:right" aria-expanded="false" data-edit-template="infocity"><i class="mdi mdi-pencil"></i></button>
 							</div>
 						</div>
-						
+
 						<p class="bold-text text-sm black-text"> <%- pago_evento ? 'Evento pago' : '' %></p>
-						<% if(typeof etapas !== 'undefined' && etapas){ %>					
+						<% if(typeof etapas !== 'undefined' && etapas){ %>
 							<label class="label single dark-text text-ms bold-text"> Fases(s): <span class="lighter-text gray-dark-text text-md"> <%- etapas ? etapas : '' %> </span></label>
 						<% } %>
 						<br>
@@ -574,7 +574,7 @@
 		</div>
 
 		<div class="content-description-event <% owner ? 'field-for-edit edit-field' : ''%> clearfix wrap-text" data-edit-template="infodescription">
-			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_evento) ? descripcion_evento : '' %><%= !window.Misc.stripTags(descripcion_evento) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
+			<div class="prepared-to-edit"><%= window.Misc.stripTags(descripcion_evento) ? descripcion_evento : '' %><%= !window.Misc.stripTags(descripcion_evento) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
 		</div>
 		<div class="field-editing">
 			{{-- Render template edit form--}}

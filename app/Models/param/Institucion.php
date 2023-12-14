@@ -62,8 +62,6 @@ class Institucion extends Model {
             return 'bolivar';
 		}elseif (strpos(Request::getHost(), 'lms') !== false) {
 			return 'muy';
-		}elseif (strpos(Request::getHost(), 'copo') !== false) {
-			return 'copo';
 		}elseif (strpos(Request::getHost(), 'compensar') !== false) {
 			return 'compensar';
 		}elseif (strpos(Request::getHost(), 'cenisoft') !== false) {
@@ -90,8 +88,15 @@ class Institucion extends Model {
 			return 'rutan';
 		}elseif (strpos(Request::getHost(), 'mipymeinnovabolivar') !== false) {
 			return 'siinova';
+		}elseif (strpos(Request::getHost(), 'betsalem') !== false) {
+			return 'betsalem';
+		}elseif (strpos(Request::getHost(), 'metamorfosis') !== false) {
+			return 'metamorfosis';
+		}elseif (strpos(Request::getHost(), 'saroa') !== false) {
+			return 'saroa';
+		}elseif (strpos(Request::getHost(), 'copo') !== false) {
+			return 'copo';
 		}
-
 		// elseif (strpos(Request::getHost(), 'fundacionterpel') !== false) {
 		// 	return 'fundacionterpel';
 		// }
@@ -135,6 +140,7 @@ class Institucion extends Model {
 			case 'jucapp' : return 56;
 			case 'serviu': return 74;
 			case 'sja': return 57;
+			case 'saroa': return 57;
 			case 'propace': return 75;
 			case 'bwee': return 73;
 			case 'colabora': return 79;
@@ -144,7 +150,7 @@ class Institucion extends Model {
 			case 'ninojesus': return 59;
 			case 'atrevetemipyme': return 60;
 			case 'rutan': return 61;
-			case 'siinova': return 62;			
+			case 'siinova': return 62;
 			default: return 'Not institution identified';
 		endswitch;
     }

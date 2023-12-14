@@ -298,7 +298,7 @@
 									|| codigo_fase == 351
 									|| codigo_fase == 353
 									|| codigo_fase == 354 --}}
-									true
+									true && codigo_fase != 367
 									) { %>
 									<li class="tab-title">
 										<a href="#edicion-evaluacion" title="Ediciones" aria-controls="edicion-evaluacion">Ediciones</a>
@@ -902,9 +902,9 @@
 									</div>
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('checkbox')] ) { %>
 									<% if(!_.isNull(item.codigo_grup_opc_eval_pregunta) && !_.isUndefined(item.codigo_grup_opc_eval_pregunta)) { %>
-										<% const atLeastOneChecked = _.some(options, function(option) { 
-											return option.checked || _.some(item.valores_evaluacion_item, function(val) { 
-												return val == option.codigo_opc_eval_pregunta; 
+										<% const atLeastOneChecked = _.some(options, function(option) {
+											return option.checked || _.some(item.valores_evaluacion_item, function(val) {
+												return val == option.codigo_opc_eval_pregunta;
 											});
 										}); %>
 										<% _.chain(options)

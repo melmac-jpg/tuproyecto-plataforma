@@ -51,7 +51,7 @@
 					<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
 				@endif
 				{{-- Render components pages --}}
-				<div id="wrap-components">{!! $content or '' !!}</div>
+				<div id="wrap-components">{!! $content ?? '' !!}</div>
 
 				{{-- Templates Js --}}
 				@include ('core.notification.templates')

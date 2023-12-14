@@ -87,7 +87,7 @@ class PagoCompraController extends Controller
         if(!$purchase instanceof Compra) {
             abort(404);
         }
-        
+
         // Validate existence of product
         $product = Producto::find($purchase->codigo_producto);
         if(!$product instanceof Producto) {
@@ -100,16 +100,16 @@ class PagoCompraController extends Controller
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
             abort(403);
         }
-              
-        // Check if shipping exists for Servicios  
+
+        // Check if shipping exists for Servicios
         if ( ($product->codigo_clase_producto != ClaseProducto::getClassProduct('service')) && !$request->session()->has("shipping_$purchase->codigo_compra") ) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
 
 
-        
-        // Validate previus requierements    
-           
+
+        // Validate previus requierements
+
         $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 
         if($typePayment instanceof TipoPagoInstitucion) {
@@ -127,7 +127,7 @@ class PagoCompraController extends Controller
             if(!$promotion instanceof Promocion) {
                 abort(404);
             }
-            
+
             $data['promotion_code'] = $request->promotion_code;
         }
 
@@ -144,7 +144,7 @@ class PagoCompraController extends Controller
     public function update(Request $request, $id)
     {
         if (!$request->ajax()) {
-           
+
             // Decrypt src-params
             list($codigo_compra) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_compra || !is_numeric($codigo_compra)) {
@@ -166,7 +166,7 @@ class PagoCompraController extends Controller
                 Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
                 abort(403);
             }
-        
+
             try {
             	// Validate payment type
 	            $payment = null;
@@ -181,8 +181,8 @@ class PagoCompraController extends Controller
                     Log::error(sprintf('%s:%s', 'PagoCompraController@update',  $errmsg));
                      return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => $errmsg] );
                 }
-                
-           
+
+
 	            // Validate
 	            $totalVoucher = DetalleVoucher::getBalanceVoucher();
 	            if($payment->moneda_virtual && ($totalVoucher < (float) $purchase->valor_total_compra) ){
@@ -203,7 +203,7 @@ class PagoCompraController extends Controller
                     $data['promotion_code'] = $request->promotion_code;
                 }
 
-                return redirect()->route('marketplace.compras.confirm.edit', $data);
+                return redirect()->route('marketplace.compras.confirm.edit', $data['codigo_compra']);
             }catch(\Exception $e){
                 Log::error($e->getMessage());
                 abort(500,$e->getMessage());
