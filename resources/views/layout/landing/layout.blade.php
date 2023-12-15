@@ -14,12 +14,15 @@
 			@endif
 		@endif
 
+		@hasSection('excludestyles')
+		@else
 		<link rel="stylesheet " href="{{ elixir('css/vendor-landing.min.css') }}">
 		<link rel="stylesheet" href="{{ elixir('css/landing.css') }}">
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		@if( $institution->fuentes_personalizadas )
 			{!! HTML::style('css/institution/fonts/'.$institution->slug_institucion.'.css') !!}
+		@endif
 		@endif
 
 		{{-- Modernizr --}}
@@ -39,8 +42,10 @@
 				@include('public.facebookpixel', ['id_facebook_pixel' => App\RegistroSesion::getIdFacebookPixel()])
 			@endif
 		@endif
+
+		@yield('head')
  	</head>
-	<body>
+	<body id="body" data-spy="scroll" data-target=".navbar" data-offset="100">
 		@if($app->environment('production'))
 			@if (App\RegistroSesion::getIdTagManager() !== null)
 				{{-- Google tag manager --}}
@@ -75,4 +80,5 @@
 			@include('public.googleanalytics')
 		@endif
 	</body>
+	@yield('scripts')
 </html>
