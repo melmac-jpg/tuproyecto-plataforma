@@ -94,6 +94,8 @@ class Institucion extends Model {
 			return 'metamorfosis';
 		}elseif (strpos(Request::getHost(), 'saroa') !== false) {
 			return 'saroa';
+		}elseif (strpos(Request::getHost(), 'prana') !== false) {
+			return 'prana';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}
@@ -151,13 +153,14 @@ class Institucion extends Model {
 			case 'atrevetemipyme': return 60;
 			case 'rutan': return 61;
 			case 'siinova': return 62;
+			case 'prana': return 81;
 			default: return 'Not institution identified';
 		endswitch;
     }
 
 	public static function getInstitutionSlug($slug)
 	{
-		return Institucion::where('slug_institucion', '=', $slug)->first();
+		return Institucion::where('slug_institucion', '=', $slug)->where('codigo_estado', Estado::getState('active'))->first();
 	}
 
 	public static function getLandingData(Institucion $institution)
