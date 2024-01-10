@@ -20,18 +20,11 @@ class EtapaProyecto extends Model {
 
 	public static function getStages()
     {
-        $cache = sprintf('_%s_%s', 'stages_project', RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            return Cache::get($cache);
-        }
-
-        return Cache::rememberForever($cache, function() {
-            $query = EtapaProyecto::query();
-            $query->where('codigo_estado', Estado::getState('active'));
-            $query->where('codigo_institucion', RegistroSesion::getInstitution());
-            $query->orderby('codigo_etapa_proyecto','asc');
-        	return $query->get();
-        });
+        $query = EtapaProyecto::query();
+        $query->where('codigo_estado', Estado::getState('active'));
+        $query->where('codigo_institucion', RegistroSesion::getInstitution());
+        $query->orderby('codigo_etapa_proyecto','asc');
+        return $query->get();
     }
 
     /**
@@ -43,8 +36,8 @@ class EtapaProyecto extends Model {
         $query->where('etapa_proyecto.codigo_institucion', '=',RegistroSesion::getInstitution());
 		$query->where('etapa_proyecto.codigo_estado', '=', Estado::getState('active'));
 
-		
-		
+
+
 		if(Input::has('id') ){
 			$query->where("etapa_proyecto.codigo_etapa_proyecto", "=", Input::get('id'));
 		}
@@ -70,18 +63,10 @@ class EtapaProyecto extends Model {
     */
     public static function getStagesList()
     {
-        
-        $cache = sprintf('_%s_%s', 'stages_list', RegistroSesion::getInstitution());
-        if (Cache::has($cache)) {
-            return Cache::get($cache);
-        }
-
-        return Cache::rememberForever($cache, function() {
-            $query = EtapaProyecto::query();
-            $query->where('codigo_estado', Estado::getState('active'));
-            $query->where('codigo_institucion', RegistroSesion::getInstitution());
-            $query->orderby('codigo_etapa_proyecto','asc');
-            return $query->pluck('nombre_etapa_proyecto','codigo_etapa_proyecto')->toArray();
-        });
+        $query = EtapaProyecto::query();
+        $query->where('codigo_estado', Estado::getState('active'));
+        $query->where('codigo_institucion', RegistroSesion::getInstitution());
+        $query->orderby('codigo_etapa_proyecto','asc');
+        return $query->pluck('nombre_etapa_proyecto','codigo_etapa_proyecto')->toArray();
     }
 }
