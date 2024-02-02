@@ -363,17 +363,15 @@ app || (app = {});
 				}
 			});
 
-			if( this.model.get('tipo_convocatoria') === window._tp.typeProgram.internal) {
-				// likes
-				this.likeLinkView = new window.app.LikeView({
-					el: this.$likeLink,
-					collection: this.likeList,
-					attributes: {
-						'data-srcparams': this.model.get('srcparams')
-                    }
-				});
-				this.likeLinkView.$countLikes = this.$countLikes;
-			}
+			// likes
+			this.likeLinkView = new window.app.LikeView({
+				el: this.$likeLink,
+				collection: this.likeList,
+				attributes: {
+					'data-srcparams': this.model.get('srcparams')
+				}
+			});
+			this.likeLinkView.$countLikes = this.$countLikes;
 		},
 		onBack: function(e){
 		    e.preventDefault();
