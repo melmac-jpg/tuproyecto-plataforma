@@ -90,7 +90,7 @@ class Entry extends Component {
                         ...record,
                         contentRef: node => { this.nodeTxt = node }
                     })}
-                    { ownerData.codigoUsuario === record.codigoUsuario ?
+                    { ownerData.codigoUsuario === record.codigoUsuario || record.isAuthorizedToDelete ?
                         (<div>
                             <a className="action-hover-circle icon-21" data-dropdown={`drop-entry-actions-${record.cod}`} aria-controls={`drop-entry-actions-${record.cod}`} aria-expanded={false} data-options="is_hover:false" style={styles.actionActions}>
                                 <i className="mdi mdi-dots-vertical"></i>

@@ -213,7 +213,7 @@ class MuroController extends Controller {
 				if(!$muro instanceof Muro) {
 					throw new \Exception("Error deleting community entry");
 				}
-				if(Auth::user()->codigo_usuario == $muro->codigo_usuario){
+				if(Auth::user()->codigo_usuario == $muro->codigo_usuario || Auth::user()->ability('admin,super-admin', 'login-admin')) {
 					// Set removed state
 					$muro->codigo_estado = Estado::getState('removed');
 					$muro->save();

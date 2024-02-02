@@ -186,6 +186,7 @@ class React
 			'experiencia_usuario' => $user->experiencia_usuario,
 			'linkedin_usuario' => $user->linkedin_usuario,
             'educations' => $user->educaciones->pluck('codigo_nivel_educacion')->toArray(),
+			'isAdmin' => $user->ability('admin,super-admin', 'login-admin')
 		];
     }
 
