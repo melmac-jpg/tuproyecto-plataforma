@@ -10,15 +10,15 @@
 						@if (App\RegistroSesion::getInstitutionSlug() == 'ninojesus')
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
 								<a
-									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>"
 									title="{{transtp('learn.type.bienestar')}}"
 									aria-controls="courses">{{transtp('learn.type.bienestar')}}
 								</a>
 							</li>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
-								<a 
-									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-									title="{{transtp('learn.type.coursesColaborators')}}" 
+								<a
+									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>"
+									title="{{transtp('learn.type.coursesColaborators')}}"
 									aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
 								</a>
 							</li>
@@ -58,15 +58,15 @@
 							@if (App\RegistroSesion::getInstitutionSlug() == 'ninojesus')
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
 									<a
-										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>"
 										title="{{transtp('learn.type.bienestar')}}"
 										aria-controls="courses">{{transtp('learn.type.bienestar')}}
 									</a>
 								</li>
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
-									<a 
-										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-										title="{{transtp('learn.type.coursesColaborators')}}" 
+									<a
+										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>"
+										title="{{transtp('learn.type.coursesColaborators')}}"
 										aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
 									</a>
 								</li>
@@ -108,15 +108,15 @@
 						@if (App\RegistroSesion::getInstitutionSlug() == 'ninojesus')
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
 								<a
-									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+									href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>"
 									title="{{transtp('learn.type.bienestar')}}"
 									aria-controls="courses">{{transtp('learn.type.bienestar')}}
 								</a>
 							</li>
 							<li class="tab-title <%- typeof type !== 'undefined' && type == 'capacitacion' ? 'active' : '' %>">
-								<a 
-									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-									title="{{transtp('learn.type.coursesColaborators')}}" 
+								<a
+									href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>"
+									title="{{transtp('learn.type.coursesColaborators')}}"
 									aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
 								</a>
 							</li>
@@ -157,15 +157,15 @@
 							@if (App\RegistroSesion::getInstitutionSlug() == 'ninojesus')
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'bienestar' ? 'active' : '' %>">
 									<a
-										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>" 
+										href="<%- Route.route('aprende.tipo', { 'type': 'bienestar'})%>"
 										title="{{transtp('learn.type.bienestar')}}"
 										aria-controls="courses">{{transtp('learn.type.bienestar')}}
 									</a>
 								</li>
 								<li class="tab-title <%- typeof type !== 'undefined' && type == 'cursosColaboradores' ? 'active' : '' %>">
-									<a 
-										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>" 
-										title="{{transtp('learn.type.coursesColaborators')}}" 
+									<a
+										href="<%- Route.route('aprende.tipo', { 'type': 'cursosColaboradores'})%>"
+										title="{{transtp('learn.type.coursesColaborators')}}"
 										aria-controls="courses">{{transtp('learn.type.coursesColaborators')}}
 									</a>
 								</li>
@@ -205,7 +205,7 @@
 								<div class="tabs-content section-content-learn">
 								{{-- courses Colaboradores--}}
 									<section
-										id="content-section-courses-colaborators" 
+										id="content-section-courses-colaborators"
 										class="content <%- $.inArray(type,['cursosColaboradores']) != -1 ? 'active' : '' %>"
 									>
 									 	<div class="row">
@@ -218,6 +218,8 @@
 													<br><br>
 													<input id="free-courses-colaborators" type="checkbox">
 													<label for="free-courses-colaborators">{{ transtp('learn.free') }}</label>
+													<br><br>
+													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 												<br>
 											</div>
@@ -248,7 +250,7 @@
 
 									{{-- Facilitadores bienestar--}}
 									<section
-										id="content-section-courses-bienestar" 
+										id="content-section-courses-bienestar"
 										class="content <%- $.inArray(type,['bienestar']) != -1 ? 'active' : '' %>"
 									>
 									 	<div class="row">
@@ -261,6 +263,8 @@
 													<br><br>
 													<input id="free-courses-bienestar" type="checkbox">
 													<label for="free-courses-bienestar">{{ transtp('learn.free') }}</label>
+													<br><br>
+													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 												<br>
 											</div>
@@ -298,7 +302,8 @@
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>{{ transtp('learn.filter.title') }}</label><br><br>
 													<input id="payment-courses" type="checkbox"><label for="payment-courses">{{ transtp('learn.payment') }}</label><br><br>
-													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label>
+													<input id="free-courses" type="checkbox"><label for="free-courses">{{ transtp('learn.free') }}</label><br><br>
+													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 												<br>
 												{{-- @if (isset($certificate))
@@ -343,7 +348,8 @@
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>{{ transtp('learn.filter.title') }}</label><br><br>
 													<input id="payment-webinars" type="checkbox"><label for="payment-webinars">{{ transtp('learn.payment') }}</label><br><br>
-													<input id="free-webinars" type="checkbox"><label for="free-webinars">{{ transtp('learn.free') }}</label>
+													<input id="free-webinars" type="checkbox"><label for="free-webinars">{{ transtp('learn.free') }}</label><br><br>
+													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 											</div>
 											{{-- webinars content main items --}}
@@ -377,7 +383,8 @@
 												<form action="" id="form-filter-courses" name="form-filter-courses">
 													<label>{{ transtp('learn.filter.title') }}</label><br><br>
 													<input id="payment-lectures" type="checkbox"><label for="payment-lectures">{{ transtp('learn.payment') }}</label><br><br>
-													<input id="free-lectures" type="checkbox"><label for="free-lectures">{{ transtp('learn.free') }}</label>
+													<input id="free-lectures" type="checkbox"><label for="free-lectures">{{ transtp('learn.free') }}</label><br><br>
+													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 											</div>
 											{{-- lectures content main items --}}
@@ -412,7 +419,8 @@
 													<form action="" id="form-filter-courses" name="form-filter-courses">
 														<label>Precio</label><br><br>
 														<input id="payment-mycourses" type="checkbox"><label for="payment-mycourses">{{ transtp('learn.payment') }}</label><br><br>
-														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">{{ transtp('learn.free') }}</label>
+														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">{{ transtp('learn.free') }}</label><br><br>
+														<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 													</form>
 												</div>
 												{{-- mycontent content main items --}}
