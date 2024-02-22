@@ -462,7 +462,7 @@
 	<script type="text/template" id="info-socials-group-tpl">
 		<ul class="socials-project-profile">
 			<li>
-				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
+				<a href="<%- twitter_usuario %>" title="X" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-close-outline mdi-18 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 
 				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-18 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
 

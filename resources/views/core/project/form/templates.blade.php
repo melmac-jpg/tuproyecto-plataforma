@@ -116,9 +116,9 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<i class="mdi mdi-twitter prefix"></i>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url" class="validate">
-				<label for="twitter_usuario" data-error="La url no es valida.">Twitter:</label>
+				<i class="mdi mdi-close-outline prefix"></i>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://X.com" pattern="url" class="validate">
+				<label for="twitter_usuario" data-error="La url no es valida.">X:</label>
 			</div>
 		</div>
 
@@ -311,27 +311,27 @@
 </script>
 
 <script type="text/template" id="edit-project-pageweb-form-tpl">
-	
+
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-pageweb') ) !!}
 		<div class="row col-equal-height valign-bottom">
 			<div class="mobile-9 tablet-10 columns">
-				<input 
-					name="pagina_web_usuario" 
-					rows="4" 
-					placeholder="URL de maximo 50 carácteres" 
-					class="edit-field-text materialize-textarea" 
-					required 
-					data-abide-validator="maxLength" 
+				<input
+					name="pagina_web_usuario"
+					rows="4"
+					placeholder="URL de maximo 50 carácteres"
+					class="edit-field-text materialize-textarea"
+					required
+					data-abide-validator="maxLength"
 					maxlength="50"
 					data-maxlen="50"
 					value="<%- typeof pagina_web_usuario != 'undefined' ? pagina_web_usuario : '' %>"
 				>
-				<p  class="inst-color-secondary" 
-					id="errorUrl" 
+				<p  class="inst-color-secondary"
+					id="errorUrl"
 					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
 					Url invalida
 				</p>
-				 
+
 			</div>
 			<div class="mobile-3 tablet-2 columns">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
@@ -735,7 +735,7 @@
 	<div class="content-pageweb-project field-for-edit edit-field clearfix" data-edit-template="pageweb">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p 
+				<p
 					class="text-pageweb-project block-text-medium project-top-info-item prepared-to-edit">
 					<span class="icon-data-basic"><i class="mdi mdi-web  vcenter mdi-21 gutter-right  gray-base-text"></i> </span>
 					<%= !_.isNull(pagina_web_usuario) && pagina_web_usuario.length ? pagina_web_usuario : '' %>
@@ -753,12 +753,12 @@
 	</div>
 </script>
 <script type="text/template" id="info-numerowhatsapp-project-tpl">
-	<div 
-		class="content-numerowhatsapp-project field-for-edit edit-field clearfix" 
+	<div
+		class="content-numerowhatsapp-project field-for-edit edit-field clearfix"
 		data-edit-template="numerowhatsapp">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p 
+				<p
 					class="text-numerowhatsapp-project block-text-medium project-top-info-item prepared-to-edit">
 					<span class="icon-data-basic">
 						<i class="mdi mdi-whatsapp  vcenter mdi-21 gutter-right  gray-base-text"></i>
@@ -868,7 +868,7 @@
 <script type="text/template" id="info-socials-project-tpl">
 	<ul class="socials-project-share social-box-icons">
 		<li>
-			<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
+			<a href="<%- twitter_usuario %>" title="X" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-close-outline mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
 		</li>
 		<li>
 			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>

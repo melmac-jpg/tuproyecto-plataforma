@@ -611,7 +611,7 @@
 						</li>
 						<li>
 							<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-								<i class="mdi mdi-twitter"></i>
+								<i class="mdi mdi-close-outline"></i>
 							</a>
 						</li>
 						<li>

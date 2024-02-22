@@ -16,7 +16,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 6 de junio de 2023 </h5>
+                            <h5>jueves, 8 de febrero de 2024 </h5>
+                            <p class="talk-time">02:00 pm a 04:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>martes, 13 de febrero de 2024</h5>
                             <p class="talk-time">09:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,8 +40,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 15 de junio de 2023</h5>
-                            <p class="talk-time">03:00 pm a 05:00 pm</p>
+                            <h5>jueves, 15 de febrero de 2024</h5>
+                            <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
@@ -40,7 +52,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 20 de junio de 2023</h5>
+                            <h5>martes, 20 de febrero de 2024</h5>
                             <p class="talk-time">09:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,56 +64,8 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>jueves, 29 de junio de 2023</h5>
-                            <p class="talk-time">03:00 pm a 05:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>martes, 4 de julio de 2023</h5>
-                            <p class="talk-time">09:00 am a 11:00 am</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>jueves, 13 de julio de 2023</h5>
-                            <p class="talk-time">03:00 pm a 05:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>martes, 18 de julio de 2023</h5>
-                            <p class="talk-time">09:00 am a 11:00 am</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>jueves, 27 de julio de 2023</h5>
-                            <p class="talk-time">03:00 pm a 05:00 pm</p>
+                            <h5>jueves, 29 de febrero de 2024</h5>
+                            <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>

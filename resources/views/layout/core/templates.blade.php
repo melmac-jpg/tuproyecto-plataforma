@@ -1824,7 +1824,7 @@
 					<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
 				</div>
 				<div class="small-12 tablet-6 columns input-field">
-					<label for="start-event">Twitter</label>
+					<label for="start-event">X</label>
 					<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
 				</div>
 			</div>
@@ -1913,7 +1913,7 @@
 					<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" class="validate">
 				</div>
 				<div class="small-12 tablet-6 columns input-field">
-					<label for="start-event">Twitter</label>
+					<label for="start-event">X</label>
 					<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" class="validate">
 				</div>
 			</div>

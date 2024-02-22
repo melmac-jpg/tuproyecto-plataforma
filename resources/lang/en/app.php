@@ -18,13 +18,13 @@ return [
    	'exception' => 'Unexpected error has occurred please reload your browser.',
    	'exception.srcparams' => 'Unexpected error has occurred validate src-params [:field].',
 
-    'confirm.mail' => 'Confirm your email address to access features. A confirmation message was sent to :mail.', 
+    'confirm.mail' => 'Confirm your email address to access features. A confirmation message was sent to :mail.',
     'confirm.mail.empty' => 'To enjoy 100% the experience of the platform we need to register a valid e-mail. In this way we can give better care.',
-    'confirm.mail.success' => 'A confirmation email has been sent to you :mail.', 
-    'confirm.mail.subject' => 'Confirm your Twitter, :user.', 
+    'confirm.mail.success' => 'A confirmation email has been sent to you :mail.',
+    'confirm.mail.subject' => 'Confirm your X, :user.',
     'confirm.mail.body' => 'Confirm your email address to complete your account. It\'s easy — just click on the button below.',
     'confirm.mail.confirm' => 'Confirm',
-    
+
     'valid.terms' => 'To use our services, you must accept the terms of service :institution',
     'valid.login' => 'Re-enter your password.<br/>Please make sure caps lock is not enabled and try again.<br/>¿Did you forget your password? <a href="password/email">Request a new</a>.',
     'valid.institution' => 'Your account has been created but requires autoirzación by the institution. We will inform you by mail when this happens',

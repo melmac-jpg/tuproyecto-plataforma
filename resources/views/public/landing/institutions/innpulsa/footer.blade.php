@@ -4,7 +4,7 @@
 				<div class="small-3 columns no-padding">
 					<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/innpulsa2020/footer/innpulsa-logo%402x.png" id="logo-footer"></img>
 					<p id=text-1>
-						Somos la agencia de emprendimiento e innovación 
+						Somos la agencia de emprendimiento e innovación
 						del Gobierno Nacional, que, junto al Ministerio
 						de Comercio, Industria y Turismo, acompaña la
 						aceleración de emprendimientos de alto potencial.
@@ -31,7 +31,7 @@
 					</h5>
 					<hr>
 					<a><i class="mdi mdi-facebook mdi-32px white-text"></i></a>
-					<a><i class="mdi mdi-twitter mdi-32px white-text"></i></a>
+					<a><i class="mdi mdi-close-outline mdi-32px white-text"></i></a>
 					<a><i class="mdi mdi-pinterest mdi-32px white-text"></i></a>
 					<a><i class="mdi mdi-tumblr mdi-32px white-text"></i></a>
 					<a><i class="mdi mdi-vimeo mdi-32px white-text"></i></a>

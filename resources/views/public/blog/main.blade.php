@@ -47,7 +47,7 @@
                         <li class="">
                             <a href="" title="">Artículos principal</a>
                         </li>
-                        @if( Auth::check() )                                    
+                        @if( Auth::check() )
                             <li>
                                 <a href=""><i class="mdi mdi-plus mdi-18 gutter-right vcenter"></i>Crear evento</a>
                             </li>
@@ -172,7 +172,7 @@
 						<span>A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> {{ transtp('likes') }} </a> les gusta esto.</span>
 					</li>
 					<li class="right"><em class="light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('L') %></em></li>
-				</ul> 
+				</ul>
 			</div>
 		</div>
 	</script>
@@ -244,8 +244,8 @@
 																	</a>
 																</li>
 																<li class="text-center">
-																	<a href="http://twitter.com/intent/tweet?status=<%- nombre_contenido %>+<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" title="Compartir en twitter" class="">
-																		<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																	<a href="http://twitter.com/intent/tweet?status=<%- nombre_contenido %>+<%- window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" title="Compartir en X" class="">
+																		<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 																	</a>
 																</li>
 															</ul>

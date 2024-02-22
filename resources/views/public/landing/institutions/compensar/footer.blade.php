@@ -2,7 +2,7 @@
     <footer id="compensar-footer" class="footer block-vpadding-both">
 
         <div class="row">
-            
+
             <div class="mobile-12 tablet-6 medium-3 columns">
                 <div class="footer-lists">
                     <h6>Otros servicios:</h6>
@@ -68,7 +68,7 @@
 	                        </a>
 	                    </li>
 	                </ul>
-                </div>                
+                </div>
             </div>
 
             <div class="mobile-12 tablet-6 medium-3 columns">
@@ -91,10 +91,10 @@
                             <a href="https://twitter.com/Compensar_info" target="_blank" class="">
                                 <ul class="inline-list-grid">
                                     <li class="has-image">
-                                        <i class="mdi mdi-16 mdi-twitter gutter-right vcenter"></i>
+                                        <i class="mdi mdi-16 mdi-close-outline gutter-right vcenter"></i>
                                     </li>
                                     <li>
-                                        Twitter
+                                        X
                                     </li>
                                 </ul>
                             </a>
@@ -199,10 +199,10 @@
                             Bogotá: 57 (1) 307 70 06
                             Línea nacional: 01 8000 11 7006
                         </li>
-                    </ul>                
+                    </ul>
                 </div>
             </div>
         </div>
 
-        
+
     </footer>

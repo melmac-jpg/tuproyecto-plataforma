@@ -101,8 +101,8 @@
 											<div id="user-socials-container">
 												<ul class="socials-user-profile">
 													<li>
-														<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
-															<i class="mdi mdi-twitter mdi-16 icon-circle circle-outline tiny <%- twitter_usuario ? 'icon-active' : '' %>"></i>
+														<a href="<%- twitter_usuario %>" title="X" class="<%- twitter_usuario ? 'active' : 'disabled' %>" target="_blank">
+															<i class="mdi mdi-close-outline mdi-16 icon-circle circle-outline tiny <%- twitter_usuario ? 'icon-active' : '' %>"></i>
 														</a>
 													</li>
 													<li>
@@ -527,7 +527,7 @@
 					{{-- Content user program --}}
 					<div class="content <%- tab=='convocatorias' ? 'active' : '' %> " id="user-program">
 						<div class="row">
-							<div class="tablet-3 medium-2 columns">						
+							<div class="tablet-3 medium-2 columns">
 								<ul id='user-program-list' class="section table-of-contents no-bullet vertical" data-tab>
 									<!-- Render program list -->
 								</ul>

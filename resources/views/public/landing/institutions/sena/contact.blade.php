@@ -14,7 +14,7 @@
 				</li>
 				<li>
 					<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="small icon-18 footer-social-icons">
-						<i class="mdi mdi-twitter"></i>
+						<i class="mdi mdi-close-outline"></i>
 					</a>
 				</li>
 			</ul>

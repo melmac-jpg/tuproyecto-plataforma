@@ -14,7 +14,7 @@
 					</li>
 					<li class="text-left">
 						<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank">
-							<i class="fa fa-twitter"></i>
+							<i class="fa-brands fa-x-twitter"></i>"></i>
 							{{-- <i class="social social-twitter-icon"></i> --}}
 						</a>
 					</li>
@@ -37,7 +37,7 @@
 			</li>
 			<li>
 				<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="circle-social twitter">
-					<i class="mdi mdi-twitter"></i>
+					<i class="mdi mdi-close-outline"></i>
 				</a>
 			</li>
 			<li>

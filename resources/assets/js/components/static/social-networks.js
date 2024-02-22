@@ -6,7 +6,7 @@ const SocialNetworks = ({ social }) => {
     if( !social.facebook &&
         !social.twitter &&
         !social.instagram &&
-        !social.youtube 
+        !social.youtube
     ) {
         return null;
     }
@@ -23,9 +23,9 @@ const SocialNetworks = ({ social }) => {
                     { social.facebook &&
                         <li><a href={social.facebook} className="mdi mdi-facebook mdi-21 vcenter facebook" target="_blank" title="Facebook"></a></li>
                     }
-                    
-                    { social.twitter && 
-                        <li><a href={social.twitter} className="mdi mdi-twitter mdi-21 vcenter twitter" target="_blank" title="Twitter"></a></li> 
+
+                    { social.twitter &&
+                        <li><a href={social.twitter} className="mdi mdi-close-outline mdi-21 vcenter twitter" target="_blank" title="X"></a></li>
                     }
 
                     { social.instagram &&
@@ -36,7 +36,7 @@ const SocialNetworks = ({ social }) => {
                         <li><a href={social.youtube} className="mdi mdi-youtube mdi-21 vcenter youtube" target="_blank" title="Youtube"></a></li>
                     }
                 </ul>
-            </div> 
+            </div>
         </div>
     );
 };

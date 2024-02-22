@@ -547,8 +547,8 @@
 															</a>
 														</li>
 														<li class="text-center">
-															<a href="" title="Compartir en twitter" class="">
-																<i class="mdi mdi-twitter mdi-21 twitter"></i>
+															<a href="" title="Compartir en X" class="">
+																<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 															</a>
 														</li>
 													</ul>

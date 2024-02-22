@@ -247,7 +247,7 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
 				<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-last-article">
-					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_project_image') }}')">
+					<img src="<%= imagen_usuario %>" alt="<%= nombre_usuario %>" onclick="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 				</a>
 			</div>
 			<div class="content-item-list text-left">
@@ -416,8 +416,8 @@
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en twitter" class="">
-																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																<a href="http://twitter.com/intent/tweet?status=<%- nombre_usuario %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: url_nickname}) ) %>" title="Compartir en X" class="">
+																	<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 																</a>
 															</li>
 														</ul>
@@ -500,8 +500,8 @@
 									<% if( _.isEmpty(haveProducts) &&  haveProducts ) { %>
 										<li>
 											<a
-												target="_blank" 
-												href="<%- window.Misc.urlFull( 'marketplace?provider='+provider ) %>" 
+												target="_blank"
+												href="<%- window.Misc.urlFull( 'marketplace?provider='+provider ) %>"
 												class="icon-data-basic">
 												<i class="mdi mdi-cart  vcenter mdi-21 gutter-right gray-base-text"></i>
 												<spam class="dark-text bold-header">Visita mi tienda virtual</spam>
@@ -543,7 +543,7 @@
 											</ul>
 										</div>
 									</li>
-									
+
 									<li>
 									<% if( !_.isUndefined(correo_electronico_usuario) &&  !_.isNull(correo_electronico_usuario)) { %>
 										<div class="item-basic-profile text-sm">

@@ -24,7 +24,7 @@
                         </li>
                         <li>
                             <a href="https://twitter.com/deconomicocali?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-                                <i class="mdi mdi-twitter"></i>
+                                <i class="mdi mdi-close-outline"></i>
                             </a>
                         </li>
                         <li>
@@ -40,7 +40,7 @@
             <div class="row valign-middle">
                 <div class="mobile-12 tablet-6 columns mobile-text-center tablet-text-left">
                     <span class="inst-copyright">Todo el contenido © Dinamiza - Alcaldía Cali 2018</span>
-                </div>                
+                </div>
                 <div class="mobile-12 tablet-6 columns mobile-text-center tablet-text-right">
                     <img id="logo-bottom-inst" class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/alcaldia-cali/alcaldia-cali-logo-footer.png" alt="">
                 </div>
