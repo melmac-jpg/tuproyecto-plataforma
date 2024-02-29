@@ -142,9 +142,9 @@ class ConvocatoriaController extends Controller {
 	 */
 	public function showUrl(Request $request, $program)
 	{
-      
+
         $program = Convocatoria::getCall($program);
-        
+
 		if(!$program instanceof Convocatoria) {
         	abort(404);
 		}
@@ -270,19 +270,19 @@ class ConvocatoriaController extends Controller {
 	 * @return Response
 	 */
 	public function selectorlist(Request $request)
-	{	
-		
+	{
+
 		if($request->ajax()){
 			$data = $request->all();
-		
-			
+
+
 				$return = Convocatoria::getProgramSelectorList($data);
-				
+
 				return response()->json($return);
 			}
 			abort('404');
-           		
+
 	}
 
-	
+
 }

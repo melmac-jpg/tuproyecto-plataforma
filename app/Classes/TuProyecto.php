@@ -6,15 +6,15 @@ class TuProyecto
 {
 	public static function timeAgo($date = null, $time = null)
 	{
-        
+
         if($time === null) {
 			$time = '';
 	    }
-        
+
         if($date === null || $time === null) {
 			return Lang::get('app.undefined_date_time');
         }
-        
+
 
 		$date_time = strtotime($date.' '.$time);
 
@@ -68,6 +68,26 @@ class TuProyecto
 		return false;
 	}
 
+	public static function remainingDaysToEndConvocatoria($date, $hour, $lang = 'es')
+	{
+		if ($date === null || $hour === null) {
+			return null;
+		}
+
+		Carbon::setlocale(LC_TIME, 'es');
+
+		$dateAndHour = "$date $hour";
+		$date2 = new Carbon($dateAndHour);
+		$date1 = Carbon::now();
+
+		if ($date1->lessThan($date2)) {
+			$message = $date2->diffForHumans($date1, ['syntax' => 1]);
+			return $message;
+		}
+
+		return false;
+	}
+
 	public static function postsDateFormat($date = null, $time = null)
 	{
 		if($date === null || $time === null) {
@@ -111,6 +131,9 @@ class TuProyecto
 			case 'day':
 			    $date_format = "%s";
 				return sprintf($date_format, mb_substr(Lang::get("app.$day_week") ,0, 3));
+			case 'daymonthnameyeartime':
+				$date_format = "%d de %s, %d %s";
+				return sprintf($date_format, date('d',$date),  substr(Lang::get("app.$month") ,0), date('Y',$date), date('H:i', $date));
 	    	default: return $date;
 	    }
   	}

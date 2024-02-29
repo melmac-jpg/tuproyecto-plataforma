@@ -64,7 +64,7 @@ class Convocatoria extends Model {
         });
     }
 
-	
+
     public static function getProgramListEvaluation()
     {
         $cache = sprintf('_%s_%s', 'program_list_evaluation', RegistroSesion::getInstitution());
@@ -88,7 +88,7 @@ class Convocatoria extends Model {
             return $query->get();
         });
 	}
-	
+
 	/**
 	 * @return array list of programs for selector list
 	 */
@@ -100,12 +100,12 @@ class Convocatoria extends Model {
 						->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 						->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
 				});
-	
+
 				$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 				$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
-				
 
-				
+
+
 				if(Input::has('id') ){
 					$query->where("convocatoria.codigo_convocatoria", "=", Input::get('id'));
 				}
@@ -316,8 +316,10 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
-		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEnd($call->fecha_cierre_convocatoria ? $call->fecha_cierre_convocatoria : null);
+		$object->hora_cierre_convocatoria = $call->hora_cierre_convocatoria;
+		$object->mensaje_tiempo_restante = TuProyecto::remainingDaysToEndConvocatoria($call->fecha_cierre_convocatoria ? $call->fecha_cierre_convocatoria : null, $call->hora_cierre_convocatoria ? $call->hora_cierre_convocatoria : null );
 		$object->fecha_cierre_registro = $call->fecha_cierre_convocatoria;
+		$object->hora_cierre_registro = $call->hora_cierre_convocatoria;
         $object->permanente_convocatoria = $call->permanente_convocatoria;
         $object->texto_alerta_convocaotoria = $call->texto_alerta_convocaotoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
@@ -330,7 +332,7 @@ class Convocatoria extends Model {
 		$object->nombre_organizador =  $call->nombre_organizador;
 		$object->imagen_organizador = $call->imagen_organizador;
 		$object->url_organizador = $call->url_organizador;
-		$object->formatoDias = $call->fecha_cierre_convocatoria ? TuProyecto::dateFormat($call->fecha_cierre_convocatoria, 'daymonthnameyear') : '';
+		$object->formatoDias = $call->fecha_cierre_convocatoria ? TuProyecto::dateFormat($call->fecha_cierre_convocatoria. " ".$call->hora_cierre_convocatoria , 'daymonthnameyeartime') : '';
 
 		$object->opened =true;
 
@@ -348,12 +350,27 @@ class Convocatoria extends Model {
 				}
 			}
 			$object->documentos = $documents;
-
+			// dd($call->hora_cierre_convocatoria);
 			// Open program
-			if(	!$call->permanente_convocatoria && isset($call->fecha_cierre_convocatoria)  && !empty($call->fecha_cierre_convocatoria)
-				&& Carbon::now()->gt(Carbon::createFromFormat('Y-m-d',  $call->fecha_cierre_convocatoria) ) ) {
+			if(!$call->permanente_convocatoria && isset($call->fecha_cierre_convocatoria) && !empty($call->fecha_cierre_convocatoria)
+				&& Carbon::now()->gt(Carbon::createFromFormat('Y-m-d', $call->fecha_cierre_convocatoria))) {
 				$object->opened = false;
 			}
+
+			if($call->hora_cierre_convocatoria != null && $call->hora_cierre_convocatoria != ""){
+				$object->opened = true;
+				// Obtener la fecha y hora actual en formato de cadena
+				$fecha_actual = date('Y-m-d H:i:s');
+
+				// Obtener la fecha y hora de cierre del llamado
+				$fecha_y_hora_cierre = $call->fecha_cierre_convocatoria . ' ' . $call->hora_cierre_convocatoria;
+
+				if (!$call->permanente_convocatoria && isset($call->fecha_cierre_convocatoria) && !empty($call->fecha_cierre_convocatoria)
+					&& $fecha_y_hora_cierre < $fecha_actual) {
+					$object->opened = false;
+				}
+			}
+
 
 			// Phases
 			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))
@@ -561,7 +578,7 @@ class Convocatoria extends Model {
 			$data['_subject'] = 'Programa de formación a cuidadores';
 			$data['_template'] = 'emails.program.notificationPfc';
 			$data['_to'] = $user->correo_electronico;
-			$data['_to_name'] = $user->nombre_usuario;	
+			$data['_to_name'] = $user->nombre_usuario;
 			$data['_inst'] = $parameters['codigo_institucion'];*/
 			//$data['program_name'] = $parameters['nombre_convocatoria'];
 			//$data['program_aplication_number'] = $program_aplication_number;

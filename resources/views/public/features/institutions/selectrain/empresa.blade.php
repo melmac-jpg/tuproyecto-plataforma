@@ -15,7 +15,7 @@
 				</div>
 
 				<div class="tablet-12 medium-8 columns">
-					<p class="features-section-text">Para que cualquier candidato pueda conocer la información básica de una empresa y sus vacantes disponibles, cada empresa tiene su espacio para publicar un perfil, incluir imágenes, video, conectar sus redes sociales (Facebook, Twitter y LinkedIn), información de contacto, todo con una URL amigable que facilita el compartir esta pagina por diferentes medios.</p>
+					<p class="features-section-text">Para que cualquier candidato pueda conocer la información básica de una empresa y sus vacantes disponibles, cada empresa tiene su espacio para publicar un perfil, incluir imágenes, video, conectar sus redes sociales (Facebook, X y LinkedIn), información de contacto, todo con una URL amigable que facilita el compartir esta pagina por diferentes medios.</p>
 				</div>
 			</div>
 		</article>
