@@ -142,7 +142,7 @@
                                     </li>
                                 @endif
 
-                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') ) 
+                                @if( Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) && App\Institucion::hasPermission('create-products') )
                                     <li class="tab-title has-dropdown tab-more" data-options role="navigation">
                                         <a href="" data-dropdown="drop-desk-nav" data-options="is_hover:true" class="mdi mdi-chevron-down vcenter link-option-submenu tab-icon-right">Más</a>
                                         <ul id="drop-desk-nav" data-dropdown-content class="tabs-dropdown dropdown no-bullet inst-bgcolor-secondary f-dropdown">
@@ -152,7 +152,7 @@
                                             <li>
                                                 <a href="<%- window.Misc.urlFull(Route.route('marketplace.ventas.promocion.create')) %>" class="mdi mdi-plus drop-icon-left">Crear promoción</a>
                                             </li>
-                                        </ul> 
+                                        </ul>
                                     </li>
                                 @endif
                             @endif
@@ -723,7 +723,7 @@
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
 			<div>
-					<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>	
+					<a class="button small btn-shadow" href="javascript:history.back();" ><i class="mdi mdi-chevron-left">Volver</i></a>
 			</div>
 			<div id="top-product-detail" class="top-product-detail">
 				<div class="row col-equal-height">
@@ -778,8 +778,8 @@
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- nombre_producto %>+<%- window.Misc.urlFull( Route.route( 'marketplace.show', {marketplace: url_producto}) ) %>" title="Compartir en twitter" class="">
-																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																<a href="http://twitter.com/intent/tweet?status=<%- nombre_producto %>+<%- window.Misc.urlFull( Route.route( 'marketplace.show', {marketplace: url_producto}) ) %>" title="Compartir en X" class="">
+																	<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 																</a>
 															</li>
 														</ul>
@@ -1519,8 +1519,8 @@
 			</div>
 		</div>
 	<% }%>
-	
-	
+
+
 	{!! Form::close() !!}
 </script>
 

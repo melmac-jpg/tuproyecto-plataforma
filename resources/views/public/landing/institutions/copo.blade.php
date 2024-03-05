@@ -69,7 +69,7 @@
 						          	<li class="item-social">
 						          		<a class="item-social-anchor" href="https://twitter.com/tuproyectotweet?lang=es" target="_blank">
 						          			<span class="item-social-circle icon-circle small icon-16">
-						          				<i class="mdi mdi-twitter"></i>
+						          				<i class="mdi mdi-close-outline"></i>
 						          			</span>
 						          		</a>
 						          	</li>
@@ -96,7 +96,7 @@
                                         <li class="item-social">
                                             <a class="item-social-anchor" href="#">
                                                 <span class="item-social-circle icon-circle small icon-18">
-                                                    <i class="mdi mdi-twitter"></i>
+                                                    <i class="mdi mdi-close-outline"></i>
                                                 </span>
                                             </a>
                                         </li>
@@ -550,7 +550,7 @@
 							</li>
 							<li>
 								<a href="https://twitter.com/tuproyectotweet?lang=es" target="_blank" class="icon-circle small icon-18 footer-social-icons">
-									<i class="mdi mdi-twitter"></i>
+									<i class="mdi mdi-close-outline"></i>
 								</a>
 							</li>
 							<li>

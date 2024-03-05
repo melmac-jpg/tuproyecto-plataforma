@@ -213,8 +213,8 @@
 																			</a>
 																		</li>
 																		<li class="text-center">
-																			<a href="http://twitter.com/intent/tweet?status=<%- nombre_convocatoria %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>" title="Compartir en twitter" class="">
-																				<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																			<a href="http://twitter.com/intent/tweet?status=<%- nombre_convocatoria %>+<%- window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) ) %>" title="Compartir en X" class="">
+																				<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 																			</a>
 																		</li>
 																	</ul>

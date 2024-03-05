@@ -645,7 +645,7 @@
 											<% if(!_.isEmpty(twitter_usuario)) { %>
 												<li>
 													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
-														<a href="<%- twitter_usuario %>" target="_blank"> Twitter </a>
+														<a href="<%- twitter_usuario %>" target="_blank"> X </a>
 													</div>
 												</li>
 											<% } %>

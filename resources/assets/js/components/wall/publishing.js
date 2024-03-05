@@ -93,7 +93,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                 }
                 { isModal ?
                     <Route path={`${match.url}/create`} render={props => (
-                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
+                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} ownerData={ownerData} {...props} />
                     )} />
                     :
                     null

@@ -453,6 +453,10 @@ class Muro extends Model {
 		}
 		$object->srcparams = TuProyecto::encryptSrcParams([$resource_cod, $resource]);
 
+		if ($object->codigo_usuario !== Auth::id() && Auth::user()->ability('admin,super-admin', 'login-admin')) {
+			$object->isAuthorizedToDelete = true;
+		}
+
 		return $object;
    	}
 

@@ -74,7 +74,7 @@ class EntryActions extends Component {
             >
                 { typeContent(record.codigoModulo) &&
                     [getModule('wall'), getModule('forum'), getModule('calendar')].indexOf(record.codigoModulo) !== -1 &&
-                    (<li>
+                    !record.isAuthorizedToDelete && (<li>
                         <Link
                             className="text-left"
                             to={{

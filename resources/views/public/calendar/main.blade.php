@@ -159,7 +159,7 @@
                                     <ul class="card-user-entry inline-list-grid align-center no-spacing">
 								        <li class="has-image">
 									        <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
-										        <img class="rounded-img" src="<%- imagen_organizador_principal ? imagen_organizador_principal : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+										        <img class="rounded-img" src="<%- imagen_organizador_principal ? imagen_organizador_principal : window._tp.thumbs.avatar() %>" alt="" onload="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 									        </a>
 								        </li>
 								        <li class="card-user-name">
@@ -172,7 +172,7 @@
                                 <li class="text-right">
                                     <div class="card-user-entry">
                                         <a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
-										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+										<img class="rounded-img" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onload="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 									    </a>
                                     </div>
                                 </li>
@@ -277,7 +277,7 @@
 									<ul class="inline-list-grid align-top no-spacing event-user-card">
 										<li class="has-image">
 											<a href="" class="rounded-thumb no-outline">
-												<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+												<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onload="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 											</a>
 										</li>
 										<li class="event-user-text">
@@ -333,7 +333,7 @@
 														</li>
 														<li class="text-center">
 															<a href="http://twitter.com/intent/tweet?status=<%- nombre_evento %>+<%- window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>" class="">
-																<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																<i class="mdi mdi-close-outline mdi-21 twitter"></i>
 															</a>
 														</li>
 													</ul>
@@ -429,7 +429,7 @@
 					<ul class="inline-list-grid card-data-item align-center no-bullet">
 						<li class="has-image">
 							<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb no-outline">
-								<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onError="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
+								<img class="rounded-img size35" src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" onload="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 							</a>
 						</li>
 

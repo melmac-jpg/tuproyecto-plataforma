@@ -20,8 +20,8 @@
 							</li>
 							<li>
 								<a href="{{ route('auth.provider', ['provider' => 'twitter']) }}" class="login_twitter button xmedium expand btn-lowerc radius btn-shadow social-btn-twitter social-btn-register text-left">
-									Twitter
-									<i class="right mdi mdi-twitter icon-btn mdi-16"></i>
+									X
+									<i class="right mdi mdi-close-outline icon-btn mdi-16"></i>
 								</a>
 							</li>
 						</ul>

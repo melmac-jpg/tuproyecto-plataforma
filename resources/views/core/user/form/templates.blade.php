@@ -87,8 +87,8 @@
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input 
-					type="text" 
+				<input
+					type="text"
 					name="pagina_web_usuario"
 					id="pagina_web_usuario"
 					value="<%- pagina_web_usuario %>"
@@ -97,8 +97,8 @@
 					title="Incluye http:// ó https://"
 				>
 				<label for="pagina_web_usuario">Página web</label>
-				<p  class="inst-color-secondary" 
-					id="errorUrl" 
+				<p  class="inst-color-secondary"
+					id="errorUrl"
 					style="display: none; font-size: .75rem; margin-bottom: 0.5rem;">
 					Url invalida, debe incluir http:// o https://<br>Ejem: https://www.dominio.com
 				</p>
@@ -178,9 +178,9 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<i class="mdi mdi-twitter prefix"></i>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url" class="validate">
-				<label for="twitter_usuario" data-error="La url no es válida.">Twitter:</label>
+				<i class="mdi mdi-close-outline prefix"></i>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://X.com" pattern="url" class="validate">
+				<label for="twitter_usuario" data-error="La url no es válida.">X:</label>
 			</div>
 		</div>
 

@@ -17,6 +17,7 @@ app || (app = {});
 		events: {
             'change #form-filter-courses': 'clickFilter1',
             'click #onback':'onback',
+            // 'change #name-courses': 'nameFilterCourse'
 		},
 		parameters: {
 			type: 'default',
@@ -391,7 +392,7 @@ app || (app = {});
         },
         clickFilter1: function(e){
 		    e.preventDefault();
-		    var ul, container, type, check1, check2;
+		    var ul, container, type, check1, check2, nameCourse;
             var _this = this;
 		    var typeurl = this.parameters.type;
             switch (typeurl) {
@@ -401,6 +402,7 @@ app || (app = {});
                     type = "course";
                     check1 = $('#payment-courses').prop("checked");
                     check2 = $('#free-courses').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
 				case "cursosColaboradores":
 					ul = _this.$('#browse-list-courses-colaborators');
@@ -452,19 +454,40 @@ app || (app = {});
                 }
             };
             if(check1 && check2){
-                params.parameters.dataFilter = {typeCourse: type,payment: ''};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else{
+                    arams.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else if (check1 && !check2){
-                params.parameters.dataFilter = {typeCourse: type,payment: 'pago'};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'pago',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'pago',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else if(check2 && !check1){
-                params.parameters.dataFilter = {typeCourse: type,payment: 'gratis'};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'gratis',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'gratis',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else{
-                params.parameters.dataFilter = {typeCourse: type,payment: ''};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
+                    _this.renderViewLearn(params);
+                }
             }
         },
+
         onback: function (e) {
 			e.preventDefault();
 

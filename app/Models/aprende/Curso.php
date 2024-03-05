@@ -211,6 +211,11 @@ class Curso extends Model {
 			}
 		}
 
+		if(isset($filters['name'])){
+			$nameCourse = $filters['name'];
+			$query->where(DB::raw('lower(curso.nombre_curso)'), 'like', '%'.strtolower($nameCourse).'%');
+		}
+
 		// Filter channel
 		if (isset($filters['url_canal']) && !empty($filters['url_canal'])) {
 			$query->join('core.contenido_canal', function($join) {
@@ -352,9 +357,9 @@ class Curso extends Model {
 				});
 				$query->where('curso.codigo_estado', '=', Estado::getState('active'));
 				$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
-				$query->whereBetween('curso.codigo_curso', $codeCourses); 
+				$query->whereBetween('curso.codigo_curso', $codeCourses);
 				$countCourses = $query->count();
- 
+
 				$queryCompleted = Curso::query();
 				$queryCompleted->select();
 				$queryCompleted->join('aprende.curso_institucion', function($join){
@@ -367,7 +372,7 @@ class Curso extends Model {
 				$queryCompleted->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 				$queryCompleted->where('inscripcion_curso.porcentaje_progreso', '=', '100');
 				$countCoursesCompleted = $queryCompleted->count();
-				
+
 				$dateInscriptionCourses = $queryCompleted->get();
 				$dateInscription = [];
 
