@@ -410,6 +410,7 @@ app || (app = {});
 					type = "coursescolaborators";
 					check1 = $('#payment-courses-colaborators').prop("checked");
 					check2 = $('#free-courses-colaborators').prop("checked");
+                    nameCourse = $('#name-courses').val();
 					break;
 				case "bienestar":
 					ul = _this.$('#browse-list-courses-bienestar');
@@ -417,6 +418,7 @@ app || (app = {});
 					type = "bienestar";
 					check1 = $('#payment-courses-bienestar').prop("checked");
 					check2 = $('#free-courses-bienestar').prop("checked");
+                    nameCourse = $('#name-courses').val();
 					break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');
@@ -424,6 +426,7 @@ app || (app = {});
                     type = "webinar";
                     check1 = $('#payment-webinars').prop("checked");
                     check2 = $('#free-webinars').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 case "conferencias":
                     ul = _this.$('#browse-list-conferencias');
@@ -431,6 +434,7 @@ app || (app = {});
                     type = "lecture";
                     check1 = $('#payment-lectures').prop("checked");
                     check2 = $('#free-lectures').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 case "micontenido":
                     ul = _this.$('#browse-list-mycourses');
@@ -438,6 +442,7 @@ app || (app = {});
                     type = "micontenido";
                     check1 = $('#payment-mycourses').prop("checked");
                     check2 = $('#free-mycourses').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 default:
                     console.log("No hay resultados");
@@ -458,7 +463,7 @@ app || (app = {});
                     params.parameters.dataFilter = {typeCourse: type,payment: '',name:nameCourse};
                     _this.renderViewLearn(params);
                 } else{
-                    arams.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
                     _this.renderViewLearn(params);
                 }
             }else if (check1 && !check2){
