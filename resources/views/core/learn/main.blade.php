@@ -218,8 +218,6 @@
 													<br><br>
 													<input id="free-courses-colaborators" type="checkbox">
 													<label for="free-courses-colaborators">{{ transtp('learn.free') }}</label>
-													<br><br>
-													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 												<br>
 											</div>
@@ -263,8 +261,6 @@
 													<br><br>
 													<input id="free-courses-bienestar" type="checkbox">
 													<label for="free-courses-bienestar">{{ transtp('learn.free') }}</label>
-													<br><br>
-													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 												<br>
 											</div>
@@ -349,7 +345,6 @@
 													<label>{{ transtp('learn.filter.title') }}</label><br><br>
 													<input id="payment-webinars" type="checkbox"><label for="payment-webinars">{{ transtp('learn.payment') }}</label><br><br>
 													<input id="free-webinars" type="checkbox"><label for="free-webinars">{{ transtp('learn.free') }}</label><br><br>
-													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 											</div>
 											{{-- webinars content main items --}}
@@ -384,7 +379,6 @@
 													<label>{{ transtp('learn.filter.title') }}</label><br><br>
 													<input id="payment-lectures" type="checkbox"><label for="payment-lectures">{{ transtp('learn.payment') }}</label><br><br>
 													<input id="free-lectures" type="checkbox"><label for="free-lectures">{{ transtp('learn.free') }}</label><br><br>
-													<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 												</form>
 											</div>
 											{{-- lectures content main items --}}
@@ -420,7 +414,6 @@
 														<label>Precio</label><br><br>
 														<input id="payment-mycourses" type="checkbox"><label for="payment-mycourses">{{ transtp('learn.payment') }}</label><br><br>
 														<input id="free-mycourses" type="checkbox"><label for="free-mycourses">{{ transtp('learn.free') }}</label><br><br>
-														<label for="name-courses">{{ transtp('learn.name') }}</label><input id="name-courses" type="text">
 													</form>
 												</div>
 												{{-- mycontent content main items --}}
