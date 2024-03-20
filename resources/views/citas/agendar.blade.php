@@ -16,11 +16,11 @@
                             </div>
                             <div class="small-4 text-right no-padding right columns">
                                 <li class="tab-title">
-                                    <a href="http://localhost/plataforma/public/citas" title="Principal">Mis Citas</a>
+                                    <a href="https://saroa.coposoftware.com/citas" title="Principal">Mis Citas</a>
                                 </li>
 
                                 <li class="tab-title active">
-                                    <a href="http://localhost/plataforma/public/citas/agendar" title="Mentores">Agendar
+                                    <a href="https://saroa.coposoftware.com/citas/agendar" title="Mentores">Agendar
                                         Citar</a>
                                 </li>
                             </div>
@@ -36,7 +36,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="content-data-list" style="text-align: center;">
-                    <h3>BIENVENIDO DE NUEVO, DAW DADA</h3>
+                    <h3>BIENVENIDO DE NUEVO, {{ strtoupper($name) . " " . strtoupper($last_name) }} </h3>
                     <br>
                     <h4>SOLICITA UNA CITA</h4>
                 </div>
@@ -184,7 +184,7 @@
                     // Realizar la solicitud AJAX
                     $.ajax({
                         type: "POST",
-                        url: "http://localhost/plataforma/public/citas/availability",
+                        url: "https://saroa.coposoftware.com/citas/availability",
                         data: JSON.stringify(data),
                         contentType: 'application/json',
                         // contentType: "application/json",
@@ -277,7 +277,7 @@
                     // Realizar la solicitud AJAX
                     $.ajax({
                         type: "POST",
-                        url: "http://localhost/plataforma/public/citas/save",
+                        url: "https://saroa.coposoftware.com/citas/save",
                         data: JSON.stringify(data),
                         contentType: 'application/json',
                         // contentType: "application/json",
@@ -303,7 +303,7 @@
                                 setTimeout(function() {
                                     // Redirigir a la página de citas
                                     window.location.href =
-                                        "http://localhost/plataforma/public/citas";
+                                        "https://saroa.coposoftware.com/citas";
                                 }, 1000);
                                 //Redirreccionar a index
                                 // window.location.href = "http://localhost/plataforma/public/citas";

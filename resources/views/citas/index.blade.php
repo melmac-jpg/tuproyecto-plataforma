@@ -14,10 +14,10 @@
 						</div>
 						<div class="small-4 text-right no-padding right columns">
 							<li class="tab-title active">
-								<a href="http://localhost/plataforma/public/citas" title="Principal">Mis Citas</a>
+								<a href="https://saroa.coposoftware.com/citas" title="Principal">Mis Citas</a>
 							</li>
 							<li class="tab-title">
-								<a href="http://localhost/plataforma/public/citas/agendar" title="Mentores">Agendar Cita</a>
+								<a href="https://saroa.coposoftware.com/citas/agendar" title="Mentores">Agendar Cita</a>
 							</li>
 						</div>
 					</div>

@@ -198,10 +198,11 @@ class CitasController extends Controller
         // Decodificar la respuesta JSON
         $treatments = $response["message"];
 		$sucursales = $response["address"];
-
+		$name = Auth::user()->nombre_usuario;
+		$last_name = Auth::user()->primer_apellido_usuario_v1." ".Auth::user()->segundo_apellido_usuario_v1;
 
         // Mostrar la vista con la lista de tratamientos
-        return view('citas.agendar', compact('treatments', 'sucursales'));
+        return view('citas.agendar', compact('treatments', 'sucursales', 'name', 'last_name'));
     } else {
         // Ocurrió un error al obtener la lista de tratamientos, redirigir o mostrar un mensaje de error
         return redirect()->back()->with('error', 'Error al obtener la lista de tratamientos');
