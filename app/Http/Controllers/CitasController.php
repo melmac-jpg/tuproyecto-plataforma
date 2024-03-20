@@ -40,7 +40,7 @@ class CitasController extends Controller
 		//Información para enviar al endpoint
 
 		$identity = Auth::user()->identificacion_usuario;
-		$ent = 'acbd4bd50c2070b665eb87ba138bc336';
+		$ent = 'e442b5e49ceccc9a4fae477dd124f412';
 		$name = Auth::user()->nombre_usuario;
 		$last_name = Auth::user()->primer_apellido_usuario_v1." ".Auth::user()->segundo_apellido_usuario_v1;
 		$email = Auth::user()->correo_electronico;
@@ -160,7 +160,7 @@ class CitasController extends Controller
 {
     // Datos para la solicitud en formato JSON
     $requestData = json_encode([
-        'ent' => 'acbd4bd50c2070b665eb87ba138bc336'
+        'ent' => 'e442b5e49ceccc9a4fae477dd124f412'
     ]);
 
     // Endpoint para obtener la lista de tratamientos
@@ -225,7 +225,7 @@ class CitasController extends Controller
 		$tratamientoId = $tratamientoArray[0];
 		// Datos para la solicitud en formato JSON
 		$requestData = json_encode([
-			'ent' => 'acbd4bd50c2070b665eb87ba138bc336',
+			'ent' => 'e442b5e49ceccc9a4fae477dd124f412',
 			"email" => Auth::user()->correo_electronico,
 			"date" => $request->date,
 			"hour" => $request->hora,
@@ -335,7 +335,7 @@ class CitasController extends Controller
 		$tratamientoId = $tratamientoArray[0];
 		// Datos para la solicitud en formato JSON
 		$requestData = json_encode([
-			'ent' => 'acbd4bd50c2070b665eb87ba138bc336',
+			'ent' => 'e442b5e49ceccc9a4fae477dd124f412',
 			"duration" => 60,
 			"date" => $request->date,
 			"category"=> $tratamientoCategory

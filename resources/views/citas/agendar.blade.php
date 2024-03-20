@@ -175,7 +175,7 @@
                 if (tratamiento != '0' && tipoCita != '0' && sucursal != '0' && date != '') {
                     // Se han seleccionado todos los campos, consultar el API de availability
                     var data = {
-                        ent: 'acbd4bd50c2070b665eb87ba138bc336',
+                        ent: 'e442b5e49ceccc9a4fae477dd124f412',
                         duration: 60, // Duración de la cita en minutos
                         date: formatDate(new Date(date)),
                         category: tratamiento // ID del tratamiento seleccionado
