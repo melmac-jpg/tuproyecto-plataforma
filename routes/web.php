@@ -271,6 +271,17 @@ Route::group(['prefix' => 'proyecto', 'as' => 'proyecto.'], function()
 });
 
 /*
+ Citas
+*/
+Route::resource('citas', 'CitasController', ['only' => ['index','create','store','update', 'destroy']]);
+Route::group(['prefix' => 'citas', 'as' => 'citas.'], function()
+{
+	Route::get('agendar', 'CitasController@create');
+	Route::post('save', ['as' => 'save', 'uses' => 'CitasController@store']);
+	Route::post('availability', ['availability' => 'save', 'uses' => 'CitasController@availability']  );
+});
+
+/*
 | Prefix Group
 */
 Route::group(['prefix' => 'grupo', 'as' => 'grupo.'], function()
