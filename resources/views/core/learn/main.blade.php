@@ -897,7 +897,7 @@
 			console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
 			var baseUrl = window.location.origin;
 			console.log(baseUrl)
-			window.location = baseUrl + '/' + url + '/' + encodedString
+			window.location = baseUrl  + url + encodedString
 
 			// Decode the String
 			var decodedString = atob(encodedString);

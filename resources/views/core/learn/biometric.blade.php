@@ -293,7 +293,7 @@
 		var baseUrl = window.location.origin;
 			console.log(baseUrl)
         $.ajax({
-            url: baseUrl + '/' + 'aprende/validate',
+            url: baseUrl + 'aprende/validate',
             type: 'POST',
             data: JSON.stringify(data),
             contentType: 'application/json',
