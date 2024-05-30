@@ -324,6 +324,8 @@ Route::group(['prefix' => 'aprende', 'as' => 'aprende.'], function()
 	Route::get('{type}/{category}/{course}', ['as' => 'categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion|bienestar');
 	Route::get('{type}/{category}', ['as' => 'categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido|capacitacion|bienestar');
 	Route::get('{type}', ['as' => 'tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido|cursosColaboradores|bienestar');
+	Route::get('biometric/{uri}', array('as' => 'curso.biometric', 'uses' => 'AprendeController@biometricValidation'));
+	Route::post('validate', ['as' => 'validate', 'uses' => 'AprendeController@validationBio']);
 
 	//Prefix Curso
 	Route::group(['prefix' => 'curso', 'as' => 'curso.'], function()

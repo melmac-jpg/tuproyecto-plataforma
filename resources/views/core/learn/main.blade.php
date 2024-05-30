@@ -856,11 +856,23 @@
 						</a>
 						<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'gray-light' %>" title="<%- adjunto.state_review ? 'Marcar como incompleto' : 'Marcar como completo' %>"><i class="mdi mdi-check"></i></span>
 					<% }else{ %>
-						<a href="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>"  title="<%= nombre_tema_curso %>" class="left link-attached-theme link-to-theme-video" data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>">
+						<a
+						id='bioLink'
+    href="javascript:void(0)"
+    title="<%= nombre_tema_curso %>"
+    class="left link-attached-theme link-to-theme-video"
 
-							<span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
-							<span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
-						</a>
+	onClick="decodeBio('<%= Route.route('aprende.curso.biometric', {'uri': ''}) %>', '<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>')"
+
+    data-lecture="<%- adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido %>"
+    data-biometric-url="<%= Route.route('aprende.curso.biometric', {'uri': ''}) %>"
+    data-decoded-url="<%= Route.route('aprende.curso.tema.clase', {'type': type, 'category': url_categoria_curso, 'course': url_curso, 'theme': url_tema_curso, 'class': adjunto.url_adjunto ? adjunto.url_adjunto : adjunto.url_contenido}) %>"
+>
+    <span class="thumb-icon"><i class="<%- adjunto.codigo_tipo_adjunto != '' && !_.isNull(adjunto.codigo_tipo_adjunto) ? window._tp.getIconTypeAttachment[adjunto.codigo_tipo_adjunto] :  window._tp.getIconTypeAttachment[1]%> vtop"></i></span>
+    <span><%= adjunto.nombre_adjunto ? adjunto.nombre_adjunto : adjunto.nombre_contenido %></span>
+</a>
+
+
 						<% if(adjunto.state_review){ %>
 							<span class="right icon-circle tiny state-attached-theme <%- adjunto.state_review ? 'success' : 'gray-light' %> disabled"><i class="mdi mdi-check"></i></span>
 						<% } %>
@@ -869,6 +881,29 @@
 				<% }); %>
 			</ul>
 		</div>
+	</script>
+
+	<script>
+		function decodeBio(url, second){
+			console.log(url);
+			console.log(second)
+			// Define the string
+			var string = 'Hello World!';
+			// Eliminar ?uri= de la URL biometricUrl
+			url = url.replace('?uri=', '');
+
+			// Encode the String
+			var encodedString = btoa(second);
+			console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
+			var baseUrl = window.location.origin;
+			console.log(baseUrl)
+			return;
+			window.location = baseUrl + '/' + url + '/' + encodedString
+
+			// Decode the String
+			var decodedString = atob(encodedString);
+			console.log(decodedString); // Outputs: "Hello World!"
+		}
 	</script>
 	{{-- section Confirm Unsubscribe --}}
 	<script type="text/template" id="course-confirm-unsubscribe-tpl">
