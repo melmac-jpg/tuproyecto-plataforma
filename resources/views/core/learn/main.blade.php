@@ -897,7 +897,6 @@
 			console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
 			var baseUrl = window.location.origin;
 			console.log(baseUrl)
-			return;
 			window.location = baseUrl + '/' + url + '/' + encodedString
 
 			// Decode the String
