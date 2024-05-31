@@ -46,6 +46,16 @@
         </div>
     </div>
 
+	<!-- Modal HTML -->
+	<div id="modal" class="modal">
+		<div class="modal-content">
+			<span class="close-button">&times;</span>
+			<p id="modal-message"></p>
+			<button id="modal-ok-button" class="modal-ok-button">OK</button>
+		</div>
+	</div>
+
+
     <style>
         .container {
             display: flex;
@@ -143,191 +153,247 @@
             border-radius: 15px;
             padding-top: 15px;
         }
+
+		/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-ok-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.modal-ok-button:hover {
+    background-color: #45a049;
+}
+
     </style>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
         $(document).ready(function() {
-            const video = document.getElementById('video');
-            const canvas = document.getElementById('canvas');
-            const snap = document.getElementById("snap");
-            const recordingMessage = document.getElementById("recording-message");
-            const documentInput = document.getElementById("document-input");
-            const validateButton = document.getElementById("validate");
-            let mediaRecorder;
-            let recordedChunks = [];
-            let videoBase64 = "";
-            let imageBase64 = "";
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const snap = document.getElementById("snap");
+    const recordingMessage = document.getElementById("recording-message");
+    const documentInput = document.getElementById("document-input");
+    const validateButton = document.getElementById("validate");
+    const modal = document.getElementById("modal");
+    const modalMessage = document.getElementById("modal-message");
+    const closeButton = document.querySelector(".close-button");
+    const modalOkButton = document.getElementById("modal-ok-button");
+    let mediaRecorder;
+    let recordedChunks = [];
+    let videoBase64 = "";
+    let imageBase64 = "";
+    let redirectUrl = "";  // Store the redirect URL
 
-            const constraints = {
-                audio: false,
-                video: {
-                    width: 1280,
-                    height: 720
-                }
-            };
-
-            // Access webcam
-            async function init() {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia(constraints);
-                    handleSuccess(stream);
-                } catch (e) {
-                    console.log(e.toString());
-                    alert(`navigator.getUserMedia error:${e.toString()}`);
-                }
-            }
-
-            // Success
-            function handleSuccess(stream) {
-                window.stream = stream;
-                video.srcObject = stream;
-
-                mediaRecorder = new MediaRecorder(stream, {
-                    mimeType: 'video/webm; codecs=vp9'
-                });
-
-                mediaRecorder.ondataavailable = function(event) {
-                    if (event.data.size > 0) {
-                        recordedChunks.push(event.data);
-                    }
-                };
-
-                mediaRecorder.onstop = function() {
-                    const blob = new Blob(recordedChunks, {
-                        type: 'video/webm'
-                    });
-                    const reader = new FileReader();
-                    reader.readAsDataURL(blob);
-                    reader.onloadend = function() {
-                        videoBase64 = reader.result;
-                        // Dividir la cadena en dos partes usando ','
-                        var base64Parts = videoBase64.split(',');
-
-                        // Si hay al menos dos partes (la declaración de tipo de archivo y los datos base64)
-                        if (base64Parts.length === 2) {
-                            // La segunda parte del array (índice 1) contiene los datos base64
-                            videoBase64 = base64Parts[1];
-
-                        } else {
-                            // Si no hay al menos dos partes, la cadena base64 está en un formato inesperado
-                            console.log("Formato de cadena base64 no válido");
-                        }
-                        console.log(videoBase64);
-
-                        // Re-enable the capture button and hide the recording message
-                        snap.disabled = false;
-                        recordingMessage.style.display = 'none';
-
-                        // Check if both video and image are available to enable the validate button
-                        checkValidationReady();
-                    };
-                };
-            }
-
-            // Load init
-            init();
-
-            // Start recording and stop after 4 seconds
-            snap.addEventListener("click", function() {
-                recordedChunks = [];
-                snap.disabled = true;
-                recordingMessage.style.display = 'inline';
-                mediaRecorder.start();
-                setTimeout(() => {
-                    mediaRecorder.stop();
-                }, 4000);
-            });
-
-            // Convert image to base64
-            documentInput.addEventListener("change", function() {
-                const file = this.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.readAsDataURL(file);
-                    reader.onloadend = function() {
-                        imageBase64 = reader.result;
-                        // Dividir la cadena en dos partes usando ','
-                        var base64Parts = imageBase64.split(',');
-
-                        // Si hay al menos dos partes (la declaración de tipo de archivo y los datos base64)
-                        if (base64Parts.length === 2) {
-                            // La segunda parte del array (índice 1) contiene los datos base64
-                            imageBase64 = base64Parts[1];
-
-                        } else {
-                            // Si no hay al menos dos partes, la cadena base64 está en un formato inesperado
-                            console.log("Formato de cadena base64 no válido");
-                        }
-
-                        console.log(imageBase64);
-
-                        // Check if both video and image are available to enable the validate button
-                        checkValidationReady();
-                    };
-                }
-            });
-
-            // Check if both video and image are available to enable the validate button
-            function checkValidationReady() {
-                if (videoBase64 && imageBase64) {
-                    validateButton.disabled = false;
-                }
-            }
-
-            validateButton.addEventListener("click", function() {
-    // Deshabilita el botón de validar
-    validateButton.disabled = true;
-    // Deshabilita el botón de iniciar grabación
-    snap.disabled = true;
-
-    if (videoBase64 && imageBase64) {
-        var uri = "{{ $uri }}";
-        console.log(uri)
-        var data = {
-            action: 3,
-            image: imageBase64,
-            video: videoBase64,
-        };
-		var baseUrl = window.location.origin;
-			console.log(baseUrl)
-        $.ajax({
-            url: baseUrl + 'aprende/validate',
-            type: 'POST',
-            data: JSON.stringify(data),
-            contentType: 'application/json',
-            success: function(response) {
-                console.log('Success:', response);
-                var uri = "{{ $uri }}";
-                console.log(uri)
-
-                // Decode the String
-                var decodedString = atob(uri);
-                console.log(decodedString); // Outputs: "Hello World!"
-                if (response.status == true) {
-                    window.location = baseUrl + decodedString
-					alert('Validación Exitosa');
-                } else {
-                    history.back();
-					alert('Validación Erronea');
-                }
-            },
-            error: function(error) {
-                console.log('Error:', error);
-                alert('Error en la validación: ' + error);
-            },
-            complete: function() {
-                // Habilita el botón de validar
-                validateButton.disabled = false;
-                // Habilita el botón de iniciar grabación
-                snap.disabled = false;
-            }
-        });
-    } else {
-        alert('Por favor capture el video y cargue la imagen antes de validar.');
+    // Show modal function
+    function showModal(message, redirect = null) {
+        modalMessage.textContent = message;
+        modal.style.display = "block";
+        redirectUrl = redirect;  // Set the redirect URL
     }
-});
+
+    // Hide modal function
+    closeButton.addEventListener("click", function() {
+        modal.style.display = "none";
+    });
+
+    modalOkButton.addEventListener("click", function() {
+        modal.style.display = "none";
+        if (redirectUrl) {
+            window.location = redirectUrl;
+        }
+    });
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    };
+
+    const constraints = {
+        audio: false,
+        video: {
+            width: 1280,
+            height: 720
+        }
+    };
+
+    // Access webcam
+    async function init() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia(constraints);
+            handleSuccess(stream);
+        } catch (e) {
+            console.log(e.toString());
+            showModal(`navigator.getUserMedia error: ${e.toString()}`);
+        }
+    }
+
+    // Success
+    function handleSuccess(stream) {
+        window.stream = stream;
+        video.srcObject = stream;
+
+        mediaRecorder = new MediaRecorder(stream, {
+            mimeType: 'video/webm; codecs=vp9'
         });
+
+        mediaRecorder.ondataavailable = function(event) {
+            if (event.data.size > 0) {
+                recordedChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = function() {
+            const blob = new Blob(recordedChunks, {
+                type: 'video/webm'
+            });
+            const reader = new FileReader();
+            reader.readAsDataURL(blob);
+            reader.onloadend = function() {
+                videoBase64 = reader.result.split(',')[1]; // Obtener solo los datos base64
+                console.log(videoBase64);
+
+                snap.disabled = true; // Disable the snap button after recording
+                recordingMessage.style.display = 'none';
+
+                checkValidationReady();
+            };
+        };
+    }
+
+    // Load init
+    init();
+
+    // Start recording and stop after 4 seconds
+    snap.addEventListener("click", function() {
+        recordedChunks = [];
+        snap.disabled = true;
+        recordingMessage.style.display = 'inline';
+        mediaRecorder.start();
+        setTimeout(() => {
+            mediaRecorder.stop();
+        }, 4000);
+    });
+
+    // Convert image to base64
+    documentInput.addEventListener("change", function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onloadend = function() {
+                imageBase64 = reader.result.split(',')[1]; // Obtener solo los datos base64
+                console.log(imageBase64);
+
+                checkValidationReady();
+            };
+        }
+    });
+
+    // Check if both video and image are available to enable the validate button
+    function checkValidationReady() {
+        if (videoBase64 && imageBase64) {
+            validateButton.disabled = false;
+        }
+    }
+
+    // Disable the snap button if videoBase64 already has data
+    if (videoBase64) {
+        snap.disabled = true;
+    }
+
+    validateButton.addEventListener("click", function() {
+        validateButton.disabled = true;
+        snap.disabled = true;
+
+        if (videoBase64 && imageBase64) {
+            var uri = "{{ $uri }}";
+            console.log(uri);
+            var data = {
+                action: 3,
+                image: imageBase64,
+                video: videoBase64,
+            };
+            var baseUrl = window.location.origin;
+            console.log(baseUrl);
+            $.ajax({
+                url: baseUrl + '/aprende/validate',
+                type: 'POST',
+                data: JSON.stringify(data),
+                contentType: 'application/json',
+                success: function(response) {
+                    console.log('Success:', response);
+                    var uri = "{{ $uri }}";
+                    console.log(uri);
+                    var decodedString = atob(uri);
+                    console.log(decodedString);
+
+                    if (response.status === true) {
+                        showModal('Validación Exitosa', baseUrl + decodedString);
+                    } else {
+                        showModal('Validación Erronea', history.back() );
+                    }
+                },
+                error: function(error) {
+                    console.log('Error:', error);
+                    showModal('Error en la validación', history.back() );
+                },
+                complete: function() {
+                    validateButton.disabled = false;
+                    // No need to re-enable snap button here since it should remain disabled
+                }
+            });
+        } else {
+            showModal('Por favor capture el video y cargue la imagen antes de validar.');
+        }
+    });
+});
+
+
+
     </script>
 @stop
