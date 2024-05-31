@@ -375,12 +375,15 @@
                     if (response.status === true) {
                         showModal('Validación Exitosa', baseUrl + decodedString);
                     } else {
-                        showModal('Validación Erronea', history.back() );
+                        showModal('Validación Erronea');
+
+                        setTimeout(history.back(), 4000);
                     }
                 },
                 error: function(error) {
                     console.log('Error:', error);
-                    showModal('Error en la validación', history.back() );
+                    showModal('Error en la validación');
+                    setTimeout(history.back(), 4000);
                 },
                 complete: function() {
                     validateButton.disabled = false;
