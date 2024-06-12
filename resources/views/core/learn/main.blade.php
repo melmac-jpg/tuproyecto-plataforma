@@ -958,7 +958,7 @@
 			<div class="modal-content" style="background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 400px; border-radius: 10px; text-align: center;">
 				<span class="close-button" style="color: #aaa; float: right; font-size: 28px; font-weight: bold;">&times;</span>
 				<p id="modal-message">Usted ha incumplido la norma del cambio de ventana.</p>
-				<button id="modal-ok-button" class="modal-ok-button" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">OK</button>
+				<button id="modal-ok-button" class="modal-ok-button" style="background-color: #f44336; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">OK</button>
 			</div>
 		</div>
 
@@ -1031,8 +1031,8 @@
 					<% if(log_curso){ %>
 						<br>
 						<div class="alert-message" id="alert-message">
-							<p style="color: #ff6600;">
-								Mientras esté en el curso no puede cambiar de ventana
+							<p style="color: #ff0000; text-align: center">
+								¡Mientras esté en el curso no puede cambiar de ventana!
 							</p>
 						</div>
 					<% } %>

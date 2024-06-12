@@ -133,10 +133,16 @@ app || (app = {});
                             // Mostrar modal
                             modal.css("display", "block");
                             const baseUrl = window.location.origin + "/aprende/cursos";
-                            // Redirigir después de 3 segundos
-                            setTimeout(() => {
+
+                            // Agregar event listener para el botón "Ok"
+                            document.getElementById('modal-ok-button').addEventListener('click', () => {
+                                const baseUrl = window.location.origin + "/aprende/cursos";
                                 window.location = baseUrl;
-                            }, 3000);
+                            });
+                            // Redirigir después de 3 segundos
+                            // setTimeout(() => {
+                            //     window.location = baseUrl;
+                            // }, 3000);
                         }
                     })
                     .catch(error => {
