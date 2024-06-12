@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 7 de mayo de 2024 </h5>
+                            <h5>martes, 4 de Junio de 2024 </h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 14 de mayo de 2024</h5>
+                            <h5>martes, 11 de Junio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 21 de mayo de 2024</h5>
+                            <h5>martes, 18 de Junio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,7 +52,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 28 de mayo de 2024</h5>
+                            <h5>martes, 25 de Junio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
