@@ -194,33 +194,15 @@ class AprendeController extends Controller {
 	public function biometricValidation($uri)
 	{
 
-
-		// $dataCourse = Curso::getCourseUrl($course, $category, $theme, $class);
-		// if(!$dataCourse instanceof Curso) {
-        //     App::abort(404);
-		// }
-		// $registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
-		// if(!$registrationCourse instanceof InscripcionCurso) {
-		// 	return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
-		// }
-		return view('core/learn/biometric', compact('uri'));
-    }
-
-	public function validationBio(Request $request){
-		// Convertir la imagen y el video a base64
-		$imageBase64 = $request->image;
-		$videoBase64 = $request->video;
-
+		//Paso 1: Se conecta al api de melmac para traer el token_api
 		// Datos para la solicitud en formato JSON
 		$requestData = json_encode([
-			'action' => 3,
-			'image' => $imageBase64,
-			'video' => $videoBase64,
-
+			'ent' => 2,
+			'user' => 'juanjose@tuproyecto.com'
 		]);
 
 		// Endpoint del API
-		$url = 'https://demomelmac.co/mel-api/api/v2/service/validate/biofacial/';
+		$url = 'https://demomelmac.co/mel-api/api/v2/auth/set/';
 
 		// Iniciar sesión cURL
 		$ch = curl_init();
@@ -229,9 +211,125 @@ class AprendeController extends Controller {
 		curl_setopt($ch, CURLOPT_URL, $url);
 		curl_setopt($ch, CURLOPT_POST, 1);
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $requestData);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, true);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+			'Content-Type: application/json'
+		));
+
+		// Ejecutar la solicitud
+		$response = curl_exec($ch);
+
+		// Obtener el código de estado de la respuesta
+		// $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+		$responseAuth = json_decode($response, true);
+
+		// Cerrar la sesión cURL
+		curl_close($ch);
+
+		//Se toma la data de la respuesta
+		$tokenApi = $responseAuth["data"]["token_api"];
+
+
+		//Se arma la información para hacer login al servicio
+		// Datos para la solicitud en formato JSON
+		$requestDataLogin = json_encode([
+			'api_key' => $tokenApi,
+			'user' => 'juanjose@tuproyecto.com'
+		]);
+
+		// Endpoint del API
+		$url = 'https://demomelmac.co/mel-api/api/v2/auth/login/';
+
+		// Iniciar sesión cURL
+		$ch = curl_init();
+
+		// Establecer las opciones de la solicitud
+		curl_setopt($ch, CURLOPT_URL, $url);
+		curl_setopt($ch, CURLOPT_POST, 1);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $requestDataLogin);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, true);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+			'Content-Type: application/json'
+		));
+
+		// Ejecutar la solicitud
+		$responseLogin = curl_exec($ch);
+
+		// Obtener el código de estado de la respuesta
+		// $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+		$responseAuthLogin = json_decode($responseLogin, true);
+
+		//Se toma el token
+		$responseAuthLoginToken = $responseAuthLogin["data"]["token"];
+
+		// Cerrar la sesión cURL
+		curl_close($ch);
+
+		// Endpoint del API
+		$url = 'https://demomelmac.co/mel-api/api/v2/auth/data/';
+
+		// Iniciar sesión cURL
+		$ch = curl_init();
+
+		// Establecer las opciones de la solicitud
+		curl_setopt($ch, CURLOPT_URL, $url);
+		curl_setopt($ch, CURLOPT_HTTPGET, true);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
 			'Content-Type: application/json',
-			'Authorization: Token b89ac72c44e69732736cd9dd4c76431d9b0a6ba1'
+			'Authorization: Token ' . $responseAuthLoginToken
+		));
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		curl_setopt($ch, CURLOPT_VERBOSE, true);
+
+		// Ejecutar la solicitud
+		$responseServiceHash = curl_exec($ch);
+
+		// Manejar errores de cURL
+		if (curl_errno($ch)) {
+			echo 'Error:' . curl_error($ch);
+		}
+
+		// Obtener el código de estado de la respuesta
+		$statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+		// Cerrar la sesión cURL
+		curl_close($ch);
+
+		// Decodificar la respuesta JSON
+		$responseDataFrame = json_decode($responseServiceHash, true);
+
+		$identificacionUsuario = Auth::user()->identificacion_usuario;
+
+		return view('core/learn/biometric', compact('uri', 'responseDataFrame', 'responseAuthLoginToken', 'identificacionUsuario'));
+    }
+
+	public function validationBio(Request $request){
+		// Convertir la imagen y el video a base64
+		$token = $request->token;
+		$hash = $request->hash;
+
+		// Endpoint del API
+		$url = 'https://demomelmac.co/mel-api/api/v2/auth/data/'.$hash.'/';
+
+		// Iniciar sesión cURL
+		$ch = curl_init();
+
+		// Establecer las opciones de la solicitud
+		curl_setopt($ch, CURLOPT_URL, $url);
+		curl_setopt($ch, CURLOPT_HTTPGET, true);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+			'Content-Type: application/json',
+			'Authorization: Token '.$token
 		));
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
@@ -248,11 +346,11 @@ class AprendeController extends Controller {
 		curl_close($ch);
 
 		// Verificar el código de estado de la respuesta
-		if ($statusCode == 200) {
+		// if ($statusCode == 200) {
 			return json_decode($response, true);
-		} else {
-			return response()->json(['error' => 'Error en la validación'], $statusCode);
-		}
+		// } else {
+			// return response()->json(['error' => 'Error en la validación'], $statusCode);
+		// }
 	}
 
     public function showCourseThemeSurvey(Request $request,$type,$category,$course, $survey)

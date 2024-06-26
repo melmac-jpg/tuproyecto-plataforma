@@ -579,3 +579,5 @@ Route::get('{category}/{slug}', ['as' => 'landingpage', 'uses' => 'HomeControlle
 | Auth Landing
 */
 Route::get('{slug}', ['as' => 'landing', 'uses' => 'HomeController@show']);
+
+Route::resource('log_curso', 'LogCursoController', ['only' => ['index', 'create', 'store', 'update']]);

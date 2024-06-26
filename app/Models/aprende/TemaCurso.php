@@ -37,7 +37,7 @@ class TemaCurso extends Model {
 		$query = TemaCurso::query();
 		$query->select('adjunto_tema.url_adjunto','tema_curso.codigo_tema_curso','tema_curso.codigo_curso','tema_curso.nombre_tema_curso',
 			'tema_curso.objetivo_tema_curso','tema_curso.url_tema_curso','adjunto_tema.codigo_adjunto','adjunto.direccion_adjunto', 'adjunto_tema.url_adjunto', 'adjunto.codigo_tipo_adjunto',
-			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado', 'contenido_curso.*',
+			'categoria_curso.url_categoria_curso','curso.url_curso','curso.log_curso', 'curso.log_biofacial', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto', 'contenido_curso.codigo_estado', 'contenido_curso.*',
 			// state_review
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
 				DB::raw('false AS state_review') )
@@ -106,6 +106,8 @@ class TemaCurso extends Model {
 					$theme->url_tema_curso = $item->url_tema_curso;
 					$theme->url_categoria_curso = $item->url_categoria_curso;
 					$theme->url_curso = $item->url_curso;
+					$theme->log_curso = $item->log_curso;
+					$theme->log_biofacial = $item->log_biofacial;
 					$theme->objetivo_tema_curso = $item->objetivo_tema_curso;
 
 					if(Input::has('content') && Input::get('content')) {
