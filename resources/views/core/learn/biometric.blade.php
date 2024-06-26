@@ -6,54 +6,23 @@
     <div class="container">
         <div class="row">
             <div class="large-12 mobile-12 columns filters">
-                <h2>Validación Biofacial</h2>
-                <div id="video-biofacial">
-                    <!-- Stream video via webcam -->
-                    <div class="img-action">
-                        <img src="https://s3.us-west-2.amazonaws.com/static-dev.tuproyecto.com/biofacial/asentir_cabeza.png"
-                            alt="documento frontal" width="100px" />
-                        <h5>Mueve la cabeza hacia arriba y abajo</h5>
-                    </div>
-                    <div class="video-wrap">
-                        <video id="video" playsinline autoplay></video>
-                        <div id="video-guide">
-                            <div id="face-position"></div>
-                        </div>
-                    </div>
+                <iframe id="myFrame"
+                    src="https://demomelmac.co/public/servicies/sign/bio/{{ $responseAuthLoginToken }}/{{ $responseDataFrame['data']['hash'] }}"
+                    allow="allow-same-origin; camera; microphone" title="firma-bio-facial" class="biofacial-container">
+                </iframe>
 
-                    <!-- Trigger canvas web API -->
-                    <div class="controller">
-                        <button id="snap">Iniciar Grabación</button>
-                        <span id="recording-message" style="display:none;">Grabando...</span>
-                    </div>
-
-                </div>
-                <hr>
-                <div class="document-capture" id="document-capture">
-                    <h5>Imagen frontal de su cédula</h5>
-                    <img src="https://s3.us-west-2.amazonaws.com/static-dev.tuproyecto.com/biofacial/documento_frontal.png"
-                        alt="documento frontal" width="15%" />
-                    <input type="file" id="document-input" accept="image/png" />
-                </div>
-
-                <div class="send-information" id="send-information">
-                    <button id="validate" disabled>Validar</button>
-                </div>
-
-                <!-- Webcam video snapshot -->
-                <canvas id="canvas" width="640" height="480"></canvas>
             </div>
         </div>
     </div>
 
-	<!-- Modal HTML -->
-	<div id="modal" class="modal">
-		<div class="modal-content">
-			<span class="close-button">&times;</span>
-			<p id="modal-message"></p>
-			<button id="modal-ok-button" class="modal-ok-button">OK</button>
-		</div>
-	</div>
+    <!-- Modal HTML -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <p id="modal-message"></p>
+            <button id="modal-ok-button" class="modal-ok-button">OK</button>
+        </div>
+    </div>
 
 
     <style>
@@ -65,6 +34,22 @@
             min-height: 100vh;
             text-align: center;
             margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container .biofacial-container {
+                width: 100%;
+                height: 680px;
+                border-width: 0px
+            }
+        }
+
+        @media (min-width: 600px) {
+            .container .biofacial-container {
+                width: 600px;
+                height: 680px;
+                border-width: 0px
+            }
         }
 
         .video-wrap,
@@ -154,249 +139,123 @@
             padding-top: 15px;
         }
 
-		/* Modal styles */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
-}
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
 
-.modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 400px;
-    border-radius: 10px;
-    text-align: center;
-}
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            text-align: center;
+        }
 
-.close-button {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
 
-.close-button:hover,
-.close-button:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-}
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
 
-.modal-ok-button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 20px;
-}
+        .modal-ok-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
 
-.modal-ok-button:hover {
-    background-color: #45a049;
-}
-
+        .modal-ok-button:hover {
+            background-color: #45a049;
+        }
     </style>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
         $(document).ready(function() {
-    const video = document.getElementById('video');
-    const canvas = document.getElementById('canvas');
-    const snap = document.getElementById("snap");
-    const recordingMessage = document.getElementById("recording-message");
-    const documentInput = document.getElementById("document-input");
-    const validateButton = document.getElementById("validate");
-    const modal = document.getElementById("modal");
-    const modalMessage = document.getElementById("modal-message");
-    const closeButton = document.querySelector(".close-button");
-    const modalOkButton = document.getElementById("modal-ok-button");
-    let mediaRecorder;
-    let recordedChunks = [];
-    let videoBase64 = "";
-    let imageBase64 = "";
-    let redirectUrl = "";  // Store the redirect URL
 
-    // Show modal function
-    function showModal(message, redirect = null) {
-        modalMessage.textContent = message;
-        modal.style.display = "block";
-        redirectUrl = redirect;  // Set the redirect URL
-    }
+            setTimeout(function() {
+                history.back();
+            }, 270000);
+            const modal = document.getElementById("modal");
+            const modalMessage = document.getElementById("modal-message");
 
-    // Hide modal function
-    closeButton.addEventListener("click", function() {
-        modal.style.display = "none";
-    });
-
-    modalOkButton.addEventListener("click", function() {
-        modal.style.display = "none";
-        if (redirectUrl) {
-            window.location = redirectUrl;
-        }
-    });
-
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    };
-
-    const constraints = {
-        audio: false,
-        video: {
-            width: 1280,
-            height: 720
-        }
-    };
-
-    // Access webcam
-    async function init() {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia(constraints);
-            handleSuccess(stream);
-        } catch (e) {
-            console.log(e.toString());
-            showModal(`navigator.getUserMedia error: ${e.toString()}`);
-        }
-    }
-
-    // Success
-    function handleSuccess(stream) {
-        window.stream = stream;
-        video.srcObject = stream;
-
-        mediaRecorder = new MediaRecorder(stream, {
-            mimeType: 'video/webm; codecs=vp9'
-        });
-
-        mediaRecorder.ondataavailable = function(event) {
-            if (event.data.size > 0) {
-                recordedChunks.push(event.data);
+            // // Show modal function
+            function showModal(message, redirect = null) {
+                modalMessage.textContent = message;
+                modal.style.display = "block";
+                redirectUrl = redirect; // Set the redirect URL
             }
-        };
 
-        mediaRecorder.onstop = function() {
-            const blob = new Blob(recordedChunks, {
-                type: 'video/webm'
-            });
-            const reader = new FileReader();
-            reader.readAsDataURL(blob);
-            reader.onloadend = function() {
-                videoBase64 = reader.result.split(',')[1]; // Obtener solo los datos base64
-                console.log(videoBase64);
 
-                snap.disabled = true; // Disable the snap button after recording
-                recordingMessage.style.display = 'none';
+            const variable = "{{ $identificacionUsuario }}"
 
-                checkValidationReady();
-            };
-        };
-    }
-
-    // Load init
-    init();
-
-    // Start recording and stop after 4 seconds
-    snap.addEventListener("click", function() {
-        recordedChunks = [];
-        snap.disabled = true;
-        recordingMessage.style.display = 'inline';
-        mediaRecorder.start();
-        setTimeout(() => {
-            mediaRecorder.stop();
-        }, 4000);
-    });
-
-    // Convert image to base64
-    documentInput.addEventListener("change", function() {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onloadend = function() {
-                imageBase64 = reader.result.split(',')[1]; // Obtener solo los datos base64
-                console.log(imageBase64);
-
-                checkValidationReady();
-            };
-        }
-    });
-
-    // Check if both video and image are available to enable the validate button
-    function checkValidationReady() {
-        if (videoBase64 && imageBase64) {
-            validateButton.disabled = false;
-        }
-    }
-
-    // Disable the snap button if videoBase64 already has data
-    if (videoBase64) {
-        snap.disabled = true;
-    }
-
-    validateButton.addEventListener("click", function() {
-        validateButton.disabled = true;
-        snap.disabled = true;
-
-        if (videoBase64 && imageBase64) {
             var uri = "{{ $uri }}";
-            console.log(uri);
-            var data = {
-                action: 3,
-                image: imageBase64,
-                video: videoBase64,
-            };
-            var baseUrl = window.location.origin;
-            console.log(baseUrl);
-            $.ajax({
-                url: baseUrl + '/aprende/validate',
-                type: 'POST',
-                data: JSON.stringify(data),
-                contentType: 'application/json',
-                success: function(response) {
-                    console.log('Success:', response);
-                    var uri = "{{ $uri }}";
-                    console.log(uri);
-                    var decodedString = atob(uri);
-                    console.log(decodedString);
 
-                    if (response.status === true) {
-                        showModal('Validación Exitosa', baseUrl + decodedString);
-                    } else {
-                        showModal('Validación Erronea');
+            setInterval(() => {
 
-                        setTimeout(history.back(), 4000);
-                    }
-                },
-                error: function(error) {
-                    console.log('Error:', error);
-                    showModal('Error en la validación');
-                    setTimeout(history.back(), 4000);
-                },
-                complete: function() {
-                    validateButton.disabled = false;
-                    // No need to re-enable snap button here since it should remain disabled
-                }
-            });
-        } else {
-            showModal('Por favor capture el video y cargue la imagen antes de validar.');
-        }
-    });
-});
+                var data = {
+                    token: "{{ $responseAuthLoginToken }}",
+                    hash: "{{ $responseDataFrame['data']['hash'] }}"
+                };
+                // var baseUrl = 'http://localhost/plataforma/public';
+                var baseUrl = window.location.origin;
+                $.ajax({
+                    url: baseUrl + '/aprende/validate',
+                    type: 'POST',
+                    data: JSON.stringify(data),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        var decodedString = atob(uri);
 
+                        if (response.status == true) {
+                            if (response.sign.score > 70 && variable == response.sign.client
+                                .identification + "") {
+                                setTimeout(function() {
+                                    window.location = baseUrl + decodedString
+                                }, 2000);
+                            } else {
+                                showModal('Validación Erronea');
+                                setTimeout(function() {
+                                    history.back();
+                                }, 3000);
+                            }
+                        }
+                    },
+                    error: function(error) {
+                        console.log('Error:', error);
+                        showModal('Error en la validación');
+                        setTimeout(function() {
+                            history.back();
+                        }, 3000);
+                    },
 
+                });
 
+            }, 5000);
+        });
     </script>
 @stop
