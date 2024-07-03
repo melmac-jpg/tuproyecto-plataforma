@@ -262,6 +262,9 @@
 					if (urlImage) {
                         console.log(urlImage)
                         this.settings.formCrop.find('input#file_type').val(urlImage.split('.').slice(-1));
+                    } else{
+                        console.log("urlImage2 " + urlImage)
+                        this.settings.formCrop.find('input#file_type').val(urlImage);
                     }
 
 				}.bind(this));
