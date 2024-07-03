@@ -221,8 +221,8 @@
                     token: "{{ $responseAuthLoginToken }}",
                     hash: "{{ $responseDataFrame['data']['hash'] }}"
                 };
-                // var baseUrl = 'http://localhost/plataforma/public';
-                var baseUrl = window.location.origin;
+                var baseUrl = 'http://localhost/plataforma/public';
+                // var baseUrl = window.location.origin;
                 $.ajax({
                     url: baseUrl + '/aprende/validate',
                     type: 'POST',

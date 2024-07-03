@@ -201,6 +201,7 @@
 		*/
 		setImage: function (urlImage, callback) {
 			urlImage || (urlImage = this.settings.imgCrop.attr('src')) || (urlImage = '');
+            console.log(urlImage);
 
 			var _this = this;
 
@@ -259,12 +260,8 @@
 					// Add values to the crop form
 					this.settings.formCrop.find('input#crop_type').val( 'url' );
 					this.settings.formCrop.find('input#file_name').val( urlImage );
-					if (urlImage) {
-                        console.log(urlImage)
-                        this.settings.formCrop.find('input#file_type').val(urlImage.split('.').slice(-1));
-                    } else{
-                        console.log("urlImage2 " + urlImage)
-                        this.settings.formCrop.find('input#file_type').val(urlImage);
+					if(urlImage){
+                        _this.settings.formCrop.find('input#file_type').val( urlImage );
                     }
 
 				}.bind(this));
