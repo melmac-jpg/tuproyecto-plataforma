@@ -259,7 +259,10 @@
 					// Add values to the crop form
 					this.settings.formCrop.find('input#crop_type').val( 'url' );
 					this.settings.formCrop.find('input#file_name').val( urlImage );
-					this.settings.formCrop.find('input#file_type').val( urlImage.split('.').slice(-1) );
+					if (urlImage) {
+                        console.log(urlImage)
+                        this.settings.formCrop.find('input#file_type').val(urlImage.split('.').slice(-1));
+                    }
 
 				}.bind(this));
 			}

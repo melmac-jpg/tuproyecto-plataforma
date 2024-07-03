@@ -16,7 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 4 de Junio de 2024 </h5>
+                            <h5>martes, 2 de Julio de 2024 </h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -28,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 11 de Junio de 2024</h5>
+                            <h5>martes, 9 de Julio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,7 +40,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 18 de Junio de 2024</h5>
+                            <h5>martes, 16 de Julio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -52,7 +52,19 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>martes, 25 de Junio de 2024</h5>
+                            <h5>martes, 23 de Julio de 2024</h5>
+                            <p class="talk-time">02:00 pm a 04:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+				<li>
+                    <ul class="inline-list-grid align-top info-events-list">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>martes, 30 de Julio de 2024</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
