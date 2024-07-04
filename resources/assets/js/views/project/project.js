@@ -115,7 +115,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:pagina_web_usuario', this.renderInfoPageWeb );
 			this.listenTo( this.model, 'change:numero_whatsapp', this.renderInfoNumeroWhatsapp );
 			this.listenTo( this.model, 'change:correo_contacto', this.renderMailContact );
-			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
+			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario change:tiktok_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.gallery, 'change:direccion_adjunto', this.updateGallery );

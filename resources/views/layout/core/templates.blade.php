@@ -1834,12 +1834,16 @@
 					<input type="text" name="instagram_usuario" id="instagram_usuario" value="<%- instagram_usuario %>" class="validate">
 				</div>
 				<div class="small-12 tablet-6 columns input-field">
-					<label for="start-event">Linkedin</label>
+					<label for="start-event">Link</label>
 					<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
 				</div>
 			</div>
 			<div class="row">
-				<div class="small-12 tablet-12 columns input-field">
+				<div class="small-12 tablet-6 columns input-field">
+					<label for="start-event">TikTok</label>
+					<input type="text" name="tiktok_usuario" id="tiktok_usuario" value="<%- tiktok_usuario %>" class="validate">
+				</div>
+				<div class="small-12 tablet-6 columns input-field">
 					<label for="start-event">Página web</label>
 					<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
 				</div>
@@ -1925,6 +1929,12 @@
 				<div class="small-12 tablet-6 columns input-field">
 					<label for="start-event">Linkedin</label>
 					<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" class="validate">
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 tablet-12 columns input-field">
+					<label for="start-event">TikTok</label>
+					<input type="text" name="tiktok_usuario" id="tiktok_usuario" value="<%- tiktok_usuario %>" class="validate">
 				</div>
 			</div>
 		@endif

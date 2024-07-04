@@ -146,7 +146,7 @@ class Grupo extends Model {
 	public static function getGroupUrl($entity)
 	{
 		$query = Grupo::query();
-		$query->select('entidad.*', 'entidad.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento','nombre_categoria_clase_espacio', (Auth::check() ? DB::raw(sprintf('%s %s', Grupo::$raw_joingroup, 'as statejoin')) : DB::raw('\'\' as statejoin')));
+		$query->select('entidad.*', 'entidad.codigo_usuario as owner', 'nombre_ciudad', 'nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'nombre_categoria_proyecto', 'usuario.nombre_usuario', 'usuario.imagen_usuario','biografia_usuario','facebook_usuario','twitter_usuario','linkedin_usuario', 'tiktok_usuario','pagina_web_usuario', 'identificacion_usuario','dato_entidad.codigo_etapa_proyecto','dato_entidad.codigo_categoria_proyecto','dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad','nombre_ciudad','nombre_clase_emprendimiento','entidad.codigo_clase_emprendimiento','nombre_categoria_clase_espacio', (Auth::check() ? DB::raw(sprintf('%s %s', Grupo::$raw_joingroup, 'as statejoin')) : DB::raw('\'\' as statejoin')));
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		// City / Country
@@ -221,6 +221,7 @@ class Grupo extends Model {
 		$object->facebook_usuario = $entity->facebook_usuario;
 		$object->twitter_usuario = $entity->twitter_usuario;
 		$object->linkedin_usuario = $entity->linkedin_usuario;
+		$object->tiktok_usuario = $entity->tiktok_usuario;
 		$object->pagina_web_usuario = $entity->pagina_web_usuario;
 		$object->statejoin = $entity->statejoin;
 

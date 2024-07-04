@@ -37,14 +37,15 @@ app || (app = {});
             'facebook_usuario': null,
             'twitter_usuario': null,
             'linkedin_usuario': null,
+            'tiktok_usuario': null,
             'pagina_web_usuario': null,
             'contador_comentario': 0,
             'contador_like': 0,
             'srcparams': '',
-            'updated_at': '', 
-            'nombre_clase_emprendimiento': '', 
-            'identificacion_usuario': '', 
-            'codigo_categoria_clase_espacio': 0, 
+            'updated_at': '',
+            'nombre_clase_emprendimiento': '',
+            'identificacion_usuario': '',
+            'codigo_categoria_clase_espacio': 0,
             'owner': false,
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
@@ -83,7 +84,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 

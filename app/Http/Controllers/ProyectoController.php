@@ -113,10 +113,14 @@ class ProyectoController extends Controller {
 						$user->instagram_usuario = Input::get('instagram_usuario');
 					}
 
+					if( Input::has('tiktok_usuario') && Input::get('tiktok_usuario') != '' ){
+						$user->tiktok_usuario = Input::get('tiktok_usuario');
+					}
+
 					if( Input::has('telefono_usuario') && Input::get('telefono_usuario') != '' ){
 						$user->telefono_usuario = Input::get('telefono_usuario');
 					}
-					
+
 					if( Input::has('numero_whatsapp') && Input::get('numero_whatsapp') != '' ){
 						$user->numero_whatsapp = Input::get('numero_whatsapp');
 					}
@@ -435,7 +439,7 @@ class ProyectoController extends Controller {
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 					App::abort(403);
 				 }
-				 
+
 		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
 		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
 		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
@@ -445,7 +449,7 @@ class ProyectoController extends Controller {
 				$user = Entidad::getEntityUrl($id);
 			break;
 		}
-		
+
 		if(!$user instanceof Entidad) {
             if (Request::ajax()) {
                 Log::error(sprintf('%s:%s', 'ProyectoController::showUrl', "No se encuentra la entidad de id: ".$id));
@@ -458,7 +462,7 @@ class ProyectoController extends Controller {
 			$response = Response::json(Entidad::buildEntity($user));
 			return $response;
 		}
-		
+
 		$bio = Entidad::buildEntity($user);
 
 		$data = [];

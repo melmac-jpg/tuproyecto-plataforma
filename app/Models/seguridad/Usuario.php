@@ -72,6 +72,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		'facebook_usuario',
 		'instagram_usuario',
 		'linkedin_usuario',
+		'tiktok_usuario',
 		'tipo_identificacion_usuario',
 		'identificacion_usuario',
 		'fecha_nacimiento_usuario',
@@ -731,6 +732,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
 		$object->linkedin_usuario = $user->linkedin_usuario;
+		$object->tiktok_usuario = $user->tiktok_usuario;
 
 		$object->mentor = $user->mentor;
 		$object->terminos_aceptados = $user->terminos_aceptados;

@@ -52,6 +52,7 @@ app || (app = {});
             'facebook_usuario': '',
             'twitter_usuario': '',
             'linkedin_usuario': '',
+            'tiktok_usuario': '',
             'mentor': false,
             'owner': false,
             'state_friendship': '',

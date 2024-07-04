@@ -50,7 +50,7 @@ app || (app = {});
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.$imgCropUser = $('#image-user-tocrop');
             this.$modalImageCrop = $('#modal-chage-avatar');
-           
+
 
             // this.wallPostList = new app.WallPostList();
             this.projectList = new app.ProjectUserList();
@@ -114,7 +114,8 @@ app || (app = {});
             _.extend(attributes, {
                 facebook_usuario: socialAttrs.facebook_usuario || attributes.facebook_usuario,
                 linkedin_usuario: socialAttrs.linkedin_usuario || attributes.linkedin_usuario,
-                twitter_usuario: socialAttrs.twitter_usuario || attributes.twitter_usuario
+                twitter_usuario: socialAttrs.twitter_usuario || attributes.twitter_usuario,
+                tiktok_usuario: socialAttrs.tiktok_usuario || attributes.tiktok_usuario
             });
 
             attributes.tab = this.parameters.tab;
@@ -218,7 +219,7 @@ app || (app = {});
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
 
-                  
+
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -503,7 +504,7 @@ app || (app = {});
             this.parameters.tab = 'calendario';
         },
 
-        
+
 
         /**
         * Event to show user Preferences
