@@ -74,7 +74,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
             this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
-            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
+            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario change:tiktok_usuario', this.renderInfoSocials );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 

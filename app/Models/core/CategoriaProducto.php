@@ -58,7 +58,6 @@ class CategoriaProducto extends Model {
 		}
 		$query->distinct();
 		$query->orderby('text','asc');
-		$query->limit(20);
 		$categories = $query->get();
 
 		if(Auth::check() && RegistroSesion::institution()->validacion_categorias_marketplace && $validacion_categorias_marketplace) {
@@ -89,14 +88,14 @@ class CategoriaProducto extends Model {
 				->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		});
-		
+
 		$query->join('core.recom_producto_eval', function($join) use($register){
 			$join->on('recom_producto_eval.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
 				->where('recom_producto_eval.codigo_registro_fase_usuario', '=', $register);
 		});
 
 		// Get total posts
-		$query->orderby('codigo_categoria_prod_insti','asc');		
+		$query->orderby('codigo_categoria_prod_insti','asc');
 		// Get posts
 		return $query->get();
 
@@ -111,7 +110,7 @@ class CategoriaProducto extends Model {
 			$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
 				->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
-		});		
+		});
 
 		$query->join('core.recom_producto_eval', function($join) use($register){
 			$join->on('recom_producto_eval.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
@@ -120,7 +119,7 @@ class CategoriaProducto extends Model {
 
 		$query->join('core.cat_padre_producto', 'cat_padre_producto.codigo_cat_padre_producto', '=', 'categoria_producto_insti.codigo_cat_padre_producto');
 
-		// Get total posts		
+		// Get total posts
 		$query->groupBy('cat_padre_producto.codigo_cat_padre_producto');
 		// Get posts
 		return $query->get();

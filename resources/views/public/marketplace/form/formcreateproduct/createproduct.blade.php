@@ -4,12 +4,12 @@
 			<div class="tablet-4 columns input-field">
 				<select id="type_owner" name="type_owner" class="" required data-placeholder="Elige un propietario" placeholder="Elige un propietario">
 					<option value="" disabled selected>Elige un propietario</option>
-                    @if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) )     
+                    @if(App\Institucion::getMartketplaceOnlyEntitiesOwner(App\RegistroSesion::getInstitution()) )
 					    <option value="{{ App\Usuario::typeUser('entity') }}"> {{ transtp('marketplace.create.typeownerentity') }} </option>
                     @else
                         <option value="{{ App\Usuario::typeUser('person') }}">Usuario</option>
                         <option value="{{ App\Usuario::typeUser('entity') }}">{{ transtp('marketplace.create.typeownerentity') }} </option>
-                    @endif    
+                    @endif
 				</select>
 				<label>Propietario:</label>
 			</div>
@@ -28,7 +28,7 @@
 			<div class="tablet-4 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-                    @if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) )  
+                    @if(App\Institucion::getMartketplaceOnlyServices(App\RegistroSesion::getInstitution()) )
                         <option value="{{App\ClaseProducto::getClassProduct('service')}}">Servicio</option>
                     @else
                         @foreach( App\ClaseProducto::getClassProductList() as $key => $value )
@@ -62,7 +62,7 @@
 				</select>
 				<label>Modalidad:</label>
 			</div>
-			<div class="tablet-2 columns input-field"> 
+			<div class="tablet-2 columns input-field">
 				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop" required>
 				<label for="precio_producto">Precio:</label>
 			</div>

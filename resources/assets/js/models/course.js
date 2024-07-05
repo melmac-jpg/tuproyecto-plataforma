@@ -32,7 +32,9 @@ app || (app = {});
             'codigo_usuario':'',
             'inscripcion': false,
             'porcentaje_progreso': 0,
-            'certificado_curso': false
+            'certificado_curso': false,
+            'log_curso': false,
+            'log_biofacial': false
         },
 
         /**

@@ -618,6 +618,13 @@
 								<ul class="inline-list-grid no-spacing align-center">
 									<li>
 										<ul class="list-info-data no-bullet">
+											<% if(!_.isEmpty(tiktok_usuario)) { %>
+												<li>
+													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">
+														<a href="<%- tiktok_usuario %>" target="_blank"> TikTok </a>
+													</div>
+												</li>
+											<% } %>
 											<% if(!_.isEmpty(linkedin_usuario)) { %>
 												<li>
 													<div class="carduser-namename-user bold-header clean-header inst-color-secondary">

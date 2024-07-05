@@ -53,7 +53,7 @@ class Curso extends Model {
 	public static function getCourseUrl($course, $category = null, $theme = null, $class = null )
 	{
 		$query = Curso::query();
-		$query->select('curso.precio_curso','curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso',
+		$query->select('curso.precio_curso','curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso', 'url_tipo_curso', 'log_curso', 'log_biofacial',
 			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'curso_institucion.contador_like' , 'contador_inscritos', 'curso_gratis', 'seo.*', 'certificado_curso',
 			// Validations course registration
 			// Inscripcion
@@ -131,7 +131,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'curso_institucion.contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'certificado_curso',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'curso_institucion.contador_inscritos', 'codigo_orientacion_curso', 'curso_gratis', 'nombre_categoria_curso', 'integracion_inicio_sesion', 'codigo_patrocinador', 'certificado_curso', 'log_curso', 'log_biofacial',
 			// Inscripcion
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS inscripcion') : DB::raw('false AS inscripcion')),
@@ -294,6 +294,8 @@ class Curso extends Model {
 		$object->fecha_apertura_curso = $course->fecha_apertura_curso;
 		$object->fecha_cierre_curso = $course->fecha_cierre_curso;
 		$object->url_tipo_curso = $course->url_tipo_curso;
+		$object->log_curso = $course->log_curso;
+		$object->log_biofacial = $course->log_biofacial;
 
 		// SEO
 		$object->nombre_facebook = $course->nombre_facebook;

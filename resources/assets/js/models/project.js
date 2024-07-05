@@ -39,6 +39,7 @@ app || (app = {});
 			'facebook_usuario': null,
             'twitter_usuario': null,
             'linkedin_usuario': null,
+            'tiktok_usuario': null,
             'instagram_usuario': null,
 			'pagina_web_usuario': null,
 			'contador_comentario': 0,

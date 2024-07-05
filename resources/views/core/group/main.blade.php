@@ -468,6 +468,8 @@
 
 				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 
+				<a href="<%- tiktok_usuario %>" title="TikTok" class="<%- tiktok_usuario ? 'tiktok' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-18 <%- tiktok_usuario ? 'tiktok' : '' %>" ></i></a>
+
 				<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
 			</li>
 		</ul>

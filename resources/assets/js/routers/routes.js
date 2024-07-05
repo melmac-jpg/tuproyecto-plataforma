@@ -35,6 +35,7 @@ app || (app = {});
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
+            'aprende/biometric/:uri': 'getBiometricValidation',
             'blog/create': 'getBlogCreate',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
@@ -686,6 +687,39 @@ app || (app = {});
                 this.courseModel.fetch();
             }
         },
+
+        /**
+        * show view Biometric Valitaion
+        * @param String theme
+        * @param String show
+        */
+
+        getBiometricValidation: function (uri) {
+            console.log('aqui')
+            if(window.Misc.checkSession(true)) {
+
+                if ( this.courseClassView instanceof Backbone.View ){
+                    // this.courseClassView.stopListening();
+                    this.courseClassView.undelegateEvents();
+                }
+
+                var parameters = {
+                    course: uri,
+                    theme: uri,
+                    lecture: uri,
+                    type: uri
+                };
+
+                this.courseModel = new app.CourseModel();
+                this.courseModel.idAttribute = 'url_curso';
+                this.courseModel.set( {'url_curso': uri}, {'silent':true} );
+
+                this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
+
+                this.courseModel.fetch();
+            }
+        },
+
 
          /**
         * show view in CourseClass

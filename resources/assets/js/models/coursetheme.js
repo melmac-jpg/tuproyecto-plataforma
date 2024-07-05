@@ -23,6 +23,8 @@ app || (app = {});
             'objetivo_tema_curso': '',
             'adjuntos': [],
             'codigo_estado': '',
+            'log_curso': false,
+            'log_biofacial': false
         },
         /**
         * Constructor Method
