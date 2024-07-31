@@ -259,10 +259,17 @@ app || (app = {});
 				    currentPage > firstPage ? {page: (firstPage && currentPage) || currentPage + 1} : delete this.parameters.data.page
 				));
 
-            app.AppRouter.navigate(
-				params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
-                , { trigger: false, replace: true }
-            )
+           if (Backbone.history.fragment.split('?')[0] == "marketplace/ventas/promocion") {
+                app.AppRouter.navigate(
+                    params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + 'type=owner'
+                    , { replace: true }
+                )
+           } else {
+                app.AppRouter.navigate(
+                    params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
+                    , { replace: true }
+                )
+           }
         },
 
         /**
