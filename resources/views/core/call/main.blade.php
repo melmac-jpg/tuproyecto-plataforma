@@ -159,7 +159,9 @@
 											<%if(mensaje_tiempo_restante){ %>
 											<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
 											<%}else{%>
-												<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
+												<%if(codigo_estado != 8){ %>
+													<label class='label single text-ms bold-text alert-text'>Programa cerrado</label>
+												<% } %>
 											<% } %>
 										<%}%>
 										<br><br>
