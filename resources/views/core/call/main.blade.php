@@ -129,21 +129,30 @@
 										<h4 class="dark-text text-h-lg"><%- nombre_convocatoria %></h4>
 										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
 										<ul class="inline-list-grid align-center state-program-info">
-											<% if( opened ) { %>
-												<li class="has-image">
-													<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
-												</li>
-												<li class="no-warp">
-													<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
-													{{-- <p class="clean-bottom text-sm gray-base-text">Esta convocatoria se cierra en:</p> --}}
-												</li>
+											<% if( opened && codigo_estado_institucion != 9 ) { %>
+												<% if( opened && codigo_estado_institucion != 9 ) { %>
+													<li class="has-image">
+														<i class="mdi mdi-bullhorn vcenter mdi-24 success-text"></i>
+													</li>
+													<li class="no-warp">
+														<label class="label single dark-text text-ms bold-text">{!!  transtp('programs.open') !!}  </label>
+														{{-- <p class="clean-bottom text-sm gray-base-text">Esta convocatoria se cierra en:</p> --}}
+													</li>
+												<% }else{ %>
+													<li class="has-image">
+														<i class="mdi mdi-block-helper mdi-18"></i>
+													</li>
+													<li class="no-warp">
+														<label class="label single dark-text text-sm bold-text">{{  transtp('programs.closed') }}</label>
+														<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
+													</li>
+												<% } %>
 											<% }else{ %>
 												<li class="has-image">
 													<i class="mdi mdi-block-helper mdi-18"></i>
 												</li>
 												<li class="no-warp">
-													<label class="label single dark-text text-sm bold-text">{{  transtp('programs.closed') }}</label>
-													<p class="clean-bottom text-sm gray-base-text">{{transtp('programs.closedmessage')}}</p>
+													<p class="clean-bottom text-sm gray-base-text">La convocatoria se encuentra Inactiva</p>
 												</li>
 											<% } %>
 										</ul>
@@ -155,7 +164,8 @@
 										<label class="label single dark-text text-ms bold-text"> Categoria(s):  <span class="lighter-text gray-dark-text text-md"><%- categorias %></span></label>
 										<br>
 										<% } %>
-										<%if(permanente_convocatoria != true){%>
+										<%if(permanente_convocatoria != true && fecha_cierre_convocatoria != null && hora_cierre_convocatoria != null && codigo_estado_institucion == 8){%>
+											<%console.log(codigo_estado)%>
 											<%if(mensaje_tiempo_restante){ %>
 											<label class="label single text-ms bold-text success-text">Abierto: <span class="lighter-text gray-dark-text text-md"><%- formatoDias%> ( <%- mensaje_tiempo_restante %>)</span></label>
 											<%}else{%>
@@ -181,15 +191,18 @@
 										<div class="program-info-detail">
 											<div class="row collapse col-equal-height valign-bottom">
 												<div class="mobile-6 medium-5 columns">
-													<% if(opened) { %>
-														<% if(registered) { %>
-															<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
+													<% if(codigo_estado_institucion != 9) { %>
+														<% if(opened) { %>
+															<% if(registered) { %>
+																<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
+															<% }else{ %>
+																<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" ><%- texto_boton %></a>
+															<% } %>
 														<% }else{ %>
-															<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-clean-margin" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>" ><%- texto_boton %></a>
+															<span class="text-sm lighter-text gray-base-text">{{transtp('programs.notallowedmessage')}}</span>
 														<% } %>
-													<% }else{ %>
-														<span class="text-sm lighter-text gray-base-text">{{transtp('programs.notallowedmessage')}}</span>
 													<% } %>
+
 												</div>
 												<div class="mobile-6 medium-4 columns">
 													<div class="btn-participants-program no-bullet">
@@ -658,24 +671,25 @@
 							<% }) %>
 						</p>
 					<% } %>
-
-                        <% if( opened ) { %>
-                            <p class="text-sm light-text">
-                                <b class="success-text bold-text">Abierta</b>
-                                <% if(!permanente_convocatoria) { %>
-                                    hasta el
-                                    <span class="dark-text thin-text">
-                                        <%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
-                                        <span class="text-sm light-text"> (<%- mensaje_tiempo_restante%>) </span>
-                                    </span>
-                                <% } %>
-                                <a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"  class="participate-action upper-text bold-text text-lg">Participar</a>
-                            </p>
-                            <% }else{ %>
-                            <p class="text-sm light-text">
-                                <span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
-                            </p>
-                        <% } %>
+						<% if( codigo_estado_institucion != 9 ) { %>
+							<% if( opened ) { %>
+								<p class="text-sm light-text">
+									<b class="success-text bold-text">Abierta</b>
+									<% if(!permanente_convocatoria && fecha_cierre_convocatoria != null && hora_cierre_convocatoria != null) { %>
+										hasta el
+										<span class="dark-text thin-text">
+											<%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+											<span class="text-sm light-text"> (<%- mensaje_tiempo_restante%>) </span>
+										</span>
+									<% } %>
+									<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"  class="participate-action upper-text bold-text text-lg">Participar</a>
+								</p>
+								<% }else{ %>
+								<p class="text-sm light-text">
+									<span class="thin-text alert-text"></i> {{transtp('programs.closed')}}</span>
+								</p>
+							<% } %>
+						<% } %>
 
 
 
