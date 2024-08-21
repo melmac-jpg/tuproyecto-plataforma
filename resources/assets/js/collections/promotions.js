@@ -27,6 +27,7 @@ app || (app = {});
             totalRecords: null,
             pageSize: "limit",
             currentPage: null,
+            type: "owner",
             offset: function () { return this.state.currentPage * this.state.pageSize; }
         },
 

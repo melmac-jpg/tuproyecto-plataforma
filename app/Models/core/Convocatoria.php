@@ -155,7 +155,7 @@ class Convocatoria extends Model {
 
 		$query = Convocatoria::query();
 		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria.codigo_convocatoria',
-			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'convocatoria.texto_alerta_convocaotoria',
+			'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', 'convocatoria_institucion.codigo_estado as codigo_estado_institucion', 'convocatoria.texto_alerta_convocaotoria',
 			'organizador.nombre_usuario as nombre_organizador', 'organizador.imagen_usuario as imagen_organizador',
 			'organizador.nickname_usuario as url_organizador',
 			DB::raw("( SELECT string_agg(categoria_proceso.nombre_categoria_proceso::text, ',') as categorias
@@ -177,8 +177,6 @@ class Convocatoria extends Model {
 		$query->leftJoin('seguridad.usuario as organizador',  'organizador.codigo_usuario','=','convocatoria.seg_codigo_usuario') ;
 		$query->whereRaw('convocatoria_institucion.codigo_institucion = convocatoria.codigo_institucion');
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
         $query->whereRaw("trim(lower(url_convocatoria)) != ''");
         $query->where(function ($query) {
 			$query->whereIn('convocatoria.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
@@ -334,6 +332,7 @@ class Convocatoria extends Model {
 		$object->url_organizador = $call->url_organizador;
 		$object->formatoDias = $call->fecha_cierre_convocatoria ? TuProyecto::dateFormat($call->fecha_cierre_convocatoria. " ".$call->hora_cierre_convocatoria , 'daymonthnameyeartime') : '';
 		$object->ocultar_al_finalizar = $call->ocultar_al_finalizar;
+		$object->codigo_estado_institucion = $call->codigo_estado_institucion;
 
 		$object->opened =true;
 
