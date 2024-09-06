@@ -1,5 +1,100 @@
 <!-- Tablet-up top-bar -->
+
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+    // Simula la condición
+    let condition = true; // Cambia esto a tu condición real
+
+    if (condition) {
+        document.getElementById('diagnosticModal').style.display = 'flex';
+    }
+
+    document.getElementById('confirmBtn').addEventListener('click', function() {
+		//Se toma la url de la encuesta
+		var urlEncuesta = document.getElementById('url-encuesta').value;
+		var codigoDiagnostico = document.getElementById('codigo-diagnostico').value;
+        window.location.href = '/formulario/'+urlEncuesta+'/'+codigoDiagnostico
+    });
+
+    document.getElementById('closeModal').addEventListener('click', function() {
+        document.getElementById('diagnosticModal').style.display = 'none';
+        // Aquí puedes agregar lógica para mostrar el botón flotante
+        showFloatingButton();
+    });
+});
+
+function showFloatingButton() {
+    document.getElementById('floatingBtn').style.display = 'block';
+    document.getElementById('floatingBtn').addEventListener('click', function() {
+        window.location.href = '/formulario/'+urlEncuesta+'/'+codigoDiagnostico;
+    });
+}
+</script>
+
+<style>
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.2);
+}
+
+button {
+    margin: 5px;
+}
+</style>
+
+
+
+
 <nav id="nav-header" class="top-bar show-for-tablet-up" data-topbar role="navigation" data-options="is_hover:true">
+	@php
+		use Illuminate\Support\Facades\Auth;
+		$moduloDiagnosticos = App\ModuloDiagnostico::getDiagnostics();
+		$currentUrl = Request::path();  // Obtiene la URL actual
+		$pendingDiagnostic = null;
+	@endphp
+	@foreach ($moduloDiagnosticos as $diag)
+
+		@if ($diag->url_menu_item == $currentUrl && Auth::check())
+			@php
+				$pendingDiagnostic = $diag;
+			@endphp
+		@endif
+	@endforeach
+
+	@if($pendingDiagnostic)
+		{{-- Modal --}}
+		<div id="diagnosticModal" class="modal">
+			<div class="modal-content">
+				<input type="hidden" id="url-encuesta" value="{{$pendingDiagnostic->url_encuesta}}" >
+				<input type="hidden" id="codigo-diagnostico" value="{{$pendingDiagnostic->codigo_diagnostico}}" >
+				<h2>Tienes un diagnóstico pendiente</h2>
+				<p>¿Deseas realizarlo ahora?</p>
+				<button id="confirmBtn">Sí</button>
+				<button id="closeModal">No</button>
+			</div>
+		</div>
+	@endif
+
 	<section class="top-bar-section">
 		<div class="full-width">
 			<ul id="nav-menus-grid" class="inline-list-grid">
@@ -285,3 +380,7 @@
 		</a>
 	</div>
 </nav>
+
+
+<button id="floatingBtn" style="display: none; position: fixed; bottom: 20px; right: 20px;">Ir al diagnóstico</button>
+

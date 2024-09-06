@@ -313,6 +313,15 @@ Route::group(['prefix' => 'convocatoria', 'as' => 'convocatoria.'], function()
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
 
+Route::get('formulario/{survey}/{diagnostic}', array('as' => 'curso.tema.formulario', 'uses' => 'AprendeController@showCourseThemeSurveyDiagnostic'));
+  /* Rutas para modulo de Dianogsticos*/
+  Route::group(['prefix' => 'diagnosticos', 'as' => 'diagnosticos.'], function () {
+    Route::resource('madurez', 'NivelMadurezController', ['only' => ['index', 'store', 'edit', 'update', 'destroy', 'show']]);
+    Route::resource('unidades', 'UnidadesProductivasController', ['only' => ['index', 'store', 'edit', 'update', 'destroy']]);
+    Route::resource('preguntasunidad', 'PreguntasUnidadProductivaController', ['only' => ['index', 'store', 'edit', 'update', 'destroy']]);
+  });
+  Route::resource('diagnosticos', 'DiagnosticosController');
+
 /*
 | Prefix Learn
 */
