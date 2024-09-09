@@ -2,33 +2,53 @@
 
 <script>
 	document.addEventListener('DOMContentLoaded', function() {
-    // Simula la condición
-    let condition = true; // Cambia esto a tu condición real
+		let condition = true; // Cambia esto a tu condición real
 
-    if (condition) {
-        document.getElementById('diagnosticModal').style.display = 'flex';
-    }
+		if (condition) {
+			document.getElementById('diagnosticModal').style.display = 'flex';
+		}
 
-    document.getElementById('confirmBtn').addEventListener('click', function() {
-		//Se toma la url de la encuesta
-		var urlEncuesta = document.getElementById('url-encuesta').value;
-		var codigoDiagnostico = document.getElementById('codigo-diagnostico').value;
-        window.location.href = '/formulario/'+urlEncuesta+'/'+codigoDiagnostico
-    });
+		document.getElementById('confirmBtn').addEventListener('click', function() {
+			let urlEncuesta = document.getElementById('url-encuesta').value;
+			let codigoDiagnostico = document.getElementById('codigo-diagnostico').value;
+			let codigoModuloDiagnostico = document.getElementById('codigo-modulo-diagnostico').value;
+			let currentUrl = document.getElementById('current-url').value;
 
-    document.getElementById('closeModal').addEventListener('click', function() {
-        document.getElementById('diagnosticModal').style.display = 'none';
-        // Aquí puedes agregar lógica para mostrar el botón flotante
-        showFloatingButton();
-    });
-});
+			// Guardar en localStorage antes de redirigir
+			localStorage.setItem('diagnosticoRealizado', codigoModuloDiagnostico);
+			//Guardar en localStorage la url donde se estaba
+			localStorage.setItem('urlRedirect', currentUrl);
 
-function showFloatingButton() {
-    document.getElementById('floatingBtn').style.display = 'block';
-    document.getElementById('floatingBtn').addEventListener('click', function() {
-        window.location.href = '/formulario/'+urlEncuesta+'/'+codigoDiagnostico;
-    });
-}
+			// Redirigir
+			window.location.href = '/formulario/' + urlEncuesta + '/' + codigoDiagnostico;
+		});
+
+		document.getElementById('closeModal').addEventListener('click', function() {
+			document.getElementById('diagnosticModal').style.display = 'none';
+			showFloatingButton();
+		});
+
+		document.getElementById('floatingBtn').addEventListener('click', redirectButton);
+	});
+
+	function showFloatingButton() {
+		document.getElementById('floatingBtn').style.display = 'block';
+	}
+
+	function redirectButton() {
+		let urlEncuesta = document.getElementById('url-encuesta').value;
+		let codigoDiagnostico = document.getElementById('codigo-diagnostico').value;
+		let codigoModuloDiagnostico = document.getElementById('codigo-modulo-diagnostico').value;
+		let currentUrl = document.getElementById('current-url').value;
+
+		// Guardar en localStorage antes de redirigir
+		localStorage.setItem('diagnosticoRealizado', codigoModuloDiagnostico);
+		//Guardar en localStorage la url donde se estaba
+		localStorage.setItem('urlRedirect', currentUrl);
+
+		// Redirigir
+		window.location.href = '/formulario/' + urlEncuesta + '/' + codigoDiagnostico;
+	}
 </script>
 
 <style>
@@ -69,15 +89,26 @@ button {
 	@php
 		use Illuminate\Support\Facades\Auth;
 		$moduloDiagnosticos = App\ModuloDiagnostico::getDiagnostics();
+		$diagnosticosUsuario = App\DiagnosticoUsuario::getDiagnostics();
 		$currentUrl = Request::path();  // Obtiene la URL actual
 		$pendingDiagnostic = null;
 	@endphp
 	@foreach ($moduloDiagnosticos as $diag)
 
-		@if ($diag->url_menu_item == $currentUrl && Auth::check())
-			@php
-				$pendingDiagnostic = $diag;
-			@endphp
+		@if (count($diagnosticosUsuario) > 0)
+			@foreach ($diagnosticosUsuario as $du)
+				@if ($diag->url_menu_item == $currentUrl && Auth::check() && $du->codigo_modulo_diagnostico != $diag->codigo_modulo_diagnostico )
+					@php
+						$pendingDiagnostic = $diag;
+					@endphp
+				@endif
+			@endforeach
+		@else
+			@if ($diag->url_menu_item == $currentUrl && Auth::check())
+				@php
+					$pendingDiagnostic = $diag;
+				@endphp
+			@endif
 		@endif
 	@endforeach
 
@@ -87,6 +118,8 @@ button {
 			<div class="modal-content">
 				<input type="hidden" id="url-encuesta" value="{{$pendingDiagnostic->url_encuesta}}" >
 				<input type="hidden" id="codigo-diagnostico" value="{{$pendingDiagnostic->codigo_diagnostico}}" >
+				<input type="hidden" id="codigo-modulo-diagnostico" value="{{$pendingDiagnostic->codigo_modulo_diagnostico}}" >
+				<input type="hidden" id="current-url" value="{{$currentUrl}}" >
 				<h2>Tienes un diagnóstico pendiente</h2>
 				<p>¿Deseas realizarlo ahora?</p>
 				<button id="confirmBtn">Sí</button>
@@ -117,7 +150,7 @@ button {
 										id="search-txt"
 										value="{{ request('search') }}"
 								   		@if( App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('dinamiza') )
-											placeholder= "Busca programas, eventos y servicios que Cali tiene para ti""
+											placeholder= "Busca programas, eventos y servicios que Cali tiene para ti"
 										@else  placeholder="Buscar en la red."
 										@endif
 										style="display: none"
@@ -382,5 +415,5 @@ button {
 </nav>
 
 
-<button id="floatingBtn" style="display: none; position: fixed; bottom: 20px; right: 20px;">Ir al diagnóstico</button>
+<button id="floatingBtn" style="display: none; position: fixed; bottom: 20px; right: 20px;" onclick="redirectButton()">Ir al diagnóstico</button>
 
