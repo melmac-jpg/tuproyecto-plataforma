@@ -868,7 +868,7 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product, queryString) {
-
+            console.log(product)
             var queries = {},
                 data = {
                     'url_producto': product
@@ -891,7 +891,10 @@ app || (app = {});
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({
                 model: this.marketPlaceModel,
                 parameters: {
-                    params: queries
+                    params: queries,
+                    'dataFilter': {
+                        'product': product,
+                    }
                 }
             });
             this.marketPlaceModel.fetch();
@@ -1043,7 +1046,7 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
-
+            console.log(queryString)
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
@@ -1060,7 +1063,7 @@ app || (app = {});
                 this.marketPlacePurchaseView.stopListening();
                 this.marketPlacePurchaseView.undelegateEvents();
             }
-
+            console.log(queries)
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,
                 parameters: {

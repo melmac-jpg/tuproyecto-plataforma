@@ -21,7 +21,7 @@ app || (app = {});
         templateEntity: _.template( ($('#info-entity-product-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-product-tpl').html() || '') ),
         events: {
-            'submit #form-buy-product': 'onBuyProduct',
+            'submit #form-buy-product': 'onStore',
             'click .product-shared-list .show-user-likes': 'onShowUserLikes',
             'click #change-image-product': 'onChangeImage',
             'change .editable #edit-gallery-product': 'onEditGallery',
@@ -43,6 +43,7 @@ app || (app = {});
             }
 
             //Init Attribute
+            this.purchaseModel = new app.PurchaseModel();
             this.discussionList = new app.DiscussionList();
             this.likeList = new app.LikeList();
             this.favoriteModel = new app.FavoriteModel();
@@ -205,7 +206,7 @@ app || (app = {});
                     dataFilter: {
                         'codigo_recurso_modulo': this.model.get('codigo_producto'),
                         'codigo_modulo': window._tp.getModule('marketplace'),
-                        'belongs': this.model.get('owner') 
+                        'belongs': this.model.get('owner')
                     }
                 }
             });
@@ -296,7 +297,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
-        
+
             if(!_.isEmpty(this.parameters.params)){
                 _.extend(queries, this.parameters.params);
             }
@@ -306,6 +307,52 @@ app || (app = {});
             }
 
             window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries), {trigger: true} ) );
+        },
+
+        /**
+        * Event Create Purchase Order
+        */
+        onStore: function (e) {
+            e.preventDefault();
+            var _this = this
+            var data = window.Misc.formToJson( e.target );
+            data.codigo_producto = this.model.get('codigo_producto');
+            nombre_producto = this.model.get('nombre_producto');
+
+            var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
+            _this.purchaseModel.save(data, {
+                wait: true,
+                type: 'post',
+                url: purchase_url,
+                success: function(model, response) {
+                    if (response.success && response.redirect) {
+                        // Reemplazamos el {shipping} con el codigo_compra devuelto en la respuesta
+                        var fullUrl = window.Misc.urlFull(
+                            Route.route(response.redirect, { shipping: response.codigo_compra })
+                        );
+                        window.location.href = fullUrl;
+                    }
+                },
+                error: function(model, response) {
+                    console.error('Error al guardar la orden de compra:', response);
+                }
+            });
+
+
+
+            // this.confirmOffer = new app.ConfirmWindow({
+            //     model: this.model,
+            //     parameters: {
+            //         template: _.template( ($('#purchase-store-confirm-tpl').html() || '') ),
+            //         titleConfirm : 'Compra de "' + nombre_producto + '"' ,
+            //         onConfirm: function () {
+            //             var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
+            //             _this.purchaseModel.save( data, { wait:'true', type:'post', url:purchase_url} );
+
+            //         }
+            //     }
+            // });
+            // this.confirmOffer.render();
         },
 
         /**
@@ -403,7 +450,7 @@ app || (app = {});
         * render info classification
         */
         renderInfoClassification: function (model, value, opts) {
-            
+
             this.$('#product-infoclasification-container').html( this.templateClassification(this.model.toJSON()) );
             this.ready();
         },

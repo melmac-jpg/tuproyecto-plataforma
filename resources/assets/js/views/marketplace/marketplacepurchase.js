@@ -141,8 +141,8 @@ app || (app = {} );
                                 if(!_.isEmpty(re.promotion_code)){
                                     data.promotion_code = re.promotion_code
                                 }
-                              
-                               
+
+
                                 window.Misc.redirect( window.Misc.urlFull(Route.route( re.redirect, data)) );
                                 return;
 	                        }
@@ -162,7 +162,7 @@ app || (app = {} );
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
             nombre_producto = this.model.get('nombre_producto');
-            
+
             if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
                 data.promotion_code = this.parameters.dataFilter['promotion_code'];
             }
@@ -179,11 +179,11 @@ app || (app = {} );
                     onConfirm: function () {
                         var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
                         _this.purchaseModel.save( data, { wait:'true', type:'post', url:purchase_url} );
-                
+
                     }
                 }
             });
-            this.confirmOffer.render();         
+            this.confirmOffer.render();
         },
    });
 
