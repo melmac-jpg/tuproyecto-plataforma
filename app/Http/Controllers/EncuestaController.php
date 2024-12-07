@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Custom\Cenisoft;
-use App\DiagnosticoUsuario;
 use Custom\Dinamiza;
 use App\Custom\Compensar;
 use Illuminate\Http\Request;
@@ -195,6 +194,7 @@ class EncuestaController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
+
 		if ($request->ajax()) {
 			// Decrypt src-params
 			list($codigo_encuesta) = TuProyecto::decryptSrcParams($id);
@@ -560,17 +560,6 @@ class EncuestaController extends Controller
 						//para determinar si se està postulando a convocatoria
 						if($request->has('codigo_convocatoria')){
 							$this->evaluatorAssignment($userSurvey);
-						}
-
-						if($request->has('encuestaDiagnostico')){
-							//Se inserta en la tabla diagnostico_usuario
-							$data = [
-								'codigo_usuario' => Auth::user()->codigo_usuario, // Aquí se asume que necesitas relacionar con el usuario autenticado
-								'codigo_modulo_diagnostico' => $request->input('encuestaDiagnostico') // Se guarda el valor recibido del request
-								// Agrega otros campos necesarios según tu tabla
-							];
-
-							DiagnosticoUsuario::create($data);
 						}
 						// DB::commit();
 

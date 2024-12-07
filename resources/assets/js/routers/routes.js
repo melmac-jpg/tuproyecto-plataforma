@@ -30,7 +30,6 @@ app || (app = {});
             'usuario(/)(?*queryString)': 'getUserMain',
             'usuario/:nickname(/:tab)(?*queryString)': 'getUser',
             'aprende/:type/:category/:course/formulario/:survey': 'getCourseSurvey',
-            'formulario/:survey/:diagnostic': 'getCourseSurveyDiagnostic',
             'aprende/:type/:category/:course/contenido/:theme/:clase': 'getCourseClass',
             'aprende/:type/:category/:course/contenido': 'getCourseContent',
             'aprende/:type/:category/:course': 'getCourse',
@@ -751,33 +750,6 @@ app || (app = {});
         }
     },
 
-    /**
-        * show view in CourseClass
-        * @param String theme
-        * @param String show
-        */
-    getCourseSurveyDiagnostic: function (survey, diagnostic) {
-        if(window.Misc.checkSession(true)) {
-
-            if ( this.CourseSurveyDiagnosticView instanceof Backbone.View ){
-                this.CourseSurveyDiagnosticView.stopListening();
-                this.CourseSurveyDiagnosticView.undelegateEvents();
-            }
-
-            var parameters = {
-                survey: survey,
-                diagnostic: diagnostic
-            };
-            this.diagnosticModel = new app.DiagnosticModel();
-            this.diagnosticModel.idAttribute = 'codigo_diagnostico';
-            this.diagnosticModel.set( {'codigo_diagnostico': diagnostic}, {'silent':true} );
-
-            this.CourseSurveyDiagnosticView = new app.CourseSurveyDiagnosticView({ model: this.diagnosticModel,parameters: parameters });
-
-            this.diagnosticModel.fetch();
-        }
-    },
-
         /**
         * Init Main Blog
         */
@@ -868,7 +840,7 @@ app || (app = {});
         * @param String show
         */
         getMarketPlaceProduct: function (product, queryString) {
-            console.log(product)
+
             var queries = {},
                 data = {
                     'url_producto': product
@@ -891,10 +863,7 @@ app || (app = {});
             this.marketPlaceDetailView = new app.MarketPlaceDetailView({
                 model: this.marketPlaceModel,
                 parameters: {
-                    params: queries,
-                    'dataFilter': {
-                        'product': product,
-                    }
+                    params: queries
                 }
             });
             this.marketPlaceModel.fetch();
@@ -1046,7 +1015,7 @@ app || (app = {});
         * show create form product marketplace
         */
         getPurchaseOrder: function (queryString) {
-            console.log(queryString)
+
             var queries = this.parseQueryString(queryString);
             if(!window.Misc.checkSession(false)) {
                 window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries)) );
@@ -1063,7 +1032,7 @@ app || (app = {});
                 this.marketPlacePurchaseView.stopListening();
                 this.marketPlacePurchaseView.undelegateEvents();
             }
-            console.log(queries)
+
             this.marketPlacePurchaseView = new app.MarketPlacePurchaseView({
                 model: this.marketPlaceModel,
                 parameters: {
@@ -1353,7 +1322,6 @@ app || (app = {});
         * @param survey
         */
         getSurvey: function (survey, user, queryString) {
-            console.log("getSurvey");
             var queries = this.parseQueryString(queryString);
             queries.url_encuesta = survey;
             queries.codigo_usuario = user;
@@ -1377,7 +1345,6 @@ app || (app = {});
         },
 
         getSurveyResponse: function (survey, queryString) {
-            console.log("getSurveyResponse");
 
             var queries = this.parseQueryString(queryString);
 
@@ -1469,7 +1436,6 @@ app || (app = {});
         * initialize settings of register
         */
         initRegister: function () {
-            console.log("initRegister");
 
             var modelRegisterSurvey = new app.SurveyModel(),
                 sendParams = {

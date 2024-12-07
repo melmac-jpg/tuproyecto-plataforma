@@ -678,15 +678,6 @@ app || (app = {});
             var data = window.Misc.formToJson(this.$formSurvey);
             data.current_page = this.surveyQuestions.state.currentPage;
 
-            // Extraer el valor de localStorage
-            var encuestaDiagnostico = localStorage.getItem('diagnosticoRealizado');
-            var urlRedirect = localStorage.getItem('urlRedirect');
-
-            // Añadir valor de localStorage al objeto 'data'
-            if (encuestaDiagnostico) {
-                data.encuestaDiagnostico = encuestaDiagnostico; // Añadir al objeto de datos que envías al backend
-            }
-
             // reach to the end
             if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;
 
@@ -706,6 +697,7 @@ app || (app = {});
                     // merge answer results
                     if( _.isArray(resp.respuestas) ) {
                         _this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
+
                         // Extend the hidden questions with their respective answers
                         _.each(resp.respuestas, function (answer) {
                             _.chain(_this.showHideQuestions[window._tp.classQuestionSurvey['hidden']])
@@ -721,21 +713,10 @@ app || (app = {});
                          //console.log('resp',    resp);
                         //    console.log('el',_this.$el);
                            _this.$el.html( _this.templateAlert({message:resp.message, nickname: _this.model.get('nickname_usuario')}) );
-                           if(encuestaDiagnostico){
-                                window.Misc.redirect( window.Misc.urlFull(urlRedirect) );
-                                //Se mata de localStorage la variable diagnosticoRealizado
-                                localStorage.removeItem('diagnosticoRealizado');
-                                localStorage.removeItem('urlRedirect');
-                            }
                         }else if( _this.model.get('redirect_to') ) {
                             window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
                         } else if(resp.redirect) {
                             window.Misc.redirect( window.Misc.urlFull(resp.url_redirect) );
-                        } else if(encuestaDiagnostico){
-                            window.Misc.redirect( window.Misc.urlFull(urlRedirect) );
-                            //Se mata de localStorage la variable diagnosticoRealizado
-                            localStorage.removeItem('diagnosticoRealizado');
-                            localStorage.removeItem('urlRedirect');
                         }
                     }
 
