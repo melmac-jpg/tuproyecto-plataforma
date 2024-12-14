@@ -69,15 +69,15 @@
                                                         </div>
                                                         <div class="right stars-rating stars-30">
                                                             <input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" value="5" required="required" class="check-star">
-                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" class="label-terms"><i class="mdi mdi-star"></i></label>
+                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5" class="label-terms"><i class="mdi mdi-star" data-id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_5"></i></label>
                                                             <input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" value="4" required="required" class="check-star">
-                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" class="label-terms"><i class="mdi mdi-star"></i></label>
+                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4" class="label-terms"><i class="mdi mdi-star" data-id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_4"></i></label>
                                                             <input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" value="3" required="required" class="check-star">
-                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" class="label-terms"><i class="mdi mdi-star"></i></label>
+                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3" class="label-terms"><i class="mdi mdi-star" data-id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_3"></i></label>
                                                             <input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" value="2" required="required" class="check-star">
-                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" class="label-terms"><i class="mdi mdi-star"></i></label>
+                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2" class="label-terms"><i class="mdi mdi-star" data-id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_2"></i></label>
                                                             <input type="radio" name="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}" id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" value="1" required="required" class="check-star">
-                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" class="label-terms"><i class="mdi mdi-star"></i></label>
+                                                            <label for="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1" class="label-terms"><i class="mdi mdi-star" data-id="evaluacion_item_compra_{{$itemeval->codigo_item_evaluacion_compra}}_1"></i></label>
                                                         </div>
                                                     </div>
                                                 </li>

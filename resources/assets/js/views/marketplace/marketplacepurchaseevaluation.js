@@ -68,7 +68,65 @@ app || (app = {});
 
 			// fires plugins and functions
 			this.ready();
+
+               // Event listener for radio buttons (solution for mobile issue)
+               const icons = document.querySelectorAll('.mdi-star');
+
+               // Añadimos el evento a los iconos con clase `mdi-star`
+               icons.forEach(function (icon) {
+                   icon.addEventListener('click', handleRadioClick);
+                   // Para dispositivos móviles, también puedes añadir `touchstart`
+                   icon.addEventListener('touchstart', handleRadioClick);
+               });
+
+	// Función manejadora para cuando el icono es clicado
+        function handleRadioClick(event) {
+            event.stopPropagation();
+
+            // Obtener el id del radio button a partir del atributo 'data-id' del icono
+            const selectedIcon = event.target;
+            const radioId = selectedIcon.getAttribute('data-id');  // Obtiene el valor del atributo "data-id"
+            const selectedRadio = document.querySelector(`#${radioId}`); // Selecciona el radio button asociado por ID
+
+            if (selectedRadio) {
+                // Marcar el radio button seleccionado
+                selectedRadio.checked = true;
+
+                // Obtener el grupo de radios por el nombre
+                const radioGroupName = selectedRadio.getAttribute('name');
+                const radioGroup = document.querySelectorAll(`input[name="${radioGroupName}"]`);
+
+                // Recorre el grupo de radio buttons y desmarca los que no han sido seleccionados
+                radioGroup.forEach(function (radio) {
+                    if (radio !== selectedRadio) {
+                        radio.checked = false;
+                    }
+                });
+
+            }
+        }
+
 			return this;
+		},
+
+         /**
+        * Handle radio button change event
+        */
+		onRadioChange: function(event) {
+			event.stopPropagation();
+
+			const selectedRadio = event.target;
+			const radioGroupName = selectedRadio.getAttribute('name');
+			const radioGroup = document.querySelectorAll(`input[name="${radioGroupName}"]`);
+
+			radioGroup.forEach(function (radio) {
+				if (radio !== selectedRadio) {
+					radio.checked = false;  // Ensure other radios are deselected
+				}
+			});
+
+			// Log selection to verify behavior
+			console.log(`Radio button selected: ${selectedRadio.value}`);
 		},
 
 		/**

@@ -443,7 +443,7 @@ class EventoController extends Controller {
 
                 $query->orderby('tema_principal_evento.nombre_tema_principal_evento','asc');
 
-				$data = $query->limit( 50 )->get();
+				$data = $query->limit( 1000 )->get();
 				$data = $query->get();
 				// dd($data);
 

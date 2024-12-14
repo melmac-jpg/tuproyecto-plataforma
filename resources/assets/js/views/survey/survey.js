@@ -1032,9 +1032,9 @@ app || (app = {});
                     'text': text,
                     'type': type
                 };
-      
+
                 _.extend( this.configAlert, config );
-      
+
                 window.Misc.showAlertBox( this.configAlert );
 
             } else {
