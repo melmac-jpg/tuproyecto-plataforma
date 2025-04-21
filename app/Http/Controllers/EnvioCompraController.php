@@ -137,19 +137,19 @@ class EnvioCompraController extends Controller
         }
 
         // If not shippment then redirect to next step  ( codigo_clase_producto es 3 para Servicios)
-        if($product->codigo_clase_producto == ClaseProducto::getClassProduct('service') ) {
-            try {
+        // if($product->codigo_clase_producto == ClaseProducto::getClassProduct('service') ) {
+        //     try {
 
-                $data = [
-                    'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])
-                ];
+        //         $data = [
+        //             'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])
+        //         ];
 
-                return redirect()->route('marketplace.compras.payment.edit', $data);
-            }catch(\Exception $e){
-                Log::error($e->getMessage());
-                abort(500);
-            }
-        }
+        //         return redirect()->route('marketplace.compras.payment.edit', $data);
+        //     }catch(\Exception $e){
+        //         Log::error($e->getMessage());
+        //         abort(500);
+        //     }
+        // }
 
         $data['action']= 'shipping' ;
         $data['purchase'] = $purchase;
