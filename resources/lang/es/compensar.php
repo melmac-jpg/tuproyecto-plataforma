@@ -12,7 +12,7 @@ return [
 	],
 	'steps' => [
 		'terms' => [
-			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad</a> y politicas del <a href="https://corporativo.compensar.com/agencia-empleo/Documents/Terminos_y_politicas_de_marketplace.pdf" target="_blank" class="sky-blue-text bold-text">marketplace</a>',
+			'text' => 'Acepto los <a href="https://corporativo.compensar.com/politicas-privacidad-condiciones-uso" target="_blank" class="sky-blue-text bold-text">Términos de Uso, Políticas de Privacidad</a> y politicas del <a href="https://corporativo.compensar.com/productividad/Documents/Terminos_y_politicas_de_marketplace.pdf" target="_blank" class="sky-blue-text bold-text">marketplace</a>',
 			'intro' => '
 			<p class="text-center">Bienvenido a Emprende Virtual Compensar</p>
 			<p class="text-center">Si eres comprador de nuestra vitrina virtual, acepta los términos de uso, políticas de privacidad y políticas del marketplace</p>
@@ -37,7 +37,7 @@ return [
 		]
 	],
 	'mentoring' => [
-		
+
 		'subjectAcceptMentoring' => 'Asignación Mentoría Emprendimiento Compensar',
 		'process' => 'Cordialmente te informamos que tu iniciativa emprendedora  ha sido asignada al asesor :requesting para continuar con el acompañamiento. El asesor, se estará comunicando en los próximos 5 días hábiles.',
 		'processFinisihed' => 'Tu Mentor :requesting ha finalizado la sesión de mentoria :tituloMentoria, ingresa al siguiente link para validar y aceptar lo realizado.',
