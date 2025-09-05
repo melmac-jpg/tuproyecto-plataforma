@@ -330,7 +330,7 @@ class EncuestaController extends Controller
 						return response()->json(['success' => false,  'errors' => $result->error]);
 					}
 				}catch(\Exception $e){
-                    Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
+                    Log::error(sprintf('%s: %s (File: %s, Line: %s)', 'EncuestaController update', $e->getMessage(),$e->getFile(),$e->getLine()));
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 
@@ -574,7 +574,7 @@ class EncuestaController extends Controller
 					return response()->json($response);
 				}catch(\Exception $e){
 					DB::rollback();
-					Log::error(sprintf('%s:%s', 'EncuestaController update', $e->getMessage()));
+					Log::error(sprintf('%s: %s (File: %s, Line: %s)', 'EncuestaController update', $e->getMessage(),$e->getFile(),$e->getLine()));
 					return response()->json(['success' => false,'errors' => trans('app.exception')]);
 				}
 			}
