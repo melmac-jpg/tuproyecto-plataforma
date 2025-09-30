@@ -329,6 +329,33 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 
+						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('open')]) && $question->tipo_campo_pregunta == PreguntaEncuesta::getTypeField('select')) {
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							if($arChoices->count() > 0) {
+								foreach ($arChoices as $choice) {
+									$choiceItem = new \stdClass();
+									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
+
+									// Options field select in matriz
+									$choiceItem->opciones = [];
+									if( in_array($choice->tipo_campo_opcion , [PreguntaEncuesta::getTypeField('select')]) ) {
+										$choiceItem->opciones = $choice->choices()->select('codigo_item_opcion_encuesta', 'nombre_item_opcion_encuesta')->where('codigo_estado', Estado::getState('active'))->get();
+									}
+
+									$options[] = $choiceItem;
+								}
+							}
+						}
+
+						$item->opciones = $options;
+
 						// Build answer
 						$item->respuesta = [];
 						if($arAnswers instanceof Collection) {
