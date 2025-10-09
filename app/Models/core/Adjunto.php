@@ -35,9 +35,6 @@ class Adjunto extends Model {
 
 				// Dynamic bucket
 				$bucket = env('AWS_BUCKET_NAME', 'static-dev.tuproyecto.com');
-				if(!$s3->doesBucketExist($bucket)) {
-				    $s3->createBucket(['Bucket' => $bucket]);
-				}
 				$key = sprintf('%s/%s/%s/%s-%s', $type, 'users', Auth::user()->codigo_usuario, date('YmdHis'), $file_name);
 
 				// Upload file to S3
