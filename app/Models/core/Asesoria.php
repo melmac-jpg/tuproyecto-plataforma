@@ -285,7 +285,7 @@ class Asesoria extends Model {
 			'emprendimiento.nombre_usuario as nombre_emprendimiento',
 			'emprendimiento.nickname_usuario as nickname_emprendimiento',
 			'asesoria_institucion.codigo_estado',
- 
+
 			//DB::raw("('".Auth::user()->hasRole(['mentor'])."') as isMentor"),
 		//DB::raw("(CASE WHEN ('".Auth::user()->hasRole(['mentor']) = true ."') THEN true ELSE false END) as isMentor"),
 		DB::raw("COALESCE('".Auth::user()->hasRole(['mentor'])."') as is_mentor"),
@@ -500,7 +500,7 @@ class Asesoria extends Model {
         $object->ultimo_ingreso_mentor_ago = $advice->ultimo_ingreso_mentor ? TuProyecto::timeAgo($advice->ultimo_ingreso_mentor) : '';
 		$object->evaluation_mentor = $advice->evaluation_mentor;
 		$object->isMentor = $advice->is_mentor ? true : false;
- 
+
 
 		if($advice->mentor instanceof Usuario) {
 			$object->mentor = Auth::user()->codigo_usuario == $advice->mentor->codigo_usuario ? true : false;
@@ -536,14 +536,23 @@ class Asesoria extends Model {
 			'=', 'dato_entidad.codigo_usuario_institucion');
 		$query->where('usuario.nickname_usuario', $nickname);
 		$codigo_etapa = $query->get();
-		 
+
+		if ($codigo_etapa->isEmpty()) {
+			return 'Etapa no definida';
+		}
+
 		$query = EtapaProyecto::query();
 		$query->select('nombre_etapa_proyecto');
 		$query->where('codigo_etapa_proyecto', $codigo_etapa[0]['codigo_etapa_proyecto']);
 		$query->where('codigo_institucion', RegistroSesion::getInstitution());
 		$etapa = $query->get();
+
+		if ($etapa->isEmpty()) {
+			return 'Etapa no encontrada';
+		}
+
 		return $etapa[0]['nombre_etapa_proyecto'];
-	}  
+	}
 
    	public function getAllowedUsers()
   	{
