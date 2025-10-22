@@ -93,6 +93,7 @@ app || (app = {});
             this.$wrapSessionMentoring = this.$('#container-session-mentoring');
             this.$wrapMentoringPending = this.$('#container-mentoring-pending');
             this.$wrapMentoringAll = this.$('#container-mentoring-all-proccess');
+            this.$wrapPaginationActive = this.$('.wrap-pagination');
 
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
@@ -193,7 +194,7 @@ app || (app = {});
         getFirstData: function (dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
-            
+
             this.parameters.dataFilter.state = window._tp.getState['pending'];
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
@@ -228,6 +229,8 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
             this.parameters.dataFilter.state = window._tp.getState['active'];
+            this.parameters.dataFilter.per_page = 20;
+            this.parameters.dataFilter.page = 1; // Always start from page 1 when fetching active mentoring
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
@@ -270,13 +273,16 @@ app || (app = {});
         },
 
         /**
-        * Render all view theme of the collection
-        */
+         * Render all view theme of the collection
+         */
         addAll: function () {
             this.$wrapperData.html('');
             if (this.collection.length > 0) {
                 this.$wrapActiveMentoring.html('');
                 this.collection.forEach( this.addOne, this );
+                if (this.parameters.fetching == 'mentoring_active' && this.collection.state.lastPage > 1) {
+                    this.renderPagination();
+                }
             } else {
                 this.$wrapActiveMentoring.html('');
                 this.notResultMentoring();
@@ -342,14 +348,19 @@ app || (app = {});
         },
 
         /**
-        * response of the server
-        */
+         * response of the server
+         */
         responseServer: function ( target, resp, opts ) {
 
             window.Misc.removeSpinner({
                 'wrap': this.templateContenDataMentoring,
                 'direct': false
             });
+
+            // Clear pagination when not fetching active mentoring
+            if (this.parameters.fetching != 'mentoring_active') {
+                this.$wrapPaginationActive.html('');
+            }
         },
 
         /**
@@ -390,20 +401,20 @@ app || (app = {});
         },
 
         onFilterActiveMentoring: function (e) {
-			e.preventDefault();
+   e.preventDefault();
 
             var currentTarget = e.currentTarget;
-			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentoring'));
+   var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentoring'));
             this.$count++;
 
             this.countCharacters(currentTarget, dataFilter);
             if (this.standby(currentTarget.id, this.$count)) {
                 if (this.onValidateDataInput(dataFilter, currentTarget.id)) {
                     dataFilter.state = window._tp.getState['active'];
-                    this.getFirstData(dataFilter);
+                    this.getFirstDataMentoringActive(dataFilter);
                 }
             }
-		},
+  },
 
         onValidateDataInput: function (dataFilter, target) {
             if (target == 'number_document') {
@@ -449,6 +460,20 @@ app || (app = {});
             if (currentTarget.id == 'name_entrepreneurship') {
                 $('.count_name_entrepreneurship').html((currentTarget.maxLength - dataFilter.name_entrepreneurship.length ) + ' ' + 'Caracteres');
             }
+        },
+
+        renderPagination: function() {
+            var _this = this;
+            var pagination = new app.Paginator({
+                className: 'right pagination inner-title-section',
+                collection: this.collection,
+                parameters: {
+                    'nameForm': '#form-filters-mentoring',
+                    data: _.extend({}, this.parameters.dataFilter, { state: window._tp.getState['active'] })
+                }
+            });
+
+            this.$wrapPaginationActive.html( pagination.render().el );
         }
     });
 

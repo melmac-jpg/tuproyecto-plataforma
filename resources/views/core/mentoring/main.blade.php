@@ -87,7 +87,7 @@
 
 					<div class="row gray-light-alt-bg header-profile show-for-small-up">
 						<div style="margin-top: 18px;">
-							<a class="button small btn-shadow" href={{route('mentoria.preguntas.index')}}><i class="mdi mdi-chevron-left">Volver</i></a>	
+							<a class="button small btn-shadow" href={{route('mentoria.preguntas.index')}}><i class="mdi mdi-chevron-left">Volver</i></a>
 						</div>
 						<div class="tablet-10 columns padding-1">
 							<img src="<%- imagen_usuario %>"  class="img-carduser size90 rounded-img left" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
@@ -518,6 +518,9 @@
 					<div id="container-active-mentoring" class="row no-padding z-depth-1">
 						{{-- Render template active-mentoring --}}
 					</div>
+					<div class="wrap-pagination">
+						<!-- Render Pagination-->
+					</div>
 
 
 				<!-- soluciones de sesion -->
@@ -834,7 +837,7 @@
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>"><h4 class="text-md gray-base-text link-process">{{ transtp('mentoria.texto') }}</h4></a>
 						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} <a href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>" class="sky-blue-text"><%- nombre_emprendimiento %></a></p>
 					</div>
-					
+
 					<div class="large-3 columns hide-for-mobile-only">
 						<h5 class="text-sm gray-base-text">
 							<span class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" data-tooltip aria-haspopup="true" title="Tu rol es Mentor" data-options="disable_for_touch:true">
@@ -1159,8 +1162,8 @@
 						<a href="#" class="redirect___Mentoring" data-mentoring="<%- codigo_asesoria %>">
 							<h4 class="text-md gray-base-text">{{ transtp('mentoria.texto') }}</h4>
 						</a>
-						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }} 
-							<a 	href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"  
+						<p class="text-sm gray-base-text">{{ transtp('mentoring.entrepreneurship') }}
+							<a 	href="<%- window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto':nickname_emprendimiento}) )  %>"
 								class="sky-blue-text"><%- nombre_emprendimiento %>
 							</a>
 						</p>
@@ -1168,9 +1171,9 @@
 
 					<div class="large-3 hide-for-mobile-only column">
 						<h5 class="text-sm gray-base-text">
-							<span 	class="circle-entrepreneurship entrepreneur icon-18 tip-top radius" 
-									data-tooltip aria-haspopup="true" 
-									title="Tu rol es emprendedor" 
+							<span 	class="circle-entrepreneurship entrepreneur icon-18 tip-top radius"
+									data-tooltip aria-haspopup="true"
+									title="Tu rol es emprendedor"
 									data-options="disable_for_touch:true">
 							<i class="mdi mdi-lightbulb white-text"></i>
 							</span>
@@ -2563,14 +2566,14 @@
 					<% } %>
 				</div>
 			</div>
-			
+
 			<div class="row">
 				<div class="small-12 columns">
 					<small><b>Emprendimiento: </b><%- nombre_emprendimiento %></small></br>
 					<small><b>Emprendedor: </b><%- nombre_usuario_emprendimiento %> <%- apellido_usuario_emprendimiento %></small>
 				</div>
 			</div>
-			
+
 			<% if(typeof(nombre_tema_principal_evento) !== 'undefined' && !_.isEmpty(nombre_tema_principal_evento)){ %>
 				<div class="row">
 					<div class="small-12 columns">

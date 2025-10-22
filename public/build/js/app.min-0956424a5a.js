@@ -172,6 +172,13 @@
                 "uri":"marketplace\/entregables\/compra\/deleteEntregables",
                 "name":"marketplace.entregables.compra.deleteEntregables","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@deleteEntregables"
             },
+            {
+                "host":null,
+                "methods":["GET","HEAD"],
+                "uri":"aprende\/biometric/{uri}",
+                "name":"aprende.curso.biometric",
+                "action":"App\Http\Controllers\AprendeController@biometricValidation"
+            },
             {"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.index","action":"App\Http\Controllers\PromocionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/create","name":"marketplace.ventas.promocion.create","action":"App\Http\Controllers\PromocionController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/promocion","name":"marketplace.ventas.promocion.store","action":"App\Http\Controllers\PromocionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.show","action":"App\Http\Controllers\PromocionController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/promocion\/{promocion}\/edit","name":"marketplace.ventas.promocion.edit","action":"App\Http\Controllers\PromocionController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/promocion\/{promocion}","name":"marketplace.ventas.promocion.update","action":"App\Http\Controllers\PromocionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.index","action":"App\Http\Controllers\AdjuntoAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/informe","name":"marketplace.ventas.informe.store","action":"App\Http\Controllers\AdjuntoAcuerdoController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.update","action":"App\Http\Controllers\AdjuntoAcuerdoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/informe\/{informe}","name":"marketplace.ventas.informe.destroy","action":"App\Http\Controllers\AdjuntoAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{purchase}\/create","name":"marketplace.compras.offer.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/categoria\/{entity}","name":"evaluacion.categoria","action":"App\Http\Controllers\EvaluacionEmprendimientoController@entity"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/terminos\/{assignment}","name":"evaluacion.terminos","action":"App\Http\Controllers\EvaluacionEmprendimientoController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.index","action":"App\Http\Controllers\AdjuntoEvaluacionController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/evaluacion","name":"adjunto.evaluacion.store","action":"App\Http\Controllers\AdjuntoEvaluacionController@store"},{"host":null,"methods":["PUT","PATCH"],"uri":"adjunto\/evaluacion\/{evaluacion}","name":"adjunto.evaluacion.update","action":"App\Http\Controllers\AdjuntoEvaluacionController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/aplicar\/{encuesta}\/{usuario?}","name":"encuesta.aplicar","action":"App\Http\Controllers\EncuestaController@aplicar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/responder\/{encuesta}","name":"encuesta.responder","action":"App\Http\Controllers\EncuestaController@responder"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT","PATCH"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"messaging","name":"messaging.index","action":"App\Http\Controllers\MessagingController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"precios","name":"precios","action":"App\Http\Controllers\PaymentsController@pricing"},{"host":null,"methods":["GET","HEAD"],"uri":"reserva","name":"reserva","action":"App\Http\Controllers\PaymentsController@reserve"},{"host":null,"methods":["GET","HEAD"],"uri":"comprar","name":"comprar.index","action":"App\Http\Controllers\PaymentsController@index"},{"host":null,"methods":["POST"],"uri":"comprar","name":"comprar.store","action":"App\Http\Controllers\PaymentsController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/verify\/{vote}","name":"voto.verify","action":"App\Http\Controllers\VotoController@verify"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT","PATCH"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas","name":"caracteristicas.index","action":"App\Http\Controllers\CaracteristicasController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"caracteristicas\/{caracteristicas}","name":"caracteristicas.show","action":"App\Http\Controllers\CaracteristicasController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politicaventas","name":"politicaventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"entidad","name":"entidad.index","action":"App\Http\Controllers\EntidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/perfil","name":"step.perfil","action":"App\Http\Controllers\UsuarioController@confirmprofile"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/canales","name":"step.canales","action":"App\Http\Controllers\UsuarioController@channelschoice"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/entidad","name":"step.entidad","action":"App\Http\Controllers\UsuarioController@createentity"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/politicaventas","name":"step.politicaventas.index","action":"App\Http\Controllers\PoliticaVentasController@index"},{"host":null,"methods":["POST"],"uri":"step\/politicaventas","name":"step.politicaventas.store","action":"App\Http\Controllers\PoliticaVentasController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"ayuda","name":"ayuda.index","action":"App\Http\Controllers\AyudaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"{category}\/{slug}","name":"landingpage","action":"App\Http\Controllers\HomeController@landing"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\HomeController@show"},{"host":null,"methods":["POST"],"uri":"api\/login","name":"api.","action":"App\Http\Controllers\Api\Security\AuthController@authenticate"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/convocatoria\/informe\/{informe}","name":"api.convocatoria.informe.show","action":"App\Http\Controllers\Api\Convocatoria\InformeController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/comunidad","name":"api.comunidad.index","action":"App\Http\Controllers\Api\ComunidadController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/curso","name":"api.curso.index","action":"App\Http\Controllers\Api\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/blog","name":"api.blog.index","action":"App\Http\Controllers\Api\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/evento","name":"api.evento.index","action":"App\Http\Controllers\Api\EventoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro","name":"api.foro.index","action":"App\Http\Controllers\Api\ForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"api\/foro\/{foro}","name":"api.foro.show","action":"App\Http\Controllers\Api\ForoController@show"},{"host":null,"methods":["POST"],"uri":"api\/voto\/resend","name":"api.voto.resend","action":"App\Http\Controllers\Api\Voto\VotoController@resend"},{"host":null,"methods":["POST"],"uri":"api\/voto\/verifycode","name":"api.voto.verifycode","action":"App\Http\Controllers\Api\Voto\VotoController@verifycode"},{"host":null,"methods":["POST"],"uri":"api\/user","name":"api.user.store","action":"App\Http\Controllers\Api\User\UserController@store"},{"host":null,"methods":["POST"],"uri":"api\/voto","name":"api.voto.store","action":"App\Http\Controllers\Api\Voto\VotoController@store"}],
             prefix: '',
 
@@ -358,7 +365,6 @@
     }
 
 }).call(this);
-
 
 // parametrization file
 // --------------------
@@ -3032,6 +3038,7 @@
 		*/
 		setImage: function (urlImage, callback) {
 			urlImage || (urlImage = this.settings.imgCrop.attr('src')) || (urlImage = '');
+            console.log(urlImage);
 
 			var _this = this;
 
@@ -3090,7 +3097,9 @@
 					// Add values to the crop form
 					this.settings.formCrop.find('input#crop_type').val( 'url' );
 					this.settings.formCrop.find('input#file_name').val( urlImage );
-					this.settings.formCrop.find('input#file_type').val( urlImage.split('.').slice(-1) );
+					if(urlImage){
+                        _this.settings.formCrop.find('input#file_type').val( urlImage );
+                    }
 
 				}.bind(this));
 			}
@@ -4079,6 +4088,7 @@ app || (app = {});
             'facebook_usuario': '',
             'twitter_usuario': '',
             'linkedin_usuario': '',
+            'tiktok_usuario': '',
             'mentor': false,
             'owner': false,
             'state_friendship': '',
@@ -4549,6 +4559,7 @@ app || (app = {});
 			'facebook_usuario': null,
             'twitter_usuario': null,
             'linkedin_usuario': null,
+            'tiktok_usuario': null,
             'instagram_usuario': null,
 			'pagina_web_usuario': null,
 			'contador_comentario': 0,
@@ -4949,7 +4960,9 @@ app || (app = {});
             'codigo_usuario':'',
             'inscripcion': false,
             'porcentaje_progreso': 0,
-            'certificado_curso': false
+            'certificado_curso': false,
+            'log_curso': false,
+            'log_biofacial': false
         },
 
         /**
@@ -4997,6 +5010,8 @@ app || (app = {});
             'objetivo_tema_curso': '',
             'adjuntos': [],
             'codigo_estado': '',
+            'log_curso': false,
+            'log_biofacial': false
         },
         /**
         * Constructor Method
@@ -6427,14 +6442,15 @@ app || (app = {});
             'facebook_usuario': null,
             'twitter_usuario': null,
             'linkedin_usuario': null,
+            'tiktok_usuario': null,
             'pagina_web_usuario': null,
             'contador_comentario': 0,
             'contador_like': 0,
             'srcparams': '',
-            'updated_at': '', 
-            'nombre_clase_emprendimiento': '', 
-            'identificacion_usuario': '', 
-            'codigo_categoria_clase_espacio': 0, 
+            'updated_at': '',
+            'nombre_clase_emprendimiento': '',
+            'identificacion_usuario': '',
+            'codigo_categoria_clase_espacio': 0,
             'owner': false,
             'codigo_usuario': 0,
             'nombre_privacidad_contenido': '',
@@ -6473,7 +6489,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 
@@ -8470,6 +8486,7 @@ app || (app = {});
             totalRecords: null,
             pageSize: "limit",
             currentPage: null,
+            type: "owner",
             offset: function () { return this.state.currentPage * this.state.pageSize; }
         },
 
@@ -10656,10 +10673,17 @@ app || (app = {});
 				    currentPage > firstPage ? {page: (firstPage && currentPage) || currentPage + 1} : delete this.parameters.data.page
 				));
 
-            app.AppRouter.navigate(
-				params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
-                , { trigger: false, replace: true }
-            )
+           if (Backbone.history.fragment.split('?')[0] == "marketplace/ventas/promocion") {
+                app.AppRouter.navigate(
+                    params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + 'type=owner'
+                    , { replace: true }
+                )
+           } else {
+                app.AppRouter.navigate(
+                    params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
+                    , { replace: true }
+                )
+           }
         },
 
         /**
@@ -11583,6 +11607,7 @@ app || (app = {});
             this.$wrapSessionMentoring = this.$('#container-session-mentoring');
             this.$wrapMentoringPending = this.$('#container-mentoring-pending');
             this.$wrapMentoringAll = this.$('#container-mentoring-all-proccess');
+            this.$wrapPaginationActive = this.$('.wrap-pagination');
 
             this.$wrapperData = (this.parameters.dataFilter.v && this.parameters.dataFilter.v == 'grid') ?
                                 this.$('#list-mentoring-questions') :
@@ -11683,7 +11708,7 @@ app || (app = {});
         getFirstData: function (dataFilter, replace) {
             dataFilter || (dataFilter = {});
             replace || (replace = false);
-            
+
             this.parameters.dataFilter.state = window._tp.getState['pending'];
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
@@ -11718,6 +11743,8 @@ app || (app = {});
                 _.extend( this.parameters.dataFilter, dataFilter );
             }
             this.parameters.dataFilter.state = window._tp.getState['active'];
+            this.parameters.dataFilter.per_page = 20;
+            this.parameters.dataFilter.page = 1; // Always start from page 1 when fetching active mentoring
 
             this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
             this.pageOld = this.collection.state.currentPage;
@@ -11760,13 +11787,16 @@ app || (app = {});
         },
 
         /**
-        * Render all view theme of the collection
-        */
+         * Render all view theme of the collection
+         */
         addAll: function () {
             this.$wrapperData.html('');
             if (this.collection.length > 0) {
                 this.$wrapActiveMentoring.html('');
                 this.collection.forEach( this.addOne, this );
+                if (this.parameters.fetching == 'mentoring_active' && this.collection.state.lastPage > 1) {
+                    this.renderPagination();
+                }
             } else {
                 this.$wrapActiveMentoring.html('');
                 this.notResultMentoring();
@@ -11832,14 +11862,19 @@ app || (app = {});
         },
 
         /**
-        * response of the server
-        */
+         * response of the server
+         */
         responseServer: function ( target, resp, opts ) {
 
             window.Misc.removeSpinner({
                 'wrap': this.templateContenDataMentoring,
                 'direct': false
             });
+
+            // Clear pagination when not fetching active mentoring
+            if (this.parameters.fetching != 'mentoring_active') {
+                this.$wrapPaginationActive.html('');
+            }
         },
 
         /**
@@ -11880,20 +11915,20 @@ app || (app = {});
         },
 
         onFilterActiveMentoring: function (e) {
-			e.preventDefault();
+   e.preventDefault();
 
             var currentTarget = e.currentTarget;
-			var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentoring'));
+   var dataFilter = window.Misc.formToJson(this.$('#form-filters-mentoring'));
             this.$count++;
 
             this.countCharacters(currentTarget, dataFilter);
             if (this.standby(currentTarget.id, this.$count)) {
                 if (this.onValidateDataInput(dataFilter, currentTarget.id)) {
                     dataFilter.state = window._tp.getState['active'];
-                    this.getFirstData(dataFilter);
+                    this.getFirstDataMentoringActive(dataFilter);
                 }
             }
-		},
+  },
 
         onValidateDataInput: function (dataFilter, target) {
             if (target == 'number_document') {
@@ -11939,6 +11974,20 @@ app || (app = {});
             if (currentTarget.id == 'name_entrepreneurship') {
                 $('.count_name_entrepreneurship').html((currentTarget.maxLength - dataFilter.name_entrepreneurship.length ) + ' ' + 'Caracteres');
             }
+        },
+
+        renderPagination: function() {
+            var _this = this;
+            var pagination = new app.Paginator({
+                className: 'right pagination inner-title-section',
+                collection: this.collection,
+                parameters: {
+                    'nameForm': '#form-filters-mentoring',
+                    data: _.extend({}, this.parameters.dataFilter, { state: window._tp.getState['active'] })
+                }
+            });
+
+            this.$wrapPaginationActive.html( pagination.render().el );
         }
     });
 
@@ -21519,7 +21568,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:pagina_web_usuario', this.renderInfoPageWeb );
 			this.listenTo( this.model, 'change:numero_whatsapp', this.renderInfoNumeroWhatsapp );
 			this.listenTo( this.model, 'change:correo_contacto', this.renderMailContact );
-			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
+			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario change:tiktok_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.gallery, 'change:direccion_adjunto', this.updateGallery );
@@ -30889,7 +30938,7 @@ app || (app = {});
             this.$modalBase.find('.content-modal').addClass('reset-content');
             this.$imgCropUser = $('#image-user-tocrop');
             this.$modalImageCrop = $('#modal-chage-avatar');
-           
+
 
             // this.wallPostList = new app.WallPostList();
             this.projectList = new app.ProjectUserList();
@@ -30953,7 +31002,8 @@ app || (app = {});
             _.extend(attributes, {
                 facebook_usuario: socialAttrs.facebook_usuario || attributes.facebook_usuario,
                 linkedin_usuario: socialAttrs.linkedin_usuario || attributes.linkedin_usuario,
-                twitter_usuario: socialAttrs.twitter_usuario || attributes.twitter_usuario
+                twitter_usuario: socialAttrs.twitter_usuario || attributes.twitter_usuario,
+                tiktok_usuario: socialAttrs.tiktok_usuario || attributes.tiktok_usuario
             });
 
             attributes.tab = this.parameters.tab;
@@ -31057,7 +31107,7 @@ app || (app = {});
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
 
-                  
+
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -31342,7 +31392,7 @@ app || (app = {});
             this.parameters.tab = 'calendario';
         },
 
-        
+
 
         /**
         * Event to show user Preferences
@@ -39931,11 +39981,11 @@ app || (app = {});
 
 /**
 * Class CourseClassView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina, @refo44
+* @autor TuProyecto || Desarrollador : @xindykatalina, @refo44
 * @link http://TuProyecto.com
 */
 
-//Global App Backbone
+// Global App Backbone
 app || (app = {});
 
 (function ($, window, document, undefined) {
@@ -39958,11 +40008,11 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize : function(opts){
+        initialize: function(opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'readyPlayer');
             // extends parameters
-            if( opts !== undefined && _.isObject(opts.parameters) ) {
-                this.parameters = _.extend({}, this.parameters, opts.parameters );
+            if (opts !== undefined && _.isObject(opts.parameters)) {
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
             }
 
             // Init Attributes
@@ -39973,21 +40023,17 @@ app || (app = {});
 
             var _this = this;
             this.render = _.wrap(this.render, function(render) {
-
                 _this.trigger('beforeRender');
-
                 render();
-
                 _this.trigger('afterRender');
-
                 return _this;
             });
 
             // Events Listener
-            this.listenTo( this.courseThemeList, 'changeVideo', this.changeVideo );
-            this.listenTo( this.model, "change", this.render );
-            this.on( 'beforeRender', this.beforeRender );
-            this.on( 'afterRender', this.afterRender );
+            this.listenTo(this.courseThemeList, 'changeVideo', this.changeVideo);
+            this.listenTo(this.model, "change", this.render);
+            this.on('beforeRender', this.beforeRender);
+            this.on('afterRender', this.afterRender);
         },
 
         /*
@@ -39997,11 +40043,11 @@ app || (app = {});
             var _this = this,
                 attributes = this.model.toJSON();
 
-            if( _.isObject(this.parameters) && this.parameters.type !== undefined ){
+            if (_.isObject(this.parameters) && this.parameters.type !== undefined) {
                 attributes.type = this.parameters.type;
             }
-            this.$el.html( this.template_navbar(attributes));
-            this.$el.append( this.template(attributes) );
+            this.$el.html(this.template_navbar(attributes));
+            this.$el.append(this.template(attributes));
 
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');
@@ -40012,6 +40058,7 @@ app || (app = {});
             this.$titleCourse = this.$('#title-lecture-main');
             this.$descriptionCourse = this.$('#description-lecture-main');
             this.stateAttachedTheme = this.$('.state-attached-theme');
+            this.modal = this.$('#modal-log-cursos');
         },
 
         /**
@@ -40029,13 +40076,68 @@ app || (app = {});
 
             // initialize dependencies
             this.ready();
+
+            const _this = this;  // Use `const` to fix the scope issue
+
+            document.addEventListener("visibilitychange", (event) => {
+                if (document.visibilityState == "visible") {
+                    console.log("tab is active");
+                } else {
+                    console.log("tab is inactive");
+
+                   console.log(_this.model.get('codigo_curso'));
+
+                    // Datos que quieres enviar en la solicitud
+                    const dataToSend = {
+                        // Añade aquí los datos que necesitas enviar
+                        codigo_curso: _this.model.get('codigo_curso'),
+                        codigo_usuario: _this.model.get('codigo_usuario'),
+                        tipo_log: 1
+                    };
+
+                    // Realizar solicitud AJAX
+                    fetch('/log_curso', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') // Si usas tokens CSRF
+                        },
+                        body: JSON.stringify(dataToSend) // Datos a enviar en la solicitud
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Lógica después de la respuesta AJAX
+                        console.log(data);
+
+                        const modal = _this.modal;
+                        if (modal.length) { // Verificar si el elemento modal existe
+                            // Mostrar modal
+                            modal.css("display", "block");
+                            const baseUrl = window.location.origin + "/aprende/cursos";
+
+                            // Agregar event listener para el botón "Ok"
+                            document.getElementById('modal-ok-button').addEventListener('click', () => {
+                                const baseUrl = window.location.origin + "/aprende/cursos";
+                                window.location = baseUrl;
+                            });
+                            // Redirigir después de 3 segundos
+                            // setTimeout(() => {
+                            //     window.location = baseUrl;
+                            // }, 3000);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+                }
+            });
+
         },
 
         /**
         * reference to tabs's views
         */
-        refenrenceToTabs: function () {
-
+        refenrenceToTabs: function() {
             var _this = this;
 
             // instance course themes
@@ -40048,22 +40150,20 @@ app || (app = {});
                 }
             });
 
-            // intance of discussion view
+            // instance of discussion view
             this.discussionListView = new app.DiscussionListView({
                 el: this.$wrapperDiscussion,
                 collection: this.discussionList,
                 parameters: {
-					'formDiscussion': '#form-discussion-course',
+                    'formDiscussion': '#form-discussion-course',
                     dataFilter: {
                         'codigo_recurso_modulo': this.model.get('codigo_curso'),
                         'codigo_modulo': window._tp.getModule('learn')
                     }
-                    // 'viewDiscussion': 'DiscussionPostClassView',
-                    // 'viewDiscussionComment': 'DiscussionCommentClasstView'
                 }
             });
 
-            // intance of attached view
+            // instance of attached view
             this.courseAttachedListView = new app.CourseAttachedListView({
                 el: this.$wrapperAttached,
                 collection: this.courseAttachmentsList,
@@ -40072,7 +40172,7 @@ app || (app = {});
                 }
             });
 
-            // intance of usernotes view
+            // instance of usernotes view
             this.userNoteListView = new app.UserNoteListView({
                 el: this.$wrapperUserNote,
                 collection: this.userNotesList,
@@ -40080,13 +40180,14 @@ app || (app = {});
                     'course': this.parameters.course
                 }
             });
-            // fecth course themes
+
+            // fetch course themes
             this.courseThemeList.fetch({
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
                 reset: true,
-                success: function (collection, resp, opts) {
-                    var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
-                    var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
+                success: function(collection, resp, opts) {
+                    var lecture = _this.courseThemeList.getLecture(_this.parameters.course, _this.parameters.theme, _this.parameters.lecture);
+                    var model = _this.courseThemeList.findWhere({ 'url_tema_curso': _this.parameters.theme });
 
                     _this.changeVideo(lecture, model);
                 }
@@ -40096,15 +40197,15 @@ app || (app = {});
         /**
         * fires libraries js and functions
         */
-        ready: function () {
+        ready: function() {
             // trigger libraries
-            if(_.has($.fn, 'foundation')) {
+            if (_.has($.fn, 'foundation')) {
                 this.$el.foundation('abide');
                 $(document).foundation('tab', 'reflow');
             }
 
             // trigger functions
-            if( typeof window.initComponent.configScrollbar == 'function' )
+            if (typeof window.initComponent.configScrollbar == 'function')
                 window.initComponent.configScrollbar();
         },
 
@@ -40113,42 +40214,42 @@ app || (app = {});
         * @param Object lecture
         * @param Object model
         */
-        changeVideo: function (lecture, model) {
-
+        changeVideo: function(lecture, model) {
             var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
 
             var attributes = {
-                src:  window.Misc.convertVideoEmbed( srcVideo, 'watch' ),
+                src: window.Misc.convertVideoEmbed(srcVideo, 'watch'),
                 codigo_tipo_adjunto: typeof lecture !== 'undefined' ? lecture.codigo_tipo_adjunto : null
             };
 
-            if( typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
-                 attributes['src'] = window.Misc.urlFull( Route.route('aprende.curso.tema.formulario',{'type': this.model.get('url_tipo_curso'), 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'survey': srcVideo}) ) ;
+            if (typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) {
+                attributes['src'] = window.Misc.urlFull(Route.route('aprende.curso.tema.formulario', {
+                    'type': this.model.get('url_tipo_curso'),
+                    'category': this.model.get('url_categoria_curso'),
+                    'course': this.model.get('url_curso'),
+                    'survey': srcVideo
+                }));
 
                 this.surveyCompleted(lecture);
             }
 
-            // attributes.src = 'https://www.youtube.com/watch?v=ToWE4stiSC0';
-            // attributes.codigo_tipo_adjunto = 2;
-
             this.$titleCourse.html(model.attributes.nombre_tema_curso);
             this.$descriptionCourse.html(model.attributes.objetivo_tema_curso);
-            this.$lectureVideo.html( this.templatePlayer(attributes) );
+            this.$lectureVideo.html(this.templatePlayer(attributes));
 
             // reference to video player
             this.$playerVideo = this.$('#player-video-lecture');
-            var typeAttachedVideo = [ window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo'] ];
+            var typeAttachedVideo = [window._tp.getTypeAttached['youtube'], window._tp.getTypeAttached['vimeo']];
 
             // video player object
-           if( _.contains( typeAttachedVideo  ,  attributes['codigo_tipo_adjunto'] ) ){
-
+            if (_.contains(typeAttachedVideo, attributes['codigo_tipo_adjunto'])) {
                 this.player = new MediaElementPlayer(this.$playerVideo[0], {
                     pluginPath: window.Misc.urlFull('js/vendor/'),
-                    plugins: ['flash','silverlight','youtube','vimeo'],
+                    plugins: ['flash', 'silverlight', 'youtube', 'vimeo'],
                     enablePluginDebug: true,
                     alwaysShowControls: true,
                     videoVolume: 'horizontal',
-                    features: ['playpause','volume','current','duration','progress','fullscreen','woopraanalytics'],
+                    features: ['playpause', 'volume', 'current', 'duration', 'progress', 'fullscreen', 'woopraanalytics'],
                     success: this.readyPlayer
                 });
             }
@@ -40160,191 +40261,60 @@ app || (app = {});
         },
 
         /**
-        *
+        * player ready event
         */
-        readyPlayer: function (media, element) {
-            // 'https://img.youtube.com/vi/' + this.url.videoId + '/maxresdefault.jpg';
-
+        readyPlayer: function(media, element) {
             var _this = this;
             this.listenTo(media, 'trackViewed', this.trackViewed);
 
-            media.addEventListener('ended', function (e) {
+            media.addEventListener('ended', function(e) {
                 $courseAttachment = new app.CourseThemeAttachedModel();
-                $courseAttachment.idAttribute = 'url_adjunto';
+                $courseAttachment.save({
+                    'attached_lecture': _this.currentLecture,
+                    'attached_theme': _this.currentTheme
+                });
+            });
+        },
 
-                if(_this.currentLecture.state_review !== true)
-                {
-                    $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
-                        'url_adjunto':_this.currentLecture.url_adjunto,
-                        'srcparams': _this.currentLecture.srcparams
-                    }, {type : 'PATCH'});
+        onPrevVideo: function(event) {
+            event.preventDefault();
+
+            var prev = this.courseThemeList.prev(this.currentLecture, this.currentTheme);
+            if (_.isObject(prev)) {
+                this.changeVideo(prev.lecture, prev.theme);
+            }
+        },
+
+        onNextVideo: function(event) {
+            event.preventDefault();
+
+            var next = this.courseThemeList.next(this.currentLecture, this.currentTheme);
+            if (_.isObject(next)) {
+                this.changeVideo(next.lecture, next.theme);
+            }
+        },
+
+        surveyCompleted: function(lecture) {
+            if (typeof lecture !== 'undefined' && lecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey']) {
+                this.$lectureVideo.css('display', 'none');
+                this.$playerVideo = this.$lectureVideo.find('iframe');
+                if (this.$playerVideo.length > 0) {
+                    this.$playerVideo.attr('src', lecture.direccion_adjunto + '?completed=true');
                 }
-
-                _this.swapVideo('next');
-            }, false);
-
-            media.addEventListener('volumechange', function (e) {
-                console.log('volumechange::', media.volume, media.muted);
-            }, false);
-
-            media.play();
-        },
-
-        /**
-        * previous video
-        */
-        onPrevVideo: function (e) {
-            e.preventDefault();
-            if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
-                this.surveyCompleted(this.currentLecture);
             }
-            this.swapVideo('prev');
-            return true;
         },
 
-        /**
-        * next video
-        */
-        onNextVideo: function (e) {
-            e.preventDefault();
-            if( typeof this.currentLecture !== 'undefined' && this.currentLecture.codigo_tipo_adjunto == window._tp.getTypeAttached['survey'] ){
-                this.surveyCompleted(this.currentLecture);
-            }
-            this.swapVideo('next');
-            return true;
-        },
-
-        /**
-        * track viewed of video
-        * @param Numeric timeInterval
-        * @param String interval
-        */
-        trackViewed : function (timeInterval, interval) {
-            var hasRequirements = ( (_.isString(this.currentTheme.get('url_curso')) && this.currentTheme.get('url_curso').length)
-                && (_.isString(this.currentTheme.get('url_tema_curso')) && this.currentTheme.get('url_tema_curso').length)
-                && (_.isString(this.currentLecture.url_adjunto) && this.currentLecture.url_adjunto.length) );
-
-            if(hasRequirements && typeof woopra != 'undefined') {
-                woopra.track('viewedvideo', {
-                    course: this.model.get('url_curso'),
-                    coursename: this.model.get('nombre_curso'),
-                    theme: this.currentTheme.get('url_tema_curso'),
-                    themename: this.currentTheme.get('nombre_tema_curso'),
-                    video: this.currentLecture.url_adjunto,
-                    videoname: this.currentLecture.nombre_adjunto,
-                    interval: interval,
-                    time: timeInterval
+        trackViewed: function(media, currentTime, duration) {
+            var percent = (currentTime / duration) * 100;
+            if (percent > 90) {
+                $courseAttachment = new app.CourseThemeAttachedModel();
+                $courseAttachment.save({
+                    'attached_lecture': this.currentLecture,
+                    'attached_theme': this.currentTheme
                 });
             }
-        },
-
-        /**
-        * Change Reviewed state after survey completed
-        * @param Object lecture
-        */
-        surveyCompleted : function (lecture) {
-                var srcVideo = lecture !== undefined ? lecture.direccion_adjunto + (lecture.includeparams || '') : '';
-                this.modelApplySurvey = new app.SurveyModel();
-                this.modelApplySurvey.idAttribute = 'url_encuesta';
-                this.modelApplySurvey.set({'url_encuesta': srcVideo}, {'silent':true});
-
-                var sendParams = {
-                        'codigo_usuario': this.model.get('codigo_usuario'),
-                        'completed':true
-                    };
-
-                    _this = this;
-                    this.modelApplySurvey.fetch({data: sendParams, success:function(model, response){
-                        console.log(response['completed'])
-                        if(typeof response['completed'] !== 'undefined' && response['completed'] == true){
-                            $courseAttachment = new app.CourseThemeAttachedModel();
-                            $courseAttachment.idAttribute = 'url_adjunto';
-
-                            if(_this.currentLecture.state_review !== true)
-                            {
-                                _this.currentLecture.state_review = true;
-                                $courseAttachment.save({'_token': $('meta[name="csrf-token"]').attr('content'),
-                                    'url_adjunto':_this.currentLecture.url_adjunto,
-                                    'srcparams': _this.currentLecture.srcparams,
-                                    'activate':true
-                                }, {type : 'PATCH'});
-                            }
-                            console.log('dentro')
-                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
-                            _this.stateAttachedTheme.removeClass('gray-light')
-                                           .addClass('success');
-                            _this.swapVideo();
-                        }else {
-                            console.log('en el otro')
-                            _this.stateAttachedTheme = $(' li.active .state-attached-survey');
-                            _this.stateAttachedTheme.removeClass('success')
-                                           .addClass('gray-light');                        }
-                    }});
-        },
-
-        /**
-        * swap video lecture
-        * @param String direction
-        */
-        swapVideo: function (direction) {
-            direction || (direction = 'next');
-
-            var oldLecture = this.currentLecture,
-                nextLecture = null,
-                oldTheme = this.currentTheme,
-                nextTheme = null,
-                inDoc = null,
-                count = direction == 'prev'? -1 : 1;
-
-            // select next video of theme
-            if( !(_.isEmpty(this.currentTheme) && _.isEmpty(this.currentLecture)) ) {
-
-                oldLecture = _.findWhere(this.currentTheme.get('adjuntos'), {url_adjunto: this.currentLecture.url_adjunto});
-                nextLecture = this.currentTheme.get('adjuntos')[ _.indexOf(this.currentTheme.get('adjuntos'), oldLecture) + count ];
-            }
-
-            // select next theme, whenever theme does not have more next video
-            if( _.isUndefined(nextLecture) ) {
-                nextTheme = this.courseThemeList.at( this.courseThemeList.indexOf(this.currentTheme) + count );
-
-                if( nextTheme !== undefined && _.isArray(nextTheme.get('adjuntos')) && nextTheme.get('adjuntos').length ){
-
-                    nextLecture = direction == 'prev' ? _.last(nextTheme.get('adjuntos')) : _.first(nextTheme.get('adjuntos'));
-
-                    inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-
-                    // inDoc != -1 ||
-                    if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
-
-                        this.currentLecture = nextLecture;
-                        this.currentTheme = nextTheme;
-                        this.swapVideo(direction);
-
-                    }else {
-                        this.changeVideo( nextLecture, nextTheme );
-
-                        app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': nextTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
-                    }
-                }
-
-            }else {
-
-                inDoc = window.Misc.codInDoc( nextLecture['codigo_tipo_adjunto'] );
-                //inDoc != -1 ||
-                if( inDoc != -1 || (nextLecture['codigo_tipo_adjunto'] == window._tp.getTypeAttached['link']) ) {
-
-                    this.currentLecture = nextLecture;
-                    this.currentTheme = oldTheme;
-                    this.swapVideo(direction);
-
-                }else {
-                    this.changeVideo(nextLecture, oldTheme);
-
-                    app.AppRouter.navigate( Route.route('aprende.curso.tema.clase', {'type': this.parameters.type, 'category': this.model.get('url_categoria_curso'), 'course': this.model.get('url_curso'), 'theme': oldTheme.get('url_tema_curso'), 'class': nextLecture.url_adjunto}), {trigger: false} );
-                }
-            }
         }
-   });
+    });
 
 })(jQuery, this, this.document);
 
@@ -41644,6 +41614,7 @@ app || (app = {});
 		events: {
             'change #form-filter-courses': 'clickFilter1',
             'click #onback':'onback',
+            // 'change #name-courses': 'nameFilterCourse'
 		},
 		parameters: {
 			type: 'default',
@@ -42018,7 +41989,7 @@ app || (app = {});
         },
         clickFilter1: function(e){
 		    e.preventDefault();
-		    var ul, container, type, check1, check2;
+		    var ul, container, type, check1, check2, nameCourse;
             var _this = this;
 		    var typeurl = this.parameters.type;
             switch (typeurl) {
@@ -42028,6 +41999,7 @@ app || (app = {});
                     type = "course";
                     check1 = $('#payment-courses').prop("checked");
                     check2 = $('#free-courses').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
 				case "cursosColaboradores":
 					ul = _this.$('#browse-list-courses-colaborators');
@@ -42035,6 +42007,7 @@ app || (app = {});
 					type = "coursescolaborators";
 					check1 = $('#payment-courses-colaborators').prop("checked");
 					check2 = $('#free-courses-colaborators').prop("checked");
+                    nameCourse = $('#name-courses').val();
 					break;
 				case "bienestar":
 					ul = _this.$('#browse-list-courses-bienestar');
@@ -42042,6 +42015,7 @@ app || (app = {});
 					type = "bienestar";
 					check1 = $('#payment-courses-bienestar').prop("checked");
 					check2 = $('#free-courses-bienestar').prop("checked");
+                    nameCourse = $('#name-courses').val();
 					break;
                 case "webinars":
                     ul = _this.$('#browse-list-webinars');
@@ -42049,6 +42023,7 @@ app || (app = {});
                     type = "webinar";
                     check1 = $('#payment-webinars').prop("checked");
                     check2 = $('#free-webinars').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 case "conferencias":
                     ul = _this.$('#browse-list-conferencias');
@@ -42056,6 +42031,7 @@ app || (app = {});
                     type = "lecture";
                     check1 = $('#payment-lectures').prop("checked");
                     check2 = $('#free-lectures').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 case "micontenido":
                     ul = _this.$('#browse-list-mycourses');
@@ -42063,6 +42039,7 @@ app || (app = {});
                     type = "micontenido";
                     check1 = $('#payment-mycourses').prop("checked");
                     check2 = $('#free-mycourses').prop("checked");
+                    nameCourse = $('#name-courses').val();
                     break;
                 default:
                     console.log("No hay resultados");
@@ -42079,19 +42056,40 @@ app || (app = {});
                 }
             };
             if(check1 && check2){
-                params.parameters.dataFilter = {typeCourse: type,payment: ''};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else{
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else if (check1 && !check2){
-                params.parameters.dataFilter = {typeCourse: type,payment: 'pago'};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'pago',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'pago',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else if(check2 && !check1){
-                params.parameters.dataFilter = {typeCourse: type,payment: 'gratis'};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'gratis',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: 'gratis',name:''};
+                    _this.renderViewLearn(params);
+                }
             }else{
-                params.parameters.dataFilter = {typeCourse: type,payment: ''};
-                _this.renderViewLearn(params);
+                if(nameCourse != ""){
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:nameCourse};
+                    _this.renderViewLearn(params);
+                } else {
+                    params.parameters.dataFilter = {typeCourse: type,payment: '',name:''};
+                    _this.renderViewLearn(params);
+                }
             }
         },
+
         onback: function (e) {
 			e.preventDefault();
 
@@ -44681,7 +44679,7 @@ app || (app = {});
         templateEntity: _.template( ($('#info-entity-product-tpl').html() || '') ),
         templateLocation: _.template( ($('#info-location-product-tpl').html() || '') ),
         events: {
-            'submit #form-buy-product': 'onBuyProduct',
+            'submit #form-buy-product': 'onStore',
             'click .product-shared-list .show-user-likes': 'onShowUserLikes',
             'click #change-image-product': 'onChangeImage',
             'change .editable #edit-gallery-product': 'onEditGallery',
@@ -44703,6 +44701,7 @@ app || (app = {});
             }
 
             //Init Attribute
+            this.purchaseModel = new app.PurchaseModel();
             this.discussionList = new app.DiscussionList();
             this.likeList = new app.LikeList();
             this.favoriteModel = new app.FavoriteModel();
@@ -44865,7 +44864,7 @@ app || (app = {});
                     dataFilter: {
                         'codigo_recurso_modulo': this.model.get('codigo_producto'),
                         'codigo_modulo': window._tp.getModule('marketplace'),
-                        'belongs': this.model.get('owner') 
+                        'belongs': this.model.get('owner')
                     }
                 }
             });
@@ -44956,7 +44955,7 @@ app || (app = {});
 
             var data = window.Misc.formToJson( e.target ),
                 queries = { product: this.model.get('url_producto') } ;
-        
+
             if(!_.isEmpty(this.parameters.params)){
                 _.extend(queries, this.parameters.params);
             }
@@ -44966,6 +44965,52 @@ app || (app = {});
             }
 
             window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries), {trigger: true} ) );
+        },
+
+        /**
+        * Event Create Purchase Order
+        */
+        onStore: function (e) {
+            e.preventDefault();
+            var _this = this
+            var data = window.Misc.formToJson( e.target );
+            data.codigo_producto = this.model.get('codigo_producto');
+            nombre_producto = this.model.get('nombre_producto');
+
+            var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
+            _this.purchaseModel.save(data, {
+                wait: true,
+                type: 'post',
+                url: purchase_url,
+                success: function(model, response) {
+                    if (response.success && response.redirect) {
+                        // Reemplazamos el {shipping} con el codigo_compra devuelto en la respuesta
+                        var fullUrl = window.Misc.urlFull(
+                            Route.route(response.redirect, { shipping: response.codigo_compra })
+                        );
+                        window.location.href = fullUrl;
+                    }
+                },
+                error: function(model, response) {
+                    console.error('Error al guardar la orden de compra:', response);
+                }
+            });
+
+
+
+            // this.confirmOffer = new app.ConfirmWindow({
+            //     model: this.model,
+            //     parameters: {
+            //         template: _.template( ($('#purchase-store-confirm-tpl').html() || '') ),
+            //         titleConfirm : 'Compra de "' + nombre_producto + '"' ,
+            //         onConfirm: function () {
+            //             var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
+            //             _this.purchaseModel.save( data, { wait:'true', type:'post', url:purchase_url} );
+
+            //         }
+            //     }
+            // });
+            // this.confirmOffer.render();
         },
 
         /**
@@ -45063,7 +45108,7 @@ app || (app = {});
         * render info classification
         */
         renderInfoClassification: function (model, value, opts) {
-            
+
             this.$('#product-infoclasification-container').html( this.templateClassification(this.model.toJSON()) );
             this.ready();
         },
@@ -46592,8 +46637,8 @@ app || (app = {} );
                                 if(!_.isEmpty(re.promotion_code)){
                                     data.promotion_code = re.promotion_code
                                 }
-                              
-                               
+
+
                                 window.Misc.redirect( window.Misc.urlFull(Route.route( re.redirect, data)) );
                                 return;
 	                        }
@@ -46613,7 +46658,7 @@ app || (app = {} );
             var data = window.Misc.formToJson( e.target );
             data.codigo_producto = this.model.get('codigo_producto');
             nombre_producto = this.model.get('nombre_producto');
-            
+
             if(!_.isEmpty(this.parameters.dataFilter['promotion_code'])){
                 data.promotion_code = this.parameters.dataFilter['promotion_code'];
             }
@@ -46630,11 +46675,11 @@ app || (app = {} );
                     onConfirm: function () {
                         var purchase_url = window.Misc.urlFull(Route.route('marketplace.compras.store'));
                         _this.purchaseModel.save( data, { wait:'true', type:'post', url:purchase_url} );
-                
+
                     }
                 }
             });
-            this.confirmOffer.render();         
+            this.confirmOffer.render();
         },
    });
 
@@ -47955,7 +48000,65 @@ app || (app = {});
 
 			// fires plugins and functions
 			this.ready();
+
+               // Event listener for radio buttons (solution for mobile issue)
+               const icons = document.querySelectorAll('.mdi-star');
+
+               // Añadimos el evento a los iconos con clase `mdi-star`
+               icons.forEach(function (icon) {
+                   icon.addEventListener('click', handleRadioClick);
+                   // Para dispositivos móviles, también puedes añadir `touchstart`
+                   icon.addEventListener('touchstart', handleRadioClick);
+               });
+
+	// Función manejadora para cuando el icono es clicado
+        function handleRadioClick(event) {
+            event.stopPropagation();
+
+            // Obtener el id del radio button a partir del atributo 'data-id' del icono
+            const selectedIcon = event.target;
+            const radioId = selectedIcon.getAttribute('data-id');  // Obtiene el valor del atributo "data-id"
+            const selectedRadio = document.querySelector(`#${radioId}`); // Selecciona el radio button asociado por ID
+
+            if (selectedRadio) {
+                // Marcar el radio button seleccionado
+                selectedRadio.checked = true;
+
+                // Obtener el grupo de radios por el nombre
+                const radioGroupName = selectedRadio.getAttribute('name');
+                const radioGroup = document.querySelectorAll(`input[name="${radioGroupName}"]`);
+
+                // Recorre el grupo de radio buttons y desmarca los que no han sido seleccionados
+                radioGroup.forEach(function (radio) {
+                    if (radio !== selectedRadio) {
+                        radio.checked = false;
+                    }
+                });
+
+            }
+        }
+
 			return this;
+		},
+
+         /**
+        * Handle radio button change event
+        */
+		onRadioChange: function(event) {
+			event.stopPropagation();
+
+			const selectedRadio = event.target;
+			const radioGroupName = selectedRadio.getAttribute('name');
+			const radioGroup = document.querySelectorAll(`input[name="${radioGroupName}"]`);
+
+			radioGroup.forEach(function (radio) {
+				if (radio !== selectedRadio) {
+					radio.checked = false;  // Ensure other radios are deselected
+				}
+			});
+
+			// Log selection to verify behavior
+			console.log(`Radio button selected: ${selectedRadio.value}`);
 		},
 
 		/**
@@ -56758,7 +56861,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:video_entidad', this.renderInfovideo );
             this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
             this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
-            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
+            this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario change:tiktok_usuario', this.renderInfoSocials );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -59360,9 +59463,9 @@ app || (app = {});
                     'text': text,
                     'type': type
                 };
-      
+
                 _.extend( this.configAlert, config );
-      
+
                 window.Misc.showAlertBox( this.configAlert );
 
             } else {
@@ -64562,6 +64665,7 @@ app || (app = {});
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
+            'aprende/biometric/:uri': 'getBiometricValidation',
             'blog/create': 'getBlogCreate',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
@@ -65213,6 +65317,39 @@ app || (app = {});
                 this.courseModel.fetch();
             }
         },
+
+        /**
+        * show view Biometric Valitaion
+        * @param String theme
+        * @param String show
+        */
+
+        getBiometricValidation: function (uri) {
+            console.log('aqui')
+            if(window.Misc.checkSession(true)) {
+
+                if ( this.courseClassView instanceof Backbone.View ){
+                    // this.courseClassView.stopListening();
+                    this.courseClassView.undelegateEvents();
+                }
+
+                var parameters = {
+                    course: uri,
+                    theme: uri,
+                    lecture: uri,
+                    type: uri
+                };
+
+                this.courseModel = new app.CourseModel();
+                this.courseModel.idAttribute = 'url_curso';
+                this.courseModel.set( {'url_curso': uri}, {'silent':true} );
+
+                this.courseClassView = new app.CourseClassView({ model: this.courseModel, parameters: parameters });
+
+                this.courseModel.fetch();
+            }
+        },
+
 
          /**
         * show view in CourseClass

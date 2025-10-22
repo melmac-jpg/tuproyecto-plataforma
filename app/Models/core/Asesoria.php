@@ -439,19 +439,71 @@ class Asesoria extends Model {
 		$query->orderBy('hora_asesoria', 'desc');
 
 		// Get posts
-		// $data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-		$data = $query->get();
-		// Get total posts
-		$total_entries = $data->count();
+		if(Input::get('state') == Estado::getState('active') || Input::get('state') == 'active') {
+			// Always use pagination for active mentoring
+			$perPage = Input::get('per_page', 20);
+			$page = Input::get('page', 1);
 
-		if(count($data) > 0) {
-			foreach ($data as $mentoring) {
-				$mentorings[] = Asesoria::buildAdvice($mentoring);
+			// If limit/offset are sent (from pagination component), convert to page
+			if(Input::has('limit') && Input::has('offset')) {
+				$limit = Input::get('limit', 10);
+				$offset = Input::get('offset', 0);
+				$page = floor($offset / $limit) + 1;
+				$perPage = $limit;
+			}
+
+			$data = $query->paginate($perPage, ['*'], 'page', $page);
+			$total_entries = $data->total();
+			$items = $data->items();
+			$response = new \stdClass();
+			$response->total_entries = $total_entries;
+			$response->items = [];
+			if(count($items) > 0) {
+				foreach ($items as $mentoring) {
+					$response->items[] = Asesoria::buildAdvice($mentoring);
+				}
+			}
+			$response->current_page = $data->currentPage();
+			$response->last_page = $data->lastPage();
+			$response->per_page = $data->perPage();
+			$response->from = $data->firstItem();
+			$response->to = $data->lastItem();
+		} else {
+			// Handle pagination for other states
+			if(Input::has('limit') && Input::has('offset')) {
+				$limit = Input::get('limit', 10);
+				$offset = Input::get('offset', 0);
+				$page = floor($offset / $limit) + 1;
+				$data = $query->paginate($limit, ['*'], 'page', $page);
+				$total_entries = $data->total();
+				$items = $data->items();
+				$response = new \stdClass();
+				$response->total_entries = $total_entries;
+				$response->items = [];
+				if(count($items) > 0) {
+					foreach ($items as $mentoring) {
+						$response->items[] = Asesoria::buildAdvice($mentoring);
+					}
+				}
+				$response->current_page = $data->currentPage();
+				$response->last_page = $data->lastPage();
+				$response->per_page = $data->perPage();
+				$response->from = $data->firstItem();
+				$response->to = $data->lastItem();
+			} else {
+				$data = $query->get();
+				$total_entries = $data->count();
+				$mentorings = [];
+				if(count($data) > 0) {
+					foreach ($data as $mentoring) {
+						$mentorings[] = Asesoria::buildAdvice($mentoring);
+					}
+				}
+				$response = new \stdClass();
+				$response->total_entries = $total_entries;
+				$response->items = $mentorings;
 			}
 		}
-		$response = new \stdClass();
-		$response->total_entries = $total_entries;
-		$response->items = $mentorings;
 
    		return $response;
 	}
