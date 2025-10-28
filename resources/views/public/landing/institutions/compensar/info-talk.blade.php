@@ -27,8 +27,8 @@
                         <li class="has-image">
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
-                        <li>
-                            <h5>viernes, 21 de Noviembre de 2025</h5>
+                        <li>    miércoles, 26 de Noviembre de 2025
+                            <h5>viernes, 21 de Noviembre de 2025  </h5>
                             <p class="talk-time">09:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
