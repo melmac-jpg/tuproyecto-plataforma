@@ -11,7 +11,7 @@
         <div class="small-12 columns">
             <ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-3">
                 <li>
-                    <ul class="inline-list-grid align-top info-events-list">
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
                         <li class="has-image">
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
@@ -23,19 +23,19 @@
                     </ul>
                 </li>
                 <li>
-                    <ul class="inline-list-grid align-top info-events-list">
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
                         <li class="has-image">
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>viernes, 21 de Noviembre de 2025  </h5>
+                            <h5>viernes, 21 de Noviembre de 2025</h5>
                             <p class="talk-time">09:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <ul class="inline-list-grid align-top info-events-list">
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
                         <li class="has-image">
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
