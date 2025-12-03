@@ -16,19 +16,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 12 de Noviembre de 2025</h5>
-                            <p class="talk-time">02:00 pm a 04:00 pm</p>
-                            <p class="talk-place">VIRTUAL</p>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
-                        <li class="has-image">
-                            <i class="mdi mdi-calendar mdi-24"></i>
-                        </li>
-                        <li>
-                            <h5>viernes, 21 de Noviembre de 2025</h5>
+                            <h5>viernes, 5 de Diciembre de 2025</h5>
                             <p class="talk-time">09:00 am a 11:00 am</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
@@ -40,7 +28,7 @@
                             <i class="mdi mdi-calendar mdi-24"></i>
                         </li>
                         <li>
-                            <h5>miércoles, 26 de Noviembre de 2025</h5>
+                            <h5>miércoles, 10 de Diciembre de 2025</h5>
                             <p class="talk-time">02:00 pm a 04:00 pm</p>
                             <p class="talk-place">VIRTUAL</p>
                         </li>
