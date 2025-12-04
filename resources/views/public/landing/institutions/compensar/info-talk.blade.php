@@ -34,6 +34,42 @@
                         </li>
                     </ul>
                 </li>
+				<li>
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>viernes, 16 de Enero de 2026</h5>
+                            <p class="talk-time">09:00 am a 11:00 am</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+				<li>
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>miércoles, 21 de Enero de 2026</h5>
+                            <p class="talk-time">02:00 pm a 04:00 pm</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
+				<li>
+                    <ul class="inline-list-grid align-top info-events-list" style="padding: 1rem;">
+                        <li class="has-image">
+                            <i class="mdi mdi-calendar mdi-24"></i>
+                        </li>
+                        <li>
+                            <h5>viernes, 30 de Enero de 2026</h5>
+                            <p class="talk-time">09:00 am a 11:00 am</p>
+                            <p class="talk-place">VIRTUAL</p>
+                        </li>
+                    </ul>
+                </li>
             </ul>
             <div class="text-center paragraph-vpadding-top">
                 <a href="https://form.jotformz.com/compensar_info/inscripcin-emprendimiento" target="_blank" class="button button-inst-secondary medium radius btn-resetc">Realiza tu inscripción</a>
