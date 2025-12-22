@@ -92,7 +92,7 @@ class Promocion extends Model
 				->where('producto.codigo_institucion', '=', RegistroSesion::getInstitution());
 		});
 
-		if(isset($filters['type']) && $filters['type'] == 'owner'){
+		if(isset($filters['v']) && $filters['v'] == 'list'){
 			$query->where('usuario_institucion.codigo_usuario', '=', Auth::user()->codigo_usuario);
         } else {
 			$query->where('promocion.codigo_estado',Estado::getState('active'));
