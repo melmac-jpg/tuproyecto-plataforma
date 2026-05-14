@@ -5,7 +5,7 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use App\Models;
 
-use scssc;
+use ScssPhp\ScssPhp\Compiler as scssc;
 
 use Config, Request, DB;
 
@@ -22,7 +22,9 @@ class Institucion extends Model {
 
 	public static function getInstitutionHost()
 	{
-		if (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
+		if (strpos(Request::getHost(), 'localhost') !== false) {
+			return 'demo';
+		}elseif (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
 			return 'redemprendedoresbavaria';
   		}elseif (strpos(Request::getHost(), 'colabora') !== false) {
 			return 'colabora';
@@ -224,9 +226,15 @@ class Institucion extends Model {
 	public static function compileStyleLanding($institution)
 	{
         $scss_compiler = new scssc();
-        $scss_compiler->setFormatter('scss_formatter_compressed');
-        $scss_compiler->setImportPaths(base_path().'/resources/assets/sass/');
-
+        $scss_compiler->setFormatter('ScssPhp\ScssPhp\Formatter\Compressed');
+        $scss_compiler->setImportPaths([
+            base_path().'/resources/assets/sass/',
+            base_path().'/resources/assets/libs/foundation/scss/',
+            base_path().'/resources/assets/libs/Materialize/sass/',
+            base_path().'/resources/assets/libs/font-awesome/scss/',
+            base_path().'/resources/assets/libs/slick.js/slick/',
+            base_path().'/resources/assets/libs/'
+        ]);
 		$sass_params = NULL;
 		// Prepare primary colors (Default landing colors)
 		$query = ParametroInstitucion::query();
@@ -279,8 +287,15 @@ class Institucion extends Model {
 	public static function compileStyle($institution)
 	{
         $scss_compiler = new scssc();
-        $scss_compiler->setFormatter('scss_formatter_compressed');
-        $scss_compiler->setImportPaths(base_path().'/resources/assets/sass/');
+        $scss_compiler->setFormatter('ScssPhp\ScssPhp\Formatter\Compressed');
+        $scss_compiler->setImportPaths([
+            base_path().'/resources/assets/sass/',
+            base_path().'/resources/assets/libs/foundation/scss/',
+            base_path().'/resources/assets/libs/Materialize/sass/',
+            base_path().'/resources/assets/libs/font-awesome/scss/',
+            base_path().'/resources/assets/libs/slick.js/slick/',
+            base_path().'/resources/assets/libs/'
+        ]);
 
 		$sass_params = NULL;
 		$query = $institution->parametros();

@@ -17,15 +17,13 @@ class Institution
      */
     public function handle($request, Closure $next)
     {   
-        if( !is_numeric(RegistroSesion::getInstitution()) ) {
-            
-            $institution = Institucion::getInstitutionSlug( Institucion::getInstitutionHost() );
-            // Compile style institution
-            Institucion::compileStyle($institution);
+        $institution = Institucion::getInstitutionSlug( Institucion::getInstitutionHost() );
+        // Compile style institution
+        Institucion::compileStyle($institution);
 
-            // Data prepare
-            RegistroSesion::dataPrepare($institution);
-        }
+        // Data prepare
+        RegistroSesion::dataPrepare($institution);
+
         return $next($request);
     }
 }

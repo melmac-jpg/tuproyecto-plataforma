@@ -25,13 +25,15 @@ class UsuarioController extends Controller {
     /**
      * Instantiate a new UsuarioController instance.
      */
-    public function __construct(SoapWrapper $soapWrapper)
+    public function __construct()
     {
         $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail','listProviders']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
         $this->middleware('subscription', ['only' => ['index', 'socialNetworks']]);
 
-        $this->soapWrapper = $soapWrapper;
+        if (class_exists(\Artisaninweb\SoapWrapper\SoapWrapper::class)) {
+            $this->soapWrapper = app(\Artisaninweb\SoapWrapper\SoapWrapper::class);
+        }
     }
 
 	/**

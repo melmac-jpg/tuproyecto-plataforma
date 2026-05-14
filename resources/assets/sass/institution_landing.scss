@@ -1,9 +1,10 @@
-@import "material/base/css3-mixins";
-@import "material/base/mixins";
 /* Landing Components */
 // bases
 // -----------------------------
 @import "landing/base/variables";
+@import "landing/base/settings";
+@import "material/base/css3-mixins";
+@import "material/base/mixins";
 @import "landing/base/vselectors";
 @import "landing/base/colors";
 // modules

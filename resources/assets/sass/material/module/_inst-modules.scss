@@ -411,7 +411,7 @@ button, .button {
 	.post-footer-box {
 
 		ul.footer-box-icons {
-			@extend ul.social-box-icons;
+			@extend .social-box-icons;
 		}
 	}
 }
@@ -424,7 +424,7 @@ button, .button {
 	.post-footer-box {
 
 		ul.footer-box-icons {
-			@extend ul.social-box-icons;
+			@extend .social-box-icons;
 		}
 	}
 
@@ -432,7 +432,7 @@ button, .button {
 	.post-comments-box {
 		.user-comment {
 			.comment-icons-list {
-      	@extend ul.social-box-icons;
+      	@extend .social-box-icons;
       }
 		}
 	}
@@ -451,10 +451,10 @@ form {
 				&:not(:checked) + label{
 					&:hover {
 						.item-phase-project{
-							@extend %inst-bgcolor-body;
+							@extend %inst-bgcolor-body !optional;
 
 							.description-phase{
-								@extend %inst-color-body;
+								@extend %inst-color-body !optional;
 							}
 
 							.content-icon-phase{
@@ -468,12 +468,12 @@ form {
 
 					.item-phase-project{
 						.content-icon-phase{
-							@extend %inst-bgcolor-body;
+							@extend %inst-bgcolor-body !optional;
 							i.icon{
-								@extend %inst-color-body;
+								@extend %inst-color-body !optional;
 							}
 							.title-phase{
-								@extend %inst-color-body;
+								@extend %inst-color-body !optional;
 							}
 						}
 					}
@@ -485,7 +485,7 @@ form {
 	input[type="radio"], input[type="checkbox"] {
 		&.role-check {
 
-			@if variable-exists($roles) {
+			@if variable-exists("roles") {
 
 				@each $rol in $roles {
 					&.rol-type-#{$rol} {

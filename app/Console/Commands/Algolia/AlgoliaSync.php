@@ -32,7 +32,7 @@ class AlgoliaSync extends Command
   public function __construct()
   {
     $this->remote_sync  = config()->has('tuproyecto.algolia_sync') ?  config('tuproyecto.algolia_sync') : true;
-    $client = new \AlgoliaSearch\Client(config('algolia.id'), config('algolia.admin_api_key'));
+    $client = \Algolia\AlgoliaSearch\SearchClient::create(config('algolia.id'), config('algolia.admin_api_key'));
     // Algolia index
     $this->index = $client->initIndex("content");
     parent::__construct();

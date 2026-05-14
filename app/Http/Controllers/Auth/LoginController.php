@@ -110,11 +110,16 @@ class LoginController extends Controller
      */
     protected function validateLogin(Request $request)
     {
-        $this->validate($request, [
+        $rules = [
             $this->username() => 'required|string',
 			'password' => 'required|string',
-            'g-recaptcha-response'=>'required|recaptcha'
-        ]);
+        ];
+
+        if (config('app.env') !== 'local') {
+            $rules['g-recaptcha-response'] = 'required|recaptcha';
+        }
+
+        $this->validate($request, $rules);
     }
 
     /**

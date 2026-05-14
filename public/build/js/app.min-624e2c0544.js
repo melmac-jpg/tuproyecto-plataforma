@@ -59603,7 +59603,7 @@ app || (app = {});
         start: function () {
             var config = { pushState: true };
 
-            if( document.domain.search(/(192.168.0.10|localhost)/gi) != '-1' )
+            if( window.location.pathname.indexOf('/plataforma/public/') === 0 )
                 config.root = '/plataforma/public/';
 
             Backbone.history.start( config );

@@ -15,8 +15,8 @@ use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use phpDocumentor\Reflection\Types\Null_;
-use Zizaco\Entrust\Traits\EntrustUserTrait;
-use Tymon\JWTAuth\Contracts\JWTSubject;
+use Shanmuga\LaravelEntrust\Traits\LaravelEntrustUserTrait;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 use TuProyecto, SendEmail;
 use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log, Session;
 use App\Models;
@@ -26,7 +26,7 @@ use App\RolUsuario,
 	App\Models\Seguridad\SexoInstitucion;
 
 class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, JWTSubject {
-	use Authenticatable, CanResetPassword, EntrustUserTrait, Notifiable;
+	use Authenticatable, CanResetPassword, LaravelEntrustUserTrait, Notifiable;
 
 	/**
 	 * The database table used by the model.

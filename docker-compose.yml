@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  plataforma-app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: tuproyecto-plataforma-app
+    container_name: tuproyecto-plataforma-app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - tuproyecto-network
+
+  plataforma-web:
+    image: nginx:alpine
+    container_name: tuproyecto-plataforma-web
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8001:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - tuproyecto-network
+    depends_on:
+      - plataforma-app
+
+networks:
+  tuproyecto-network:
+    name: administrator_tuproyecto-network
+    external: true

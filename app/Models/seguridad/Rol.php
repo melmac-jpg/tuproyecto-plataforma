@@ -2,7 +2,7 @@
 
 namespace App;
 
-use Zizaco\Entrust\EntrustRole;
+use Shanmuga\LaravelEntrust\Models\EntrustRole;
 
 use Config, Cache;
 

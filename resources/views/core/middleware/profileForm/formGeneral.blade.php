@@ -38,7 +38,7 @@
                     <select name="genero_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
                         <option value="" disabled selected>Seleccione</option>
                         @foreach( App\Usuario::getArrayGender() as $key => $value)
-                            <option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+                            <option value="{{ $key }}" <%- typeof(genero_persona) !== 'undefined' && genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
                         @endforeach
                     </select>
                     <label for="genero_persona">Sexo (*)</label>
@@ -153,7 +153,7 @@
                         <select name="codigo_nivel_educacion" id="codigo_nivel_educacion" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
                             <option value="" disabled selected>Seleccione</option>
                             @foreach( App\NivelEducacion::getLevels() as $level)
-                                <option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
+                                <option value="{{ $level->codigo_nivel_educacion }}" <%- typeof(codigo_nivel_educacion) !== 'undefined' && codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_nivel_educacion">Nivel educación</label>
@@ -186,7 +186,7 @@
                         <select name="estado_civil_persona" id="estado_civil_persona" class="" data-placeholder="Seleccione estado civil" placeholder="Seleccione estado civil">
                             <option value="" disabled selected>Seleccione estado civil</option>
                             @foreach( $maritalStatus as $key => $value)
-                                <option value="{{ $key }}" <%- estado_civil_persona == {{ $key }} ? 'selected' : '' %>>{{ $value }}</option>
+                                <option value="{{ $key }}" <%- typeof(estado_civil_persona) !== 'undefined' && estado_civil_persona == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
                             @endforeach
                         </select>
                         <label for="estado_civil_persona">Estado civil</label>
@@ -197,7 +197,7 @@
                         <select type="text" name="codigo_barrio_localidad" id="codigo_barrio_localidad" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($zone as $value)
-                                <option value="{{ $value->id }}" <%- codigo_barrio_localidad == {{ $value->id }} ? 'selected' : '' %>>{{ $value->text }}</option>
+                                <option value="{{ $value->id }}" <%- typeof(codigo_barrio_localidad) !== 'undefined' && codigo_barrio_localidad == '{{ $value->id }}' ? 'selected' : '' %>>{{ $value->text }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_barrio_localidad">Barrio</label>
@@ -206,7 +206,7 @@
                         <select type="text" name="codigo_localidad_ciudad" id="codigo_localidad_ciudad" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($locations as $location)
-                                <option value="{{ $location->id }}" <%- codigo_localidad_ciudad == {{ $location->id }} ? 'selected' : '' %>>{{ $location->text }}</option>
+                                <option value="{{ $location->id }}" <%- typeof(codigo_localidad_ciudad) !== 'undefined' && codigo_localidad_ciudad == '{{ $location->id }}' ? 'selected' : '' %>>{{ $location->text }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_localidad_ciudad">Comuna/Corregimiento</label>
@@ -217,7 +217,7 @@
                         <select type="text" name="codigo_tipo_vivienda" id="codigo_tipo_vivienda" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($housingType as $value)
-                                <option value="{{ $value->codigo_tipo_vivienda }}" <%- codigo_tipo_vivienda == {{ $value->codigo_tipo_vivienda }} ? 'selected' : '' %>>{{ $value->nombre_tipo_vivienda }}</option>
+                                <option value="{{ $value->codigo_tipo_vivienda }}" <%- typeof(codigo_tipo_vivienda) !== 'undefined' && codigo_tipo_vivienda == '{{ $value->codigo_tipo_vivienda }}' ? 'selected' : '' %>>{{ $value->nombre_tipo_vivienda }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_tipo_vivienda">Tipo de vivienda</label>
@@ -226,7 +226,7 @@
                         <select type="text" name="codigo_estrato" id="codigo_estrato" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($stratum as $value)
-                                <option value="{{ $value->codigo_estrato }}" <%- codigo_estrato == {{ $value->codigo_estrato }} ? 'selected' : '' %>>{{ $value->nombre_estrato }}</option>
+                                <option value="{{ $value->codigo_estrato }}" <%- typeof(codigo_estrato) !== 'undefined' && codigo_estrato == '{{ $value->codigo_estrato }}' ? 'selected' : '' %>>{{ $value->nombre_estrato }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_estrato">Estrato</label>
@@ -237,7 +237,7 @@
                         <select type="text" name="jefe_hogar" id="jefe_hogar" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($homeboss as $key => $value)
-                                <option value="{{ $key }}" <%- jefe_hogar == {{ $key }} ? 'selected' : '' %>>{{ $value }}</option>
+                                <option value="{{ $key }}" <%- typeof(jefe_hogar) !== 'undefined' && jefe_hogar == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
                             @endforeach
                         </select>
                         <label for="jefe_hogar">Cabeza de familia o jefe de hogar</label>
@@ -246,7 +246,7 @@
                         <select type="text" name="codigo_autodenominacion" id="codigo_autodenominacion" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($selfDomination as $value)
-                                <option value="{{ $value->codigo_autodenominacion }}" <%- codigo_autodenominacion == {{ $value->codigo_autodenominacion }} ? 'selected' : '' %>>{{ $value->nombre_autodenominacion }}</option>
+                                <option value="{{ $value->codigo_autodenominacion }}" <%- typeof(codigo_autodenominacion) !== 'undefined' && codigo_autodenominacion == '{{ $value->codigo_autodenominacion }}' ? 'selected' : '' %>>{{ $value->nombre_autodenominacion }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_autodenominacion">Autodenominación</label>
@@ -257,7 +257,7 @@
                         <select type="text" name="codigo_nivel_idioma" id="codigo_nivel_idioma" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($languageLevel as $value)
-                                <option value="{{ $value->codigo_nivel_idioma }}" <%- codigo_nivel_idioma == {{ $value->codigo_nivel_idioma }} ? 'selected' : '' %>>{{ $value->nombre_nivel_idioma }}</option>
+                                <option value="{{ $value->codigo_nivel_idioma }}" <%- typeof(codigo_nivel_idioma) !== 'undefined' && codigo_nivel_idioma == '{{ $value->codigo_nivel_idioma }}' ? 'selected' : '' %>>{{ $value->nombre_nivel_idioma }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_nivel_idioma">Nivel de inglés</label>
@@ -266,7 +266,7 @@
                         <select type="text" name="codigo_grupo_comunitario" id="codigo_grupo_comunitario" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($communityGroup as $value)
-                                <option value="{{ $value->codigo_grupo_comunitario }}" <%- codigo_grupo_comunitario == {{ $value->codigo_grupo_comunitario }} ? 'selected' : '' %>>{{ $value->nombre_grupo_comunitario }}</option>
+                                <option value="{{ $value->codigo_grupo_comunitario }}" <%- typeof(codigo_grupo_comunitario) !== 'undefined' && codigo_grupo_comunitario == '{{ $value->codigo_grupo_comunitario }}' ? 'selected' : '' %>>{{ $value->nombre_grupo_comunitario }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_grupo_comunitario">Grupo comunitario</label>
@@ -277,7 +277,7 @@
                         <select type="text" name="codigo_grupo_poblacional" id="codigo_grupo_poblacional" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($populationGroup as $value)
-                                <option value="{{ $value->codigo_grupo_poblacional }}" <%- codigo_grupo_poblacional == {{ $value->codigo_grupo_poblacional }} ? 'selected' : '' %>>{{ $value->nombre_grupo_poblacional }}</option>
+                                <option value="{{ $value->codigo_grupo_poblacional }}" <%- typeof(codigo_grupo_poblacional) !== 'undefined' && codigo_grupo_poblacional == '{{ $value->codigo_grupo_poblacional }}' ? 'selected' : '' %>>{{ $value->nombre_grupo_poblacional }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_grupo_poblacional">Grupo problacional</label>
@@ -286,7 +286,7 @@
                         <select type="text" name="discapacidad" id="discapacidad" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($disability as $key => $value)
-                                <option value="{{ $key }}" <%- discapacidad == {{ $key }} ? 'selected' : '' %>>{{ $value }}</option>
+                                <option value="{{ $key }}" <%- typeof(discapacidad) !== 'undefined' && discapacidad == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
                             @endforeach
                         </select>
                         <label for="discapacidad">Discapacidad</label>
@@ -297,7 +297,7 @@
                         <select type="text" name="codigo_grupo_social" id="codigo_grupo_social" class="form-control">
                             <option value="">Seleccione...</option>
                             @foreach ($socialGroup as $value)
-                                <option value="{{ $value->codigo_grupo_social }}" <%- codigo_grupo_social == {{ $value->codigo_grupo_social }} ? 'selected' : '' %>>{{ $value->nombre_grupo_social }}</option>
+                                <option value="{{ $value->codigo_grupo_social }}" <%- typeof(codigo_grupo_social) !== 'undefined' && codigo_grupo_social == '{{ $value->codigo_grupo_social }}' ? 'selected' : '' %>>{{ $value->nombre_grupo_social }}</option>
                             @endforeach
                         </select>
                         <label for="codigo_grupo_social">Grupo social</label>

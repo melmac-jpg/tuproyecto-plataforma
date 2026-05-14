@@ -1,5 +1,13 @@
-<!-- banner -->
-<section id="demo-banner">
+@extends('layout.landing.layout')
+
+@section('content')
+	<div id="wrapper-land" class="login-alert-display wrapper-{{ $institution->slug_institucion }}">
+		{{-- Header --}}
+		@include('public.landing.header')
+
+		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
+			<!-- banner -->
+			<section id="demo-banner">
 	<figure class="content-image-banner">
 		<div class="banner-intro-grandbox full-width text-center">
 			<div class="row">
@@ -381,4 +389,11 @@
 			</div>
 		</div>
 	</div>
+	</div>
 </section> --}}
+
+		</div>
+		{{-- Footer --}}
+		@include('public.landing.footer')
+	</div>
+@stop

@@ -95,7 +95,7 @@ class TuProyecto
 	    }
 	    $time = strtotime($time);
 	    $date = strtotime($date);
-	    $month = strtolower(jdmonthname(gregoriantojd(date('m',$date), 1, 1), CAL_MONTH_GREGORIAN_LONG));
+	    $month = strtolower(date('F', $date));
 
 		$date_format = "%s %s, %d, %s";
 		return sprintf($date_format, Lang::get("app.$month"), date(Lang::get('app.day_format'),$date), date('Y',$date), date('g:i a',$time));
@@ -108,8 +108,8 @@ class TuProyecto
 	    }
 
 	    $date = strtotime($date);
-	    $month = strtolower(jdmonthname(gregoriantojd(date('m',$date), 1, 1), CAL_MONTH_GREGORIAN_LONG));
-	    $day_week = strtolower(jddayofweek ( cal_to_jd(CAL_GREGORIAN, date("m",$date),date("d",$date), date("Y",$date)) , 1 ));
+	    $month = strtolower(date('F', $date));
+	    $day_week = strtolower(date('l', $date));
 	    $day_month = strftime('%e',strtotime($date));
 
 	    switch ($type) {
@@ -300,7 +300,7 @@ class TuProyecto
 	{
 	    $months = [];
 		for ($x = 1; $x <= 12; $x++) {
-			$month = strtolower(jdmonthname(gregoriantojd($x, 1, 1), CAL_MONTH_GREGORIAN_LONG));
+			$month = strtolower(date('F', mktime(0, 0, 0, $x, 1)));
 		    $months[$x] = Lang::get("app.$month");
 		}
 		return $months;

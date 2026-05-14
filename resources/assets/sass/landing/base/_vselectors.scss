@@ -84,5 +84,5 @@
 }
 
 %font-mdi {
-	@extend .#{$mdi-css-prefix};
+	@extend .#{$mdi-css-prefix} !optional;
 }

@@ -1,9 +1,12 @@
-@import "material/base/css3-mixins";
-@import "material/base/mixins";
 /* Application components */
+$banner-courses: 'none' !default;
+
 // bases
 // -----------------------------
 @import "material/base/variables";
+@import "material/base/settings";
+@import "material/base/css3-mixins";
+@import "material/base/mixins";
 @import "material/base/vselectors";
 @import "material/base/colors";
 // modules
@@ -42,7 +45,7 @@ $color-function-factor: -15% !default;
 // user entrepreneurship
 ul.list-circles-entrepreneurship {
 	> li {
-		@if variable-exists($roles) {
+		@if variable-exists("roles") {
 
 			@each $rol in $roles {
 				$color-rol: nth($roles-color, index($roles, $rol));
@@ -66,7 +69,7 @@ ul.list-circles-entrepreneurship {
 // icon circle styles
 // ==================
 .circle-entrepreneurship {
-	@if variable-exists($roles) {
+	@if variable-exists("roles") {
 
 		@each $rol in $roles {
 			$color-rol: nth($roles-color, index($roles, $rol));

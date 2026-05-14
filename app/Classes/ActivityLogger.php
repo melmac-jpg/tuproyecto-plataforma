@@ -13,10 +13,10 @@ class ActivityLogger extends \Spatie\Activitylog\ActivityLogger
      *
      * @return null|mixed
      */
-    public function log(string $description)
+    public function log(string $description): ?\Spatie\Activitylog\Contracts\Activity
     {
         if ($this->logStatus->disabled()) {
-            return;
+            return null;
         }
 
         $activity = ActivitylogServiceProvider::getActivityModelInstance();

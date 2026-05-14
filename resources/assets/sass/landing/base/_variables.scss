@@ -52,6 +52,8 @@ $info-color: #a0d3e8;
 $font-weight-bold: 700;
 $font-weight-normal: 500;
 $font-weight-lighter: 300;
+$font-weight-header: 600 !default;
+
 
 // set modules for customize
 $modules : ('button');
@@ -80,6 +82,13 @@ $gray-cloud: #F2F2F2;
 $gray-rain: #EDEDED;
 $gray-concrete: #E5E5E5;
 $gray-deep : #727272;
+
+$color-alt-form: #ACACAC !default;
+$link-normal-color: $sky-blue !default;
+$link-hover-color: inherit !default;
+$light-purple-blue: #646F93 !default;
+$purple-blue: #2A3670 !default;
+$background-header: transparent !default;
 
 // social colors
 // -------------
